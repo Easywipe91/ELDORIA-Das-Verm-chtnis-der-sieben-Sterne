@@ -1,0 +1,278 @@
+{
+ "rurik": {
+  "look": "rurik",
+  "rules": [
+   {
+    "if": [
+     "quest:main=0"
+    ],
+    "say": [
+     "rurik1",
+     "rurik2"
+    ],
+    "do": [
+     "give:sword:1",
+     "give:shield:1",
+     "quest:main:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:main=1"
+    ],
+    "say": [
+     "rurik2"
+    ]
+   },
+   {
+    "say": [
+     "rurik3"
+    ]
+   }
+  ]
+ },
+ "torben": {
+  "look": "torben",
+  "rules": [
+   {
+    "if": [
+     "flag:boss_dorngar"
+    ],
+    "say": [
+     "torben2"
+    ],
+    "do": [
+     "shop:torben"
+    ]
+   },
+   {
+    "say": [
+     "torben1"
+    ],
+    "do": [
+     "shop:torben"
+    ]
+   }
+  ]
+ },
+ "brom": {
+  "look": "brom",
+  "rules": [
+   {
+    "say": [
+     "brom1"
+    ],
+    "do": [
+     "shop:brom"
+    ]
+   }
+  ]
+ },
+ "greta": {
+  "look": "greta",
+  "rules": [
+   {
+    "if": [
+     "quest:herbs=none"
+    ],
+    "say": [
+     "greta1"
+    ],
+    "do": [
+     "quest:herbs:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:herbs=0",
+     "has:slime:3"
+    ],
+    "say": [
+     "greta_done"
+    ],
+    "do": [
+     "take:slime:3",
+     "give:potion_l:1",
+     "coins:25",
+     "quest:herbs:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:herbs=0"
+    ],
+    "say": [
+     "greta_wait"
+    ]
+   },
+   {
+    "say": [
+     "greta_after"
+    ],
+    "do": [
+     "heal",
+     "shop:greta"
+    ]
+   }
+  ]
+ },
+ "oskar": {
+  "look": "oskar",
+  "rules": [
+   {
+    "if": [
+     "quest:dog=none"
+    ],
+    "say": [
+     "oskar1"
+    ],
+    "do": [
+     "quest:dog:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:dog=0"
+    ],
+    "say": [
+     "oskar_wait"
+    ]
+   },
+   {
+    "if": [
+     "quest:dog=1"
+    ],
+    "say": [
+     "oskar_done"
+    ],
+    "do": [
+     "give:heart_piece:1",
+     "quest:dog:done"
+    ]
+   },
+   {
+    "say": [
+     "oskar_after"
+    ]
+   }
+  ]
+ },
+ "fynn": {
+  "look": "fynn",
+  "rules": [
+   {
+    "if": [
+     "quest:wager=none"
+    ],
+    "say": [
+     "fynn1"
+    ],
+    "do": [
+     "mark:wager_kills",
+     "quest:wager:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:wager=0",
+     "kills:wager_kills:6"
+    ],
+    "say": [
+     "fynn_done"
+    ],
+    "do": [
+     "coins:40",
+     "quest:wager:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:wager=0"
+    ],
+    "say": [
+     "fynn_wait"
+    ]
+   },
+   {
+    "say": [
+     "fynn_after"
+    ]
+   }
+  ]
+ },
+ "lina": {
+  "look": "lina",
+  "rules": [
+   {
+    "if": [
+     "flag:boss_dorngar"
+    ],
+    "say": [
+     "lina2"
+    ]
+   },
+   {
+    "say": [
+     "lina1"
+    ]
+   }
+  ]
+ },
+ "elira": {
+  "look": "elira",
+  "show": [
+   "flag:boss_dorngar"
+  ],
+  "rules": [
+   {
+    "if": [
+     "quest:main=2"
+    ],
+    "say": [
+     "elira1",
+     "elira2"
+    ],
+    "do": [
+     "quest:main:done",
+     "ending"
+    ]
+   },
+   {
+    "say": [
+     "elira2"
+    ]
+   }
+  ]
+ },
+ "dog": {
+  "look": "dog",
+  "show": [
+   "!quest:dog=1",
+   "!quest:dog=done"
+  ],
+  "rules": [
+   {
+    "say": [
+     "dog_found"
+    ],
+    "do": [
+     "quest:dog:1",
+     "hide"
+    ]
+   }
+  ]
+ },
+ "dog_home": {
+  "look": "dog",
+  "show": [
+   "quest:dog=done"
+  ],
+  "rules": [
+   {
+    "say": [
+     "dog_found2"
+    ]
+   }
+  ]
+ }
+}

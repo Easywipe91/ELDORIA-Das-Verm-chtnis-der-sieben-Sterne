@@ -1,0 +1,182 @@
+{
+ "sword": {
+  "category": "weapon",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "source": "rurik"
+ },
+ "iron_sword": {
+  "category": "weapon",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 1,
+  "use": "",
+  "source": "brom"
+ },
+ "shield": {
+  "category": "equipment",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "source": "rurik"
+ },
+ "lightbow": {
+  "category": "tool",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 1,
+  "use": "bow",
+  "source": "t_mini"
+ },
+ "bomb": {
+  "category": "consumable",
+  "stack": 10,
+  "buy": 8,
+  "sell": 3,
+  "rarity": 0,
+  "use": "bomb",
+  "source": "torben"
+ },
+ "potion_s": {
+  "category": "consumable",
+  "stack": 5,
+  "buy": 20,
+  "sell": 8,
+  "rarity": 0,
+  "use": "heal:4",
+  "source": "torben, greta"
+ },
+ "potion_l": {
+  "category": "consumable",
+  "stack": 3,
+  "buy": 60,
+  "sell": 25,
+  "rarity": 1,
+  "use": "heal:99",
+  "source": "greta, torben"
+ },
+ "mana_s": {
+  "category": "consumable",
+  "stack": 5,
+  "buy": 25,
+  "sell": 10,
+  "rarity": 0,
+  "use": "mana:10",
+  "source": "torben, drops"
+ },
+ "slime": {
+  "category": "material",
+  "stack": 99,
+  "buy": 0,
+  "sell": 4,
+  "rarity": 0,
+  "use": "",
+  "source": "slime"
+ },
+ "iron": {
+  "category": "material",
+  "stack": 99,
+  "buy": 30,
+  "sell": 12,
+  "rarity": 0,
+  "use": "",
+  "source": "chests, drops, torben"
+ },
+ "iron_shield": {
+  "category": "equipment",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 1,
+  "use": "",
+  "source": "brom"
+ },
+ "spin_scroll": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 1,
+  "use": "",
+  "source": "t_e2"
+ },
+ "heart_piece": {
+  "category": "collectible",
+  "stack": 99,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 1,
+  "use": "",
+  "source": "oskar, t_order, dorngar"
+ },
+ "star_shard": {
+  "category": "collectible",
+  "stack": 99,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 1,
+  "use": "",
+  "source": "forest, t_order"
+ },
+ "seal_light": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 2,
+  "use": "",
+  "source": "dorngar"
+ },
+ "key": {
+  "category": "quest",
+  "stack": 9,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "source": "t_east, t_e2"
+ },
+ "big_key": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 1,
+  "use": "",
+  "source": "t_mini"
+ },
+ "dmap": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "source": "t_west"
+ },
+ "compass": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "source": "t_nw"
+ },
+ "amulet": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 2,
+  "use": "",
+  "source": "start"
+ }
+}

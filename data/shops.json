@@ -1,0 +1,91 @@
+{
+ "torben": {
+  "title": "shop",
+  "sell": true,
+  "rows": [
+   {
+    "item": "bomb",
+    "n": 1,
+    "coins": 8,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_s",
+    "n": 1,
+    "coins": 20,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_l",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "iron",
+    "n": 1,
+    "coins": 30,
+    "need": {},
+    "once": false
+   }
+  ]
+ },
+ "brom": {
+  "title": "smithy",
+  "sell": false,
+  "rows": [
+   {
+    "item": "iron_sword",
+    "n": 1,
+    "coins": 50,
+    "need": {
+     "iron": 3
+    },
+    "once": true
+   },
+   {
+    "item": "iron_shield",
+    "n": 1,
+    "coins": 60,
+    "need": {
+     "iron": 3
+    },
+    "once": true
+   }
+  ]
+ },
+ "greta": {
+  "title": "brew",
+  "sell": false,
+  "rows": [
+   {
+    "item": "potion_s",
+    "n": 1,
+    "coins": 6,
+    "need": {
+     "slime": 2
+    },
+    "once": false
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 8,
+    "need": {
+     "slime": 3
+    },
+    "once": false
+   }
+  ]
+ }
+}

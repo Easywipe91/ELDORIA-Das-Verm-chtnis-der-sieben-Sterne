@@ -1,0 +1,14 @@
+{
+ "main": {
+  "stages": 3
+ },
+ "herbs": {
+  "stages": 1
+ },
+ "dog": {
+  "stages": 2
+ },
+ "wager": {
+  "stages": 1
+ }
+}

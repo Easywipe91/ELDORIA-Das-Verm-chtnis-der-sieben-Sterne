@@ -1,0 +1,80 @@
+{
+ "slime": {
+  "hp": 4,
+  "speed": 70,
+  "damage": 1,
+  "ai": "hop",
+  "sight": 80,
+  "drop": "slime",
+  "chance": 0.7
+ },
+ "wolf": {
+  "hp": 6,
+  "speed": 46,
+  "damage": 1,
+  "ai": "lunge",
+  "sight": 90,
+  "drop": "iron",
+  "chance": 0.4
+ },
+ "bat": {
+  "hp": 2,
+  "speed": 40,
+  "damage": 1,
+  "ai": "flutter",
+  "sight": 100,
+  "drop": "mana_s",
+  "chance": 0.2,
+  "flying": true
+ },
+ "skeleton": {
+  "hp": 8,
+  "speed": 26,
+  "damage": 2,
+  "ai": "sword",
+  "sight": 110,
+  "drop": "iron",
+  "chance": 0.4
+ },
+ "archer": {
+  "hp": 5,
+  "speed": 28,
+  "damage": 1,
+  "ai": "archer",
+  "sight": 130,
+  "drop": "mana_s",
+  "chance": 0.4
+ },
+ "guard": {
+  "hp": 8,
+  "speed": 22,
+  "damage": 2,
+  "ai": "guard",
+  "sight": 100,
+  "drop": "iron",
+  "chance": 0.6
+ },
+ "mage": {
+  "hp": 6,
+  "speed": 20,
+  "damage": 2,
+  "ai": "mage",
+  "sight": 140,
+  "drop": "mana_s",
+  "chance": 0.6
+ },
+ "mini": {
+  "hp": 24,
+  "speed": 30,
+  "damage": 2,
+  "ai": "knight",
+  "sight": 400
+ },
+ "dorngar": {
+  "hp": 48,
+  "speed": 22,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ }
+}

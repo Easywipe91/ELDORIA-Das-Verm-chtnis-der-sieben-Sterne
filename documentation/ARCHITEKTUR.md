@@ -1,0 +1,16 @@
+# Architektur
+
+- `scripts/core`: `game` (Daten, Spielstand, Quests, Handel, Speichern), `controls` (Eingabe), `sfx` (Audio). Autoloads.
+- `scripts/combat`: `actor` (Basis), `player`, `enemy`, `dorngar`, `shot`.
+- `scripts/world`: `world` (Karte, Türen, Rätsel, Kollision), `prop`, `fx`, `weather`.
+- `scripts/ui`: `ui_base`, `hud`, `dialog`, `menu`.
+- `scripts/main.gd`: Ablauf. Alles läuft über `step(dt)`, dadurch sind Tests ohne Bild möglich.
+- `data/*.json`: erzeugte Daten. NPC-Dialoge sind Regeln aus Bedingungen (`if`) und Folgen (`do`).
+
+## Entscheidungen
+- Eigene Kachel-Kollision statt Godot-Physik: exakt, testbar, mit Eckenhilfe an Türen.
+- Klingenbild und Trefferbox nutzen dieselbe Zeitkurve (`swing_k`, `is_active`).
+- Waffenwerte stehen zentral in `weapons.json`.
+- Kartenböden werden vorab gebacken, Kollision kommt aus dem Kachelraster.
+- Spielstand: Version, Prüfsumme, Temp-Datei, `.bak`. Neue Felder erhalten beim Laden Standardwerte.
+- Magie regeneriert langsam, damit der Bosskampf nie unlösbar wird.

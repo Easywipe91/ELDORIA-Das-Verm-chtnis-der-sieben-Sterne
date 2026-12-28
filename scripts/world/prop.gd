@@ -1,0 +1,85 @@
+class_name Prop extends Node2D
+## Ruhende Weltobjekte: Truhe, Schild, Schrein, NPC, Block, Platte, Kristall, Tür, Riss, Gras, Deko.
+var world
+var type := ""
+var key := ""
+var args := []
+var tile := Vector2i.ZERO
+var spr: Sprite2D
+var solid := true
+var on := false            # offen / gedrückt / leuchtend
+var hidden_ := false       # noch nicht erschienen (Truhen mit Bedingung)
+var anim := randf() * 5
+var face := Vector2.DOWN
+var slide := Vector2.ZERO
+var home := Vector2i.ZERO
+
+func _init(t: String, tl: Vector2i, k := "", a := []) -> void:
+	type = t; tile = tl; key = k; args = a; home = tl
+	position = Vector2(tl) * 16 + Vector2(8, 16)
+
+func make(tex: String, hf := 1, vf := 1, off := Vector2.ZERO) -> void:
+	spr = Sprite2D.new()
+	spr.texture = Game.tex("sprites/" + tex)
+	spr.hframes = hf; spr.vframes = vf
+	spr.centered = false
+	spr.offset = Vector2(-spr.texture.get_width() / hf / 2, -spr.texture.get_height() / vf + 1) + off
+	add_child(spr)
+
+func _ready() -> void:
+	match type:
+		"chest":
+			make("chest", 2)
+			on = Game.flag("chest_" + key)
+			spr.frame = int(on)
+			if args.size() > 2 and not on: hidden_ = true; solid = false; visible = false
+		"sign": make("sign")
+		"shrine": make("shrine", 2); world.light(position + Vector2(0, -26), Color(0.6, 0.85, 1), 0.7, self)
+		"npc":
+			if key.begins_with("dog"): make("dog", 2)
+			else: make(Game.npcs[key].look, 4, 3)
+		"block": make("block", 1, 1, Vector2(0, 0))
+		"plate": make("plate", 2); solid = false; position.y -= 0.5; z_index = -1
+		"crystal": make("crystal", 2, 3); spr.frame_coords = Vector2i(0, ["moon", "sun", "star"].find(key))
+		"crack": make("crack", 2); spr.frame = 1 if world.theme == "temple" else 0
+		"grass": make("grass", 2); solid = false
+		"tree":
+			make("tree%d" % ((tile.x * 7 + tile.y * 13) % 4 if world.theme == "forest" else (tile.x * 7 + tile.y * 3) % 2))
+		"house": make(key, 1, 1, Vector2(32, 34)); solid = false; position.y += 0
+		"bush", "fence", "barrel": make(type)
+		"lamp": make("lamp"); world.light(position + Vector2(0, -24), Color(1, 0.8, 0.5), 0.9, self, true)
+		"torch":
+			make("torch"); solid = false; position.y -= 2
+			var f := Sprite2D.new()
+			f.texture = Game.tex("sprites/flame"); f.hframes = 4; f.position = Vector2(0, -13); f.name = "f"
+			add_child(f)
+			world.light(position + Vector2(0, -8), Color(1, 0.72, 0.4), 1.0, self)
+	if type == "house": position.y = (tile.y + 3) * 16; spr.offset.y = -spr.texture.get_height() + 2
+
+func can_talk() -> bool: return type in ["sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
+
+func tick(dt: float) -> void:
+	anim += dt
+	match type:
+		"shrine": spr.frame = int(anim * 2) % 2
+		"torch": get_node("f").frame = int(anim * 9) % 4
+		"npc":
+			if key.begins_with("dog"): spr.frame = int(anim * 4) % 2
+			else:
+				var p: Vector2 = world.player.position - position
+				face = Actor.four(p) if p.length() < 40 else Vector2.DOWN
+				spr.frame_coords = Vector2i(0, 1 if face.y < 0 else (0 if face.y > 0 else 2))
+				spr.scale.x = -1 if face.x < 0 else 1
+				spr.scale.y = 1.0 + 0.02 * sin(anim * 2.4)
+		"block": if slide != Vector2.ZERO:
+			var s := slide.limit_length(40 * dt)
+			slide -= s
+			position += s
+		"tree": # Baum vor dem Spieler wird durchsichtig
+			var q: Vector2 = world.player.position - position
+			modulate.a = move_toward(modulate.a, 0.45 if absf(q.x) < 15 and q.y < -8 and q.y > -34 else 1.0, dt * 4)
+
+func appear() -> void:
+	if not hidden_: return
+	hidden_ = false; solid = true; visible = true
+	world.fx("poof", position + Vector2(0, -8))

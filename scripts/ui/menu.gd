@@ -1,0 +1,341 @@
+class_name Menu extends UiBase
+## Alle Menüs. Listenbasiert, vollständig mit Tastatur und Controller bedienbar.
+signal command(c: String, arg: int)
+const TABS := [["tab_all", []], ["tab_gear", ["weapon", "equipment", "tool"]], ["tab_items", ["consumable", "material"]], ["tab_quest", ["quest", "collectible"]]]
+var stack := []            # [{s: name, i: cursor, ...}]
+var t := 0.0
+var msg := ""
+var msg_t := 0.0
+var in_game := false
+var intro_i := 0
+
+func open() -> bool: return not stack.is_empty()
+func top() -> Dictionary: return stack.back()
+func push(n: String, extra := {}) -> void:
+	stack.append({"s": n, "i": 0, "sc": 0}.merged(extra)); visible = true; t = 0; Sfx.play("ok"); queue_redraw()
+func pop() -> void: stack.pop_back(); visible = open(); Sfx.play("back")
+func close() -> void: stack.clear(); visible = false
+func say(k: String) -> void: msg = Game.t(k); msg_t = 1.8
+
+func onoff(b: bool) -> String: return Game.t("on" if b else "off")
+func bar(n: int) -> String: return "%d" % n
+
+## Einträge: [Text, Aktion, Wert (optional)]
+func rows() -> Array:
+	match top().s:
+		"title":
+			var r := []
+			if Game.last_slot() > 0: r.append(["continue", "continue"]); r.append(["load", "go:load"])
+			return r + [["new", "go:new"], ["settings", "go:settings"], ["controls", "go:controls"], ["credits", "go:credits"], ["quit", "quit"]]
+		"pause": return [["resume", "resume"], ["inventory", "go:inv"], ["quests", "go:quests"], ["map", "go:map"], ["save", "go:save"], ["settings", "go:settings"], ["controls", "go:controls"], ["to_menu", "to_menu"]]
+		"over": return [["retry", "retry"], ["to_menu", "to_menu"]]
+		"diff": return [["easy", "start:0"], ["normal", "start:1"], ["hard", "start:2"]]
+		"load", "new", "save":
+			var r := []
+			for i in range(1, Game.SLOTS + 1):
+				var p := Game.peek(i)
+				var v := Game.t("empty") if not Game.slot_exists(i) else (Game.t("corrupt") if p.is_empty() else "%s  %s" % [Game.t(Game.maps[p.map].area), Game.time_text(p.time)])
+				r.append(["slot", "%s:%d" % [top().s, i], v, str(i)])
+			return r
+		"settings":
+			var s := Game.set_
+			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])] if in_game else ["fullscreen", "set:full", onoff(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)],
+				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)]]
+		"controls":
+			var r := []
+			for a in Controls.REBIND: r.append(["act_" + a, "bind:" + a])
+			return r + [["reset", "bindreset"]]
+		"shop":
+			var sh: Dictionary = Game.shops[top().id]
+			var r := []
+			if top().get("sell", false):
+				for k in Game.sellable(): r.append(["i_" + k, "sell:" + k, "+%d" % Game.items[k].sell, "", k])
+				return r
+			for i in sh.rows.size(): var q: Dictionary = sh.rows[i]; r.append(["i_" + q.item, "buy:%d" % i, Game.t("owned") if Game.can_buy(q) == "owned" else str(int(q.coins)), "", q.item])
+			return r
+		"inv":
+			var f: Array = TABS[top().get("tab", 0)][1]
+			var r := []
+			for k in Game.items: if Game.count(k) > 0 and (f.is_empty() or Game.items[k].category in f): r.append(["i_" + k, "useitem:" + k, "", "", k])
+			return r
+		"quests":
+			var r := []
+			for k in Game.s.quests: if Game.quest(k) != "done": r.append(["q_" + k, "none", "", "", k])
+			for k in Game.s.quests: if Game.quest(k) == "done": r.append(["q_" + k, "none", "", "", k])
+			return r
+	return []
+
+func tick(dt: float) -> void:
+	t += dt
+	msg_t = maxf(0, msg_t - dt)
+	queue_redraw()
+	if Controls.capture != "": return
+	var tp := top()
+	if tp.s == "intro":
+		if (Controls.ok() or Controls.just("pause")) and t > 0.5:
+			t = 0; intro_i += 1
+			if intro_i > 2: close(); command.emit("intro_done", 0)
+		return
+	var r := rows()
+	var n := Controls.nav
+	var cols := 8 if tp.s == "inv" else 1
+	if r.size() > 0:
+		var o: int = tp.i
+		tp.i = clampi(tp.i, 0, r.size() - 1)
+		if cols > 1: tp.i = clampi(tp.i + n.x + (n.y * cols if tp.i + n.y * cols >= 0 and tp.i + n.y * cols < r.size() else 0), 0, r.size() - 1)
+		elif n.y != 0: tp.i = posmod(tp.i + n.y, r.size())
+		if o != tp.i: Sfx.play("ui")
+	if tp.s == "settings" and n.x != 0: _change(r[tp.i][1].substr(4), n.x)
+	if tp.s in ["inv", "shop"] and Controls.just("cycle") or (tp.s == "inv" and Controls.just("shield")): _tab()
+	if Controls.back() or (tp.s == "inv" and Controls.just("inventory")) or (tp.s == "map" and Controls.just("map")):
+		if tp.s == "title" or tp.s == "over": return
+		if tp.s == "pause" or stack.size() == 1: close(); Sfx.play("back")
+		else: pop()
+	elif Controls.ok() and r.size() > 0: _do(r[tp.i][1])
+
+func _tab() -> void:
+	var tp := top()
+	if tp.s == "shop":
+		if not Game.shops[tp.id].sell: return
+		tp["sell"] = not tp.get("sell", false)
+	else: tp["tab"] = (tp.get("tab", 0) + 1) % TABS.size()
+	tp.i = 0
+	Sfx.play("ui")
+
+func _do(a: String) -> void:
+	var p := a.split(":")
+	match p[0]:
+		"none": return
+		"go": push(p[1])
+		"resume": close()
+		"set": _change(p[1], 1)
+		"bind": Controls.capture = p[1]; Sfx.play("ok")
+		"bindreset": Controls.reset(); Sfx.play("ok")
+		"new":
+			if Game.slot_exists(int(p[1])) and top().get("ask", 0) != int(p[1]): top()["ask"] = int(p[1]); say("overwrite"); Sfx.play("no"); return
+			push("diff", {"slot": int(p[1]), "i": 1})
+		"start": command.emit("new", top().slot * 10 + int(p[1]))
+		"load":
+			if Game.peek(int(p[1])).is_empty(): Sfx.play("no")
+			else: command.emit("load", int(p[1]))
+		"save":
+			if Game.save_game(int(p[1])): say("saved"); Sfx.play("save")
+			else: say("save_failed"); Sfx.play("no")
+		"buy":
+			var q: Dictionary = Game.shops[top().id].rows[int(p[1])]
+			var e := Game.can_buy(q)
+			if e != "": say(e); Sfx.play("no")
+			else: Game.buy(q); Sfx.play("block" if top().id == "brom" else "coin"); say("forged" if top().id == "brom" else "got")
+		"sell": Game.sell(p[1]); Sfx.play("coin")
+		"useitem": _use(p[1])
+		_: command.emit(p[0], 0)
+
+func _use(k: String) -> void:
+	var c: String = Game.items[k].category
+	if c == "weapon": Game.s.weapon = k; Sfx.play("ok")
+	elif k in ["shield", "iron_shield"]: Game.s.shield = k; Sfx.play("ok")
+	elif k.begins_with("potion") or k == "mana_s": Sfx.play("heal" if Game.use_item(k) else "no")
+	elif Game.items[k].use != "": Game.s.item = k; Sfx.play("ok")
+	else: Sfx.play("no")
+
+func _change(k: String, d: int) -> void:
+	var s := Game.set_
+	match k:
+		"lang": s.lang = 1 - int(s.lang)
+		"music", "sfx", "amb": s[k] = clampi(int(s[k]) + d, 0, 10); Sfx.volumes()
+		"deadzone": s.deadzone = 1 + posmod(int(s.deadzone) - 1 + d, 8); Controls.apply()
+		"diff": Game.s.diff = posmod(int(Game.s.diff) + d, 3)
+		"full": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		_: s[k] = not s[k]
+	Game.save_settings()
+	Sfx.play("ui")
+
+# --- Zeichnen --------------------------------------------------------------------------
+func _list(x: float, y: float, w: float, r: Array, n := 9, step := 13) -> void:
+	var tp := top()
+	tp.sc = clampi(tp.sc, maxi(0, tp.i - n + 1), mini(tp.i, maxi(0, r.size() - n)))
+	for j in range(tp.sc, mini(r.size(), tp.sc + n)):
+		var q: Array = r[j]
+		var yy: float = y + (j - tp.sc) * step
+		var sel: bool = j == tp.i
+		if sel: draw_rect(Rect2(x - 4, yy - 9, w + 8, 12), Color("4a3a78")); draw_rect(Rect2(x - 4, yy - 9, 2, 12), GOLD)
+		var tx := 0.0
+		if q.size() > 4 and Game.icons.has(q[4]) and top().s != "quests": icon(Vector2(x - 1, yy - 9), q[4], 0.75); tx = 14
+		text(Vector2(x + tx, yy), Game.t(q[0]) + ((" " + q[3]) if q.size() > 3 and q[3] != "" else ""), INK if sel else Color("c8c0d8"))
+		if q.size() > 2: text(Vector2(x, yy), q[2], GOLD, 10, HORIZONTAL_ALIGNMENT_RIGHT, w)
+	if r.size() > n: draw_rect(Rect2(x + w + 5, y - 9 + float(tp.sc) / r.size() * n * step, 2, float(n) / r.size() * n * step), GOLD)
+
+func _draw() -> void:
+	if not open(): return
+	var tp := top()
+	var r := rows()
+	if not tp.s in ["title", "intro"]: draw_rect(Rect2(0, 0, 320, 180), Color(0.03, 0.02, 0.08, 0.62))
+	match tp.s:
+		"title": _title(); _list(122, 98, 76, r, 7, 11)
+		"intro": _intro()
+		"over": center(70, Game.t("game_over"), Color("f07080"), 19); panel(Rect2(84, 92, 152, 36)); _list(94, 106, 132, r)
+		"pause": panel(Rect2(96, 26, 128, 126)); center(41, Game.t("act_pause"), GOLD); _list(108, 56, 104, r, 8, 12)
+		"inv": _inv(r)
+		"map": _map()
+		"quests": _quests(r)
+		"shop": _shop(r)
+		"controls": _controls(r)
+		"credits":
+			panel(Rect2(40, 40, 240, 100)); center(56, Game.t("credits"), GOLD)
+			var y := 74.0
+			for k in ["credits_text", "credits_font"]: for l in wrapt(Game.t(k), 220): center(y, l); y += 12
+		_:
+			var ti: String = {"diff": "difficulty"}.get(tp.s, tp.s)
+			panel(Rect2(56, 20, 208, 140)); center(35, Game.t(ti), GOLD); _list(72, 52, 176, r, 9, 12)
+	if msg_t > 0:
+		var w := width(msg) + 16
+		panel(Rect2(160 - w / 2, 156, w, 18)); center(168, msg, GOLD)
+	if not tp.s in ["title", "intro", "over"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]])
+
+func _title() -> void:
+	draw_rect(Rect2(0, 0, 320, 180), Color(0.04, 0.03, 0.14, 0.3))
+	for i in 7:
+		var a := i * TAU / 7 + t * 0.12
+		icon(Vector2(160, 48) + Vector2(cos(a) * 118, sin(a) * 34) - Vector2(6, 6), "seal_light" if i == 0 and Game.flag("boss_dorngar") else "star_shard", 0.75, Color(1, 1, 1, 0.45 + 0.4 * sin(t * 2 + i)))
+	var w := width("ELDORIA", 56)
+	for o in [Vector2(-2, 0), Vector2(2, 0), Vector2(0, -2), Vector2(0, 3), Vector2(2, 3), Vector2(-2, 3)]: draw_string(big, Vector2(roundf(160 - w / 2), 60) + o, "ELDORIA", HORIZONTAL_ALIGNMENT_LEFT, -1, 56, Color("1a1030"))
+	draw_string(big, Vector2(roundf(160 - w / 2), 61), "ELDORIA", HORIZONTAL_ALIGNMENT_LEFT, -1, 56, Color("a06820"))
+	draw_string(big, Vector2(roundf(160 - w / 2), 60), "ELDORIA", HORIZONTAL_ALIGNMENT_LEFT, -1, 56, Color("ffdc78"))
+	center(74, Game.t("subtitle"), Color("d0e4ff"))
+	panel(Rect2(108, 84, 104, 86), 0.8)
+	text(Vector2(284, 175), "v" + str(ProjectSettings.get_setting("application/config/version")), DIM)
+
+func _intro() -> void:
+	draw_rect(Rect2(0, 0, 320, 180), Color("070514"))
+	for i in 70: draw_rect(Rect2(fmod(i * 97.3, 320), fmod(i * 53.7, 118), 1, 1), Color(1, 1, 1, 0.35 + 0.5 * absf(sin(t + i))))
+	for i in 40: draw_rect(Rect2(i * 8, 128 - 7 * sin(i * 0.35) - 5 * sin(i * 0.8), 8, 60), Color("0e0c22"))
+	if intro_i == 0:
+		var k := minf(1, t / 2.2)
+		var p := Vector2(270, 6).lerp(Vector2(120, 112), k)
+		for i in 14: draw_circle(p + Vector2(150, -106).normalized() * i * 4, 3 - i * 0.2, Color(0.7, 0.9, 1, 0.7 - i * 0.05))
+		icon(p - Vector2(8, 8), "star_shard")
+		if k >= 1 and t < 2.5 and Game.set_.flash: draw_rect(Rect2(0, 0, 320, 180), Color(1, 1, 1, 0.6 - (t - 2.2) * 2))
+	elif intro_i == 1: icon(Vector2(136, 40 + sin(t * 2) * 3), "amulet", 3)
+	else:
+		for i in 9: draw_circle(Vector2(i * 40 + sin(t + i) * 12, 118 - fmod(t * 9 + i * 13, 40)), 22, Color(0.16, 0.05, 0.22, 0.5))
+		for i in 5: draw_rect(Rect2(60 + i * 45, 80 + i % 2 * 12, 3, 1), Color("ff5068")); draw_rect(Rect2(67 + i * 45, 80 + i % 2 * 12, 3, 1), Color("ff5068"))
+	var y := 146.0
+	for l in wrapt(Game.t("intro%d" % (intro_i + 1)), 280): center(y, l, Color(INK, minf(1, t))); y += 12
+	if t > 0.8: glyph(Vector2(298, 164), "interact")
+
+func _inv(r: Array) -> void:
+	var tp := top()
+	panel(Rect2(12, 10, 296, 148))
+	var x := 22.0
+	for i in TABS.size():
+		var n := Game.t(TABS[i][0])
+		text(Vector2(x, 25), n, GOLD if i == tp.get("tab", 0) else DIM); x += width(n) + 12
+	glyph(Vector2(286 - width(Controls.glyph("cycle")), 16), "cycle")
+	for i in 24:
+		var p := Vector2(22 + i % 8 * 22, 32 + i / 8 * 22)
+		draw_rect(Rect2(p, Vector2(20, 19)), Color("3a3058")); draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 18)), Color("14102a"))
+		if i < r.size():
+			var k: String = r[i][4]
+			if k in [Game.s.weapon, Game.s.shield, Game.s.item]: draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 18)), Color("38406c"))
+			icon(p + Vector2(2, 2), k)
+			if Game.count(k) > 1: text(p + Vector2(0, 19), str(Game.count(k)), INK, 10, HORIZONTAL_ALIGNMENT_RIGHT, 19)
+		if i == tp.i and r.size() > 0: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
+	panel(Rect2(204, 30, 96, 68))
+	var st := [["damage", str(int(Game.weapons[Game.s.weapon].damage)) if Game.s.weapon != "" else "-"], ["time", Game.time_text(Game.s.time)]]
+	draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(212, 36, 32, 48), Rect2(int(t * 5) % 4 * 16, 0, 16, 24))
+	text(Vector2(248, 46), "HP %d/%d" % [Game.s.hp, Game.s.max_hp], Color("ff9098")); text(Vector2(248, 57), "MP %d" % Game.s.max_mp, Color("90c0ff"))
+	icon(Vector2(246, 60), "coin", 0.75); text(Vector2(259, 70), str(int(Game.s.coins)))
+	for i in 2: text(Vector2(212, 0) + Vector2(0, 92) if i == 0 else Vector2(258, 92), "%s %s" % [Game.t(st[i][0]), st[i][1]] if i == 0 else st[i][1], DIM)
+	if r.size() > 0:
+		var k: String = r[tp.i][4]
+		var it: Dictionary = Game.items[k]
+		text(Vector2(22, 114), Game.t("i_" + k), RAR[int(it.rarity)]); text(Vector2(22, 114), Game.t("rarity_%d" % it.rarity), DIM, 10, HORIZONTAL_ALIGNMENT_RIGHT, 274)
+		var y := 127.0
+		for l in wrapt(Game.t("id_" + k), 270): text(Vector2(22, y), l); y += 11
+		if k in [Game.s.weapon, Game.s.shield, Game.s.item]: text(Vector2(22, 151), Game.t("equipped"), GOLD)
+
+func _quests(r: Array) -> void:
+	panel(Rect2(20, 12, 280, 146)); center(27, Game.t("quests"), GOLD)
+	_list(32, 44, 110, r, 8)
+	if r.size() > 0:
+		var k: String = r[top().i][4]
+		var dn := Game.quest(k) == "done"
+		text(Vector2(160, 44), Game.t("done" if dn else "active"), Color("80e0a0") if dn else GOLD)
+		if not dn:
+			var y := 58.0
+			for l in wrapt(Game.t("q_%s_%s" % [k, Game.quest(k)]), 128): text(Vector2(160, y), l); y += 11
+			if k == "herbs": text(Vector2(160, y + 4), "%d/3" % mini(3, Game.count("slime")), GOLD)
+			if k == "wager": text(Vector2(160, y + 4), "%d/6" % mini(6, int(Game.s.kills) - int(Game.s.marks.get("wager_kills", 0))), GOLD)
+
+func _shop(r: Array) -> void:
+	var tp := top()
+	var sh: Dictionary = Game.shops[tp.id]
+	panel(Rect2(24, 12, 272, 146))
+	text(Vector2(36, 27), Game.t(sh.title) + ("" if not sh.sell else "  –  " + Game.t("sell" if tp.get("sell", false) else "buy")), GOLD)
+	if sh.sell: var w := glyph(Vector2(170, 18), "cycle"); text(Vector2(174 + w, 27), Game.t("buy" if tp.get("sell", false) else "sell"), DIM)
+	icon(Vector2(250, 17), "coin", 0.75); text(Vector2(263, 27), str(int(Game.s.coins)))
+	_list(36, 45, 150, r, 7)
+	if r.size() == 0: return
+	tp.i = mini(tp.i, r.size() - 1)
+	var k: String = r[tp.i][4]
+	icon(Vector2(230, 34), k, 2)
+	var y := 78.0
+	for l in wrapt(Game.t("id_" + k), 88): text(Vector2(204, y), l); y += 11
+	text(Vector2(204, y + 2), "%d/%d" % [Game.count(k), Game.items[k].stack], DIM)
+	if not tp.get("sell", false):
+		var x := 204.0
+		var need: Dictionary = sh.rows[tp.i].need
+		for q in need: icon(Vector2(x, 128), q, 0.75); text(Vector2(x + 14, 138), "%d/%d" % [Game.count(q), need[q]], INK if Game.count(q) >= need[q] else Color("f07080")); x += 40
+
+func _controls(r: Array) -> void:
+	panel(Rect2(30, 8, 260, 150)); center(22, Game.t("controls") if Controls.capture == "" else Game.t("press_new"), GOLD)
+	var tp := top()
+	tp.sc = clampi(tp.sc, maxi(0, tp.i - 8), mini(tp.i, maxi(0, r.size() - 9)))
+	for j in range(tp.sc, mini(r.size(), tp.sc + 9)):
+		var y: float = 38 + (j - tp.sc) * 13
+		if j == tp.i: draw_rect(Rect2(38, y - 9, 244, 12), Color("4a3a78") if Controls.capture == "" else Color("78503a"))
+		text(Vector2(44, y), Game.t(r[j][0]))
+		if j < Controls.REBIND.size(): glyph(Vector2(150, y - 10), Controls.REBIND[j], 0); glyph(Vector2(220, y - 10), Controls.REBIND[j], 1)
+
+func _map() -> void:
+	panel(Rect2(12, 10, 296, 148))
+	var cur: String = Game.s.map
+	center(25, Game.t(Game.maps[cur].area), GOLD)
+	if Game.maps[cur].theme == "temple":
+		var full := Game.count("dmap") > 0
+		for k in Game.maps:
+			var m: Dictionary = Game.maps[k]
+			if not m.has("cell"): continue
+			var seen: bool = Game.s.visited.has(k)
+			if not seen and not full: continue
+			var q := Rect2(60 + m.cell[0] * 42, 32 + m.cell[1] * 24, 36, 19)
+			for d in m.doors: if d in ["n", "e"]: draw_rect(Rect2(q.get_center() + Vector2(-2, -13), Vector2(4, 5)) if d == "n" else Rect2(q.end.x, q.get_center().y - 2, 6, 4), Color("8070b0"))
+			draw_rect(q, Color("0c0a18")); draw_rect(q.grow(-1), Color("5868a0") if seen else Color("38344c"))
+			if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(1, 1, 14, 13))
+			if Game.count("compass") > 0:
+				var c := 0
+				for e in m.ent: if e[0] == "chest" and not Game.flag("chest_" + e[1]): c += 1
+				for i in c: draw_rect(Rect2(q.position + Vector2(3 + i * 5, 3), Vector2(4, 3)), GOLD)
+				if k == "t_boss" and not Game.flag("boss_dorngar"): draw_circle(q.get_center(), 4, Color("e04058")); draw_rect(Rect2(q.get_center() - Vector2(1, 2), Vector2(2, 4)), Color("fff0c0"))
+		icon(Vector2(268, 34), "dmap", 1, Color(1, 1, 1, 1.0 if full else 0.2)); icon(Vector2(268, 54), "compass", 1, Color(1, 1, 1, 1.0 if Game.count("compass") > 0 else 0.2)); icon(Vector2(268, 74), "big_key", 1, Color(1, 1, 1, 1.0 if Game.count("big_key") > 0 else 0.2))
+		return
+	# Weltkarte aus den echten Kartenbildern
+	var x := 24.0
+	for k in ["hainfurt", "forest"]:
+		var tx := Game.tex("maps/" + k)
+		var sc := 0.2
+		var r := Rect2(Vector2(x, 92 - tx.get_height() * sc / 2).round(), (tx.get_size() * sc).round())
+		draw_rect(r.grow(2), Color("6a5030")); draw_rect(r.grow(1), Color("0c0a18"))
+		if Game.s.visited.has(k):
+			draw_texture_rect(tx, r, false)
+			var m: Dictionary = Game.maps[k]
+			for yy in m.tiles.size(): for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2(r.position + Vector2(xx, yy) * 3.2, Vector2(3, 3)), Color("245c3c"))
+			for e in m.ent:
+				var p: Vector2 = r.position + Vector2(e[2], e[3]) * 3.2
+				if e[0] == "house": draw_rect(Rect2(p, Vector2(15, 9)), Color("b05840")); draw_rect(Rect2(p, Vector2(15, 4)), Color("d88050"))
+				if e[0] == "shrine": draw_circle(p + Vector2(1, 1), 2, Color("a0e8ff"))
+			if k == "forest": icon(r.position + Vector2(36 * 3.2 - 2, -2), "seal_light", 0.75)
+			if k == cur and fmod(t, 0.7) < 0.45: draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) * sc, 3, Color("f04050")); draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) * sc, 1.5, Color.WHITE)
+		else: draw_rect(r, Color("201a38")); text(r.position + Vector2(0, r.size.y / 2 + 4), "?", DIM, 19, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+		text(Vector2(r.position.x, r.end.y + 12), Game.t(Game.maps[k].area), INK, 10, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+		x += r.size.x + 10

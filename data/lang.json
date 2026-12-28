@@ -1,0 +1,818 @@
+{
+ "title": [
+  "ELDORIA",
+  "ELDORIA"
+ ],
+ "subtitle": [
+  "Das Vermächtnis der sieben Sterne",
+  "Legacy of the Seven Stars"
+ ],
+ "continue": [
+  "Fortsetzen",
+  "Continue"
+ ],
+ "new": [
+  "Neues Spiel",
+  "New Game"
+ ],
+ "load": [
+  "Spiel laden",
+  "Load Game"
+ ],
+ "settings": [
+  "Einstellungen",
+  "Settings"
+ ],
+ "credits": [
+  "Credits",
+  "Credits"
+ ],
+ "quit": [
+  "Beenden",
+  "Quit"
+ ],
+ "back": [
+  "Zurück",
+  "Back"
+ ],
+ "resume": [
+  "Weiter",
+  "Resume"
+ ],
+ "inventory": [
+  "Inventar",
+  "Inventory"
+ ],
+ "quests": [
+  "Questlog",
+  "Quest Log"
+ ],
+ "map": [
+  "Karte",
+  "Map"
+ ],
+ "save": [
+  "Speichern",
+  "Save"
+ ],
+ "to_menu": [
+  "Zum Hauptmenü",
+  "Main Menu"
+ ],
+ "slot": [
+  "Platz",
+  "Slot"
+ ],
+ "empty": [
+  "leer",
+  "empty"
+ ],
+ "saved": [
+  "Gespeichert.",
+  "Saved."
+ ],
+ "save_failed": [
+  "Speichern fehlgeschlagen!",
+  "Save failed!"
+ ],
+ "music": [
+  "Musik",
+  "Music"
+ ],
+ "effects": [
+  "Effekte",
+  "Effects"
+ ],
+ "language": [
+  "Sprache: Deutsch",
+  "Language: English"
+ ],
+ "deadzone": [
+  "Totzone",
+  "Dead zone"
+ ],
+ "vibration": [
+  "Vibration",
+  "Vibration"
+ ],
+ "shake": [
+  "Wackeln",
+  "Screen shake"
+ ],
+ "difficulty": [
+  "Schwierigkeit",
+  "Difficulty"
+ ],
+ "easy": [
+  "Leicht",
+  "Easy"
+ ],
+ "normal": [
+  "Normal",
+  "Normal"
+ ],
+ "hard": [
+  "Schwer",
+  "Hard"
+ ],
+ "on": [
+  "an",
+  "on"
+ ],
+ "off": [
+  "aus",
+  "off"
+ ],
+ "controls": [
+  "Steuerung",
+  "Controls"
+ ],
+ "press_new": [
+  "Taste drücken…",
+  "Press a button…"
+ ],
+ "reset": [
+  "Standard",
+  "Defaults"
+ ],
+ "act_attack": [
+  "Schwert",
+  "Sword"
+ ],
+ "act_interact": [
+  "Interagieren",
+  "Interact"
+ ],
+ "act_dodge": [
+  "Ausweichen",
+  "Dodge"
+ ],
+ "act_item": [
+  "Item nutzen",
+  "Use item"
+ ],
+ "act_cycle": [
+  "Item wechseln",
+  "Next item"
+ ],
+ "act_shield": [
+  "Schild",
+  "Shield"
+ ],
+ "act_inventory": [
+  "Inventar",
+  "Inventory"
+ ],
+ "act_map": [
+  "Karte",
+  "Map"
+ ],
+ "act_pause": [
+  "Pause",
+  "Pause"
+ ],
+ "act_left": [
+  "Links",
+  "Left"
+ ],
+ "act_right": [
+  "Rechts",
+  "Right"
+ ],
+ "act_up": [
+  "Hoch",
+  "Up"
+ ],
+ "act_down": [
+  "Runter",
+  "Down"
+ ],
+ "active": [
+  "Aktiv",
+  "Active"
+ ],
+ "done": [
+  "Fertig",
+  "Completed"
+ ],
+ "no_quests": [
+  "Noch keine Quests.",
+  "No quests yet."
+ ],
+ "got": [
+  "Erhalten",
+  "Obtained"
+ ],
+ "locked": [
+  "Verschlossen. Ein Schlüssel fehlt.",
+  "Locked. You need a key."
+ ],
+ "need_boss_key": [
+  "Dafür brauchst du den Großen Schlüssel.",
+  "You need the Big Key."
+ ],
+ "full": [
+  "Davon kannst du nicht mehr tragen.",
+  "You can't carry any more."
+ ],
+ "no_money": [
+  "Dafür fehlt dir etwas.",
+  "You're missing something."
+ ],
+ "no_magic": [
+  "Keine Magie.",
+  "No magic."
+ ],
+ "game_over": [
+  "Kael ist gefallen…",
+  "Kael has fallen…"
+ ],
+ "retry": [
+  "Vom letzten Speicherpunkt",
+  "From last save"
+ ],
+ "learn_spin": [
+  "Schwertwirbel gelernt! Voll aufladen, dann Ausweichen drücken.",
+  "Learned Spin Attack! Charge fully, then press Dodge."
+ ],
+ "open": [
+  "Öffnen",
+  "Open"
+ ],
+ "nothing": [
+  "Nichts ausgerüstet",
+  "Nothing equipped"
+ ],
+ "r_hainfurt": [
+  "Hainfurt",
+  "Hainfurt"
+ ],
+ "r_forest": [
+  "Flüsterpfad",
+  "Whisper Path"
+ ],
+ "r_temple": [
+  "Waldtempel",
+  "Forest Temple"
+ ],
+ "credits_text": [
+  "Code, Pixelgrafik und Klänge: eigens für dieses Projekt mit Claude erstellt. Engine: Godot (MIT-Lizenz).",
+  "Code, pixel art and audio: made for this project with Claude. Engine: Godot (MIT license)."
+ ],
+ "n_mira": [
+  "Mira",
+  "Mira"
+ ],
+ "n_torben": [
+  "Torben",
+  "Torben"
+ ],
+ "n_fynn": [
+  "Fynn",
+  "Fynn"
+ ],
+ "n_greta": [
+  "Greta",
+  "Greta"
+ ],
+ "n_brom": [
+  "Brom",
+  "Brom"
+ ],
+ "n_oskar": [
+  "Oskar",
+  "Oskar"
+ ],
+ "n_lina": [
+  "Lina",
+  "Lina"
+ ],
+ "n_rurik": [
+  "Rurik",
+  "Rurik"
+ ],
+ "n_elira": [
+  "Elira",
+  "Elira"
+ ],
+ "intro1": [
+  "In der Nacht fiel ein Stern über Hainfurt.",
+  "One night a star fell over Hainfurt."
+ ],
+ "intro2": [
+  "„Kael … das Amulett … schütze es.“ Die Stimme deines Vaters.",
+  "'Kael … the amulet … protect it.' Your father's voice."
+ ],
+ "intro3": [
+  "Schatten kamen. Morvath nahm Tante Mira mit sich.",
+  "Shadows came. Morvath carried off Aunt Mira."
+ ],
+ "rurik1": [
+  "Kael! Nimm Schwert und Schild. Im Waldtempel im Nordosten liegt ein Siegel – dorthin zog der Schatten.",
+  "Kael! Take sword and shield. The shadow headed north-east, to the seal in the Forest Temple."
+ ],
+ "rurik2": [
+  "Folge dem Flüsterpfad. Sternenschreine speichern deinen Weg.",
+  "Follow the Whisper Path. Star shrines save your journey."
+ ],
+ "rurik3": [
+  "Du hast Dorngar besiegt? Dann gibt es Hoffnung für Mira.",
+  "You beat Dorngar? Then there is hope for Mira."
+ ],
+ "torben1": [
+  "Handel geht weiter, Angriff hin oder her.",
+  "Trade goes on, attack or not."
+ ],
+ "torben2": [
+  "Der Wald ist still geworden. Gut fürs Geschäft!",
+  "The forest is quiet now. Good for business!"
+ ],
+ "greta1": [
+  "Bring mir 3 Schleimessenzen, dann braue ich dir etwas Feines.",
+  "Bring me 3 slime essences and I'll brew you something fine."
+ ],
+ "greta_wait": [
+  "Noch nicht genug Essenz, Liebes.",
+  "Not enough essence yet, dear."
+ ],
+ "greta_done": [
+  "Wunderbar! Ein großer Heiltrank und Münzen für dich.",
+  "Wonderful! A large potion and coins for you."
+ ],
+ "greta_after": [
+  "Ruh dich aus. So – wieder ganz gesund.",
+  "Rest a moment. There – good as new."
+ ],
+ "oskar1": [
+  "Mein Hund Flocke ist in den Wald gerannt! Findest du ihn?",
+  "My dog Flocke ran into the forest! Can you find him?"
+ ],
+ "oskar_wait": [
+  "Flocke liebt die Wiesen ganz im Osten.",
+  "Flocke loves the meadows far to the east."
+ ],
+ "oskar_done": [
+  "Flocke ist zurück! Nimm diesen Herzsplitter.",
+  "Flocke is back! Take this heart piece."
+ ],
+ "oskar_after": [
+  "Flocke weicht mir nicht mehr von der Seite.",
+  "Flocke won't leave my side now."
+ ],
+ "dog_found": [
+  "Wuff! (Flocke läuft nach Hause.)",
+  "Woof! (Flocke runs home.)"
+ ],
+ "fynn1": [
+  "Ich wette, du schaffst keine 6 Gegner.",
+  "Bet you can't beat 6 enemies."
+ ],
+ "fynn_wait": [
+  "Noch keine sechs! Weiterkämpfen.",
+  "Not six yet! Keep going."
+ ],
+ "fynn_done": [
+  "Wow. Na gut, Wette verloren: 40 Münzen.",
+  "Wow. Fine, you win: 40 coins."
+ ],
+ "fynn_after": [
+  "Wenn ich groß bin, werde ich wie du.",
+  "When I grow up I'll be like you."
+ ],
+ "lina1": [
+  "Man sagt, im Tempel seien Wände hohl. Bomben gibt's bei Torben.",
+  "They say some temple walls are hollow. Torben sells bombs."
+ ],
+ "lina2": [
+  "Die Sterne leuchten wieder heller.",
+  "The stars shine brighter again."
+ ],
+ "brom1": [
+  "Ich bin Brom. Bring Eisen und Münzen, und deine Klinge wird besser.",
+  "I'm Brom. Bring iron and coins and your blade gets better."
+ ],
+ "elira1": [
+  "Ich bin Elira, Hüterin des Lichts. Das erste Siegel ist gerettet, Kael.",
+  "I am Elira, keeper of light. The first seal is safe, Kael."
+ ],
+ "elira2": [
+  "Morvath bringt Mira zu den Frostgipfeln. Der Weg dorthin öffnet sich bald. (Ende von Kapitel 1)",
+  "Morvath is taking Mira to the Frost Peaks. That road opens soon. (End of chapter 1)"
+ ],
+ "dog_found2": [
+  "Wuff!",
+  "Woof!"
+ ],
+ "n_dog": [
+  "Flocke",
+  "Flocke"
+ ],
+ "n_dog_home": [
+  "Flocke",
+  "Flocke"
+ ],
+ "sign_village": [
+  "Hainfurt. Osten: Flüsterpfad.",
+  "Hainfurt. East: Whisper Path."
+ ],
+ "sign_temple": [
+  "Waldtempel. Wer das Herz des Waldes weckt, sei gewarnt.",
+  "Forest Temple. Beware who wakes the heart of the forest."
+ ],
+ "sign_order": [
+  "Erst der Mond, dann die Sonne, dann der Stern.",
+  "First the moon, then the sun, then the star."
+ ],
+ "boss_intro": [
+  "Dorngar erwacht! Sein Auge ist seine Schwäche.",
+  "Dorngar awakens! His eye is his weakness."
+ ],
+ "mini_intro": [
+  "Der Moosritter versperrt den Weg!",
+  "The Moss Knight bars the way!"
+ ],
+ "ambience": [
+  "Umgebung",
+  "Ambience"
+ ],
+ "fullscreen": [
+  "Vollbild",
+  "Fullscreen"
+ ],
+ "credits_font": [
+  "Titelschrift: Jersey 10 (SIL OFL 1.1)",
+  "Title font: Jersey 10 (SIL OFL 1.1)"
+ ],
+ "house_locked": [
+  "Niemand öffnet.",
+  "Nobody answers."
+ ],
+ "hint_controls": [
+  "Bewegen, Schwert, Ausweichen – Tasten siehe Pause > Steuerung.",
+  "Move, sword, dodge – see Pause > Controls for buttons."
+ ],
+ "forged": [
+  "Brom schwingt den Hammer. Fertig!",
+  "Brom swings his hammer. Done!"
+ ],
+ "shop": [
+  "Laden",
+  "Shop"
+ ],
+ "smithy": [
+  "Schmiede",
+  "Smithy"
+ ],
+ "brew": [
+  "Kräuterküche",
+  "Herb Kitchen"
+ ],
+ "owned": [
+  "schon da",
+  "owned"
+ ],
+ "tab_all": [
+  "Alles",
+  "All"
+ ],
+ "tab_gear": [
+  "Ausrüstung",
+  "Gear"
+ ],
+ "tab_items": [
+  "Items",
+  "Items"
+ ],
+ "tab_quest": [
+  "Schätze",
+  "Treasures"
+ ],
+ "use": [
+  "Benutzen",
+  "Use"
+ ],
+ "equip": [
+  "Ausrüsten",
+  "Equip"
+ ],
+ "equipped": [
+  "Ausgerüstet",
+  "Equipped"
+ ],
+ "rarity_0": [
+  "Gewöhnlich",
+  "Common"
+ ],
+ "rarity_1": [
+  "Selten",
+  "Rare"
+ ],
+ "rarity_2": [
+  "Legendär",
+  "Legendary"
+ ],
+ "damage": [
+  "Schaden",
+  "Damage"
+ ],
+ "flash": [
+  "Blitzeffekte",
+  "Flashes"
+ ],
+ "time": [
+  "Spielzeit",
+  "Play time"
+ ],
+ "autosaved": [
+  "Automatisch gespeichert",
+  "Autosaved"
+ ],
+ "overwrite": [
+  "Überschreiben? Nochmal bestätigen.",
+  "Overwrite? Confirm again."
+ ],
+ "corrupt": [
+  "Beschädigt",
+  "Corrupted"
+ ],
+ "recovered": [
+  "Backup geladen.",
+  "Backup loaded."
+ ],
+ "act_aim": [
+  "Zielen",
+  "Aim"
+ ],
+ "confirm": [
+  "Wählen",
+  "Select"
+ ],
+ "unbound": [
+  "–",
+  "–"
+ ],
+ "heart_up": [
+  "Ein neues Herz!",
+  "A new heart!"
+ ],
+ "key_opened": [
+  "Aufgeschlossen.",
+  "Unlocked."
+ ],
+ "locked_gate": [
+  "Ein Mechanismus hält das Gitter.",
+  "A mechanism holds the gate."
+ ],
+ "chapter": [
+  "Kapitel 1: Das erste Siegel",
+  "Chapter 1: The First Seal"
+ ],
+ "end_title": [
+  "Ende von Kapitel 1",
+  "End of Chapter 1"
+ ],
+ "you": [
+  "Du",
+  "You"
+ ],
+ "home_rest": [
+  "Zuhause. Kael ruht sich aus.",
+  "Home. Kael takes a rest."
+ ],
+ "wrong": [
+  "Die Kristalle verlöschen.",
+  "The crystals fade."
+ ],
+ "boss_done": [
+  "Das Siegel des Lichts ist gerettet.",
+  "The seal of light is safe."
+ ],
+ "boss_name": [
+  "Dorngar",
+  "Dorngar"
+ ],
+ "mini_name": [
+  "Moosritter",
+  "Moss Knight"
+ ],
+ "buy": [
+  "Kaufen",
+  "Buy"
+ ],
+ "sell": [
+  "Verkaufen",
+  "Sell"
+ ],
+ "upgrade": [
+  "Eisenschwert schmieden",
+  "Forge iron sword"
+ ],
+ "maxed": [
+  "Schon voll verbessert.",
+  "Fully upgraded."
+ ],
+ "q_main": [
+  "Das erste Siegel",
+  "The First Seal"
+ ],
+ "q_main_0": [
+  "Sprich mit Rurik in Hainfurt.",
+  "Talk to Rurik in Hainfurt."
+ ],
+ "q_main_1": [
+  "Erreiche den Waldtempel und besiege Dorngar.",
+  "Reach the Forest Temple and defeat Dorngar."
+ ],
+ "q_main_2": [
+  "Kehre nach Hainfurt zurück und suche Elira.",
+  "Return to Hainfurt and find Elira."
+ ],
+ "q_herbs": [
+  "Gretas Rezept",
+  "Greta's Recipe"
+ ],
+ "q_herbs_0": [
+  "Sammle 3 Schleimessenzen für Greta.",
+  "Collect 3 slime essences for Greta."
+ ],
+ "q_dog": [
+  "Verlorener Hund",
+  "Lost Dog"
+ ],
+ "q_dog_0": [
+  "Finde Flocke am Flüsterpfad.",
+  "Find Flocke on the Whisper Path."
+ ],
+ "q_dog_1": [
+  "Sag Oskar Bescheid.",
+  "Tell Oskar."
+ ],
+ "q_wager": [
+  "Fynns Wette",
+  "Fynn's Wager"
+ ],
+ "q_wager_0": [
+  "Besiege 6 Gegner und sprich mit Fynn.",
+  "Defeat 6 enemies and talk to Fynn."
+ ],
+ "i_sword": [
+  "Holzschwert",
+  "Wooden Sword"
+ ],
+ "id_sword": [
+  "Deine erste Klinge.",
+  "Your first blade."
+ ],
+ "i_iron_sword": [
+  "Eisenschwert",
+  "Iron Sword"
+ ],
+ "id_iron_sword": [
+  "Stärker und weiter.",
+  "Stronger, longer."
+ ],
+ "i_shield": [
+  "Holzschild",
+  "Wooden Shield"
+ ],
+ "id_shield": [
+  "Halten, um von vorn zu blocken.",
+  "Hold to block from the front."
+ ],
+ "i_lightbow": [
+  "Lichtbogen",
+  "Light Bow"
+ ],
+ "id_lightbow": [
+  "Verschießt Lichtpfeile (2 Magie).",
+  "Fires light arrows (2 magic)."
+ ],
+ "i_bomb": [
+  "Bombe",
+  "Bomb"
+ ],
+ "id_bomb": [
+  "Sprengt rissige Wände.",
+  "Blows up cracked walls."
+ ],
+ "i_potion_s": [
+  "Kleiner Heiltrank",
+  "Small Potion"
+ ],
+ "id_potion_s": [
+  "Heilt 2 Herzen.",
+  "Restores 2 hearts."
+ ],
+ "i_potion_l": [
+  "Großer Heiltrank",
+  "Large Potion"
+ ],
+ "id_potion_l": [
+  "Heilt alles.",
+  "Restores all hearts."
+ ],
+ "i_mana_s": [
+  "Kleine Manaportion",
+  "Small Mana"
+ ],
+ "id_mana_s": [
+  "Füllt 10 Magie.",
+  "Restores 10 magic."
+ ],
+ "i_slime": [
+  "Schleimessenz",
+  "Slime Essence"
+ ],
+ "id_slime": [
+  "Wabbelig.",
+  "Wobbly."
+ ],
+ "i_iron": [
+  "Eisen",
+  "Iron"
+ ],
+ "id_iron": [
+  "Für den Schmied.",
+  "For the smith."
+ ],
+ "i_iron_shield": [
+  "Eisenschild",
+  "Iron Shield"
+ ],
+ "id_iron_shield": [
+  "Blockt auch Magie.",
+  "Also blocks magic."
+ ],
+ "i_spin_scroll": [
+  "Wirbel-Schriftrolle",
+  "Spin Scroll"
+ ],
+ "id_spin_scroll": [
+  "Voll aufladen, dann Ausweichen: Schwertwirbel.",
+  "Charge fully, then dodge: spin attack."
+ ],
+ "i_heart_piece": [
+  "Herzsplitter",
+  "Heart Piece"
+ ],
+ "id_heart_piece": [
+  "4 ergeben ein Herz.",
+  "4 make a heart."
+ ],
+ "i_star_shard": [
+  "Sternensplitter",
+  "Star Shard"
+ ],
+ "id_star_shard": [
+  "Funkelt leise.",
+  "Glimmers softly."
+ ],
+ "i_seal_light": [
+  "Siegel des Lichts",
+  "Seal of Light"
+ ],
+ "id_seal_light": [
+  "Eines von sieben.",
+  "One of seven."
+ ],
+ "i_key": [
+  "Kleiner Schlüssel",
+  "Small Key"
+ ],
+ "id_key": [
+  "Öffnet eine Tür.",
+  "Opens one door."
+ ],
+ "i_big_key": [
+  "Großer Schlüssel",
+  "Big Key"
+ ],
+ "id_big_key": [
+  "Öffnet die Boss-Tür.",
+  "Opens the boss door."
+ ],
+ "i_dmap": [
+  "Dungeonkarte",
+  "Dungeon Map"
+ ],
+ "id_dmap": [
+  "Zeigt alle Räume.",
+  "Shows all rooms."
+ ],
+ "i_compass": [
+  "Kompass",
+  "Compass"
+ ],
+ "id_compass": [
+  "Zeigt Truhen und Boss.",
+  "Shows chests and boss."
+ ],
+ "i_amulet": [
+  "Sternenamulett",
+  "Star Amulet"
+ ],
+ "id_amulet": [
+  "Warm wie eine Hand.",
+  "Warm as a hand."
+ ]
+}

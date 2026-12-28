@@ -1,0 +1,54 @@
+class_name Hud extends UiBase
+var world: World
+var toasts := []
+var area := ""
+var area_t := 0.0
+var ghost_hp := 0.0
+
+func _ready() -> void: Game.toast.connect(func(x): toasts.append([x, 2.6]); if toasts.size() > 4: toasts.pop_front())
+func show_area(a: String) -> void: if a != area: area = a; area_t = 2.6
+
+func tick(dt: float) -> void:
+	for x in toasts: x[1] -= dt
+	toasts = toasts.filter(func(x): return x[1] > 0)
+	area_t = maxf(0, area_t - dt)
+	if world.boss: ghost_hp = lerpf(ghost_hp, world.boss.hp, dt * 4)
+	queue_redraw()
+
+func _draw() -> void:
+	if world == null or world.player == null: return
+	var s := Game.s
+	for i in int(s.max_hp) / 2:
+		draw_texture_rect_region(Game.tex("sprites/hearts"), Rect2(5 + (i % 10) * 9, 5 + i / 10 * 8, 9, 8), Rect2(clampi(int(s.hp) - i * 2, 0, 2) * 9, 0, 9, 8))
+	draw_rect(Rect2(5, 15, 52, 5), Color("0c0a18")); draw_rect(Rect2(6, 16, 50, 3), Color("2c3058"))
+	draw_rect(Rect2(6, 16, roundf(50.0 * s.mp / s.max_mp), 3), Color("4c90f0")); draw_rect(Rect2(6, 16, roundf(50.0 * s.mp / s.max_mp), 1), Color("a8d8ff"))
+	icon(Vector2(3, 21), "coin", 0.75); text(Vector2(16, 31), str(int(s.coins)))
+	if Game.count("key") > 0: icon(Vector2(38, 21), "key", 0.75); text(Vector2(51, 31), str(Game.count("key")))
+	# Itemfeld
+	draw_rect(Rect2(291, 4, 24, 24), Color("0c0a18")); draw_rect(Rect2(292, 5, 22, 22), Color("d0a850")); draw_rect(Rect2(293, 6, 20, 20), Color("1c1732", 0.95))
+	if s.item != "":
+		icon(Vector2(295, 8), s.item)
+		if Game.items[s.item].stack > 1: text(Vector2(305, 26), str(Game.count(s.item)))
+	glyph(Vector2(288 - maxf(0, width(Controls.glyph("item")) - 6), 22), "item")
+	if world.boss and world.age > 0.3:
+		var b = world.boss
+		var mx: float = b.max_hp if b is Dorngar else ceilf(b.d.hp * [0.75, 1.0, 1.35][int(s.diff)])
+		center(161, Game.t("boss_name" if b is Dorngar else "mini_name"))
+		draw_rect(Rect2(69, 164, 182, 8), Color("0c0a18")); draw_rect(Rect2(70, 165, 180, 6), Color("3a2038"))
+		draw_rect(Rect2(70, 165, roundf(180 * clampf(ghost_hp / mx, 0, 1)), 6), Color("f8e0a0")); draw_rect(Rect2(70, 165, roundf(180 * clampf(b.hp / mx, 0, 1)), 6), Color("c83048")); draw_rect(Rect2(70, 165, roundf(180 * clampf(b.hp / mx, 0, 1)), 2), Color("f87080"))
+		if b is Dorngar: for i in [1, 2]: draw_rect(Rect2(70 + 60 * i, 165, 1, 6), Color("0c0a18"))
+	var tg := world.target()
+	var g := world.front_gate()
+	if (tg or g != "") and not world.arena:
+		var p := (tg.position + Vector2(0, -34 if tg.type == "npc" and not tg.key.begins_with("dog") else -26) if tg else world.player.position + Vector2(0, -38)) + world.position
+		glyph(p + Vector2(-5, sin(world.age * 4)), "interact")
+	if area_t > 0:
+		var a := minf(1, area_t) * minf(1, (2.6 - area_t) * 3)
+		center(58, Game.t(area), Color(GOLD, a), 19)
+		draw_rect(Rect2(120, 63, 80, 1), Color(GOLD, a * 0.7))
+	var y := 142.0 if not world.boss else 128.0
+	for x in toasts:
+		var w := width(x[0]) + 10
+		draw_rect(Rect2(6, y - 9, w, 13), Color(0.06, 0.04, 0.12, 0.82 * minf(1, x[1] * 2)))
+		text(Vector2(11, y), x[0], Color(INK, minf(1, x[1] * 2)))
+		y -= 14

@@ -1,0 +1,39 @@
+{
+ "sword": {
+  "damage": 2,
+  "reach": 13,
+  "width": 14,
+  "time": 0.24,
+  "active": [
+   0.04,
+   0.16
+  ],
+  "recover": 0.06,
+  "knock": 110,
+  "charge": 0.7,
+  "charge_mult": 2.0,
+  "charge_reach": 6,
+  "spin_mult": 2.0
+ },
+ "iron_sword": {
+  "damage": 3,
+  "reach": 15,
+  "width": 15,
+  "time": 0.22,
+  "active": [
+   0.03,
+   0.15
+  ],
+  "recover": 0.05,
+  "knock": 130,
+  "charge": 0.65,
+  "charge_mult": 2.0,
+  "charge_reach": 7,
+  "spin_mult": 2.0
+ },
+ "lightbow": {
+  "damage": 3,
+  "mana": 2,
+  "speed": 190
+ }
+}
