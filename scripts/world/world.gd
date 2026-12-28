@@ -218,7 +218,7 @@ func tick(dt: float) -> void:
 	wt += dt
 	if water: water.visible = fmod(wt, 1.1) < 0.55
 	_light_color()
-	cam = cam.lerp(_cam_target(), 1 - pow(0.0005, dt))
+	cam = _cam_target()   # direkt folgen, sonst zittert die Figur um einen Pixel
 	_apply_cam()
 	_check_exit()
 

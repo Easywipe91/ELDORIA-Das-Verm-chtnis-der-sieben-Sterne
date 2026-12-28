@@ -402,8 +402,33 @@ func muster() -> void:
 				W.foes()[0].position = sc[2] + Vector2(-23, 2); W.foes()[0].st = "chase"; step(8, ["attack"])
 			else: step(3)
 			await snap("m_%s_%s" % [sc[0], v])
-	# kurze Bewegung für die Animation
-	Game.s.clock = 10.0; M.enter("hainfurt", Vector2(150, 215), Vector2.RIGHT); M.hud.area_t = 0
-	for i in 60:
-		M.hud.area_t = 0; step(3, ["right"] if i < 34 else (["up"] if i < 42 else (["left"] if i < 54 else ["down"])))
-		await snap("g_%03d" % i)
+	if OS.get_cmdline_user_args().has("--film"): await film()
+
+func film() -> void:
+	# Jeder Rechenschritt wird ein Bild: echte 60 FPS
+	Game.s.clock = 10.0; Game.s.hp = 8; seed(4)
+	M.enter("hainfurt", Vector2(140, 215), Vector2.RIGHT)
+	var plan := [[70, ["right"]], [40, ["right", "up"]], [35, ["up"]], [50, ["left"]], [55, ["down"]], [1, ["attack"]], [24, []], [1, ["right", "dodge"]], [24, ["right"]], [20, []]]
+	var f := 0
+	var last := 0
+	var jit := 0
+	for p in plan:
+		for i in p[0]:
+			M.hud.area_t = 0; step(1, p[1])
+			var sx := int(floorf(W.player.position.x + W.position.x + 0.5))
+			if f > 1 and absi(sx - last) == 1 and W.cam.x > 0 and W.cam.x < W.size.x * 16 - 320: jit += 1
+			last = sx
+			await snap("g_%04d" % f); f += 1
+	# Ein Pixel ist erlaubt: der Moment, in dem die Kamera am Kartenrand losläuft
+	ok(jit <= 1, "kein Pixelzittern der Figur (%d)" % jit)
+	Game.s.kills = 0; M.enter("t_mid", Vector2(200, 100), Vector2.LEFT); W.age = 1
+	for i in 170:
+		M.hud.area_t = 0; Game.s.hp = maxi(Game.s.hp, 4)
+		var e = nearest(); Controls.bot = {}
+		if e: 
+			var dd: Vector2 = e.position - W.player.position
+			var k := keys_to(dd, 5) if dd.length() > 24 else (["attack"] if i % 22 == 0 else [])
+			if dd.length() <= 24 and Actor.four(dd) != W.player.face: k = keys_to(Actor.four(dd) * 9)
+			step(1, k)
+		else: step(1)
+		await snap("g_%04d" % f); f += 1

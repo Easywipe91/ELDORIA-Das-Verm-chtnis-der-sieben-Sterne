@@ -209,9 +209,9 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 func hold_up(id: String) -> void: got_icon = id; face = Vector2.DOWN; vel = Vector2.ZERO; set_state(S.GET); queue_redraw()
 
 func _visual() -> void:
-	var f := int(walk / 9.0) % 4 if vel.length() > 8 and state in [S.MOVE, S.BLOCK] else 0
-	if state == S.ATTACK: f = 1
-	if state == S.DODGE: f = int(t * 16) % 2 * 2 + 1
+	var f := walk_frame(walk) if vel.length() > 8 and state in [S.MOVE, S.BLOCK] else 0
+	if state == S.ATTACK: f = 7 if smooth else 1
+	if state == S.DODGE: f = walk_frame(t * 170) if smooth else int(t * 16) % 2 * 2 + 1
 	spr.frame_coords = Vector2i(f, dir_row())
 	spr.scale.x = -1 if face.x < 0 else 1
 	spr.scale.y = 0.8 if state == S.DODGE else 1.0

@@ -27,14 +27,31 @@ def fig(name,p,d=None,u=None,s=None):
         rows=list(T)
         for y,r in (ov or {}).items(): assert len(r)==18,(name,y,r);rows[y]="".join(c if o=="_" else o for o,c in zip(r,rows[y]))
         fr=[]
-        for f,(leg,bob,sw) in enumerate(((0,0,0),(1,-1,1),(0,0,0),(2,-1,-1))):
-            b=asc(rows,p,18)
-            if T is not R and sw: # Arme schwingen gegenläufig
-                for x0,x1,k in((0,3,sw),(15,18,-sw)):
-                    c=b[14:18,x0:x1].copy();b[14:19,x0:x1]=np.where(np.arange(14,19)[:,None,None]<18,0,b[14:19,x0:x1])
-                    y=14 if k>0 else 14;b[y+(k<0):y+(k<0)+4,x0:x1]=c
-            c=new(22,28);paste(c,asc(L[leg],p,18),2,24);paste(c,b,2,4+bob+0);
-            if bob: c[24:25]=np.where(c[24:25,:,3:]>0,c[24:25],c[25:26])
+        for f in range(9): # 0 = Stand, 1-8 = Laufzyklus
+            b=asc(rows,p,18);ph=(f-1)/8*2*np.pi;c=new(22,28);bob=0
+            if f: bob=[0,-1,-1,0,0,-1,-1,0][f-1]
+            g=asc(L[0],p,18)
+            if T is not R:
+                for x0,x1,o in((0,9,0),(9,18,np.pi)):
+                    h=max(0,int(round(2.2*np.sin(ph+o)))) if f else 0
+                    q=g[:,x0:x1];paste(c,q,2+x0,24-h)
+                    sw=int(round(1.4*np.sin(ph+o))) if f else 0  # Arm gegenläufig zum Bein
+                    if sw:
+                        a0,a1=(0,3) if x0==0 else (15,18)
+                        k=b[13:18,a0:a1].copy();b[13:18,a0:a1]=0
+                        b[13+sw:18+sw,a0:a1]=np.where(k[...,3:]>0,k,b[13+sw:18+sw,a0:a1])
+            elif not f: paste(c,g,2,24)
+            else:
+                leg=asc([".ppP..","kkkkK.","jkkkkK"],p,6)
+                for o,dark in((np.pi,.66),(0,1)): # hinteres Bein dunkler
+                    x=int(round(4.2*np.cos(ph+o)));h=max(0,int(round(2.4*-np.sin(ph+o))))
+                    q=leg.copy();q[...,:3]=(q[...,:3]*dark).astype(np.uint8);paste(c,q,8+x,24-h)
+                for x in range(7,15): # Hüfte schließt die Lücke
+                    if c[24,x,3]==0: c[24,x]=p["P"]
+            paste(c,b,2,4+bob)
+            if bob:
+                for x in range(22):
+                    if c[23,x,3]==0 and c[24,x,3]: c[23,x]=c[24,x]
             fr.append(softline(c))
         out.append(np.concatenate(fr,1))
     save(np.concatenate(out,0),S+name+"_neu.png")
@@ -62,6 +79,6 @@ SU=dict(SD);SU.update({7:".1233333333333321.",8:".1233333333333321.",9:"..122333
 fig("skeleton",P(("8c7c70","bcb09c","ece4cc","ffffff"),("8c7c70","bcb09c","ece4cc"),("8c7c70","bcb09c","ece4cc"),pants=("8c7c70","d8ccb4"),boot=("8c7c70","d8ccb4","fffcec")),SD,SU,SS)
 # glattes Licht
 y,x=np.mgrid[0:256,0:256];d=np.hypot(x-127.5,y-127.5)/128;v=np.clip(1-d,0,1)**2;l=np.zeros((256,256,4),np.uint8);l[...,:3]=255;l[...,3]=v*255;save(l,S+"light_neu.png")
-C=new(22*8+4,28*9);rect(C,0,0,22*8+4,28*9,(92,150,88,255))
-for i,n in enumerate(("kael","rurik","lina","brom","guard","skeleton")): paste(C,np.array(Image.open(S+n+"_neu.png")),(i%2)*92,(i//2)*84)
+C=new(22*9,28*9);rect(C,0,0,22*9,28*9,(92,150,88,255))
+for i,n in enumerate(("kael","lina","skeleton")): paste(C,np.array(Image.open(S+n+"_neu.png")),0,i*84)
 Image.fromarray(C).resize((C.shape[1]*6,C.shape[0]*6),0).save("/tmp/fig.png")

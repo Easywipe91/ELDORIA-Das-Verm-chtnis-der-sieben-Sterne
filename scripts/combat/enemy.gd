@@ -285,7 +285,7 @@ func _visual() -> void:
 			spr.frame = 0 if st in ["wind", "slam", "stun", "rest"] else 1 + int(anim * (10 if st == "charge" else 5)) % 2
 			spr.rotation = sin(anim * 12) * 0.05 if st == "stun" else 0.0
 		_:
-			spr.frame_coords = Vector2i(int(anim * 6) % 4 if st in ["idle", "chase", "keep"] and wander + aim != Vector2.ZERO else (1 if st in ["swing", "wind"] else 0), dir_row())
+			spr.frame_coords = Vector2i(walk_frame(anim * (d.speed + 14)) if st in ["idle", "chase", "keep"] and wander + aim != Vector2.ZERO else (1 if st in ["swing", "wind"] else 0), dir_row())
 			spr.scale.x = -1 if face.x < 0 else 1
 	if shield_spr:
 		shield_spr.visible = not st in ["stun", "rest", "swing"]

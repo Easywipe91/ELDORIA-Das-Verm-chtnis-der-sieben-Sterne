@@ -15,7 +15,13 @@ var tint := Color(1, 1, 1, 0)
 var shadow := 6.0
 var cast_: Sprite2D
 
+var smooth := false              # neue Figuren: Bild 0 Stand, 1-8 Laufzyklus
+
+func walk_frame(dist: float) -> int: return 1 + int(dist / 4.6) % 8 if smooth else int(dist / 9.0) % 4
+
 func make_sprite(tex: String, hf: int, vf := 1) -> void:
+	smooth = World.neu(tex) != tex
+	if smooth: hf = 9
 	if _shader == null: _shader = Shader.new(); _shader.code = SH
 	spr = Sprite2D.new()
 	spr.texture = Game.tex("sprites/" + World.neu(tex))
