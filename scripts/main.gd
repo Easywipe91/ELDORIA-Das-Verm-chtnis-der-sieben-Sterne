@@ -16,7 +16,7 @@ var over_t := -1.0
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("070514"))
 	world = World.new(); add_child(world)
-	var l := CanvasLayer.new(); add_child(l)
+	var l := CanvasLayer.new(); l.layer = 2; add_child(l)
 	hud = Hud.new(); hud.world = world; l.add_child(hud)
 	dialog = Dialog.new(); dialog.visible = false; l.add_child(dialog)
 	menu = Menu.new(); l.add_child(menu)
@@ -28,7 +28,7 @@ func _ready() -> void:
 	menu.command.connect(_cmd)
 	title()
 	var a := OS.get_cmdline_user_args()
-	if a.has("--test") or a.has("--shots") or a.has("--bot"):
+	if a.has("--test") or a.has("--shots") or a.has("--muster") or a.has("--bot"):
 		auto_step = false
 		add_child(load("res://tests/runner.gd").new())
 

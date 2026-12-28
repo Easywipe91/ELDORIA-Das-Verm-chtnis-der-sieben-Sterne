@@ -20,7 +20,7 @@ func _init(t: String, tl: Vector2i, k := "", a := []) -> void:
 
 func make(tex: String, hf := 1, vf := 1, off := Vector2.ZERO) -> void:
 	spr = Sprite2D.new()
-	spr.texture = Game.tex("sprites/" + tex)
+	spr.texture = Game.tex("sprites/" + World.neu(tex))
 	spr.hframes = hf; spr.vframes = vf
 	spr.centered = false
 	spr.offset = Vector2(-spr.texture.get_width() / hf / 2, -spr.texture.get_height() / vf + 1) + off
@@ -55,6 +55,7 @@ func _ready() -> void:
 			add_child(f)
 			world.light(position + Vector2(0, -8), Color(1, 0.72, 0.4), 1.0, self)
 	if type == "house": position.y = (tile.y + 3) * 16; spr.offset.y = -spr.texture.get_height() + 2
+	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass"] and not hidden_: world.cast(spr, position)
 
 func can_talk() -> bool: return type in ["sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
 

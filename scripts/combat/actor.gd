@@ -13,11 +13,12 @@ var spr: Sprite2D
 var flash := 0.0
 var tint := Color(1, 1, 1, 0)
 var shadow := 6.0
+var cast_: Sprite2D
 
 func make_sprite(tex: String, hf: int, vf := 1) -> void:
 	if _shader == null: _shader = Shader.new(); _shader.code = SH
 	spr = Sprite2D.new()
-	spr.texture = Game.tex("sprites/" + tex)
+	spr.texture = Game.tex("sprites/" + World.neu(tex))
 	spr.hframes = hf
 	spr.vframes = vf
 	spr.centered = false
@@ -55,6 +56,9 @@ func move(d: Vector2) -> bool:
 			if world.free_at(position + Vector2(0, st.y), hw, bh, kind): position.y += st.y
 			else: hit = true
 	return hit
+
+func _exit_tree() -> void:
+	if is_instance_valid(cast_) and not cast_.is_queued_for_deletion(): cast_.queue_free()
 
 func dir_row() -> int: return 1 if face.y < 0 else (0 if face.y > 0 else 2)
 func hurt_rect() -> Rect2: return Rect2(position.x - hw, position.y - 14 - z, hw * 2, 14)

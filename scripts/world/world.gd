@@ -31,6 +31,24 @@ var mod: CanvasModulate
 var night_lights: Array[PointLight2D] = []
 var weather: Weather
 var wt := 0.0
+static var fancy := false     # Grafikmuster
+var dark := 0.0
+var shad: CanvasGroup
+var fxl: LightFx
+var torches: Array[PointLight2D] = []
+
+static func neu(n: String) -> String:
+	return n + "_neu" if fancy and ResourceLoader.exists("res://assets/sprites/%s_neu.png" % n) else n
+
+## Geworfener Schatten: gekippte schwarze Kopie des Sprites. Die Gruppe verhindert doppelte Dunkelheit.
+func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = src.texture; s.hframes = src.hframes; s.vframes = src.vframes; s.frame = src.frame
+	s.centered = false; s.offset = src.offset; s.modulate = Color.BLACK
+	s.transform = Transform2D(Vector2(1, 0), Vector2(-0.62, -0.42), at + Vector2(0, -2))
+	if src.texture.get_width() > 80: s.transform.y *= 0.55   # Häuser: kürzer
+	shad.add_child(s)
+	return s
 
 func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
@@ -46,8 +64,11 @@ func load_map(i: String, pos: Vector2) -> void:
 	if ResourceLoader.exists("res://assets/maps/%s_w.png" % id):
 		water = Sprite2D.new(); water.texture = Game.tex("maps/%s_w" % id); water.centered = false; add_child(water)
 	floor_ = Node2D.new(); add_child(floor_)
+	torches.clear(); shad = null; fxl = null
+	if fancy: shad = CanvasGroup.new(); add_child(shad)
 	ents = Node2D.new(); ents.y_sort_enabled = true; add_child(ents)
 	over = Node2D.new(); add_child(over)
+	if fancy: fxl = LightFx.new(); fxl.world = self; add_child(fxl)
 	weather = Weather.new(); weather.world = self; over.add_child(weather)
 	player = Player.new(); player.world = self; player.position = pos; ents.add_child(player)
 	for y in size.y:
@@ -58,6 +79,11 @@ func load_map(i: String, pos: Vector2) -> void:
 	if theme == "temple":
 		for x in [4, 14]: add_prop(Prop.new("torch", Vector2i(x, 0)))
 		light(player.position, Color(0.8, 0.85, 1), 0.45, player)
+		if fancy:
+			for y in range(1, size.y - 1): for x in range(1, size.x - 1):
+				if tiles[y][x] == "#":
+					var o := LightOccluder2D.new(); o.occluder = OccluderPolygon2D.new()
+					o.occluder.polygon = PackedVector2Array([Vector2(2, 8), Vector2(14, 8), Vector2(14, 14), Vector2(2, 14)]); o.position = Vector2(x, y) * 16; add_child(o)
 	for e in m.ent: _spawn_ent(e)
 	for dr in m.get("doors", {}): _make_gate(dr, m.doors[dr])
 	if solved: _apply_solved(true)
@@ -103,6 +129,11 @@ func light(p: Vector2, c: Color, en: float, parent: Node2D, night := false) -> P
 	var l := PointLight2D.new()
 	l.texture = Game.tex("sprites/light"); l.color = c; l.energy = en
 	l.position = p - parent.position
+	if fancy:
+		l.texture = Game.tex("sprites/light_neu"); l.texture_scale = 0.72
+		if parent is Prop and parent.type == "torch": l.texture_scale = 1.5; l.color = Color(1, 0.58, 0.24); l.energy = 1.5; l.shadow_enabled = true; torches.append(l)
+		if parent is Prop and parent.type == "lamp": l.texture_scale = 0.95; l.color = Color(1, 0.66, 0.32)
+		if parent is Player: l.texture_scale = 0.8; l.color = Color(0.7, 0.8, 1); l.energy = 0.34
 	parent.add_child(l)
 	if night: night_lights.append(l)
 	return l
@@ -182,6 +213,7 @@ func tick(dt: float) -> void:
 		if e != player and not e.is_queued_for_deletion() and (e is Actor or e is Prop or e is Fx): e.tick(dt)
 	for n in [floor_, over]:
 		for e in n.get_children(): if e is Fx or e is Prop or e is Weather: e.tick(dt)
+	if fxl: fxl.tick(dt)
 	_plates()
 	wt += dt
 	if water: water.visible = fmod(wt, 1.1) < 0.55
@@ -201,8 +233,20 @@ func _light_color() -> void:
 		c = c.lerp(Color(1, 0.78, 0.62), dusk * 0.4)
 		if theme == "forest": c *= Color(0.92, 0.96, 0.95)
 		c = c.lerp(c * Color(0.75, 0.8, 0.9), weather.rain)
+	if fancy:
+		if theme == "temple": c = Color(0.5, 0.54, 0.68)
+		elif n > 0: c = Color.WHITE.lerp(Color(0.27, 0.34, 0.68), n)
+		dark = n
+		shad.self_modulate = Color(1, 1, 1, 0.42 * (1 - n * 0.75) if theme != "temple" else 0.3)
+		for i in torches.size(): torches[i].energy = 1.45 + 0.15 * sin(wt * 11 + i * 2) + 0.12 * sin(wt * 23 + i)
+		for a in ents.get_children():
+			if a is Actor and a.spr and not a is Shot:
+				if a.cast_ == null: a.cast_ = cast(a.spr, a.position)
+				a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); a.cast_.transform.x = Vector2(a.spr.scale.x, 0)
+			if a is Prop and a.type == "shrine": for q in a.get_children(): if q is PointLight2D: q.energy = 0.2 + n * 0.22
+		for q in shad.get_children(): if q.has_meta("o") and not is_instance_valid(q.get_meta("o")): q.queue_free()
 	mod.color = c
-	for l in night_lights: l.enabled = n > 0.15; l.energy = n * 0.95
+	for l in night_lights: l.enabled = n > 0.15; l.energy = n * (1.1 if fancy else 0.95)
 
 func _cam_target() -> Vector2:
 	var b := Vector2(size) * 16

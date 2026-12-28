@@ -22,6 +22,7 @@ func run() -> void:
 	if a.has("--test"): systems()
 	if a.has("--bot"): playthrough()
 	if a.has("--shots"): await shots()
+	if a.has("--muster"): await muster()
 	Game.set_ = keep
 	Game.save_settings()
 	print("ERGEBNIS: %d Prüfungen, %d Fehler" % [n, bad])
@@ -385,3 +386,24 @@ func shots() -> void:
 	for s in ["pause", "inv", "map", "quests", "settings", "controls"]: M.menu.close(); M.menu.push(s); step(4); await snap("20_" + s)
 	M.menu.close(); M.enter("forest", Vector2(150, 200)); M.menu.push("map"); step(3); await snap("21_weltkarte")
 	M.menu.close(); M.menu.push("shop", {"id": "brom"}); step(3); await snap("22_schmiede")
+
+func muster() -> void:
+	for v in ["alt", "neu"]:
+		World.fancy = v == "neu"
+		seed(5); M.playing = false; M._cmd("new", 11); M.menu.close(); step(30); M.menu.close()
+		Game.give("sword"); Game.give("shield"); Game.set_flag("muster")
+		for sc in [["dorf", "hainfurt", Vector2(292, 196), 10.0, Vector2.UP], ["abend", "hainfurt", Vector2(232, 205), 22.5, Vector2.DOWN], ["wald", "forest", Vector2(555, 140), 10.0, Vector2.LEFT], ["tempel", "t_mid", Vector2(150, 112), 10.0, Vector2.LEFT]]:
+			Game.s.clock = sc[3]; Game.s.kills = 0; seed(9)
+			M.enter(sc[1], sc[2], sc[4]); M.hud.area_t = 0; M.hud.toasts.clear(); Controls.use_bot = true
+			for i in 60: Game.s.hp = 8; step()
+			W.player.position = sc[2]; W.player.face = sc[4]; W.player.inv = 0; M.hud.area_t = 0
+			if sc[0] == "wald": for e in W.foes(): if e.id == "guard": e.position = sc[2] + Vector2(62, -4); e.face = Vector2.LEFT; e.st = "chase"; e.tm = 9
+			if sc[0] == "tempel":
+				W.foes()[0].position = sc[2] + Vector2(-23, 2); W.foes()[0].st = "chase"; step(8, ["attack"])
+			else: step(3)
+			await snap("m_%s_%s" % [sc[0], v])
+	# kurze Bewegung für die Animation
+	Game.s.clock = 10.0; M.enter("hainfurt", Vector2(150, 215), Vector2.RIGHT); M.hud.area_t = 0
+	for i in 60:
+		M.hud.area_t = 0; step(3, ["right"] if i < 34 else (["up"] if i < 42 else (["left"] if i < 54 else ["down"])))
+		await snap("g_%03d" % i)
