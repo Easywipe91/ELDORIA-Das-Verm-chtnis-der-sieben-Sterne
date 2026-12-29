@@ -83,6 +83,23 @@ def go():
     song("boss",148,16,[("s",.7," ".join("+".join(CH[x].split()[1:])+":0.5" + " -:0.5 "+"+".join(CH[x].split()[1:])+":0.5 "+"+".join(CH[x].split()[1:])+":0.5 -:0.5 "+"+".join(CH[x].split()[1:])+":0.5 -:0.5 "+"+".join(CH[x].split()[1:])+":0.5" for x in c.split())),
      ("b",.8,low(c,"r:0.5 r:0.5 r:0.5 f:0.5 r:0.5 r:0.5 f:0.5 r:0.5")),
      ("h",.72,"D4:2 F4:1 A4:1 G4:1.5 F4:0.5 E4:2 F4:2 D4:1 F4:1 A4:3 G4:1 D4:2 F4:1 A4:1 D5:3 C5:1 A#4:2 G4:1 A#4:1 A4:4 A#4:2 D5:2 A4:2 F4:2 A#4:1 C5:1 D5:1 F5:1 C5:4 D5:2 A#4:2 F5:2 D5:2 C#5:2 E5:2 A4:4")],("T.t.S.t.T.T.S.st",.8))
+    CH.update({"F#":"F#3 C#4 F#4 A#4","B":"B3 D#4 F#4 B4","C#m":"C#3 G#3 C#4 E4","Fm":"F3 C4 F4 G#4","D7":"D3 A3 C4 F#4"})
+    c="Bm G D A Bm G Em F#m G A Bm D G Em A A"
+    song("mountain",96,16,[("s",.7,pad(c)),("b",.7,low(c,"r:2 r:0.5 f:0.5 r:1")),("p",.5,arp(c,"03230323")),
+     ("h",.6,"F#4:3 A4:1 B4:3 A4:1 F#4:2 D4:2 E4:4 F#4:3 A4:1 D5:3 B4:1 G4:2 B4:2 A4:4 B4:3 D5:1 C#5:2 A4:2 D5:3 C#5:1 A4:4 B4:2 G4:2 G4:2 B4:2 C#5:2 B4:2 A4:4"),("f",.3,"-:32 D5:4 E5:4 F#5:4 A5:4 G5:4 E5:4 E5:4 C#5:4")],("T...h...T.h.h...",.5),wet=.8)
+    c="G C G D Em C A D C G Am Em C D G G"
+    song("snowtown",92,16,[("p",.75,arp(c,"02312032")),("s",.45,pad(c)),("b",.55,low(c)),
+     ("f",.55,"B4:1 D5:1 G5:2 E5:1.5 D5:0.5 C5:2 B4:1 D5:1 G5:1 B5:1 A5:3 -:1 G5:1.5 F#5:0.5 E5:2 E5:1 D5:1 C5:2 C#5:1 E5:1 A5:2 F#5:3 -:1 E5:1 G5:1 C6:2 B5:1.5 A5:0.5 G5:2 A5:1 G5:1 E5:2 G5:3 -:1 E5:1 D5:1 C5:2 D5:1 E5:1 F#5:2 G5:4 -:4")],("h...h...h...h.h.",.4),wet=.8)
+    c="Am F Dm E Am F Bb E"
+    song("chrono",120,8,[("p",.6,arp(c,"0.1.2.1.".replace(".","3"))),("s",.65,pad(c)),("b",.6,low(c,"r:1 -:1 r:1 -:1".replace("-","f"))),("f",.4,"E5:3 C5:1 A4:4 D5:2 F5:2 E5:4 E5:3 G5:1 F5:2 C5:2 D5:2 A#4:2 B4:4")],("h.h.h.h.h.h.h.hs",.75),wet=.9)
+    c="F Am Bb C F Dm Gm C Bb F Gm Dm Bb C F F"
+    song("lake",88,16,[("p",.7,arp(c,"01232132")),("s",.5,pad(c)),("b",.5,low(c,"r:3 f:1")),
+     ("f",.6,"A4:2 C5:2 E5:3 C5:1 D5:2 F5:2 E5:3 -:1 F5:2 A5:2 F5:2 D5:2 A#4:2 D5:2 C5:4 D5:1 F5:1 A#5:2 A5:2 F5:2 G5:1.5 F5:0.5 D5:2 F5:4 D5:2 F5:2 E5:2 G5:2 F5:4 -:4")],None,wet=.9)
+    c="Em C Am B Em G F# B".replace("F#","Am")
+    song("deep",72,8,[("s",.75,pad(c)),("b",.7,low(c,"r:4")),("p",.45,arp(c,"03231323")),("h",.42,"-:2 E4:2 G4:4 A4:2 E4:2 F#4:4 -:2 G4:2 B4:4 C5:2 A4:2 F#4:4")],None,wet=1.2)
+    c="Cm Cm Ab Bb Cm Eb Ab G Fm Cm Ab Eb Fm Ab G G"
+    song("boss2",160,16,[("s",.7," ".join(f"{q}:0.5 {q}:0.5 -:0.5 {q}:0.5 {q}:0.5 -:0.5 {q}:0.5 -:0.5" for q in("+".join(CH[x].split()[1:]) for x in c.split()))),("b",.85,low(c,"r:0.5 r:0.5 f:0.5 r:0.5 r:0.5 f:0.5 r:0.5 f:0.5")),
+     ("h",.72,"C4:1.5 D#4:0.5 G4:2 F4:1 D#4:1 D4:2 D#4:2 G#4:2 G4:1 F4:1 A#4:2 C5:3 A#4:1 G4:4 G#4:2 C5:2 B4:2 G4:2 G#4:1.5 A#4:0.5 C5:2 D#5:2 C5:2 C5:1 A#4:1 G#4:2 G4:4 F4:1 G#4:1 C5:2 D#5:2 C5:2 D5:2 B4:2 G4:4"),("f",.3,"-:32 C5:4 G5:4 D#5:4 A#4:4 C5:4 D#5:4 D5:4 B4:4")],("T.sTt.S.T.sTt.Ss",.85))
     def jing(n,b,tr):
         q=60/b;o=np.zeros(SR*6)
         for ins,v,tx in tr:
@@ -130,6 +147,7 @@ def go():
         i=int(R.uniform(1,d-2)*SR);fq=R.uniform(2200,3800)
         for j in range(R.integers(2,5)): z=T(.09);x=np.sin(2*np.pi*np.cumsum(fq+700*np.sin(z*60))/SR)*np.sin(np.pi*z/.09)**2;p=i+int(j*.13*SR);b[p:p+len(x)]+=x*R.uniform(.05,.16)
     loop("amb_out",w+b,.4)
+    q=R.normal(size=d*SR);loop("amb_wind",lp(q,700)*(.5+.5*np.sin(2*np.pi*t/5.3))*1.6+hp(lp(q,1500),900)*np.clip(np.sin(2*np.pi*t/8),0,1)*.8,.42)
     x=lp(R.normal(size=d*SR),160)*1.8
     for _ in range(9):
         i=int(R.uniform(1,d-2)*SR);z=T(.5);x[i:i+len(z)]+=np.sin(2*np.pi*R.uniform(900,1500)*z)*np.exp(-z*18)*.12

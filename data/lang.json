@@ -231,7 +231,7 @@
   "Vom letzten Speicherpunkt",
   "From last save"
  ],
- "learn_spin": [
+ "learn_spin_scroll": [
   "Schwertwirbel gelernt! Voll aufladen, dann Ausweichen drücken.",
   "Learned Spin Attack! Charge fully, then press Dodge."
  ],
@@ -396,8 +396,20 @@
   "I am Elira, keeper of light. The first seal is safe, Kael."
  ],
  "elira2": [
-  "Morvath bringt Mira zu den Frostgipfeln. Der Weg dorthin öffnet sich bald. (Ende von Kapitel 1)",
-  "Morvath is taking Mira to the Frost Peaks. That road opens soon. (End of chapter 1)"
+  "Morvath bringt Mira zu den Frostgipfeln. Suche in Winterfels nach Eldrin, dem letzten Sternenmagier.",
+  "Morvath is taking Mira to the Frost Peaks. In Winterfels, look for Eldrin, the last star mage."
+ ],
+ "elira3": [
+  "Der Weg nach Norden ist frei. Nimm warme Sachen mit!",
+  "The road north is open. Dress warmly!"
+ ],
+ "elira4": [
+  "Zwei Siegel … ich spüre das Wasser im Westen klagen.",
+  "Two seals … I can feel the water in the west lamenting."
+ ],
+ "elira5": [
+  "Drei Siegel leuchten wieder. Ruh dich aus, Kael.",
+  "Three seals shine again. Get some rest, Kael."
  ],
  "dog_found2": [
   "Wuff!",
@@ -423,11 +435,11 @@
   "Erst der Mond, dann die Sonne, dann der Stern.",
   "First the moon, then the sun, then the star."
  ],
- "boss_intro": [
+ "intro_dorngar": [
   "Dorngar erwacht! Sein Auge ist seine Schwäche.",
   "Dorngar awakens! His eye is his weakness."
  ],
- "mini_intro": [
+ "intro_mini": [
   "Der Moosritter versperrt den Weg!",
   "The Moss Knight bars the way!"
  ],
@@ -458,6 +470,14 @@
  "forged": [
   "Brom schwingt den Hammer. Fertig!",
   "Brom swings his hammer. Done!"
+ ],
+ "inn": [
+  "Gasthaus",
+  "Inn"
+ ],
+ "grill": [
+  "Fischgrill",
+  "Fish Grill"
  ],
  "shop": [
   "Laden",
@@ -591,13 +611,493 @@
   "Das Siegel des Lichts ist gerettet.",
   "The seal of light is safe."
  ],
- "boss_name": [
+ "barrier_n": [
+  "Baumstämme versperren den Weg nach Norden.",
+  "Logs block the road north."
+ ],
+ "barrier_w": [
+  "Der Weg nach Westen ist noch gesperrt.",
+  "The road west is still closed."
+ ],
+ "barrier_snow": [
+  "Eine Schneewehe. Eldrin in Winterfels weiß vielleicht Rat.",
+  "A snowdrift. Maybe Eldrin in Winterfels can help."
+ ],
+ "barrier_lake": [
+  "Der Steg ist gesperrt. Frag Seren im Dorf.",
+  "The causeway is closed. Ask Seren in the village."
+ ],
+ "r_frostpfad": [
+  "Frostgipfel",
+  "Frost Peaks"
+ ],
+ "r_winterfels": [
+  "Winterfels",
+  "Winterfels"
+ ],
+ "r_chrono": [
+  "Chronostempel",
+  "Temple of Time"
+ ],
+ "r_aqualis": [
+  "Aqualis",
+  "Aqualis"
+ ],
+ "r_water": [
+  "Versunkener Tempel",
+  "Sunken Temple"
+ ],
+ "travel": [
+  "Schnellreise",
+  "Fast travel"
+ ],
+ "shrine_t": [
+  "Sternenschrein",
+  "Star Shrine"
+ ],
+ "no_travel": [
+  "Noch kein anderer Schrein.",
+  "No other shrine yet."
+ ],
+ "entrance": [
+  "Eingang",
+  "Entrance"
+ ],
+ "defense": [
+  "Schutz",
+  "Defense"
+ ],
+ "buff_def": [
+  "Schutz",
+  "Guard"
+ ],
+ "buff_atk": [
+  "Kraft",
+  "Power"
+ ],
+ "buff_spd": [
+  "Tempo",
+  "Speed"
+ ],
+ "fish_wait": [
+  "Warte auf den Biss …",
+  "Wait for a bite …"
+ ],
+ "fish_bite": [
+  "Jetzt drücken!",
+  "Press now!"
+ ],
+ "fish_reel": [
+  "Halten = hoch",
+  "Hold = up"
+ ],
+ "fish_lost": [
+  "Entwischt.",
+  "It got away."
+ ],
+ "learn_fire": [
+  "Feuerstoß: schmilzt Eis, entzündet Schalen.",
+  "Fire Burst: melts ice, lights braziers."
+ ],
+ "learn_frost": [
+  "Eisgeschoss: friert Gegner und Wasser ein.",
+  "Ice Bolt: freezes foes and water."
+ ],
+ "end_2": [
+  "Ende von Kapitel 2",
+  "End of Chapter 2"
+ ],
+ "end_3": [
+  "Ende von Kapitel 3",
+  "End of Chapter 3"
+ ],
+ "intro_warden": [
+  "Der Uhrwächter kreiselt los! Warte, bis ihm schwindlig wird.",
+  "The Clock Warden starts to spin! Wait until it gets dizzy."
+ ],
+ "intro_aion": [
+  "Aion: „Die Zeit steht still. Sie gehört Morvath.“ Seine Kugeln lassen sich zurückschlagen!",
+  "Aion: 'Time stands still. It belongs to Morvath.' His orbs can be struck back!"
+ ],
+ "intro_crabking": [
+  "Eine Panzerkrabbe! Wenn ihre Schere feststeckt, ist sie verwundbar.",
+  "A Shellback! When its claw is stuck, it is vulnerable."
+ ],
+ "intro_neryx": [
+  "Neryx erhebt sich! Friere sie ein, sobald sie auftaucht.",
+  "Neryx rises! Freeze her when she surfaces."
+ ],
+ "aion_done": [
+  "Aion: „Danke … ich war gefangen. Nimm den Chronokristall.“",
+  "Aion: 'Thank you … I was a prisoner. Take the chrono crystal.'"
+ ],
+ "neryx_done": [
+  "Der Schatten weicht aus Neryx. Sie lässt dir die Gezeitenstiefel zurück.",
+  "The shadow leaves Neryx. She leaves you the Tide Boots."
+ ],
+ "n_hilda": [
+  "Hilda",
+  "Hilda"
+ ],
+ "n_nils": [
+  "Nils",
+  "Nils"
+ ],
+ "n_edda": [
+  "Edda",
+  "Edda"
+ ],
+ "n_borin": [
+  "Borin",
+  "Borin"
+ ],
+ "n_sella": [
+  "Sella",
+  "Sella"
+ ],
+ "n_timo": [
+  "Timo",
+  "Timo"
+ ],
+ "n_eldrin": [
+  "Eldrin",
+  "Eldrin"
+ ],
+ "n_liora": [
+  "Liora",
+  "Liora"
+ ],
+ "n_seren": [
+  "Seren",
+  "Seren"
+ ],
+ "n_nym": [
+  "Nym",
+  "Nym"
+ ],
+ "n_orlan": [
+  "Orlan",
+  "Orlan"
+ ],
+ "n_taria": [
+  "Taria",
+  "Taria"
+ ],
+ "eldrin1": [
+  "Ein Junge mit dem Sternenamulett! Dein Vater trug es einst.",
+  "A boy with the star amulet! Your father once wore it."
+ ],
+ "eldrin2": [
+  "Morvath hat den Wächter Aion verdorben. Seitdem gefriert hier die Zeit selbst.",
+  "Morvath corrupted the guardian Aion. Since then time itself is freezing here."
+ ],
+ "eldrin3": [
+  "Ich löse die Schneewehe vor dem Chronostempel im Osten. Rette das Siegel der Zeit!",
+  "I'll clear the snowdrift at the Temple of Time in the east. Save the seal of time!"
+ ],
+ "eldrin_wait": [
+  "Der Chronostempel liegt im Osten der Frostgipfel.",
+  "The Temple of Time lies in the east of the Frost Peaks."
+ ],
+ "eldrin4": [
+  "Du hast die Zeit befreit! Im Kristall sehe ich Mira. Sie lebt.",
+  "You freed time! In the crystal I see Mira. She is alive."
+ ],
+ "eldrin5": [
+  "Doch sie wird nach Westen gebracht, über die Seen von Aqualis. Sprich dort mit Seren.",
+  "But she is being taken west, across the lakes of Aqualis. Speak to Seren there."
+ ],
+ "eldrin6": [
+  "Dein Vater wäre stolz auf dich, Kael.",
+  "Your father would be proud of you, Kael."
+ ],
+ "hilda1": [
+  "Komm rein in die Wärme! Meine Suppe schützt auch im Kampf.",
+  "Come into the warmth! My soup protects you in battle too."
+ ],
+ "nils1": [
+  "Vorsicht vor den Eisgolems. Feuer mögen sie gar nicht.",
+  "Beware the ice golems. They hate fire."
+ ],
+ "nils2": [
+  "Die Uhr im Dorf geht wieder!",
+  "The village clock is ticking again!"
+ ],
+ "borin1": [
+  "Borin mein Name. Bring Eiskristalle, dann schmiede ich dir Stahl.",
+  "Borin's the name. Bring ice crystals and I'll forge you steel."
+ ],
+ "edda1": [
+  "Ich erforsche das Eis. Bringst du mir 3 Eiskristalle? Eiswesen lassen sie fallen.",
+  "I study the ice. Could you bring me 3 ice crystals? Ice creatures drop them."
+ ],
+ "edda_wait": [
+  "Noch nicht genug Kristalle.",
+  "Not enough crystals yet."
+ ],
+ "edda_done": [
+  "Faszinierend! Dieser Ring der Verteidigung ist für dich.",
+  "Fascinating! This ring of defense is for you."
+ ],
+ "edda_after": [
+  "Das Eis erzählt von der Sternenschmiede …",
+  "The ice speaks of the star forge …"
+ ],
+ "timo1": [
+  "Mein Schlitten ist auf dem gefrorenen See liegen geblieben!",
+  "My sled got left on the frozen lake!"
+ ],
+ "timo_wait": [
+  "Der See ist im Südosten der Frostgipfel. Rutsch nicht aus!",
+  "The lake is in the south-east of the Frost Peaks. Don't slip!"
+ ],
+ "timo_done": [
+  "Mein Schlitten! Hier, den Herzsplitter hab ich gefunden.",
+  "My sled! Here, I found this heart piece."
+ ],
+ "timo_after": [
+  "Hui! Noch eine Runde!",
+  "Whee! One more round!"
+ ],
+ "sella1": [
+  "Der Wind hat mir 3 Notenblätter einer alten Melodie gestohlen.",
+  "The wind stole 3 sheets of an old melody from me."
+ ],
+ "sella_wait": [
+  "Eines sah ich hier im Dorf, die anderen flogen in die Berge.",
+  "I saw one here in the village, the others flew into the mountains."
+ ],
+ "sella_done": [
+  "Die Melodie ist vollständig! Nimm den Ring der Stärke.",
+  "The melody is complete! Take this ring of strength."
+ ],
+ "sella_after": [
+  "Es ist das Lied, das deine Mutter sang.",
+  "It is the song your mother used to sing."
+ ],
+ "seren1": [
+  "Du trägst Sternenlicht. Ich bin Seren. Neryx schützte uns, bis der Schatten kam.",
+  "You carry starlight. I am Seren. Neryx protected us until the shadow came."
+ ],
+ "seren2": [
+  "Ihr Tempel liegt auf der Insel. Ich öffne den Steg. Bitte töte nur den Schatten in ihr.",
+  "Her temple is on the island. I will open the causeway. Please slay only the shadow within her."
+ ],
+ "seren_wait": [
+  "Der Steg zur Insel beginnt am Südufer.",
+  "The causeway to the island starts at the south shore."
+ ],
+ "seren3": [
+  "Das Wasser ist wieder klar! Doch hör zu: Ich sah Morvath ohne Helm.",
+  "The water is clear again! But listen: I saw Morvath without his helmet."
+ ],
+ "seren4": [
+  "Es ist König Arvand. Er will seine tote Frau zurückholen, und jemand flüstert ihm zu …",
+  "It is King Arvand. He wants his dead wife back, and someone whispers to him …"
+ ],
+ "seren5": [
+  "Mira wurde zu den Aschenlanden gebracht. Dieser Weg öffnet sich in Kapitel 4.",
+  "Mira was taken to the Ashlands. That road opens in chapter 4."
+ ],
+ "seren6": [
+  "Möge das Wasser dich tragen.",
+  "May the water carry you."
+ ],
+ "liora1": [
+  "Psst. Liora, Diebin. Ich klaue nur von Leuten, die es verdienen.",
+  "Psst. Liora, thief. I only steal from those who deserve it."
+ ],
+ "liora2": [
+  "Auf den kleinen Inseln liegen Truhen. Mit den richtigen Stiefeln kämst du hin.",
+  "There are chests on the small islands. With the right boots you could get there."
+ ],
+ "liora3": [
+  "Schicke Stiefel! Die Inseln gehören dir. Fast alle.",
+  "Nice boots! The islands are yours. Most of them."
+ ],
+ "nym1": [
+  "Krabben und Quallen überall! Besiege 8 Gegner, ja?",
+  "Crabs and jellyfish everywhere! Defeat 8 enemies, will you?"
+ ],
+ "nym_wait": [
+  "Noch nicht genug. Achtung: Leuchtende Quallen nicht schlagen!",
+  "Not enough yet. Careful: don't strike glowing jellyfish!"
+ ],
+ "nym_done": [
+  "Endlich Ruhe! Hier, 80 Münzen.",
+  "Peace at last! Here, 80 coins."
+ ],
+ "nym_after": [
+  "Ware gefällig?",
+  "Care for some goods?"
+ ],
+ "orlan1": [
+  "Angeln beruhigt. Fang 3 Fische an den Blasen im Wasser und zeig sie mir.",
+  "Fishing calms the soul. Catch 3 fish where the water bubbles and show me."
+ ],
+ "orlan_wait": [
+  "Geduld. Erst drücken, wenn es zuckt.",
+  "Patience. Only press when it twitches."
+ ],
+ "orlan_done": [
+  "Petri Heil! 60 Münzen, und ab jetzt brate ich dir deine Fische.",
+  "Well caught! 60 coins, and from now on I'll fry your fish."
+ ],
+ "orlan_after": [
+  "Gebratener Fisch gibt Kraft.",
+  "Fried fish gives strength."
+ ],
+ "taria1": [
+  "Ich sammle Muscheln. Am Ufer liegen 4 besonders schöne.",
+  "I collect shells. There are 4 especially pretty ones along the shore."
+ ],
+ "taria_wait": [
+  "Hast du alle vier?",
+  "Do you have all four?"
+ ],
+ "taria_done": [
+  "Wie sie glänzen! Der Herzsplitter ist für dich.",
+  "How they shine! This heart piece is for you."
+ ],
+ "taria_after": [
+  "Hörst du das Meer darin?",
+  "Can you hear the sea inside?"
+ ],
+ "sign_frost": [
+  "Norden: Winterfels. Osten: Chronostempel.",
+  "North: Winterfels. East: Temple of Time."
+ ],
+ "sign_winter": [
+  "Winterfels. Bitte Tür zu, es zieht!",
+  "Winterfels. Shut the door, there's a draft!"
+ ],
+ "sign_block": [
+  "Block verkeilt? Verlass den Raum, dann steht er wieder am Anfang.",
+  "Block stuck? Leave the room and it returns to its place."
+ ],
+ "sign_block_ice": [
+  "Auf Eis rutscht der Block bis zum nächsten Hindernis. Verkeilt? Raum verlassen.",
+  "On ice the block slides to the next obstacle. Stuck? Leave the room."
+ ],
+ "sign_clock": [
+  "Der Stern geht auf, der Mond verblasst, die Sonne bleibt.",
+  "The star rises, the moon fades, the sun remains."
+ ],
+ "sign_fire": [
+  "Vier Flammen zugleich. Die Zeit läuft.",
+  "Four flames at once. Time is ticking."
+ ],
+ "sign_aqua": [
+  "Aqualis. Insel: Versunkener Tempel.",
+  "Aqualis. Island: Sunken Temple."
+ ],
+ "sign_deep": [
+  "Sonne über dem Meer, dann der Stern, zuletzt der Mond.",
+  "Sun above the sea, then the star, and last the moon."
+ ],
+ "q_main2": [
+  "Gefrorene Zeit",
+  "Frozen Time"
+ ],
+ "q_main2_0": [
+  "Reise nach Norden und sprich in Winterfels mit Eldrin.",
+  "Travel north and talk to Eldrin in Winterfels."
+ ],
+ "q_main2_1": [
+  "Besiege Aion im Chronostempel, im Osten der Frostgipfel.",
+  "Defeat Aion in the Temple of Time, east in the Frost Peaks."
+ ],
+ "q_main2_2": [
+  "Kehre zu Eldrin zurück.",
+  "Return to Eldrin."
+ ],
+ "q_main3": [
+  "Klage der Tiefe",
+  "Lament of the Deep"
+ ],
+ "q_main3_0": [
+  "Reise westlich von Hainfurt nach Aqualis und sprich mit Seren.",
+  "Travel west of Hainfurt to Aqualis and talk to Seren."
+ ],
+ "q_main3_1": [
+  "Rette Neryx im Versunkenen Tempel auf der Insel.",
+  "Save Neryx in the Sunken Temple on the island."
+ ],
+ "q_main3_2": [
+  "Kehre zu Seren zurück.",
+  "Return to Seren."
+ ],
+ "q_ice": [
+  "Eisforschung",
+  "Ice Research"
+ ],
+ "q_ice_0": [
+  "Bring Edda 3 Eiskristalle.",
+  "Bring Edda 3 ice crystals."
+ ],
+ "q_sled": [
+  "Timos Schlitten",
+  "Timo's Sled"
+ ],
+ "q_sled_0": [
+  "Finde den Schlitten auf dem gefrorenen See.",
+  "Find the sled on the frozen lake."
+ ],
+ "q_melody": [
+  "Alte Melodie",
+  "Old Melody"
+ ],
+ "q_melody_0": [
+  "Finde 3 Notenblätter für Sella.",
+  "Find 3 sheets of music for Sella."
+ ],
+ "q_shells": [
+  "Muschelsuche",
+  "Shell Hunt"
+ ],
+ "q_shells_0": [
+  "Finde 4 Muscheln am Ufer.",
+  "Find 4 shells along the shore."
+ ],
+ "q_fish": [
+  "Petri Heil",
+  "Gone Fishing"
+ ],
+ "q_fish_0": [
+  "Fange 3 Fische und zeig sie Orlan.",
+  "Catch 3 fish and show them to Orlan."
+ ],
+ "q_pest": [
+  "Plage am See",
+  "Lake Pests"
+ ],
+ "q_pest_0": [
+  "Besiege 8 Gegner und sprich mit Nym.",
+  "Defeat 8 enemies and talk to Nym."
+ ],
+ "b_dorngar": [
   "Dorngar",
   "Dorngar"
  ],
- "mini_name": [
+ "b_mini": [
   "Moosritter",
   "Moss Knight"
+ ],
+ "b_warden": [
+  "Uhrwächter",
+  "Clock Warden"
+ ],
+ "b_aion": [
+  "Aion, Wächter der Zeit",
+  "Aion, Keeper of Time"
+ ],
+ "b_crabking": [
+  "Panzerkrabbe",
+  "Shellback"
+ ],
+ "b_neryx": [
+  "Neryx, die Tiefenschlange",
+  "Neryx, the Deep Serpent"
  ],
  "buy": [
   "Kaufen",
@@ -746,6 +1246,174 @@
  "id_iron_shield": [
   "Blockt auch Magie.",
   "Also blocks magic."
+ ],
+ "i_steel_sword": [
+  "Stahlschwert",
+  "Steel Sword"
+ ],
+ "id_steel_sword": [
+  "Scharf und schnell.",
+  "Sharp and fast."
+ ],
+ "i_leather": [
+  "Ledergewand",
+  "Leather Garb"
+ ],
+ "id_leather": [
+  "Fängt ein Fünftel der Treffer ab.",
+  "Absorbs a fifth of all damage."
+ ],
+ "i_frostcoat": [
+  "Frostmantel",
+  "Frost Coat"
+ ],
+ "id_frostcoat": [
+  "Fängt ein Drittel ab, schützt vor Kälte.",
+  "Absorbs a third, protects from cold."
+ ],
+ "i_ring_str": [
+  "Ring der Stärke",
+  "Ring of Strength"
+ ],
+ "id_ring_str": [
+  "+1 Schaden.",
+  "+1 damage."
+ ],
+ "i_ring_def": [
+  "Ring der Verteidigung",
+  "Ring of Defense"
+ ],
+ "id_ring_def": [
+  "Fängt mehr Schaden ab.",
+  "Absorbs more damage."
+ ],
+ "i_ring_spd": [
+  "Ring der Geschwindigkeit",
+  "Ring of Speed"
+ ],
+ "id_ring_spd": [
+  "Du läufst schneller.",
+  "You run faster."
+ ],
+ "i_fire": [
+  "Feuerstoß",
+  "Fire Burst"
+ ],
+ "id_fire": [
+  "Schmilzt Eis, entzündet Schalen (3 Magie).",
+  "Melts ice, lights braziers (3 magic)."
+ ],
+ "i_frost": [
+  "Eisgeschoss",
+  "Ice Bolt"
+ ],
+ "id_frost": [
+  "Friert Gegner und Wasser ein (3 Magie).",
+  "Freezes foes and water (3 magic)."
+ ],
+ "i_chrono": [
+  "Chronokristall",
+  "Chrono Crystal"
+ ],
+ "id_chrono": [
+  "Verlangsamt alles außer dir (6 Magie).",
+  "Slows everything but you (6 magic)."
+ ],
+ "i_tide_boots": [
+  "Gezeitenstiefel",
+  "Tide Boots"
+ ],
+ "id_tide_boots": [
+  "Du kannst über Wasser gehen.",
+  "You can walk on water."
+ ],
+ "i_soup": [
+  "Pilzsuppe",
+  "Mushroom Soup"
+ ],
+ "id_soup": [
+  "2 Herzen, 60 s mehr Schutz.",
+  "2 hearts, 60 s more defense."
+ ],
+ "i_berries": [
+  "Beerenmix",
+  "Berry Mix"
+ ],
+ "id_berries": [
+  "1 Herz, 45 s schneller.",
+  "1 heart, 45 s faster."
+ ],
+ "i_fish_fried": [
+  "Gebratener Fisch",
+  "Fried Fish"
+ ],
+ "id_fish_fried": [
+  "2 Herzen, 60 s mehr Kraft.",
+  "2 hearts, 60 s more power."
+ ],
+ "i_fish": [
+  "Fisch",
+  "Fish"
+ ],
+ "id_fish": [
+  "Frisch aus dem Wasser.",
+  "Fresh from the water."
+ ],
+ "i_pearl": [
+  "Perle",
+  "Pearl"
+ ],
+ "id_pearl": [
+  "Wertvoll.",
+  "Precious."
+ ],
+ "i_ice_crystal": [
+  "Eiskristall",
+  "Ice Crystal"
+ ],
+ "id_ice_crystal": [
+  "Schmilzt nie.",
+  "Never melts."
+ ],
+ "i_shell": [
+  "Muschel",
+  "Shell"
+ ],
+ "id_shell": [
+  "Taria sucht sie.",
+  "Taria is looking for them."
+ ],
+ "i_sled": [
+  "Schlitten",
+  "Sled"
+ ],
+ "id_sled": [
+  "Gehört Timo.",
+  "Belongs to Timo."
+ ],
+ "i_note": [
+  "Notenblatt",
+  "Sheet Music"
+ ],
+ "id_note": [
+  "Teil einer alten Melodie.",
+  "Part of an old melody."
+ ],
+ "i_seal_time": [
+  "Siegel der Zeit",
+  "Seal of Time"
+ ],
+ "id_seal_time": [
+  "Eines von sieben.",
+  "One of seven."
+ ],
+ "i_seal_water": [
+  "Siegel des Wassers",
+  "Seal of Water"
+ ],
+ "id_seal_water": [
+  "Eines von sieben.",
+  "One of seven."
  ],
  "i_spin_scroll": [
   "Wirbel-Schriftrolle",

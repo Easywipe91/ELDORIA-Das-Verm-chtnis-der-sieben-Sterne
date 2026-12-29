@@ -1,9 +1,9 @@
 # Architektur
 
 - `scripts/core`: `game` (Daten, Spielstand, Quests, Handel, Speichern), `controls` (Eingabe), `sfx` (Audio). Autoloads.
-- `scripts/combat`: `actor` (Basis), `player`, `enemy`, `dorngar`, `shot`.
-- `scripts/world`: `world` (Karte, Türen, Rätsel, Kollision), `prop`, `fx`, `weather`.
-- `scripts/ui`: `ui_base`, `hud`, `dialog`, `menu`.
+- `scripts/combat`: `actor` (Basis), `player`, `enemy`, `boss` (Basis) mit `dorngar`, `aion`, `neryx`, `shot`.
+- `scripts/world`: `world` (Karte, Türen, Rätsel, Kollision), `prop`, `fx`, `weather`, `light_fx`.
+- `scripts/ui`: `ui_base`, `hud`, `dialog`, `menu`, `fishing`.
 - `scripts/main.gd`: Ablauf. Alles läuft über `step(dt)`, dadurch sind Tests ohne Bild möglich.
 - `data/*.json`: erzeugte Daten. NPC-Dialoge sind Regeln aus Bedingungen (`if`) und Folgen (`do`).
 

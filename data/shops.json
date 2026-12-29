@@ -1,4 +1,119 @@
 {
+ "hilda": {
+  "title": "inn",
+  "sell": true,
+  "rows": [
+   {
+    "item": "soup",
+    "n": 1,
+    "coins": 15,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "berries",
+    "n": 1,
+    "coins": 12,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_s",
+    "n": 1,
+    "coins": 20,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_l",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": false
+   }
+  ]
+ },
+ "borin": {
+  "title": "smithy",
+  "sell": false,
+  "rows": [
+   {
+    "item": "leather",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": true
+   },
+   {
+    "item": "steel_sword",
+    "n": 1,
+    "coins": 90,
+    "need": {
+     "iron": 4,
+     "ice_crystal": 2
+    },
+    "once": true
+   },
+   {
+    "item": "frostcoat",
+    "n": 1,
+    "coins": 110,
+    "need": {
+     "ice_crystal": 5
+    },
+    "once": true
+   }
+  ]
+ },
+ "nym": {
+  "title": "shop",
+  "sell": true,
+  "rows": [
+   {
+    "item": "bomb",
+    "n": 1,
+    "coins": 8,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_l",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "iron",
+    "n": 1,
+    "coins": 30,
+    "need": {},
+    "once": false
+   }
+  ]
+ },
+ "orlan": {
+  "title": "grill",
+  "sell": false,
+  "rows": [
+   {
+    "item": "fish_fried",
+    "n": 1,
+    "coins": 3,
+    "need": {
+     "fish": 1
+    },
+    "once": false
+   }
+  ]
+ },
  "torben": {
   "title": "shop",
   "sell": true,

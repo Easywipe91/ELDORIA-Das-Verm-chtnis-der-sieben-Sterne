@@ -1,33 +1,19 @@
-class_name Dorngar extends Actor
+class_name Dorngar extends Boss
 ## Hauptboss des Waldtempels. Verwurzelt. Nur ein Lichtpfeil ins offene Auge macht ihn verwundbar.
-var id := "dorngar"
-var d: Dictionary = Game.enemies.dorngar
-var max_hp := int(ceilf(d.hp * [0.75, 1.0, 1.35][int(Game.s.diff)]))
-var hp := max_hp
-var st := "sleep"
-var tm := 1.0
-var alive := true
-var inv := 0.0
-var phase := 1
-var order := 0
-var n := 0
-var anim := 0.0
-var light: PointLight2D
-
-func setup(_i: String) -> void:
+func setup() -> void:
+	solid = Rect2i(8, 0, 4, 4)
+	position = Vector2(160, 64)
 	make_sprite("dorngar", 4)
 	shadow = 34
 	bh = 40; hw = 30
 
 func hurt_rect() -> Rect2: return Rect2(position.x - 26, position.y - 58, 52, 58)
 func open() -> bool: return st in ["gaze", "stun"]
-func go(s: String, t: float) -> void: st = s; tm = t; n = 0
+
+func eye() -> Vector2: return position + Vector2(0, -32)
 
 func tick(dt: float) -> void:
-	base_tick(dt)
-	anim += dt
-	inv = maxf(0, inv - dt)
-	tm -= dt
+	boss_tick(dt)
 	var pl: Player = world.player
 	match st:
 		"sleep": if tm <= 0: go("idle", 0.6)
@@ -76,48 +62,12 @@ func tick(dt: float) -> void:
 		"stun":
 			tint = Color(0.6, 0.8, 1, 0.25 if fmod(anim, 0.2) < 0.1 else 0.0)
 			if tm <= 0: tint.a = 0; go("idle", 0.5)
-		"dying":
-			if fmod(anim, 0.18) < dt: world.fx("boom", position + Vector2(randf_range(-28, 28), randf_range(-56, 0))); Sfx.play("boom"); flash = 0.06
-			if tm <= 0: _end()
 	if not st in ["dying", "stun"] and Rect2(position.x - 24, position.y - 40, 48, 42).intersects(pl.hurt_rect()): pl.take_hit(1, position + Vector2(0, -20), {"block": false})
 	spr.frame = 2 if st == "gaze" else (3 if st in ["stun", "dying"] else int(anim * 1.6) % 2)
 	if light: light.enabled = open()
 
 func take(dmg: int, from: Vector2, _kb: float, how: String) -> String:
 	if not alive or inv > 0: return ""
-	if how == "light" and st == "gaze" and absf(from.x - position.x) < 20:
-		go("stun", 3.6)
-		Sfx.play("roar")
-		world.shake(5)
-		flash = 0.12
-	elif st != "stun":
-		inv = 0.2
-		Sfx.play("block")
-		world.fx("spark", Vector2(clampf(from.x, position.x - 20, position.x + 20), position.y - 6))
-		return "block"
-	hp -= dmg
-	inv = 0.17
-	flash = 0.09
-	Sfx.play("hit")
-	world.fx("spark", position + Vector2(randf_range(-10, 10), -26))
-	if hp <= 0:
-		alive = false
-		world.clear_shots()
-		for e in world.foes(): if e != self: e.die()
-		Sfx.music("")
-		go("dying", 2.4)
-	elif hp <= max_hp * (3 - phase) / 3.0:
-		phase += 1
-		order = 0
-		tint.a = 0
-		go("idle", 1.4)
-		Sfx.play("roar")
-		world.shake(7)
-		world.drop("heart", position + Vector2(-24, 34))
-		world.drop("heart", position + Vector2(24, 34))
-	return "hit"
-
-func _end() -> void:
-	Game.set_flag("boss_dorngar")
-	world.enemy_died(self)
-	queue_free()
+	if how == "light" and st == "gaze" and absf(from.x - position.x) < 20: stun(3.6)
+	elif st != "stun": return deny(from)
+	return hurt(dmg)

@@ -3,6 +3,7 @@ extends Node
 signal toast(text: String)
 const SAVE_VERSION := 1
 const SLOTS := 3
+const DUNGEON_ITEMS := ["key", "big_key", "dmap", "compass"]   # zählen je Dungeon getrennt
 var lang := {}
 var items := {}
 var weapons := {}
@@ -40,21 +41,49 @@ func tex(n: String) -> Texture2D:
 func new_state() -> void:
 	s = {"map": "hainfurt", "pos": [6 * 16 + 8, 8 * 16], "hp": 8, "max_hp": 8, "mp": 20.0, "max_mp": 20, "coins": 0,
 		"inv": {"amulet": 1}, "weapon": "", "shield": "", "item": "", "flags": {}, "quests": {"main": 0}, "marks": {},
-		"kills": 0, "clock": 8.0, "time": 0.0, "diff": 1, "visited": {}}
+		"kills": 0, "clock": 8.0, "time": 0.0, "diff": 1, "visited": {},
+		"dung": {}, "armor": "", "ring": "", "buff": {}}
 
 func flag(f: String) -> bool: return s.flags.has(f)
 func set_flag(f: String) -> void: s.flags[f] = true
-func count(id: String) -> int: return int(s.inv.get(id, 0))
+func area() -> String: return maps[s.map].area
+func bag(id: String) -> Dictionary:
+	if not id in DUNGEON_ITEMS: return s.inv
+	if not s.dung.has(area()): s.dung[area()] = {}
+	return s.dung[area()]
+func count(id: String) -> int: return int(bag(id).get(id, 0))
+
+# --- Ausrüstungswerte
+func gear(k: String) -> float:
+	var v := 0.0
+	for g in [s.armor, s.ring]: if g != "": v += float(items[g].stats.get(k, 0))
+	if s.buff.has(k): v += float(s.buff[k][0])
+	return v
+func tick_buffs(dt: float) -> void:
+	for k in s.buff.keys():
+		s.buff[k][1] -= dt
+		if s.buff[k][1] <= 0: s.buff.erase(k)
+func equip(id: String) -> bool:
+	match items[id].category:
+		"weapon": s.weapon = id
+		"shield": s.shield = id
+		"armor": s.armor = "" if s.armor == id else id
+		"ring": s.ring = "" if s.ring == id else id
+		_: return false
+	return true
+func equipped(id: String) -> bool: return id in [s.weapon, s.shield, s.item, s.armor, s.ring]
 
 func room_for(id: String, n := 1) -> bool: return count(id) + n <= int(items[id].stack)
 
 ## Gibt false zurück, wenn der Stapel voll ist. Es geht dann nichts verloren.
 func give(id: String, n := 1) -> bool:
 	if not room_for(id, n): return false
-	s.inv[id] = count(id) + n
+	bag(id)[id] = count(id) + n
 	if weapons.has(id) and weapons[id].has("reach"):
 		if s.weapon == "" or weapons[id].damage > weapons[s.weapon].damage: s.weapon = id
-	if id == "shield" and s.shield == "" or id == "iron_shield": s.shield = id
+	if items[id].category == "shield" and (s.shield == "" or items[id].rarity >= items[s.shield].rarity): s.shield = id
+	if items[id].category == "armor" and (s.armor == "" or items[id].stats.def > items[s.armor].stats.def): s.armor = id
+	if items[id].category == "ring" and s.ring == "": s.ring = id
 	if s.item == "" and items[id].use != "": s.item = id
 	while count("heart_piece") >= 4:
 		take("heart_piece", 4)
@@ -65,9 +94,9 @@ func give(id: String, n := 1) -> bool:
 
 func take(id: String, n := 1) -> bool:
 	if count(id) < n: return false
-	s.inv[id] = count(id) - n
-	if s.inv[id] <= 0:
-		s.inv.erase(id)
+	bag(id)[id] = count(id) - n
+	if bag(id)[id] <= 0:
+		bag(id).erase(id)
 		if s.item == id: s.item = ""; cycle_item()
 	return true
 
@@ -84,7 +113,10 @@ func heal(n: int) -> void: s.hp = mini(int(s.hp) + n, int(s.max_hp))
 func use_item(id: String) -> bool:
 	var u: PackedStringArray = items[id].use.split(":")
 	if count(id) < 1 or u.size() < 2: return false
-	if u[0] == "heal":
+	if u[0] == "food":     # food:Wert:Stärke:Sekunden:Heilung – gleiche Wirkung wird ersetzt, nie gestapelt
+		s.buff = {u[1]: [float(u[2]), float(u[3])]}
+		heal(int(u[4]))
+	elif u[0] == "heal":
 		if s.hp >= s.max_hp: return false
 		heal(int(u[1]))
 	else:
@@ -108,7 +140,7 @@ func buy(r: Dictionary) -> bool:
 	for k in r.need: take(k, int(r.need[k]))
 	return give(r.item, int(r.n))
 
-func sellable() -> Array: return s.inv.keys().filter(func(k): return items[k].sell > 0 and items[k].category != "quest")
+func sellable() -> Array: return s.inv.keys().filter(func(k): return items[k].sell > 0 and items[k].category != "quest" and not equipped(k))
 
 func sell(id: String) -> bool:
 	if not id in sellable(): return false
@@ -153,6 +185,7 @@ func act(a: String) -> bool:
 		"quest": set_quest(p[1], p[2])
 		"flag": set_flag(p[1])
 		"mark": s.marks[p[1]] = s.kills
+		"unlock": s.visited[p[1]] = true
 		"heal": s.hp = s.max_hp; s.mp = float(s.max_mp)
 		_: return false
 	return true
@@ -193,6 +226,11 @@ func migrate(d: Dictionary, _from: int) -> Dictionary:
 	var base := s
 	s = cur
 	base.merge(d, true)      # neue Felder bekommen Standardwerte
+	for k in DUNGEON_ITEMS:  # bis 0.2.0 lagen Dungeon-Items im normalen Inventar
+		if base.inv.has(k):
+			if not base.dung.has("r_temple"): base.dung["r_temple"] = {}
+			base.dung["r_temple"][k] = base.inv[k]
+			base.inv.erase(k)
 	return base
 
 func peek(i: int) -> Dictionary:

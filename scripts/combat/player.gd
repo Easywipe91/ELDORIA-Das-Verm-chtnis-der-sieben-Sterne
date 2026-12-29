@@ -23,6 +23,9 @@ var blade: Sprite2D
 var shield_spr: Sprite2D
 var trail: Node2D
 var got_icon := ""
+var safe := Vector2.ZERO           # letzter fester Boden
+var soak := 0.0                    # gesammelte Schutzwirkung
+var chill := 0.0
 
 func _init() -> void:
 	kind = 0
@@ -53,7 +56,10 @@ func tick(dt: float) -> void:
 	buffer = maxf(0, buffer - dt)
 	dodge_cd = maxf(0, dodge_cd - dt)
 	item_cd = maxf(0, item_cd - dt)
-	Game.s.mp = minf(Game.s.max_mp, Game.s.mp + dt * 0.5)
+	Game.s.mp = minf(Game.s.max_mp, Game.s.mp + dt * (0.6 + Game.gear("mp")))
+	Game.tick_buffs(dt)
+	chill = maxf(0, chill - dt)
+	_ground()
 	if Controls.just("attack"): buffer = 0.14
 	if Controls.just("cycle"): Game.cycle_item(); Sfx.play("ui")
 	match state:
@@ -68,7 +74,8 @@ func tick(dt: float) -> void:
 
 func _steer(dt: float, speed: float) -> Vector2:
 	var v := Controls.vec()
-	vel = vel.move_toward(v * speed, ACCEL * dt)
+	speed *= (1 + Game.gear("spd")) * (0.6 if chill > 0 else 1.0)
+	vel = vel.move_toward(v * speed, ACCEL * (0.2 if world.on_ice(position) else 1.0) * dt)
 	if vel != Vector2.ZERO:
 		var blocked := move(vel * dt)
 		if blocked and v != Vector2.ZERO: _assist(v, dt)
@@ -79,6 +86,9 @@ func _steer(dt: float, speed: float) -> Vector2:
 ## Hilft um Ecken und in Türen, wie bei klassischen Adventures.
 func _assist(v: Vector2, dt: float) -> void:
 	if v.x != 0 and v.y != 0: return
+	# Nur helfen, wenn der Weg vor der Körpermitte frei ist. Sonst rutscht Kael um Schiebeblöcke herum.
+	var m := position + Vector2(0, -4) + v.sign() * 9
+	if world.blocked(Vector2i(floori(m.x / 16), floori(m.y / 16)), 0): return
 	for o in [6, 10]:
 		for sgn in [-1, 1]:
 			var side: Vector2 = Vector2(v.y, v.x).abs() * o * sgn
@@ -129,7 +139,7 @@ func hit_rect() -> Rect2:
 	var sz := Vector2(r + 4, wd * 1.5) if face.x != 0 else Vector2(wd * 1.5, r + 4)
 	return Rect2(m - sz / 2, sz)
 
-func damage() -> int: return int(roundf(w().damage * (1.0 if mode == "slash" else w().charge_mult if mode == "charged" else w().spin_mult)))
+func damage() -> int: return int(roundf((w().damage + Game.gear("atk")) * (1.0 if mode == "slash" else w().charge_mult if mode == "charged" else w().spin_mult)))
 
 func _attack(dt: float) -> void:
 	vel = vel.move_toward(Vector2.ZERO, ACCEL * 0.8 * dt)
@@ -169,6 +179,13 @@ func _use_item() -> void:
 			item_cd = 0.32
 			Sfx.play("bow")
 			world.shoot("light", position + Vector2(0, -7) + face * 8, face * b.speed, int(b.damage), true)
+		"cast":
+			var sp: Dictionary = Game.weapons[id]
+			if Game.s.mp < sp.mana: Sfx.play("no"); Game.toast.emit(Game.t("no_magic")); return
+			Game.s.mp -= sp.mana
+			item_cd = 0.4
+			if id == "chrono": world.slow_t = sp.time; Sfx.play("charge", 0); world.fx("ring", position)
+			else: Sfx.play("magic"); world.shoot(id, position + Vector2(0, -7) + face * 8, face * sp.speed, int(sp.damage), true)
 		"bomb":
 			if Game.take("bomb"): item_cd = 0.4; world.drop_bomb(position + face * 12)
 		_:
@@ -183,7 +200,7 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	if invulnerable(): return ""
 	var d := position - from
 	d = d.normalized() if d.length() > 0.1 else -face
-	if state == S.BLOCK and opts.get("block", true) and face.dot(-d) > 0.45 and (not opts.get("magic", false) or Game.s.shield == "iron_shield"):
+	if state == S.BLOCK and opts.get("block", true) and face.dot(-d) > 0.45 and (not opts.get("magic", false) or int(Game.items[Game.s.shield].stats.get("magic", 0)) > 0):
 		Sfx.play("block")
 		knock = d * 90
 		inv = 0.15
@@ -192,6 +209,9 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 		return "block"
 	var df := int(Game.s.diff)
 	var n := maxi(1, int(dmg * 0.5)) if df == 0 else (dmg if df == 1 else int(ceilf(dmg * 1.5)))
+	soak += n * minf(0.6, Game.gear("def"))      # Rüstung schluckt jeden x-ten halben Treffer
+	if soak >= 1: n -= 1; soak -= 1
+	if opts.get("cold", false) and Game.gear("warm") <= 0: chill = 2.0
 	Game.s.hp = maxi(0, int(Game.s.hp) - n)
 	charge = 0
 	knock = d * 190
@@ -206,6 +226,17 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	if Game.s.hp <= 0: set_state(S.DEAD); world.player_died()
 	return "hit"
 
+## Merkt festen Boden. Taut Eis unter Kael, geht es dorthin zurück.
+func _ground() -> void:
+	var tl := Vector2i(floori(position.x / 16), floori((position.y - 3) / 16))
+	if world.tile_at(tl) != "~": safe = position
+	elif not world.ice.has(tl) and Game.count("tide_boots") == 0 and state != S.DEAD:
+		world.fx("ring", position)
+		Sfx.play("dodge")
+		position = safe
+		inv = 0
+		take_hit(1, position + Vector2(0, 8), {"block": false})
+
 func hold_up(id: String) -> void: got_icon = id; face = Vector2.DOWN; vel = Vector2.ZERO; set_state(S.GET); queue_redraw()
 
 func _visual() -> void:
@@ -218,11 +249,11 @@ func _visual() -> void:
 	spr.rotation = (PI / 2 if state == S.DEAD else 0.0)
 	visible = state == S.DEAD or inv <= 0 or state == S.HURT or fmod(inv, 0.12) < 0.08
 	var full: bool = not w().is_empty() and charge >= w().get("charge", 9.0)
-	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else Color(1, 1, 1, 0)
+	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
 	# Klinge
 	blade.visible = state == S.ATTACK or charge > 0.12
 	if blade.visible:
-		blade.frame = 1 if Game.s.weapon == "iron_sword" else 0
+		blade.frame = 1 if Game.s.weapon != "sword" else 0
 		var a := face.angle()
 		if state == S.ATTACK: a += TAU * swing_k() - 0.6 if mode == "spin" else lerpf(-1.35, 1.25, swing_k()) * (-1.0 if face.x < 0 else 1.0)
 		blade.rotation = a

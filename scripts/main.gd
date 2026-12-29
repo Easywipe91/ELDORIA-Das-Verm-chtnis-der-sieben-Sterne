@@ -4,6 +4,7 @@ var world: World
 var hud: Hud
 var dialog: Dialog
 var menu: Menu
+var fishing: Fishing
 var fade: ColorRect
 var playing := false
 var fade_t := 0.0
@@ -20,6 +21,8 @@ func _ready() -> void:
 	hud = Hud.new(); hud.world = world; l.add_child(hud)
 	dialog = Dialog.new(); dialog.visible = false; l.add_child(dialog)
 	menu = Menu.new(); l.add_child(menu)
+	fishing = Fishing.new(); fishing.visible = false; l.add_child(fishing)
+	fishing.finished.connect(_fished)
 	fade = ColorRect.new(); fade.color = Color(0.02, 0.01, 0.06, 0); fade.size = Vector2(320, 180); fade.mouse_filter = Control.MOUSE_FILTER_IGNORE; l.add_child(fade)
 	world.leave.connect(_leave)
 	world.talk.connect(func(n, a, b): dialog.start(n, a, b))
@@ -28,7 +31,7 @@ func _ready() -> void:
 	menu.command.connect(_cmd)
 	title()
 	var a := OS.get_cmdline_user_args()
-	if a.has("--test") or a.has("--shots") or a.has("--muster") or a.has("--bot"):
+	if a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--k2") or a.has("--k3") or a.has("--muster") or a.has("--bot"):
 		auto_step = false
 		add_child(load("res://tests/runner.gd").new())
 
@@ -63,6 +66,7 @@ func step(dt: float) -> void:
 		if over_t < 0: menu.push("over")
 	if dialog.open: dialog.tick(dt); return
 	if menu.open(): menu.tick(dt); return
+	if fishing.open: fishing.tick(dt); return
 	if not playing: return
 	if over_t < 0 and world.player.state != Player.S.DEAD:
 		if Controls.just("pause"): menu.push("pause"); return
@@ -88,13 +92,17 @@ func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
 	world.player.face = dir
 	hud.show_area(Game.maps[m].area)
 	if world.arena:
-		var b := world.boss is Dorngar
 		hud.ghost_hp = world.boss.hp
-		dialog.start("", ["boss_intro" if b else "mini_intro"], [])
+		dialog.start("", ["intro_" + world.boss.id], [])
 		Sfx.play("roar")
-		Sfx.music("boss")
+		Sfx.music("boss" if world.boss is Enemy else Game.maps[m].get("boss_music", "boss"))
 
 func _cmd(c: String, a: int) -> void:
+	if c.begins_with("travel:"):
+		var k := c.substr(7)
+		for e in Game.maps[k].ent: if e[0] == "shrine": _leave(k, Vector2(e[2] * 16 + 8, e[3] * 16 + 30), Vector2.DOWN)
+		menu.close()
+		return
 	match c:
 		"new":
 			Game.new_state()
@@ -120,8 +128,16 @@ func _after_talk(acts: Array) -> void:
 		var p: PackedStringArray = a.split(":")
 		match p[0]:
 			"shop": menu.push("shop", {"id": p[1]})
-			"save": menu.push("save", {"i": Game.slot - 1})
-			"hide": world.remove_npc("dog")
-			"victory": world.player.hold_up("seal_light"); Sfx.music("temple"); Game.save_game()
-			"ending": menu.push("credits"); Game.toast.emit(Game.t("end_title")); Game.save_game()
+			"shrine": menu.push("shrine")
+			"fish": fishing.start()
+			"hide": world.remove_npc(p[1])
+			"victory": world.player.hold_up(p[1]); Sfx.music(world.m.music); Game.save_game()
+			"ending": Game.toast.emit(Game.t(p[1])); Game.save_game()
+	world.refresh()
 	if acts.has("give:sword:1"): Sfx.jingle("j_item")
+
+func _fished(success: bool) -> void:
+	if not success: Game.toast.emit(Game.t("fish_lost")); return
+	var it := "pearl" if randf() < 0.15 else "fish"
+	if Game.give(it): Game.toast.emit("%s: %s" % [Game.t("got"), Game.t("i_" + it)]); world.player.hold_up(it)
+	else: Game.toast.emit(Game.t("full"))

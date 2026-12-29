@@ -4,6 +4,7 @@
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 0,
   "use": "",
   "source": "rurik"
@@ -13,15 +14,17 @@
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 1,
   "use": "",
   "source": "brom"
  },
  "shield": {
-  "category": "equipment",
+  "category": "shield",
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 0,
   "use": "",
   "source": "rurik"
@@ -31,6 +34,7 @@
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 1,
   "use": "bow",
   "source": "t_mini"
@@ -40,6 +44,7 @@
   "stack": 10,
   "buy": 8,
   "sell": 3,
+  "stats": {},
   "rarity": 0,
   "use": "bomb",
   "source": "torben"
@@ -49,6 +54,7 @@
   "stack": 5,
   "buy": 20,
   "sell": 8,
+  "stats": {},
   "rarity": 0,
   "use": "heal:4",
   "source": "torben, greta"
@@ -58,6 +64,7 @@
   "stack": 3,
   "buy": 60,
   "sell": 25,
+  "stats": {},
   "rarity": 1,
   "use": "heal:99",
   "source": "greta, torben"
@@ -67,6 +74,7 @@
   "stack": 5,
   "buy": 25,
   "sell": 10,
+  "stats": {},
   "rarity": 0,
   "use": "mana:10",
   "source": "torben, drops"
@@ -76,6 +84,7 @@
   "stack": 99,
   "buy": 0,
   "sell": 4,
+  "stats": {},
   "rarity": 0,
   "use": "",
   "source": "slime"
@@ -85,24 +94,250 @@
   "stack": 99,
   "buy": 30,
   "sell": 12,
+  "stats": {},
   "rarity": 0,
   "use": "",
   "source": "chests, drops, torben"
  },
  "iron_shield": {
-  "category": "equipment",
+  "category": "shield",
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {
+   "magic": 1
+  },
   "rarity": 1,
   "use": "",
   "source": "brom"
+ },
+ "steel_sword": {
+  "category": "weapon",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 1,
+  "use": "",
+  "source": "borin"
+ },
+ "leather": {
+  "category": "armor",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "def": 0.2
+  },
+  "rarity": 0,
+  "use": "",
+  "source": "borin"
+ },
+ "frostcoat": {
+  "category": "armor",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "def": 0.33,
+   "warm": 1
+  },
+  "rarity": 1,
+  "use": "",
+  "source": "borin"
+ },
+ "ring_str": {
+  "category": "ring",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "atk": 1
+  },
+  "rarity": 1,
+  "use": "",
+  "source": "sella"
+ },
+ "ring_def": {
+  "category": "ring",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "def": 0.15
+  },
+  "rarity": 1,
+  "use": "",
+  "source": "edda"
+ },
+ "ring_spd": {
+  "category": "ring",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "spd": 0.12
+  },
+  "rarity": 1,
+  "use": "",
+  "source": "c_clock"
+ },
+ "fire": {
+  "category": "spell",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 1,
+  "use": "cast",
+  "source": "c_mini"
+ },
+ "frost": {
+  "category": "spell",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 1,
+  "use": "cast",
+  "source": "w_mini"
+ },
+ "chrono": {
+  "category": "spell",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "cast",
+  "source": "aion"
+ },
+ "tide_boots": {
+  "category": "boots",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "neryx"
+ },
+ "soup": {
+  "category": "consumable",
+  "stack": 3,
+  "buy": 15,
+  "sell": 5,
+  "stats": {},
+  "rarity": 0,
+  "use": "food:def:0.25:60:4",
+  "source": "hilda"
+ },
+ "berries": {
+  "category": "consumable",
+  "stack": 3,
+  "buy": 12,
+  "sell": 4,
+  "stats": {},
+  "rarity": 0,
+  "use": "food:spd:0.18:45:2",
+  "source": "hilda"
+ },
+ "fish_fried": {
+  "category": "consumable",
+  "stack": 3,
+  "buy": 0,
+  "sell": 8,
+  "stats": {},
+  "rarity": 0,
+  "use": "food:atk:1:60:4",
+  "source": "orlan"
+ },
+ "fish": {
+  "category": "material",
+  "stack": 20,
+  "buy": 0,
+  "sell": 6,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "fishing"
+ },
+ "pearl": {
+  "category": "material",
+  "stack": 20,
+  "buy": 0,
+  "sell": 40,
+  "stats": {},
+  "rarity": 1,
+  "use": "",
+  "source": "fishing, aqualis"
+ },
+ "ice_crystal": {
+  "category": "material",
+  "stack": 99,
+  "buy": 0,
+  "sell": 6,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "ice enemies"
+ },
+ "shell": {
+  "category": "quest",
+  "stack": 9,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "aqualis"
+ },
+ "sled": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "frostpfad"
+ },
+ "note": {
+  "category": "quest",
+  "stack": 3,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "frostpfad, winterfels"
+ },
+ "seal_time": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "aion"
+ },
+ "seal_water": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "neryx"
  },
  "spin_scroll": {
   "category": "quest",
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 1,
   "use": "",
   "source": "t_e2"
@@ -112,6 +347,7 @@
   "stack": 99,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 1,
   "use": "",
   "source": "oskar, t_order, dorngar"
@@ -121,6 +357,7 @@
   "stack": 99,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 1,
   "use": "",
   "source": "forest, t_order"
@@ -130,6 +367,7 @@
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 2,
   "use": "",
   "source": "dorngar"
@@ -139,6 +377,7 @@
   "stack": 9,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 0,
   "use": "",
   "source": "t_east, t_e2"
@@ -148,6 +387,7 @@
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 1,
   "use": "",
   "source": "t_mini"
@@ -157,6 +397,7 @@
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 0,
   "use": "",
   "source": "t_west"
@@ -166,6 +407,7 @@
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 0,
   "use": "",
   "source": "t_nw"
@@ -175,6 +417,7 @@
   "stack": 1,
   "buy": 0,
   "sell": 0,
+  "stats": {},
   "rarity": 2,
   "use": "",
   "source": "start"

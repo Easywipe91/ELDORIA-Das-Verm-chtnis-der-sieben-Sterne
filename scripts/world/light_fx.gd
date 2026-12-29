@@ -47,7 +47,7 @@ func _init() -> void:
 func tick(dt: float) -> void:
 	t += dt
 	var m: ShaderMaterial = post.material
-	var cave := 1.0 if world.theme == "temple" else 0.0
+	var cave := 1.0 if world.indoor else 0.0
 	m.set_shader_parameter("cam", world.cam.round())
 	m.set_shader_parameter("t", t)
 	m.set_shader_parameter("night", world.dark)
@@ -63,8 +63,8 @@ func beam(x: float, y0: float, w0: float, x1: float, y1: float, w1: float, c: Co
 		rays.draw_polygon([Vector2(x - w0 * k, y0), Vector2(x + w0 * k, y0), Vector2(x1 + w1 * k, y1), Vector2(x1 - w1 * k, y1)], [top, top, bot, bot])
 
 func _rays() -> void:
-	if world.theme == "temple":
-		beam(150, 0, 16, 160, 128, 46, Color(0.55, 0.72, 1), 0.17 + 0.02 * sin(t))
+	if world.indoor:
+		beam(150, 0, 16, 160, 128, 46, Color(world.m.get("beam", "8cb8ff")), 0.17 + 0.02 * sin(t))
 		return
 	var d: float = 1.0 - world.dark
 	if d < 0.1: return

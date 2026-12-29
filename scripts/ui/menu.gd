@@ -1,7 +1,7 @@
 class_name Menu extends UiBase
 ## Alle Menüs. Listenbasiert, vollständig mit Tastatur und Controller bedienbar.
 signal command(c: String, arg: int)
-const TABS := [["tab_all", []], ["tab_gear", ["weapon", "equipment", "tool"]], ["tab_items", ["consumable", "material"]], ["tab_quest", ["quest", "collectible"]]]
+const TABS := [["tab_all", []], ["tab_gear", ["weapon", "shield", "armor", "ring", "boots", "tool", "spell"]], ["tab_items", ["consumable", "material"]], ["tab_quest", ["quest", "collectible"]]]
 var stack := []            # [{s: name, i: cursor, ...}]
 var t := 0.0
 var msg := ""
@@ -29,6 +29,11 @@ func rows() -> Array:
 			return r + [["new", "go:new"], ["settings", "go:settings"], ["controls", "go:controls"], ["credits", "go:credits"], ["quit", "quit"]]
 		"pause": return [["resume", "resume"], ["inventory", "go:inv"], ["quests", "go:quests"], ["map", "go:map"], ["save", "go:save"], ["settings", "go:settings"], ["controls", "go:controls"], ["to_menu", "to_menu"]]
 		"over": return [["retry", "retry"], ["to_menu", "to_menu"]]
+		"shrine": return [["save", "go:save"], ["travel", "go:travel"], ["resume", "resume"]]
+		"travel":
+			var r := []
+			for k in Game.maps: if Game.s.visited.has("shrine_" + k) and k != Game.s.map: r.append([Game.maps[k].area, "travel:" + k, Game.t("entrance") if Game.maps[k].has("doors") else ""])
+			return r if not r.is_empty() else [["no_travel", "none"]]
 		"diff": return [["easy", "start:0"], ["normal", "start:1"], ["hard", "start:2"]]
 		"load", "new", "save":
 			var r := []
@@ -89,7 +94,7 @@ func tick(dt: float) -> void:
 	if tp.s in ["inv", "shop"] and Controls.just("cycle") or (tp.s == "inv" and Controls.just("shield")): _tab()
 	if Controls.back() or (tp.s == "inv" and Controls.just("inventory")) or (tp.s == "map" and Controls.just("map")):
 		if tp.s == "title" or tp.s == "over": return
-		if tp.s == "pause" or stack.size() == 1: close(); Sfx.play("back")
+		if tp.s in ["pause", "shrine"] or stack.size() == 1: close(); Sfx.play("back")
 		else: pop()
 	elif Controls.ok() and r.size() > 0: _do(r[tp.i][1])
 
@@ -111,6 +116,7 @@ func _do(a: String) -> void:
 		"set": _change(p[1], 1)
 		"bind": Controls.capture = p[1]; Sfx.play("ok")
 		"bindreset": Controls.reset(); Sfx.play("ok")
+		"travel": command.emit("travel:" + p[1], 0)
 		"new":
 			if Game.slot_exists(int(p[1])) and top().get("ask", 0) != int(p[1]): top()["ask"] = int(p[1]); say("overwrite"); Sfx.play("no"); return
 			push("diff", {"slot": int(p[1]), "i": 1})
@@ -131,11 +137,10 @@ func _do(a: String) -> void:
 		_: command.emit(p[0], 0)
 
 func _use(k: String) -> void:
-	var c: String = Game.items[k].category
-	if c == "weapon": Game.s.weapon = k; Sfx.play("ok")
-	elif k in ["shield", "iron_shield"]: Game.s.shield = k; Sfx.play("ok")
-	elif k.begins_with("potion") or k == "mana_s": Sfx.play("heal" if Game.use_item(k) else "no")
-	elif Game.items[k].use != "": Game.s.item = k; Sfx.play("ok")
+	var u: String = Game.items[k].use
+	if Game.equip(k): Sfx.play("ok")
+	elif u.begins_with("heal") or u.begins_with("mana") or u.begins_with("food"): Sfx.play("heal" if Game.use_item(k) else "no")
+	elif u != "": Game.s.item = k; Sfx.play("ok")
 	else: Sfx.play("no")
 
 func _change(k: String, d: int) -> void:
@@ -185,7 +190,7 @@ func _draw() -> void:
 			var y := 74.0
 			for k in ["credits_text", "credits_font"]: for l in wrapt(Game.t(k), 220): center(y, l); y += 12
 		_:
-			var ti: String = {"diff": "difficulty"}.get(tp.s, tp.s)
+			var ti: String = {"diff": "difficulty", "shrine": "shrine_t"}.get(tp.s, tp.s)
 			panel(Rect2(56, 20, 208, 140)); center(35, Game.t(ti), GOLD); _list(72, 52, 176, r, 9, 12)
 	if msg_t > 0:
 		var w := width(msg) + 16
@@ -231,12 +236,13 @@ func _inv(r: Array) -> void:
 		var n := Game.t(TABS[i][0])
 		text(Vector2(x, 25), n, GOLD if i == tp.get("tab", 0) else DIM); x += width(n) + 12
 	glyph(Vector2(286 - width(Controls.glyph("cycle")), 16), "cycle")
-	for i in 24:
-		var p := Vector2(22 + i % 8 * 22, 32 + i / 8 * 22)
+	var row0 := maxi(0, tp.i / 8 - 2)
+	for i in range(row0 * 8, row0 * 8 + 24):
+		var p := Vector2(22 + i % 8 * 22, 32 + (i / 8 - row0) * 22)
 		draw_rect(Rect2(p, Vector2(20, 19)), Color("3a3058")); draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 18)), Color("14102a"))
 		if i < r.size():
 			var k: String = r[i][4]
-			if k in [Game.s.weapon, Game.s.shield, Game.s.item]: draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 18)), Color("38406c"))
+			if Game.equipped(k): draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 18)), Color("38406c"))
 			icon(p + Vector2(2, 2), k)
 			if Game.count(k) > 1: text(p + Vector2(0, 19), str(Game.count(k)), INK, 10, HORIZONTAL_ALIGNMENT_RIGHT, 19)
 		if i == tp.i and r.size() > 0: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
@@ -245,14 +251,14 @@ func _inv(r: Array) -> void:
 	draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 9) % 8) * 22, 0, 22, 28))
 	text(Vector2(248, 46), "HP %d/%d" % [Game.s.hp, Game.s.max_hp], Color("ff9098")); text(Vector2(248, 57), "MP %d" % Game.s.max_mp, Color("90c0ff"))
 	icon(Vector2(246, 60), "coin", 0.75); text(Vector2(259, 70), str(int(Game.s.coins)))
-	for i in 2: text(Vector2(212, 0) + Vector2(0, 92) if i == 0 else Vector2(258, 92), "%s %s" % [Game.t(st[i][0]), st[i][1]] if i == 0 else st[i][1], DIM)
+	icon(Vector2(209, 82), "sword", 0.75); text(Vector2(223, 92), str(int(st[0][1]) + int(Game.gear("atk"))), INK); icon(Vector2(246, 82), "shield", 0.75); text(Vector2(260, 92), "%d%%" % roundi(Game.gear("def") * 100), INK)
 	if r.size() > 0:
 		var k: String = r[tp.i][4]
 		var it: Dictionary = Game.items[k]
 		text(Vector2(22, 114), Game.t("i_" + k), RAR[int(it.rarity)]); text(Vector2(22, 114), Game.t("rarity_%d" % it.rarity), DIM, 10, HORIZONTAL_ALIGNMENT_RIGHT, 274)
 		var y := 127.0
 		for l in wrapt(Game.t("id_" + k), 270): text(Vector2(22, y), l); y += 11
-		if k in [Game.s.weapon, Game.s.shield, Game.s.item]: text(Vector2(22, 151), Game.t("equipped"), GOLD)
+		if Game.equipped(k): text(Vector2(22, 151), Game.t("equipped"), GOLD)
 
 func _quests(r: Array) -> void:
 	panel(Rect2(20, 12, 280, 146)); center(27, Game.t("quests"), GOLD)
@@ -264,7 +270,8 @@ func _quests(r: Array) -> void:
 		if not dn:
 			var y := 58.0
 			for l in wrapt(Game.t("q_%s_%s" % [k, Game.quest(k)]), 128): text(Vector2(160, y), l); y += 11
-			if k == "herbs": text(Vector2(160, y + 4), "%d/3" % mini(3, Game.count("slime")), GOLD)
+			var nd: Dictionary = Game.quests[k].get("need", {})
+			for q in nd: icon(Vector2(158, y - 4), q, 0.75); text(Vector2(174, y + 5), "%d/%d" % [mini(int(nd[q]), Game.count(q)), nd[q]], GOLD)
 			if k == "wager": text(Vector2(160, y + 4), "%d/6" % mini(6, int(Game.s.kills) - int(Game.s.marks.get("wager_kills", 0))), GOLD)
 
 func _shop(r: Array) -> void:
@@ -300,42 +307,46 @@ func _controls(r: Array) -> void:
 func _map() -> void:
 	panel(Rect2(12, 10, 296, 148))
 	var cur: String = Game.s.map
-	center(25, Game.t(Game.maps[cur].area), GOLD)
-	if Game.maps[cur].theme == "temple":
-		var full := Game.count("dmap") > 0
-		for k in Game.maps:
-			var m: Dictionary = Game.maps[k]
-			if not m.has("cell"): continue
-			var seen: bool = Game.s.visited.has(k)
-			if not seen and not full: continue
-			var q := Rect2(60 + m.cell[0] * 42, 32 + m.cell[1] * 24, 36, 19)
-			for d in m.doors: if d in ["n", "e"]: draw_rect(Rect2(q.get_center() + Vector2(-2, -13), Vector2(4, 5)) if d == "n" else Rect2(q.end.x, q.get_center().y - 2, 6, 4), Color("8070b0"))
-			draw_rect(q, Color("0c0a18")); draw_rect(q.grow(-1), Color("5868a0") if seen else Color("38344c"))
-			if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(2, 2, 18, 16))
-			if Game.count("compass") > 0:
-				var c := 0
-				for e in m.ent: if e[0] == "chest" and not Game.flag("chest_" + e[1]): c += 1
-				for i in c: draw_rect(Rect2(q.position + Vector2(3 + i * 5, 3), Vector2(4, 3)), GOLD)
-				if k == "t_boss" and not Game.flag("boss_dorngar"): draw_circle(q.get_center(), 4, Color("e04058")); draw_rect(Rect2(q.get_center() - Vector2(1, 2), Vector2(2, 4)), Color("fff0c0"))
-		icon(Vector2(268, 34), "dmap", 1, Color(1, 1, 1, 1.0 if full else 0.2)); icon(Vector2(268, 54), "compass", 1, Color(1, 1, 1, 1.0 if Game.count("compass") > 0 else 0.2)); icon(Vector2(268, 74), "big_key", 1, Color(1, 1, 1, 1.0 if Game.count("big_key") > 0 else 0.2))
-		return
-	# Weltkarte aus den echten Kartenbildern
-	var x := 24.0
-	for k in ["hainfurt", "forest"]:
-		var tx := Game.tex("maps/" + k)
-		var sc := 0.2
-		var r := Rect2(Vector2(x, 92 - tx.get_height() * sc / 2).round(), (tx.get_size() * sc).round())
+	center(25, Game.t(Game.area()), GOLD)
+	if Game.maps[cur].has("doors"): _dungeon_map(cur)
+	else: _world_map(cur)
+
+func _dungeon_map(cur: String) -> void:
+	var full := Game.count("dmap") > 0
+	var comp := Game.count("compass") > 0
+	for k in Game.maps:
+		var m: Dictionary = Game.maps[k]
+		if not m.has("cell") or m.area != Game.area(): continue
+		var seen: bool = Game.s.visited.has(k)
+		if not seen and not full: continue
+		var q := Rect2(60 + m.cell[0] * 42, 32 + m.cell[1] * 24, 36, 19)
+		for d in m.doors: if d in ["n", "e"]: draw_rect(Rect2(q.get_center() + Vector2(-2, -13), Vector2(4, 5)) if d == "n" else Rect2(q.end.x, q.get_center().y - 2, 6, 4), Color("8070b0"))
+		draw_rect(q, Color("0c0a18")); draw_rect(q.grow(-1), Color("5868a0") if seen else Color("38344c"))
+		if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(2, 2, 18, 16))
+		if comp:
+			var c := 0
+			for e in m.ent: if e[0] == "chest" and not Game.flag("chest_" + e[1]): c += 1
+			for i in c: draw_rect(Rect2(q.position + Vector2(3 + i * 5, 3), Vector2(4, 3)), GOLD)
+			for e in m.ent: if e[0] == "boss" and not Game.flag("boss_" + e[1]): draw_circle(q.get_center(), 4, Color("e04058")); draw_rect(Rect2(q.get_center() - Vector2(1, 2), Vector2(2, 4)), Color("fff0c0"))
+	var y := 34
+	for k in ["dmap", "compass", "big_key"]: icon(Vector2(268, y), k, 1, Color(1, 1, 1, 1.0 if Game.count(k) > 0 else 0.2)); y += 20
+
+func _world_map(cur: String) -> void:
+	for k in Game.maps:
+		var m: Dictionary = Game.maps[k]
+		if not m.has("wpos"): continue
+		var sc := 1.7   # Pixel je Kachel
+		var h: int = m.tiles.size()
+		var r := Rect2(Vector2(m.wpos[0], m.wpos[1]), (Vector2(m.tiles[0].length(), h) * sc).round())
 		draw_rect(r.grow(2), Color("6a5030")); draw_rect(r.grow(1), Color("0c0a18"))
-		if Game.s.visited.has(k):
-			draw_texture_rect(tx, r, false)
-			var m: Dictionary = Game.maps[k]
-			for yy in m.tiles.size(): for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2(r.position + Vector2(xx, yy) * 3.2, Vector2(3, 3)), Color("245c3c"))
-			for e in m.ent:
-				var p: Vector2 = r.position + Vector2(e[2], e[3]) * 3.2
-				if e[0] == "house": draw_rect(Rect2(p, Vector2(15, 9)), Color("b05840")); draw_rect(Rect2(p, Vector2(15, 4)), Color("d88050"))
-				if e[0] == "shrine": draw_circle(p + Vector2(1, 1), 2, Color("a0e8ff"))
-			if k == "forest": icon(r.position + Vector2(36 * 3.2 - 2, -2), "seal_light", 0.75)
-			if k == cur and fmod(t, 0.7) < 0.45: draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) * sc, 3, Color("f04050")); draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) * sc, 1.5, Color.WHITE)
-		else: draw_rect(r, Color("201a38")); text(r.position + Vector2(0, r.size.y / 2 + 4), "?", DIM, 19, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-		text(Vector2(r.position.x, r.end.y + 12), Game.t(Game.maps[k].area), INK, 10, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-		x += r.size.x + 10
+		if not Game.s.visited.has(k):
+			draw_rect(r, Color("201a38")); text(r.position + Vector2(0, r.size.y / 2 + 6), "?", DIM, 19, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+			continue
+		draw_texture_rect(Game.tex("maps/" + k), r, false)
+		for yy in h: for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2((r.position + Vector2(xx, yy) * sc).floor(), Vector2(2, 2)), Color("245c3c") if m.theme != "snow" else Color("6c98a8"))
+		for e in m.ent:
+			var p: Vector2 = r.position + Vector2(e[2], e[3]) * sc
+			if e[0] == "house": draw_rect(Rect2(p, Vector2(8, 5)), Color("b05840"))
+			if e[0] == "shrine": draw_circle(p + Vector2(1, 1), 1.5, Color("a0f0ff"))
+		for w in m.get("warp", {}): var p: PackedStringArray = w.split(","); icon(r.position + Vector2(int(p[0]), int(p[1])) * sc - Vector2(4, 5), "seal_light", 0.5)
+		if k == cur and fmod(t, 0.7) < 0.45: draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 3, Color("f04050")); draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 1.5, Color.WHITE)

@@ -3,7 +3,7 @@ class_name World extends Node2D
 signal leave(map: String, pos: Vector2, dir: Vector2)
 signal talk(npc: String, lines: Array, actions: Array)
 signal died
-const SOLID := "THBLFb#~"
+const SOLID := "THBLFb#~I"
 const OPP := {"n": Vector2(0, -1), "s": Vector2(0, 1), "w": Vector2(-1, 0), "e": Vector2(1, 0)}
 var id := ""
 var m := {}
@@ -33,6 +33,10 @@ var weather: Weather
 var wt := 0.0
 static var fancy := true      # Lichteffekte (Einstellung)
 var dark := 0.0
+var indoor := false
+var ice := {}                 # gefrorenes Wasser: Kachel -> [Restzeit, Sprite]
+var slow_t := 0.0             # Zeitverlangsamung
+var fire_t := 0.0             # Restzeit für das Feuerschalen-Rätsel
 var shad: CanvasGroup
 var fxl: LightFx
 var torches: Array[PointLight2D] = []
@@ -51,8 +55,10 @@ func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
 	props.clear(); solids.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
-	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles
+	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); slow_t = 0; fire_t = 0
+	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
+	freeze = 0; shake_ = 0
 	age = 0; solved = Game.flag("solved_" + id); arena = false; boss = null; push_t = 0
 	Game.s.map = id; Game.s.pos = [pos.x, pos.y]; Game.s.visited[id] = true
 	mod = CanvasModulate.new(); add_child(mod)
@@ -71,15 +77,15 @@ func load_map(i: String, pos: Vector2) -> void:
 	player = Player.new(); player.world = self; player.position = pos; ents.add_child(player)
 	for y in size.y:
 		for x in size.x:
-			var ty: String = {"T": "tree", "B": "barrel", "L": "lamp", "F": "fence", "b": "bush", ",": "grass", "X": "crack"}.get(tiles[y][x], "")
-			if ty == "crack" and Game.flag("crack_%s_%d_%d" % [id, x, y]): continue
+			var ty: String = {"T": "tree", "B": "barrel", "L": "lamp", "F": "fence", "b": "bush", ",": "grass", "X": "crack", "I": "iceblock"}.get(tiles[y][x], "")
+			if ty in ["crack", "iceblock"] and Game.flag("crack_%s_%d_%d" % [id, x, y]): continue
 			if ty != "": add_prop(Prop.new(ty, Vector2i(x, y)))
-	if theme == "temple":
+	if indoor:
 		for x in [4, 14]: add_prop(Prop.new("torch", Vector2i(x, 0)))
 		light(player.position, Color(0.8, 0.85, 1), 0.45, player)
 		if fancy:
 			for y in range(1, size.y - 1): for x in range(1, size.x - 1):
-				if tiles[y][x] == "#":
+				if tiles[y][x] == "#" and tiles[y][x - 1] != "#" and tiles[y][x + 1] != "#":
 					var o := LightOccluder2D.new(); o.occluder = OccluderPolygon2D.new()
 					o.occluder.polygon = PackedVector2Array([Vector2(2, 8), Vector2(14, 8), Vector2(14, 14), Vector2(2, 14)]); o.position = Vector2(x, y) * 16; add_child(o)
 	for e in m.ent: _spawn_ent(e)
@@ -88,25 +94,27 @@ func load_map(i: String, pos: Vector2) -> void:
 	_light_color()
 	cam = _cam_target()
 	_apply_cam()
-	Sfx.ambience("amb_cave" if theme == "temple" else "amb_out")
-	if not arena: Sfx.music(theme)
+	Sfx.ambience(m.get("amb", "amb_cave" if indoor else "amb_out"))
+	if not arena: Sfx.music(m.music)
 
 func _spawn_ent(e: Array) -> void:
 	var tl := Vector2i(int(e[2]), int(e[3]))
 	match e[0]:
 		"enemy": spawn(e[1], Vector2(tl) * 16 + Vector2(8, 14))
 		"mini":
-			if not Game.flag("mini_" + id): arena = true; spawn("mini", Vector2(tl) * 16 + Vector2(0, 14))
+			if not Game.flag("mini_" + id): arena = true; spawn(e[1], Vector2(tl) * 16 + Vector2(0, 14))
 		"boss":
-			if not Game.flag("boss_dorngar"):
+			if not Game.flag("boss_" + e[1]):
 				arena = true
-				boss = Dorngar.new(); boss.world = self; boss.position = Vector2(160, 64); boss.setup("dorngar"); ents.add_child(boss)
-				boss.light = light(boss.position + Vector2(0, -32), Color(1, 0.85, 0.4), 1.2, boss)
+				boss = Boss.make(e[1]); boss.world = self; boss.setup(); ents.add_child(boss)
+				boss.light = light(boss.eye(), Color(1, 0.85, 0.4), 1.2, boss)
 		"npc":
 			if Game.all_true(Game.npcs[e[1]].get("show", [])): add_prop(Prop.new("npc", tl, e[1]))
 		"house":
 			add_prop(Prop.new("house", tl, e[1]))
 			add_prop(Prop.new("housedoor", tl + Vector2i(2, 2), e[1]))
+		"barrier": if not Game.check(e[1]): add_prop(Prop.new("barrier", tl, e[4], [e[5] if e.size() > 5 else "barrier", e[1]]))
+		"pick": if not Game.flag("pick_" + e[1]): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
 		_: add_prop(Prop.new(e[0], tl, e[1], e.slice(4)))
 
 func add_prop(p: Prop) -> void:
@@ -120,7 +128,7 @@ func spawn(i: String, p: Vector2) -> Enemy:
 	e.world = self; e.position = p; e.home = p
 	e.setup(i)
 	ents.add_child(e)
-	if i == "mini": boss = e
+	if e.is_mini(): boss = e
 	return e
 
 func light(p: Vector2, c: Color, en: float, parent: Node2D, night := false) -> PointLight2D:
@@ -178,12 +186,13 @@ func blocked(tl: Vector2i, kind: int) -> bool:
 		if kind != 0: return kind != 3
 		c = tile_at(tl.clamp(Vector2i.ZERO, size - Vector2i.ONE))
 		return c in SOLID
-	if c == "~" and kind >= 2: return false
+	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or Game.count("tide_boots") > 0)): return solids.has(tl) and kind != 3
+	if c == "I": return solids.has(tl)
 	if c in "bLFB" and kind >= 2: return false
 	if c in SOLID: return true
 	if solids.has(tl) and not (kind == 3 and solids[tl].type in ["sign", "chest", "npc"]): return true
 	if gate_at(tl) != "": return true
-	if boss is Dorngar and kind == 0 and tl.x >= 8 and tl.x <= 11 and tl.y <= 3: return true
+	if boss is Boss and kind == 0 and boss.solid.has_point(tl): return true
 	if kind == 1 or kind == 2:   # Gegner verlassen den Raum nicht
 		if tl.x == 0 or tl.y == 0 or tl.x == size.x - 1 or tl.y == size.y - 1: return true
 	return false
@@ -197,7 +206,14 @@ func free_at(p: Vector2, hw: float, bh: float, kind: int) -> bool:
 	return true
 
 func bounds() -> Rect2: return Rect2(Vector2.ZERO, Vector2(size) * 16)
-func foes() -> Array: return ents.get_children().filter(func(e): return (e is Enemy or e is Dorngar) and e.alive and not e.is_queued_for_deletion())
+func foes() -> Array: return ents.get_children().filter(func(e): return (e is Boss or e is Enemy and not e.hazard()) and e.alive and not e.is_queued_for_deletion())
+func hazards() -> Array: return ents.get_children().filter(func(e): return e is Enemy and e.hazard() and not e.is_queued_for_deletion())
+func on_ice(p: Vector2) -> bool: return tile_at(Vector2i(floori(p.x / 16), floori((p.y - 3) / 16))) == "i"
+func near_free(p: Vector2) -> Vector2:
+	for r in range(0, 60, 8): for a in 8:
+		var q := p + Vector2.from_angle(a * PI / 4) * r
+		if free_at(q, 5, 7, 1): return q
+	return player.position
 
 # --- Takt -------------------------------------------------------------------------
 func tick(dt: float) -> void:
@@ -206,12 +222,15 @@ func tick(dt: float) -> void:
 	age += dt
 	Game.s.time += dt
 	Game.s.clock = fmod(Game.s.clock + dt / 30.0, 24.0)
+	slow_t = maxf(0, slow_t - dt)
 	player.tick(dt)
+	if slow_t > 0: dt *= 0.3   # alles außer Kael läuft langsamer
 	for e in ents.get_children():
 		if e != player and not e.is_queued_for_deletion() and (e is Actor or e is Prop or e is Fx): e.tick(dt)
 	for n in [floor_, over]:
 		for e in n.get_children(): if e is Fx or e is Prop or e is Weather: e.tick(dt)
 	if fxl: fxl.tick(dt)
+	_ice(dt)
 	_plates()
 	wt += dt
 	if water: water.visible = fmod(wt, 1.1) < 0.55
@@ -223,19 +242,20 @@ func tick(dt: float) -> void:
 func _light_color() -> void:
 	var c := Color(0.8, 0.8, 0.94)
 	var n := 0.0
-	if theme != "temple":
+	if not indoor:
 		var h: float = Game.s.clock
 		n = clampf((h - 19) / 2.0, 0, 1) if h > 12 else clampf((6.5 - h) / 2.0, 0, 1)
 		c = Color.WHITE.lerp(Color(0.4, 0.44, 0.74), n)
 		var dusk := maxf(0, 1 - absf(h - 19.2) / 1.4) + maxf(0, 1 - absf(h - 6.2) / 1.2)
 		c = c.lerp(Color(1, 0.78, 0.62), dusk * 0.4)
 		if theme == "forest": c *= Color(0.92, 0.96, 0.95)
+		if theme == "snow": c *= Color(0.93, 0.96, 1.0)
 		c = c.lerp(c * Color(0.75, 0.8, 0.9), weather.rain)
 	if fancy:
-		if theme == "temple": c = Color(0.5, 0.54, 0.68)
+		if indoor: c = Color(m.get("dark", "808aad"))
 		elif n > 0: c = Color.WHITE.lerp(Color(0.27, 0.34, 0.68), n)
 		dark = n
-		shad.self_modulate = Color(1, 1, 1, 0.42 * (1 - n * 0.75) if theme != "temple" else 0.3)
+		shad.self_modulate = Color(1, 1, 1, 0.42 * (1 - n * 0.75) if not indoor else 0.3)
 		for i in torches.size(): torches[i].energy = 1.45 + 0.15 * sin(wt * 11 + i * 2) + 0.12 * sin(wt * 23 + i)
 		for a in ents.get_children():
 			if a is Actor and a.spr and not a is Shot:
@@ -243,6 +263,7 @@ func _light_color() -> void:
 				a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); a.cast_.transform.x = Vector2(a.spr.scale.x, 0)
 			if a is Prop and a.type == "shrine": for q in a.get_children(): if q is PointLight2D: q.energy = 0.2 + n * 0.22
 		for q in shad.get_children(): if q.has_meta("o") and not is_instance_valid(q.get_meta("o")): q.queue_free()
+	if slow_t > 0: c = c.lerp(Color(0.6, 0.75, 1.1), 0.5)
 	mod.color = c
 	for l in night_lights: l.enabled = n > 0.15; l.energy = n * (1.1 if fancy else 0.95)
 
@@ -275,7 +296,7 @@ func _check_exit() -> void:
 	if dr == "": return
 	if m.has("exits") and m.exits.has(dr):
 		var x: Array = m.exits[dr]
-		leave.emit(x[0], Vector2(x[1] * 16 + 8, clampf(tl.y, x[2] - 1, x[2] + 1) * 16 + 12), OPP[dr])
+		leave.emit(x[0], Vector2(x[1] * 16 + 8, clampf(tl.y, x[2] - 1, x[2] + 1) * 16 + 12) if dr in ["w", "e"] else Vector2(x[1] * 16 + 16, x[2] * 16 + 12), OPP[dr])
 	elif m.get("doors", {}).has(dr):
 		var d: Array = m.doors[dr]
 		if d.size() > 2: leave.emit(d[0], Vector2(d[2] * 16 + 16, d[3] * 16 + 14), OPP[dr]); return
@@ -303,10 +324,12 @@ func interact() -> void:
 	match p.type:
 		"chest": _open_chest(p)
 		"sign": Sfx.play("ok"); talk.emit("", [p.key], [])
-		"shrine": Game.s.hp = Game.s.max_hp; Game.s.mp = float(Game.s.max_mp); talk.emit("", [], ["save"])
+		"shrine": Game.s.hp = Game.s.max_hp; Game.s.mp = float(Game.s.max_mp); Game.s.visited["shrine_" + id] = true; talk.emit("", [], ["shrine"])
 		"housedoor":
 			if p.key == "house0": Game.s.clock = 8.0; talk.emit("", ["home_rest"], ["heal"])
 			else: talk.emit("", ["house_locked"], [])
+		"barrier": Sfx.play("no"); talk.emit("", [p.key], [])
+		"fish": talk.emit("", [], ["fish"])
 		"npc":
 			var r := Game.rule_for(p.key)
 			Sfx.play("ok")
@@ -333,7 +356,12 @@ func _open_chest(p: Prop) -> void:
 	player.hold_up(it)
 	var n: String = " ×%d" % p.args[1] if p.args[1] > 1 else ""
 	Game.toast.emit("%s: %s%s" % [Game.t("got"), Game.t("i_" + it), n])
-	if it == "spin_scroll": Game.toast.emit(Game.t("learn_spin"))
+	if Game.lang.has("learn_" + it): Game.toast.emit(Game.t("learn_" + it))
+
+## Sperren, deren Bedingung nach einem Gespräch erfüllt ist, verschwinden sofort.
+func refresh() -> void:
+	for p in props.duplicate():
+		if p.type == "barrier" and Game.check(p.args[1]): solids.erase(p.tile); props.erase(p); fx("poof", p.position + Vector2(0, -8)); p.queue_free()
 
 func remove_npc(k: String) -> void:
 	for p in props.duplicate():
@@ -341,7 +369,9 @@ func remove_npc(k: String) -> void:
 
 # --- Kampf-Hilfen -------------------------------------------------------------------
 func strike(r: Rect2, dmg: int, from: Vector2, kb: float, how: String, done: Array) -> void:
-	for e in foes():
+	for q in ents.get_children():
+		if q is Shot and not q in done and r.grow(3).intersects(q.rect()) and q.reflect(): done.append(q); freeze = 0.07
+	for e in foes() + hazards():
 		if e in done or not r.intersects(e.hurt_rect()): continue
 		var res: String = e.take(dmg, from, kb, how)
 		if res == "": continue
@@ -358,8 +388,12 @@ func strike(r: Rect2, dmg: int, from: Vector2, kb: float, how: String, done: Arr
 			elif q < 0.28: drop("coin", p.position)
 		elif p.type == "crystal": done.append(p); hit_crystal(p)
 
-func light_hit(r: Rect2) -> bool:
-	for p in props:
+func light_hit(r: Rect2, how := "light") -> bool:
+	for p in props.duplicate():
+		if how == "fire" and p.type in ["brazier", "iceblock"] and r.grow(3).intersects(Rect2(p.position + Vector2(-8, -18), Vector2(16, 18))):
+			if p.type == "brazier": _ignite(p)
+			else: _clear_tile(p); Sfx.play("grass")
+			return true
 		if p.type == "crystal" and r.grow(3).intersects(Rect2(p.position + Vector2(-7, -24), Vector2(14, 24))): hit_crystal(p); return true
 	return false
 
@@ -369,7 +403,7 @@ func hit_crystal(p: Prop) -> void:
 	Sfx.play("charge", 0)
 	fx("spark", p.position + Vector2(0, -14))
 	order.append(p.key)
-	if order != ["moon", "sun", "star"].slice(0, order.size()):
+	if order != m.get("order", ["moon", "sun", "star"]).slice(0, order.size()):
 		order.clear(); Sfx.play("no"); Game.toast.emit(Game.t("wrong"))
 		for q in props: if q.type == "crystal": q.on = false; q.spr.frame_coords.x = 0
 	elif order.size() == 3: solve()
@@ -378,15 +412,17 @@ func shoot(i: String, p: Vector2, v: Vector2, dmg: int, mine: bool) -> void:
 	var s := Shot.new(i, p, v, dmg, mine); s.world = self; ents.add_child(s)
 
 func clear_shots() -> void:
-	for e in ents.get_children(): if (e is Shot and not e.mine) or (e is Fx and e.type == "thorn"): e.queue_free()
+	for e in ents.get_children(): if (e is Shot and not e.mine) or (e is Fx and e.type in ["thorn", "wave"]): e.queue_free()
 
 func fx(t: String, p: Vector2) -> Fx:
 	var f := Fx.new(t, p); f.world = self
-	(ents if t == "thorn" or f.pickup() or t == "bomb" else over).add_child(f)
+	(ents if t in ["thorn", "wave"] or f.pickup() or t == "bomb" else over).add_child(f)
 	return f
 
 func thorn(p: Vector2, delay := 0.62) -> void:
 	var f := fx("thorn", p.clamp(Vector2(24, 80), Vector2(296, 158))); f.delay = delay
+
+func wave(p: Vector2, sp: float) -> void: fx("wave", p).vel = Vector2(sp, 0)
 
 func drop(i: String, p: Vector2) -> void: fx(i, p)
 func drop_bomb(p: Vector2) -> void: fx("bomb", p); Sfx.play("ui")
@@ -402,26 +438,56 @@ func explode(p: Vector2) -> void:
 	if player.position.distance_to(p) < 24: player.take_hit(2, p, {"block": false})
 	var opened := false
 	for q in props.duplicate():
-		if q.type == "crack" and (Vector2(q.tile) * 16 + Vector2(8, 8)).distance_to(p) < 34:
-			Game.set_flag("crack_%s_%d_%d" % [id, q.tile.x, q.tile.y])
-			solids.erase(q.tile); props.erase(q); fx("poof", q.position + Vector2(0, -8)); q.queue_free(); opened = true
+		if q.type in ["crack", "iceblock"] and (Vector2(q.tile) * 16 + Vector2(8, 8)).distance_to(p) < 34:
+			_clear_tile(q); opened = true
 	if opened: Sfx.jingle("j_secret")
 
+func _clear_tile(q: Prop) -> void:
+	Game.set_flag("crack_%s_%d_%d" % [id, q.tile.x, q.tile.y])
+	solids.erase(q.tile); props.erase(q); fx("poof", q.position + Vector2(0, -8)); q.queue_free()
+
+func _ignite(p: Prop) -> void:
+	if p.on or solved: return
+	p.light_up(true)
+	Sfx.play("charge", 0)
+	if fire_t <= 0: fire_t = float(m.get("fire_time", 9))
+	if props.all(func(q): return q.type != "brazier" or q.on): solve()
+
+func freeze_water(tl: Vector2i) -> void:
+	if tile_at(tl) != "~" or solids.has(tl): return
+	if ice.has(tl): ice[tl][0] = 9.0; return
+	var s := Sprite2D.new()
+	s.texture = Game.tex("sprites/ice"); s.centered = false; s.position = Vector2(tl) * 16
+	floor_.add_child(s)
+	ice[tl] = [9.0, s]
+	Sfx.play("coin")
+
+func _ice(dt: float) -> void:
+	for k in ice.keys():
+		ice[k][0] -= dt
+		ice[k][1].modulate.a = 1.0 if ice[k][0] > 2.5 else (0.45 + 0.4 * absf(sin(ice[k][0] * 8)))
+		if ice[k][0] <= 0: ice[k][1].queue_free(); ice.erase(k)
+	if fire_t > 0 and not solved:
+		fire_t -= dt
+		if fire_t <= 0:
+			Sfx.play("no")
+			for q in props: if q.type == "brazier": q.light_up(false)
+
 func enemy_died(e) -> void:
-	if e is Enemy and e.id != "mini":
+	if e is Enemy and not e.is_mini():
 		if randf() < float(e.d.get("chance", 0)): drop(e.d.drop, e.position)
 		var q := randf()
 		if q < 0.3: drop("heart", e.position)
 		elif q < 0.85: for i in randi_range(1, 3): drop("coin", e.position)
 	elif e is Enemy:
 		Game.set_flag("mini_" + id); arena = false; boss = null
-		update_gates(); Sfx.play("door"); Sfx.music(theme); Sfx.jingle("j_secret")
+		update_gates(); Sfx.play("door"); Sfx.music(m.music); Sfx.jingle("j_secret")
 		for i in 3: drop("heart", e.position)
 		_reveal("mini")
 	else:
 		arena = false; boss = null
 		update_gates(); Sfx.jingle("j_victory")
-		talk.emit("", ["boss_done"], ["give:seal_light:1", "give:heart_piece:1", "coins:50", "quest:main:2", "victory"])
+		talk.emit("", m.victory_say, m.victory)
 	if foes().filter(func(x): return x != e).is_empty(): _reveal("clear")
 
 func _reveal(cond: String) -> void:
@@ -439,8 +505,9 @@ func try_push(p: Player, v: Vector2, dt: float) -> void:
 	push_t = 0
 	var n: Vector2i = tl + Vector2i(p.face)
 	if blocked(n, 1): return
+	while tile_at(n) == "i" and not blocked(n + Vector2i(p.face), 1): n += Vector2i(p.face)   # rutscht auf Eis weiter
 	for e in foes(): if e.hurt_rect().intersects(Rect2(Vector2(n) * 16, Vector2(16, 16))): return
-	solids.erase(tl); solids[n] = b; b.tile = n; b.slide = p.face * 16
+	solids.erase(tl); solids[n] = b; b.tile = n; b.slide = Vector2(n - tl) * 16
 	Sfx.play("push")
 
 func _plates() -> void:
@@ -472,6 +539,7 @@ func _apply_solved(quiet: bool) -> void:
 			pl[i].on = true; pl[i].spr.frame = 1
 		for p in props:
 			if p.type == "crystal": p.on = true; p.spr.frame_coords.x = 1
+			if p.type == "brazier": p.light_up(true)
 			if p.type == "chest" and p.hidden_ and p.args[2] in ["switch", "order"]: p.hidden_ = false; p.visible = true; p.solid = true
 	_reveal("switch"); _reveal("order")
 	for p in props: if p.type == "chest" and not p.hidden_: solids[p.tile] = p

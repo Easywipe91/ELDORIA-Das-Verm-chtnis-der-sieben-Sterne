@@ -234,12 +234,40 @@
     ],
     "do": [
      "quest:main:done",
-     "ending"
+     "quest:main2:0",
+     "ending:end_title"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=none"
+    ],
+    "say": [
+     "elira2"
+    ],
+    "do": [
+     "quest:main2:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=done"
+    ],
+    "say": [
+     "elira5"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=done"
+    ],
+    "say": [
+     "elira4"
     ]
    },
    {
     "say": [
-     "elira2"
+     "elira3"
     ]
    }
   ]
@@ -257,7 +285,7 @@
     ],
     "do": [
      "quest:dog:1",
-     "hide"
+     "hide:dog"
     ]
    }
   ]
@@ -271,6 +299,432 @@
    {
     "say": [
      "dog_found2"
+    ]
+   }
+  ]
+ },
+ "eldrin": {
+  "look": "eldrin",
+  "rules": [
+   {
+    "if": [
+     "quest:main2=0"
+    ],
+    "say": [
+     "eldrin1",
+     "eldrin2",
+     "eldrin3"
+    ],
+    "do": [
+     "quest:main2:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=1"
+    ],
+    "say": [
+     "eldrin_wait"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=2"
+    ],
+    "say": [
+     "eldrin4",
+     "eldrin5"
+    ],
+    "do": [
+     "quest:main2:done",
+     "quest:main3:0",
+     "ending:end_2"
+    ]
+   },
+   {
+    "say": [
+     "eldrin6"
+    ]
+   }
+  ]
+ },
+ "hilda": {
+  "look": "hilda",
+  "rules": [
+   {
+    "say": [
+     "hilda1"
+    ],
+    "do": [
+     "heal",
+     "shop:hilda"
+    ]
+   }
+  ]
+ },
+ "nils": {
+  "look": "nils",
+  "rules": [
+   {
+    "if": [
+     "flag:boss_aion"
+    ],
+    "say": [
+     "nils2"
+    ]
+   },
+   {
+    "say": [
+     "nils1"
+    ]
+   }
+  ]
+ },
+ "borin": {
+  "look": "borin",
+  "rules": [
+   {
+    "say": [
+     "borin1"
+    ],
+    "do": [
+     "shop:borin"
+    ]
+   }
+  ]
+ },
+ "liora": {
+  "look": "liora",
+  "rules": [
+   {
+    "if": [
+     "has:tide_boots:1"
+    ],
+    "say": [
+     "liora3"
+    ]
+   },
+   {
+    "say": [
+     "liora1",
+     "liora2"
+    ]
+   }
+  ]
+ },
+ "seren": {
+  "look": "seren",
+  "rules": [
+   {
+    "if": [
+     "quest:main3=0"
+    ],
+    "say": [
+     "seren1",
+     "seren2"
+    ],
+    "do": [
+     "quest:main3:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=1"
+    ],
+    "say": [
+     "seren_wait"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=2"
+    ],
+    "say": [
+     "seren3",
+     "seren4",
+     "seren5"
+    ],
+    "do": [
+     "quest:main3:done",
+     "ending:end_3"
+    ]
+   },
+   {
+    "say": [
+     "seren6"
+    ]
+   }
+  ]
+ },
+ "nym": {
+  "look": "nym",
+  "rules": [
+   {
+    "if": [
+     "quest:pest=none"
+    ],
+    "say": [
+     "nym1"
+    ],
+    "do": [
+     "mark:pest_kills",
+     "quest:pest:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:pest=0",
+     "kills:pest_kills:8"
+    ],
+    "say": [
+     "nym_done"
+    ],
+    "do": [
+     "coins:80",
+     "quest:pest:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:pest=0"
+    ],
+    "say": [
+     "nym_wait"
+    ],
+    "do": [
+     "shop:nym"
+    ]
+   },
+   {
+    "say": [
+     "nym_after"
+    ],
+    "do": [
+     "shop:nym"
+    ]
+   }
+  ]
+ },
+ "edda": {
+  "look": "edda",
+  "rules": [
+   {
+    "if": [
+     "quest:ice=none"
+    ],
+    "say": [
+     "edda1"
+    ],
+    "do": [
+     "quest:ice:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:ice=0",
+     "has:ice_crystal:3"
+    ],
+    "say": [
+     "edda_done"
+    ],
+    "do": [
+     "take:ice_crystal:3",
+     "give:ring_def:1",
+     "coins:30",
+     "quest:ice:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:ice=0"
+    ],
+    "say": [
+     "edda_wait"
+    ]
+   },
+   {
+    "say": [
+     "edda_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "timo": {
+  "look": "timo",
+  "rules": [
+   {
+    "if": [
+     "quest:sled=none"
+    ],
+    "say": [
+     "timo1"
+    ],
+    "do": [
+     "quest:sled:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:sled=0",
+     "has:sled:1"
+    ],
+    "say": [
+     "timo_done"
+    ],
+    "do": [
+     "take:sled:1",
+     "give:heart_piece:1",
+     "quest:sled:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:sled=0"
+    ],
+    "say": [
+     "timo_wait"
+    ]
+   },
+   {
+    "say": [
+     "timo_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "sella": {
+  "look": "sella",
+  "rules": [
+   {
+    "if": [
+     "quest:melody=none"
+    ],
+    "say": [
+     "sella1"
+    ],
+    "do": [
+     "quest:melody:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:melody=0",
+     "has:note:3"
+    ],
+    "say": [
+     "sella_done"
+    ],
+    "do": [
+     "take:note:3",
+     "give:ring_str:1",
+     "coins:40",
+     "quest:melody:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:melody=0"
+    ],
+    "say": [
+     "sella_wait"
+    ]
+   },
+   {
+    "say": [
+     "sella_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "taria": {
+  "look": "taria",
+  "rules": [
+   {
+    "if": [
+     "quest:shells=none"
+    ],
+    "say": [
+     "taria1"
+    ],
+    "do": [
+     "quest:shells:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:shells=0",
+     "has:shell:4"
+    ],
+    "say": [
+     "taria_done"
+    ],
+    "do": [
+     "take:shell:4",
+     "give:heart_piece:1",
+     "quest:shells:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:shells=0"
+    ],
+    "say": [
+     "taria_wait"
+    ]
+   },
+   {
+    "say": [
+     "taria_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "orlan": {
+  "look": "orlan",
+  "rules": [
+   {
+    "if": [
+     "quest:fish=none"
+    ],
+    "say": [
+     "orlan1"
+    ],
+    "do": [
+     "quest:fish:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:fish=0",
+     "has:fish:3"
+    ],
+    "say": [
+     "orlan_done"
+    ],
+    "do": [
+     "take:fish:3",
+     "coins:60",
+     "quest:fish:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:fish=0"
+    ],
+    "say": [
+     "orlan_wait"
+    ]
+   },
+   {
+    "say": [
+     "orlan_after"
+    ],
+    "do": [
+     "shop:orlan"
     ]
    }
   ]

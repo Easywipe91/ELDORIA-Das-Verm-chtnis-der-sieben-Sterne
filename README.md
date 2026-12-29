@@ -1,6 +1,6 @@
 # ELDORIA – Das Vermächtnis der sieben Sterne
 
-2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.2.0: Kapitel 1, neue Grafik** (Hainfurt, Flüsterpfad, Waldtempel).
+2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.4.0: Kapitel 1 bis 3** (Waldtempel, Chronostempel, Versunkener Tempel).
 Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 
 ## Steuerung
@@ -24,8 +24,8 @@ Schwertwirbel (nach Fund der Schriftrolle): voll aufladen, dann Ausweichen. Alle
 
 ## Tests
 - `godot --headless --path . -- --test` prüft die Systeme.
-- `godot --headless --path . -- --bot` spielt Kapitel 1 komplett durch.
-- `SHOTS=ordner godot --path . -- --shots` macht Bilder.
+- `godot --headless --path . -- --bot` spielt Kapitel 1 bis 3 komplett durch (rund 5 bis 10 Minuten), `--k2` und `--k3` nur ein Kapitel.
+- `SHOTS=ordner godot --path . -- --shots` (oder `--shots2`) macht Bilder.
 
 ## Inhalte ändern
 Texte, Items, Gegner, Dialoge, Läden und Karten stehen in `tools/gen_data.py`.

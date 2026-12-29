@@ -42,10 +42,16 @@ func _ready() -> void:
 		"block": make("block", 1, 1, Vector2(0, 0))
 		"plate": make("plate", 2); solid = false; position.y -= 0.5; z_index = -1
 		"crystal": make("crystal", 2, 3); spr.frame_coords = Vector2i(0, ["moon", "sun", "star"].find(key))
-		"crack": make("crack", 2); spr.frame = 1 if world.theme == "temple" else 0
+		"crack": make("crack", 2); spr.frame = 1 if world.indoor else 0
+		"iceblock": make("iceblock")
+		"barrier": make(args[0])
+		"fish": make("fishspot", 2); z_index = -1
+		"pick": make("icons", Game.icons.size()); spr.frame = Game.icons[args[0]]; solid = false
+		"brazier": make("brazier"); var f := Sprite2D.new(); f.texture = Game.tex("sprites/flame"); f.hframes = 4; f.position = Vector2(0, -20); f.name = "f"; f.visible = false; add_child(f)
 		"grass": make("grass", 2); solid = false
 		"tree":
-			make("tree%d" % ((tile.x * 7 + tile.y * 13) % 4 if world.theme == "forest" else (tile.x * 7 + tile.y * 3) % 2))
+			var tr: Array = world.m.get("trees", ["tree0", "tree1"])
+			make(tr[(tile.x * 7 + tile.y * 13) % tr.size()])
 		"house": make(key, 1, 1, Vector2(32, 34)); solid = false; position.y += 0
 		"bush", "fence", "barrel": make(type)
 		"lamp": make("lamp"); world.light(position + Vector2(0, -24), Color(1, 0.8, 0.5), 0.9, self, true)
@@ -58,13 +64,27 @@ func _ready() -> void:
 	if type == "house": position.y = (tile.y + 3) * 16; spr.offset.y = -spr.texture.get_height() + 2
 	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass"] and not hidden_: world.cast(spr, position)
 
-func can_talk() -> bool: return type in ["sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
+func light_up(v: bool) -> void:
+	on = v
+	get_node("f").visible = v
+	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
+	if has_node("l"): get_node("l").enabled = v
+
+func can_talk() -> bool: return type in ["barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	anim += dt
 	match type:
 		"shrine": spr.frame = int(anim * 2) % 2
-		"torch": get_node("f").frame = int(anim * 9) % 4
+		"fish": spr.frame = int(anim * 2) % 2
+		"pick":
+			spr.position.y = -2 + sin(anim * 3) * 1.5
+			if world.player.position.distance_to(position) < 14 and Game.room_for(args[0], int(args[1])):
+				Game.give(args[0], int(args[1])); Game.set_flag("pick_" + key)
+				Sfx.jingle("j_item"); world.player.hold_up(args[0])
+				Game.toast.emit("%s: %s" % [Game.t("got"), Game.t("i_" + args[0])])
+				world.props.erase(self); queue_free()
+		"torch", "brazier": get_node("f").frame = int(anim * 9) % 4
 		"npc":
 			if key.begins_with("dog"): spr.frame = int(anim * 4) % 2
 			else:

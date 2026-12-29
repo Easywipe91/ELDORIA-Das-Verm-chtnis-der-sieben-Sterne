@@ -2,8 +2,50 @@
  "main": {
   "stages": 3
  },
- "herbs": {
+ "main2": {
+  "stages": 3
+ },
+ "main3": {
+  "stages": 3
+ },
+ "ice": {
+  "stages": 1,
+  "need": {
+   "ice_crystal": 3
+  }
+ },
+ "sled": {
+  "stages": 1,
+  "need": {
+   "sled": 1
+  }
+ },
+ "melody": {
+  "stages": 1,
+  "need": {
+   "note": 3
+  }
+ },
+ "shells": {
+  "stages": 1,
+  "need": {
+   "shell": 4
+  }
+ },
+ "fish": {
+  "stages": 1,
+  "need": {
+   "fish": 3
+  }
+ },
+ "pest": {
   "stages": 1
+ },
+ "herbs": {
+  "stages": 1,
+  "need": {
+   "slime": 3
+  }
  },
  "dog": {
   "stages": 2

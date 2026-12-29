@@ -24,6 +24,11 @@ func _draw() -> void:
 	draw_rect(Rect2(6, 16, roundf(50.0 * s.mp / s.max_mp), 3), Color("4c90f0")); draw_rect(Rect2(6, 16, roundf(50.0 * s.mp / s.max_mp), 1), Color("a8d8ff"))
 	icon(Vector2(3, 21), "coin", 0.75); text(Vector2(16, 31), str(int(s.coins)))
 	if Game.count("key") > 0: icon(Vector2(38, 21), "key", 0.75); text(Vector2(51, 31), str(Game.count("key")))
+	var bx := 62
+	for k in s.buff:     # laufende Nahrungswirkung
+		text(Vector2(bx, 21), "%s %d" % [Game.t("buff_" + k), ceilf(s.buff[k][1])], Color("90e8a0")); bx += 50
+	if world.fire_t > 0 and not world.solved: center(40, "%d" % ceilf(world.fire_t), Color("ff9850"), 19)
+	if world.slow_t > 0: draw_rect(Rect2(120, 6, 80, 4), Color("0c0a18")); draw_rect(Rect2(121, 7, 78 * world.slow_t / Game.weapons.chrono.time, 2), Color("90d8ff"))
 	# Itemfeld
 	draw_rect(Rect2(291, 4, 24, 24), Color("0c0a18")); draw_rect(Rect2(292, 5, 22, 22), Color("d0a850")); draw_rect(Rect2(293, 6, 20, 20), Color("1c1732", 0.95))
 	if s.item != "":
@@ -32,11 +37,11 @@ func _draw() -> void:
 	glyph(Vector2(288 - maxf(0, width(Controls.glyph("item")) - 6), 22), "item")
 	if world.boss and world.age > 0.3:
 		var b = world.boss
-		var mx: float = b.max_hp if b is Dorngar else ceilf(b.d.hp * [0.75, 1.0, 1.35][int(s.diff)])
-		center(161, Game.t("boss_name" if b is Dorngar else "mini_name"))
+		var mx: float = b.max_hp if b is Boss else ceilf(b.d.hp * [0.75, 1.0, 1.35][int(s.diff)])
+		center(161, Game.t("b_" + b.id))
 		draw_rect(Rect2(69, 164, 182, 8), Color("0c0a18")); draw_rect(Rect2(70, 165, 180, 6), Color("3a2038"))
 		draw_rect(Rect2(70, 165, roundf(180 * clampf(ghost_hp / mx, 0, 1)), 6), Color("f8e0a0")); draw_rect(Rect2(70, 165, roundf(180 * clampf(b.hp / mx, 0, 1)), 6), Color("c83048")); draw_rect(Rect2(70, 165, roundf(180 * clampf(b.hp / mx, 0, 1)), 2), Color("f87080"))
-		if b is Dorngar: for i in [1, 2]: draw_rect(Rect2(70 + 60 * i, 165, 1, 6), Color("0c0a18"))
+		if b is Boss: for i in [1, 2]: draw_rect(Rect2(70 + 60 * i, 165, 1, 6), Color("0c0a18"))
 	var tg := world.target()
 	var g := world.front_gate()
 	if (tg or g != "") and not world.arena:

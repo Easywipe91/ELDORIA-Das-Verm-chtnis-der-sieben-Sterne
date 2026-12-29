@@ -1,6 +1,7 @@
 class_name Shot extends Actor
 ## Projektile: arrow, light, orb, seed.
-const FR := {"arrow": 0, "light": 1, "orb": 2, "seed": 3}
+const FR := {"arrow": 0, "light": 1, "orb": 2, "seed": 3, "fire": 4, "frost": 5, "time": 6, "water": 7}
+const MAGIC := ["orb", "time"]
 var id := ""
 var v := Vector2.ZERO
 var dmg := 1
@@ -12,28 +13,42 @@ func _init(i: String, p: Vector2, vel: Vector2, dm: int, own: bool) -> void:
 	kind = 3; hw = 2; bh = 4; shadow = 0
 	position = p + Vector2(0, 7)
 	z = 7
-	make_sprite("proj", 4)
+	make_sprite("proj", 8)
 	spr.centered = true
 	spr.offset = Vector2.ZERO
 	spr.frame = FR[i]
-	if i in ["arrow", "light"]: spr.rotation = vel.angle()
+	if i == "time": hw = 4; spr.scale = Vector2(1.5, 1.5)
+	if i in ["arrow", "light", "frost"]: spr.rotation = vel.angle()
+
+## Zeitkugeln lassen sich mit dem Schwert zurückschlagen.
+func reflect() -> bool:
+	if id != "time" or mine: return false
+	mine = true
+	life = 2.6
+	var b = world.boss
+	v = ((b.eye() + Vector2(0, 7) - position) if b else -v).normalized() * 190
+	Sfx.play("block")
+	world.fx("spark", position - Vector2(0, z))
+	return true
 
 func rect() -> Rect2: return Rect2(position.x - 3, position.y - z - 3, 6, 6)
 
 func tick(dt: float) -> void:
 	life -= dt
-	if id == "orb": spr.rotation += dt * 6
+	if id in ["orb", "time", "seed"]: spr.rotation += dt * 6
+	if id == "frost": world.freeze_water(Vector2i(floori(position.x / 16), floori((position.y - 1) / 16)))
+	if id in ["fire", "frost"]: spr.scale = Vector2.ONE * (1 + 0.15 * sin(life * 40))
 	if move(v * dt) or life <= 0 or not world.bounds().grow(8).has_point(position):
-		if id == "light": world.light_hit(rect())
+		if mine: world.light_hit(rect(), id)
 		world.fx("spark", position - Vector2(0, z))
 		queue_free()
 		return
 	spr.position.y = -z
 	if mine:
-		if world.light_hit(rect()): queue_free(); return
+		if world.light_hit(rect(), id): queue_free(); return
 		for e in world.foes():
 			if e.hurt_rect().grow(2).intersects(rect()):
-				if e.take(dmg, position, 90, "light") != "": queue_free(); return
+				if e.take(dmg, position, 90, id) != "": queue_free(); return
 	elif rect().intersects(world.player.hurt_rect()):
-		var r: String = world.player.take_hit(dmg, position, {"block": true, "magic": id == "orb"})
+		var r: String = world.player.take_hit(dmg, position, {"block": true, "magic": id in MAGIC})
 		if r != "": queue_free()

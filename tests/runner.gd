@@ -21,7 +21,18 @@ func run() -> void:
 	var a := OS.get_cmdline_user_args()
 	if a.has("--test"): systems()
 	if a.has("--bot"): playthrough()
+	if a.has("--k2") or a.has("--k3"):   # Kapitel einzeln, mit passendem Startstand
+		M._cmd("new", 11); M.menu.close(); M.enter("hainfurt", Vector2(270, 200))
+		for i in ["sword", "shield", "iron_sword", "lightbow", "spin_scroll", "seal_light"]: Game.give(i)
+		Game.s.quests = {"main": -1, "main2": 0}; Game.set_flag("boss_dorngar"); Game.s.max_hp = 10; Game.s.hp = 10; Game.s.coins = 90
+		if a.has("--k3"):
+			for i in ["fire", "chrono", "leather"]: Game.give(i)
+			Game.s.quests = {"main": -1, "main2": -1, "main3": 0}; Game.set_flag("boss_aion"); Game.s.visited["shrine_frostpfad"] = true
+		M.enter("hainfurt", Vector2(270, 200))
+		if a.has("--k2"): chapter2()
+		else: chapter3()
 	if a.has("--shots"): await shots()
+	if a.has("--shots2"): await shots2()
 	if a.has("--muster"): await muster()
 	Game.set_ = keep
 	Game.save_settings()
@@ -56,10 +67,18 @@ func systems() -> void:
 	for k in Game.lang: if Game.lang[k].size() != 2 or Game.lang[k][0] == "" or Game.lang[k][1] == "": ok(false, "Übersetzung " + k)
 	var miss := []
 	var rx := RegEx.create_from_string("Game\\.t\\(\"([a-z_0-9]+)\"\\)")
-	for f in ["main", "ui/menu", "ui/hud", "ui/dialog", "world/world", "combat/player", "core/game"]:
+	for f in ["main", "ui/menu", "ui/hud", "ui/dialog", "ui/fishing", "world/world", "world/prop", "combat/player", "core/game"]:
 		for r in rx.search_all(FileAccess.get_file_as_string("res://scripts/%s.gd" % f)): if not Game.lang.has(r.get_string(1)): miss.append(r.get_string(1))
 	for k in Game.items: for p in ["i_", "id_"]: if not Game.lang.has(p + k): miss.append(p + k)
 	for k in Game.items: if not Game.icons.has(k): miss.append("icon " + k)
+	for k in Game.maps:
+		if not Game.lang.has(Game.maps[k].area): miss.append(Game.maps[k].area)
+		for e in Game.maps[k].ent:
+			if e[0] == "sign" and not Game.lang.has(e[1]): miss.append(e[1])
+			if e[0] == "barrier" and not Game.lang.has(e[4]): miss.append(e[4])
+			if e[0] in ["mini", "boss"]: for q in ["b_", "intro_"]: if not Game.lang.has(q + e[1]): miss.append(q + e[1])
+			if e[0] in ["enemy", "mini"] and not Game.enemies.has(e[1]): miss.append(e[1])
+	for q in Game.quests: for i in Game.quests[q].stages: if not Game.lang.has("q_%s_%d" % [q, i]): miss.append(q)
 	for k in Game.npcs:
 		if not Game.lang.has("n_" + k): miss.append(k)
 		for r in Game.npcs[k].rules: for l in r.say: if not Game.lang.has(l): miss.append(l)
@@ -148,14 +167,14 @@ func systems() -> void:
 	ok(p.take_hit(1, p.position + Vector2(12, 0), {"magic": true}) == "block", "Eisenschild hält Magie")
 	step(20, ["shield"]); ok(p.take_hit(1, p.position + Vector2(12, 0), {"block": false}) == "hit", "Schweres durchbricht Schild")
 	print("Gegner")
-	for id in ["slime", "wolf", "bat", "skeleton", "archer", "guard", "mage"]:
+	for id in ["slime", "wolf", "bat", "skeleton", "archer", "guard", "mage", "iceslime", "snowwolf", "golem", "frostmage", "clockman", "crab", "jelly", "naga", "raider"]:
 		p = arena_("t_entry", Vector2(110, 110)); Game.s.max_hp = 9999; Game.s.hp = 9999
 		e = W.spawn(id, Vector2(180, 100)); var sts := {}; var inwall := false
 		for i in 1500:
 			step(); sts[e.st] = 1
-			if e.st != "gone" and not W.free_at(e.position, e.hw, e.bh, e.kind): inwall = true
+			if not e.st in ["gone", "under"] and not W.free_at(e.position, e.hw, e.bh, e.kind): inwall = true
 		ok(Game.s.hp < 9999 and sts.size() >= 2 and not inwall, "%s greift an, bleibt aus Wänden (%s)" % [id, ",".join(sts.keys())])
-		e.st = "rest"; e.inv = 0; e.take(99, p.position, 0, "slash"); ok(not e.alive, id + " besiegbar")
+		e.st = "rest"; e.inv = 0; e.face = Vector2.RIGHT if p.position.x < e.position.x else Vector2.LEFT; e.take(99, p.position, 0, "slash"); ok(not e.alive, id + " besiegbar")
 	p = arena_(); e = W.spawn("guard", Vector2(200, 100)); e.face = Vector2.LEFT
 	ok(e.take(1, Vector2(180, 100), 0, "slash") == "block" and e.take(1, Vector2(180, 100), 0, "slash") == "", "Schildwache blockt vorn"); e.inv = 0
 	ok(e.take(1, Vector2(230, 100), 0, "slash") == "hit", "Schildwache hinten verwundbar")
@@ -165,10 +184,13 @@ func systems() -> void:
 	for k in ["moon", "sun", "star"]: W.hit_crystal(W.props.filter(func(q): return q.type == "crystal" and q.key == k)[0])
 	ok(W.solved, "Mond, Sonne, Stern löst")
 	p = arena_("t_boss", Vector2(160, 140)); W.load_map("t_boss", Vector2(160, 140)); p = W.player
+	await_nothing()
 	var b = W.boss; b.st = "idle"; hp = b.hp
 	ok(b.take(5, p.position, 0, "slash") == "block" and b.hp == hp, "Dorngar geschlossen unverwundbar"); b.inv = 0
 	b.go("gaze", 1.5); b.take(3, Vector2(160, 70), 0, "light"); ok(b.st == "stun", "Lichtpfeil ins Auge betäubt")
 	b.inv = 0; b.take(17, p.position, 0, "slash"); ok(b.phase == 2, "Phase 2"); b.inv = 0; b.go("stun", 2); b.take(17, p.position, 0, "slash"); ok(b.phase == 3, "Phase 3")
+	chapters()
+	p = arena_()
 	Game.s.hp = 0; p.set_state(Player.S.DEAD); W.player_died(); step(130); ok(M.menu.open() and M.menu.top().s == "over", "Niederlage zeigt Menü")
 	print("Menüs")
 	arena_(); for a in ["inventory", "map", "pause"]:
@@ -216,14 +238,16 @@ func walk(to: Vector2i, limit := 3600) -> bool:
 
 func nearest():
 	var b = null
-	for e in W.foes(): if b == null or e.position.distance_to(W.player.position) < b.position.distance_to(W.player.position): b = e
+	for e in W.foes():
+		if e.id == "naga" or (W.tile_at(Vector2i(floori(e.position.x / 16), floori((e.position.y - 3) / 16))) == "~"): continue
+		if b == null or e.position.distance_to(W.player.position) < b.position.distance_to(W.player.position): b = e
 	return b
 
 func fight_step(e) -> void:
 	var p := W.player
 	var d: Vector2 = e.position - p.position
-	if e is Enemy and e.guards(p.position) and e.id == "guard":
-		if p.charge < p.w().charge: step(1, ["attack"] + (keys_to(-d, 4) if d.length() < 26 else [])); return
+	if e is Enemy and e.guards(p.position) and e.id in ["guard", "clockman"]:
+		if p.charge < p.w().charge: step(1, ["attack"] + (keys_to(-d, 4) if d.length() < 26 and W.bounds().grow(-34).has_point(p.position) else [])); return
 	if d.length() > 25: path_step(Vector2i(floori(e.position.x / 16), floori((e.position.y - 4) / 16))); return
 	if Actor.four(d) != p.face: step(1, keys_to(Actor.four(d) * 9)); return
 	step(1, ["attack"]); step(1)
@@ -255,21 +279,38 @@ func ent(a: String, b: String) -> Vector2i:
 	for e in W.m.ent: if e[0] == a and e[1] == b: return Vector2i(int(e[2]), int(e[3]))
 	return Vector2i(-1, -1)
 
+const OUT := {"hainfurt": {"e": Vector2i(35, 12), "n": Vector2i(16, 0), "w": Vector2i(0, 12)}, "forest": {"w": Vector2i(0, 13)}, "frostpfad": {"s": Vector2i(22, 29), "n": Vector2i(10, 0)}, "winterfels": {"s": Vector2i(16, 23)}, "aqualis": {"e": Vector2i(49, 14)}}
+
 func leave(dr: String, want: String) -> void:
 	var id := W.id
+	if id == want: return   # im Kampf durch die Tür geraten
 	var g: Dictionary = W.gates.get(dr, {})
-	if not g.is_empty() and g.closed:
-		var ins: Vector2i = g.tiles[0] - Vector2i(World.OPP[dr])
-		walk(ins); W.player.face = World.OPP[dr]; tap("interact"); step(5)
-	var to: Vector2i = g.tiles[0] if not g.is_empty() else (Vector2i(W.size.x - 1, 13) if dr == "e" else Vector2i(0, 13))
-	if id == "hainfurt": to.y = 12
-	walk(to)
-	for i in 200:
+	if g.is_empty() and not OUT.get(id, {}).has(dr): ok(false, "%s hat keinen Ausgang %s" % [id, dr]); return
+	for tries in 6:
+		if not g.is_empty() and g.closed:
+			walk(g.tiles[0] - Vector2i(World.OPP[dr]))
+			if W.id != id: break
+			W.player.face = World.OPP[dr]; tap("interact"); step(5)
+			if g.closed: step(30, ["dodge"]) if tries % 2 else step(30); care(); continue
+		walk(g.tiles[0] if not g.is_empty() else OUT[id][dr], 900)
+		for i in 120:
+			if W.id != id: break
+			step(1, [{"n": "up", "s": "down", "w": "left", "e": "right"}[dr]])
 		if W.id != id: break
-		step(1, [{"n": "up", "s": "down", "w": "left", "e": "right"}[dr]])
 	step(25)
 	while M.dialog.open: tap("interact")
-	ok(W.id == want, "%s → %s" % [id, want])
+	if W.id != want: ok(false, "%s → %s (bin in %s, Tür %s)" % [id, want, W.id, g.get("closed", "-")])
+
+## Rückweg nach Süden: je Karte die passende Tür, egal wo der Bot gerade steht.
+func route(final: String) -> void:
+	for i in 40:
+		if W.id == final: break
+		clear_room()
+		if W.id == final: break
+		var id := W.id
+		var to: String = W.m.doors.s[0] if W.m.has("doors") else W.m.exits[{"forest": "w", "winterfels": "s"}.get(id, "s")][0]
+		leave("s" if W.m.has("doors") else {"forest": "w"}.get(id, "s"), to)
+	ok(W.id == final, "Rückweg nach " + final)
 
 func push(from: Vector2i, times: int) -> void:
 	for i in times:
@@ -317,10 +358,12 @@ func playthrough() -> void:
 	leave("e", "t_mini"); leave("n", "t_boss"); boss_fight(); ok(Game.flag("boss_dorngar") and Game.quest("main") == "2", "Dorngar besiegt")
 	ok(Game.count("seal_light") == 1 and Game.s.max_hp == 10, "Siegel und neues Herz")
 	step(90)
-	for x in [["s", "t_mini"], ["s", "t_mid"], ["s", "t_hall"], ["s", "t_entry"], ["s", "forest"], ["w", "hainfurt"]]: leave(x[0], x[1]); if W.id != "hainfurt": clear_room()
+	route("hainfurt")
 	use(ent("npc", "elira")); ok(Game.quest("main") == "done", "Kapitel 1 abgeschlossen")
+	chapter2()
+	chapter3()
 	var st := Game.s.duplicate(true)
-	ok(Game.load_game(Game.slot) and Game.quest("main") == "done" and st.inv.keys().all(func(k): return Game.count(k) == int(st.inv[k])), "Endstand gespeichert und gleich geladen")
+	ok(Game.load_game(Game.slot) and Game.quest("main3") == "done" and st.inv.keys().all(func(k): return Game.count(k) == int(st.inv[k])), "Endstand gespeichert und gleich geladen")
 	print("Spielzeit des Bots: %s h, Notheilungen: %d, Tode: 0 (Notheilung verhindert)" % [Game.time_text(frames / 60.0), topups])
 
 func mini_fight() -> void:
@@ -330,8 +373,8 @@ func mini_fight() -> void:
 		var e = W.boss
 		if e == null: step(); continue
 		var d: Vector2 = e.position - W.player.position
-		if e.st in ["stun", "rest"]: fight_step(e)
-		elif e.st == "charge" and d.length() < 46: step(1, ["dodge"] + (["up"] if absf(d.x) > absf(d.y) else ["left"])); step(3)
+		if e.st in ["stun", "rest", "dizzy"]: fight_step(e)
+		elif e.st in ["charge", "spin"] and d.length() < 46: step(1, ["dodge"] + (["up"] if absf(d.x) > absf(d.y) else ["left"])); step(3)
 		elif d.length() < 50: step(1, keys_to(-d, 6))
 		else: step()
 
@@ -354,6 +397,204 @@ func boss_fight() -> void:
 			else: tap("attack")
 		elif p.position.y < 118: step(1, ["down"])
 		else: step(1, ["right"] if int(i / 45) % 2 else ["left"])
+
+# ------------------------------------------------------------------ Kapitel 2 und 3
+func await_nothing() -> void: pass
+
+func chapters() -> void:
+	print("Kapitel 2 und 3")
+	var p := arena_()
+	Game.give("leather"); ok(Game.s.armor == "leather", "Rüstung wird angelegt")
+	var h: int = Game.s.hp; Game.s.max_hp = 40; Game.s.hp = 40
+	for i in 10: p.inv = 0; p.state = Player.S.MOVE; p.take_hit(1, p.position + Vector2(9, 0))
+	ok(Game.s.hp == 32, "Ledergewand fängt ein Fünftel ab (%d)" % (40 - Game.s.hp))
+	var d0 := p.damage(); Game.give("ring_str"); ok(p.damage() == d0 + 1, "Ring der Stärke")
+	Game.give("soup"); Game.give("berries"); Game.s.hp = 10; Game.use_item("soup"); Game.use_item("berries")
+	ok(Game.s.buff.size() == 1 and Game.s.buff.has("spd"), "Nahrung stapelt nicht"); Game.tick_buffs(46); ok(Game.s.buff.is_empty(), "Nahrung läuft ab")
+	Game.s.map = "t_entry"; Game.give("key"); Game.s.map = "c_entry"; ok(Game.count("key") == 0, "Schlüssel gelten nur im eigenen Dungeon"); Game.s.map = "t_entry"; ok(Game.count("key") == 1, "Schlüssel bleibt erhalten")
+	var old := {"inv": {"key": 1, "sword": 1, "dmap": 1}, "map": "t_hall", "hp": 6}
+	var mg := Game.migrate(old, 1); ok(mg.dung.r_temple.key == 1 and not mg.inv.has("key") and mg.has("armor"), "alter Spielstand (0.1/0.2) wird übernommen")
+	# Eis und Feuer
+	p = arena_("c_shell", Vector2(160, 110)); Game.give("fire"); Game.s.item = "fire"; p.face = Vector2.UP; tap("item"); step(40)
+	ok(W.tile_at(Vector2i(9, 4)) == "I" and (Game.flag("crack_c_shell_9_4") or Game.flag("crack_c_shell_10_4")), "Feuer schmilzt Eisblock")
+	p = arena_("c_fire", Vector2(160, 120)); var bz := W.props.filter(func(q): return q.type == "brazier")
+	W._ignite(bz[0]); step(800); ok(not bz[0].on and not W.solved, "Feuerschale erlischt nach Ablauf")
+	for q in bz: W._ignite(q)
+	ok(W.solved, "vier Flammen lösen das Rätsel")
+	p = arena_("c_ice", Vector2(80, 124)); p.face = Vector2.RIGHT; step(40, ["right"]); step(40)
+	ok(W.solids.has(Vector2i(13, 7)), "Block rutscht auf Eis bis zur Säule")
+	p = arena_("w_bridge", Vector2(160, 120)); Game.give("frost"); Game.s.item = "frost"; p.face = Vector2.UP
+	step(60, ["up"]); ok(p.position.y > 111, "Wasser ist Hindernis")
+	tap("item"); step(30); ok(W.ice.size() >= 3, "Eisgeschoss friert Wasser (%d Kacheln)" % W.ice.size())
+	step(14, ["up"]); var mid := p.position; Game.s.hp = 8
+	for i in 700: step()
+	ok(W.ice.is_empty() and W.tile_at(ptile()) != "~" and Game.s.hp == 7, "Eis taut: zurück ans Ufer, halbes Herz weg")
+	Game.give("tide_boots"); step(60, ["up"]); ok(p.position.y < 100, "Gezeitenstiefel tragen über Wasser")
+	p = arena_(); Game.give("chrono"); Game.s.item = "chrono"; var e := W.spawn("skeleton", p.position + Vector2(90, 0)); W.age = 5; e.go("chase", 9)
+	step(30); var x1 := e.position.x; step(30); var v1 := x1 - e.position.x; tap("item"); x1 = e.position.x; step(30); ok(x1 - e.position.x < v1 * 0.45, "Zeitverlangsamung bremst Gegner")
+	# Bosse
+	for bid in ["aion", "neryx"]:
+		var map: String = {"aion": "c_boss", "neryx": "w_boss"}[bid]
+		p = arena_(map, Vector2(160, 150)); W.load_map(map, Vector2(160, 150)); p = W.player; Game.s.max_hp = 9999; Game.s.hp = 9999
+		var b: Boss = W.boss; var seen := {}
+		for ph in 3:
+			for i in 1500: step(); seen[b.st] = 1
+			b.st = "stun" if bid == "aion" else "idle"; b.tm = 9; b.inv = 0
+			if bid == "aion": b.ice = false
+			if bid == "neryx": ok(b.take(1, p.position, 0, "slash") == "block", "Neryx ungefroren geschützt") if ph == 0 else null; b.inv = 0; b.take(1, p.position, 0, "frost"); ok(b.st == "stun", "Eis friert Neryx fest") if ph == 0 else null; b.inv = 0
+			if ph < 2: b.take(int(b.max_hp / 3.0) + 1, p.position, 0, "slash"); ok(b.phase == ph + 2, "%s Phase %d" % [bid, ph + 2])
+		ok(seen.size() >= 6 and Game.s.hp < 9999, "%s nutzt alle Angriffe (%s)" % [bid, ",".join(seen.keys())])
+		if bid == "aion":
+			b.st = "idle"; b.tm = 9; b.ice = true; b.inv = 0; ok(b.take(4, p.position, 0, "fire") == "hit" and not b.ice, "Feuer schmilzt Aions Panzer")
+			W.clear_shots(); step(); b.inv = 0; p.position = Vector2(160, 150); p.face = Vector2.UP; b.position = Vector2(160, 90)
+			W.shoot("time", p.position + Vector2(0, -36), Vector2(0, 60), 2, false); tap("attack"); step(60); ok(b.st == "stun", "zurückgeschlagene Zeitkugel betäubt Aion")
+	for mi in [["warden", "c_mini"], ["crabking", "w_mini"]]:
+		p = arena_(mi[1], Vector2(60, 90)); W.load_map(mi[1], Vector2(60, 90)); p = W.player; Game.s.max_hp = 9999; Game.s.hp = 9999; var seen := {}
+		for i in 2400: step(); seen[W.boss.st] = 1
+		ok(seen.has("dizzy") and seen.has("wind"), "%s hat verwundbares Fenster (%s)" % [mi[0], ",".join(seen.keys())])
+	# Angeln
+	p = arena_("aqualis", Vector2(170, 380)); Game.s.max_hp = 8; Game.s.hp = 8
+	ok(fish_once(), "Angeln gelingt")
+	Game.set_flag("x"); Game.s.visited["shrine_hainfurt"] = true; M._cmd("travel:hainfurt", 0); step(30); ok(W.id == "hainfurt", "Schnellreise")
+
+func fish_once() -> bool:
+	var had: int = Game.count("fish") + Game.count("pearl")
+	for tries in 6:
+		M.fishing.start()
+		for i in 3000:
+			if not M.fishing.open: break
+			var f: Fishing = M.fishing
+			step(1, ["interact"] if (f.st == "bite" and f.t > 0.2 and i % 2 == 0) or (f.st == "reel" and f.bar + f.vel * 0.25 < f.fish) else [])
+		step(90)
+		if Game.count("fish") + Game.count("pearl") > had: return true
+	return false
+
+func talk_to(x: String) -> void: use(ent("npc", x))
+
+func chapter2() -> void:
+	leave("n", "frostpfad"); clear_room(); use(ent("shrine", ""))
+	pick("sled"); pick("note1"); pick("note2")
+	ok(Game.count("sled") == 1 and Game.count("note") == 2, "Schlitten und zwei Noten gefunden")
+	ok(W.props.any(func(q): return q.type == "barrier"), "Schneewehe sperrt den Tempel")
+	leave("n", "winterfels"); pick("note3")
+	for x in ["eldrin", "hilda", "nils", "borin", "edda", "timo", "sella"]: talk_to(x)
+	for x in ["edda", "timo", "sella"]: talk_to(x)
+	ok(Game.quest("main2") == "1", "Eldrin gibt Auftrag")
+	ok(Game.quest("sled") == "done" and Game.quest("melody") == "done" and Game.count("ring_str") == 1, "Schlitten und Melodie abgegeben")
+	for i in 6:
+		if Game.count("ice_crystal") >= 3 or Game.quest("ice") == "done": break
+		leave("s", "frostpfad"); clear_room(); collect(); leave("n", "winterfels")
+	talk_to("edda"); ok(Game.quest("ice") == "done", "Eisforschung erledigt")
+	print("    Münzen: %d, Eisen: %d, Eiskristalle: %d" % [Game.s.coins, Game.count("iron"), Game.count("ice_crystal")])
+	if Game.can_buy(Game.shops.borin.rows[0]) == "": Game.buy(Game.shops.borin.rows[0])
+	leave("s", "frostpfad"); clear_room(); walk(Vector2i(36, 2)); step(25); ok(W.id == "c_entry", "Chronostempel betreten")
+	clear_room(); leave("n", "c_hall"); clear_room(); leave("w", "c_ice")
+	for i in 6:
+		walk(Vector2i(5, 7)); face_push("right"); walk(Vector2i(13, 8)); face_push("up")
+		if W.solved: break
+		leave("e", "c_hall"); clear_room(); leave("w", "c_ice")
+	ok(W.solved, "Eisblock-Rätsel"); use(ent("chest", "c2_k1")); use(ent("chest", "c2_map"))
+	leave("e", "c_hall"); clear_room(); leave("e", "c_gear"); clear_room(); step(30); use(ent("chest", "c2_k2")); use(ent("chest", "c2_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
+	leave("w", "c_hall"); clear_room(); leave("n", "c_mid"); clear_room(); leave("e", "c_mini"); mini_fight(); step(60); use(ent("chest", "c2_fire")); ok(Game.count("fire") == 1, "Uhrwächter besiegt, Feuerstoß")
+	leave("w", "c_mid"); clear_room(); cast("fire", Vector2i(3, 5), Vector2.LEFT); leave("w", "c_fire")
+	for i in 6:
+		if W.solved: break
+		Game.s.mp = 20.0
+		for q in [Vector2i(14, 3), Vector2i(14, 7), Vector2i(5, 7), Vector2i(5, 3)]: cast("fire", q, Vector2.RIGHT if q.x > 9 else Vector2.LEFT)
+	ok(W.solved, "Feuerschalen-Rätsel"); use(ent("chest", "c2_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel")
+	leave("n", "c_clock"); clear_room()
+	for k in ["star", "moon", "sun"]: walk(ent("crystal", k) + Vector2i(0, 1)); step(2, ["up"]); tap("attack"); step(25)
+	ok(W.solved, "Uhrenrätsel"); use(ent("chest", "c2_hp")); use(ent("chest", "c2_ring"))
+	leave("s", "c_fire"); leave("e", "c_mid"); clear_room(); leave("n", "c_shell"); clear_room(); cast("fire", Vector2i(9, 6), Vector2.UP); cast("fire", Vector2i(10, 6), Vector2.UP)
+	leave("n", "c_boss"); aion_fight(); ok(Game.flag("boss_aion") and Game.count("chrono") == 1 and Game.count("seal_time") == 1, "Aion besiegt, Chronokristall")
+	step(90)
+	route("frostpfad"); clear_room()
+	leave("n", "winterfels"); talk_to("eldrin"); ok(Game.quest("main2") == "done" and Game.quest("main3") == "0", "Kapitel 2 abgeschlossen")
+
+func chapter3() -> void:
+	M._cmd("travel:frostpfad", 0); step(40); leave("s", "hainfurt"); leave("w", "aqualis"); clear_room(); use(ent("shrine", ""))
+	for x in ["seren", "taria", "nym", "orlan", "liora"]: talk_to(x)
+	ok(Game.quest("main3") == "1" and Game.quest("shells") == "0", "Seren gibt Auftrag")
+	for i in 4: pick("shell%d" % (i + 1))
+	talk_to("taria"); ok(Game.quest("shells") == "done", "Muscheln abgegeben")
+	for i in 12: if Game.count("fish") < 3: fish_once()
+	talk_to("orlan"); ok(Game.quest("fish") == "done", "Angelquest erledigt")
+	walk(Vector2i(24, 13)); step(25); ok(W.id == "w_entry", "Wassertempel betreten")
+	clear_room(); leave("n", "w_hall"); clear_room(); leave("w", "w_plate"); clear_room(); push(Vector2i(7, 6), 3); push(Vector2i(12, 6), 3); ok(W.solved, "Blöcke am Wasser"); use(ent("chest", "c3_k1")); use(ent("chest", "c3_map"))
+	leave("e", "w_hall"); leave("e", "w_shell"); clear_room(); step(30); use(ent("chest", "c3_k2")); use(ent("chest", "c3_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
+	leave("w", "w_hall"); leave("n", "w_mid"); clear_room(); leave("e", "w_mini"); mini_fight(); step(60); use(ent("chest", "c3_frost")); ok(Game.count("frost") == 1, "Panzerkrabbe besiegt, Eisgeschoss")
+	leave("w", "w_mid"); clear_room(); leave("w", "w_frost"); Game.s.mp = 20.0; cast("frost", Vector2i(16, 5), Vector2.LEFT); walk(Vector2i(10, 5)); ok(ptile().x < 12, "Eisweg überquert")
+	clear_room(); use(ent("chest", "c3_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel"); leave("n", "w_order")
+	for q in [["sun", Vector2i(10, 6)], ["star", Vector2i(15, 6)], ["moon", Vector2i(5, 6)]]: Game.s.mp = 20.0; cast("lightbow", q[1], Vector2.UP); step(30)
+	ok(W.solved, "Kristalle über dem Wasser"); use(ent("chest", "c3_hp")); use(ent("chest", "c3_iron"))
+	leave("s", "w_frost"); Game.s.mp = 20.0; cast("frost", Vector2i(10, 5), Vector2.RIGHT); leave("e", "w_mid"); clear_room(); leave("n", "w_bridge")
+	for i in 5:
+		Game.s.mp = 20.0; cast("frost", Vector2i(9, 8), Vector2.UP); walk(Vector2i(9, 2), 400)
+		if ptile().y < 4: break
+	leave("n", "w_boss"); neryx_fight(); ok(Game.flag("boss_neryx") and Game.count("tide_boots") == 1, "Neryx gerettet, Gezeitenstiefel")
+	step(90)
+	route("aqualis"); clear_room()
+	for c in ["c3_i1", "c3_i2", "c3_i3"]: use(ent("chest", c))
+	ok(Game.flag("chest_c3_i1") and Game.flag("chest_c3_i2") and Game.flag("chest_c3_i3"), "Inseltruhen mit Gezeitenstiefeln erreicht")
+	talk_to("nym"); talk_to("seren"); ok(Game.quest("main3") == "done", "Kapitel 3 abgeschlossen")
+	print("    Quests offen: %s, Herzen: %d, Münzen: %d" % [Game.s.quests.keys().filter(func(q): return Game.quest(q) != "done"), Game.s.max_hp / 2, Game.s.coins])
+
+func pick(k: String) -> void:
+	for e in W.m.ent: if e[0] == "pick" and e[1] == k: walk(Vector2i(int(e[2]), int(e[3]))); step(80)
+func collect() -> void:
+	for f in W.ents.get_children(): if is_instance_valid(f) and f is Fx and f.pickup() and Game.items.has(f.type): walk(Vector2i(floori(f.position.x / 16), floori((f.position.y - 2) / 16)), 600)
+func face_push(d: String) -> void:
+	step(12); step(34, [d]); step(90)
+func cast(it: String, at: Vector2i, dr: Vector2) -> void:
+	walk(at); Game.s.item = it; W.player.face = dr; W.player.vel = Vector2.ZERO
+	while W.player.state != Player.S.MOVE or W.player.item_cd > 0: step()
+	tap("item"); step(26)
+
+func aion_fight() -> void:
+	for i in 40000:
+		if not W.arena and not M.dialog.open and not M.fade_dir: return
+		if M.dialog.open: tap("interact"); continue
+		care()
+		var b = W.boss
+		if b == null or not b.alive: step(); continue
+		var p := W.player
+		var orb = null
+		for q in W.ents.get_children(): if q is Shot and q.id == "time" and not q.mine: orb = q
+		var d: Vector2 = b.position - p.position
+		if b.st == "stun":
+			if d.length() > 22: step(1, keys_to(d + Vector2(0, 14), 4))
+			elif Actor.four(d) != p.face: step(1, keys_to(Actor.four(d) * 9))
+			else: tap("attack")
+		elif orb and orb.position.distance_to(p.position) < 34:
+			var o: Vector2 = Actor.four(orb.position - p.position)
+			if o != p.face: step(1, keys_to(o * 9))
+			else: tap("attack")
+		elif b.ice and Game.s.mp >= 3 and not orb:
+			if absf(d.x) > 8: step(1, keys_to(Vector2(d.x, 0), 4))
+			elif p.face != (Vector2.UP if d.y < 0 else Vector2.DOWN): step(1, ["up"] if d.y < 0 else ["down"])
+			else: Game.s.item = "fire"; tap("item"); step(6)
+		else: step(1, keys_to(b.position + Vector2(0, 52) - p.position, 6))
+
+func neryx_fight() -> void:
+	for i in 60000:
+		if not W.arena and not M.dialog.open and not M.fade_dir: return
+		if M.dialog.open: tap("interact"); continue
+		care()
+		var b = W.boss
+		if b == null or not b.alive or not b.visible: step(); continue
+		var p := W.player
+		var hole: Vector2 = Neryx.HOLES[b.hole]
+		var side := Vector2(0, 40) if hole.y < 120 else Vector2(44 if hole.x < 160 else -44, 0)
+		if b.st == "stun": side *= 0.72 if side.x == 0 else 0.72
+		var to: Vector2 = hole + side
+		var tl := Vector2i(floori(to.x / 16), floori((to.y - 4) / 16))
+		if p.position.distance_to(to) > 9:
+			if ptile() != tl: path_step(tl)
+			else: step(1, keys_to(to - p.position, 3))
+		elif p.face != Actor.four(-side): step(1, keys_to(Actor.four(-side) * 9))
+		elif b.st == "stun": tap("attack")
+		elif b.st != "bubble": Game.s.item = "frost"; tap("item"); step(4)
+		else: step()
 
 # ------------------------------------------------------------------ Bilder
 func snap(name_: String) -> void:
@@ -432,3 +673,38 @@ func film() -> void:
 			step(1, k)
 		else: step(1)
 		await snap("g_%04d" % f); f += 1
+
+func scene(n_: String, map: String, pos: Vector2, dr: Vector2, wait := 60) -> void:
+	M.menu.close(); M.dialog.open = false; M.dialog.visible = false
+	M.enter(map, pos, dr); M.dialog.open = false; M.dialog.visible = false
+	for i in wait: Game.s.hp = Game.s.max_hp; step()
+	M.hud.area_t = 0; M.hud.toasts.clear(); step(1)
+	await snap(n_)
+
+func shots2() -> void:
+	M._cmd("new", 11); M.menu.close(); Game.s.max_hp = 12; Game.s.clock = 10.0
+	for i in ["steel_sword", "iron_shield", "frostcoat", "ring_str", "ring_def", "fire", "frost", "chrono", "lightbow", "spin_scroll", "seal_light", "seal_time", "soup", "fish", "pearl", "potion_l"]: Game.give(i, 2 if i == "fish" else 1)
+	Game.s.quests = {"main": -1, "main2": 1, "ice": 0, "sled": 0, "melody": 0}; Game.set_flag("boss_dorngar"); Game.s.item = "fire"; Game.s.coins = 212
+	await scene("a1_winterfels", "winterfels", Vector2(270, 200), Vector2.UP)
+	await scene("a2_frostpfad", "frostpfad", Vector2(540, 330), Vector2.RIGHT)
+	await scene("a3_eisraum", "c_ice", Vector2(80, 124), Vector2.RIGHT)
+	M.enter("c_fire", Vector2(230, 60), Vector2.RIGHT); W._ignite(W.props.filter(func(q): return q.type == "brazier")[1]); step(20); tap("item"); step(4); M.hud.area_t = 0; step(); await snap("a4_feuer")
+	await scene("a5_waechter", "c_mini", Vector2(80, 120), Vector2.RIGHT, 190)
+	M.enter("c_boss", Vector2(160, 150), Vector2.UP); M.dialog.open = false; M.dialog.visible = false
+	for i in 1500: Game.s.hp = 12; step(); if W.boss.st == "hands" and W.boss.tm < 2.8: break
+	await snap("a6_aion")
+	W.boss.phase = 2; W.boss.on_phase(); W.boss.go("idle", 0.2); W.boss.order = 0
+	for i in 400: Game.s.hp = 12; step(); if W.ents.get_children().any(func(q): return q is Shot): break
+	step(12); await snap("a7_aion_eis")
+	M.menu.push("inv"); step(3); await snap("a8_inventar"); M.menu.close()
+	Game.s.quests["main2"] = -1; Game.s.quests["main3"] = 1; Game.set_flag("boss_aion"); Game.s.item = "frost"
+	await scene("b1_aqualis", "aqualis", Vector2(400, 330), Vector2.UP)
+	await scene("b2_seeblick", "aqualis", Vector2(400, 112), Vector2.UP)
+	M.enter("w_bridge", Vector2(160, 126), Vector2.UP); step(50); tap("item"); step(40); M.hud.area_t = 0; step(); await snap("b3_eisweg")
+	await scene("b4_krabbe", "w_mini", Vector2(110, 120), Vector2.RIGHT, 150)
+	M.enter("w_boss", Vector2(160, 150), Vector2.UP); M.dialog.open = false; M.dialog.visible = false
+	for i in 2500: Game.s.hp = 12; step(); if W.boss.st == "rest" and W.floor_ and W.ents.get_children().any(func(q): return q is Fx and q.type == "wave"): break
+	step(20); await snap("b5_neryx")
+	Game.s.map = "aqualis"; M.enter("aqualis", Vector2(178, 372), Vector2.UP); step(10); M.fishing.start(); M.fishing.st = "reel"; step(20, ["interact"]); await snap("b6_angeln"); M.fishing.open = false; M.fishing.visible = false
+	for k in ["hainfurt", "forest", "frostpfad", "winterfels"]: Game.s.visited[k] = true
+	M.menu.push("map"); step(3); await snap("b7_karte"); M.menu.close(); M.menu.push("shop", {"id": "borin"}); step(3); await snap("b8_schmied")

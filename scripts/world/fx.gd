@@ -9,6 +9,7 @@ var vz := 0.0
 var spr: Sprite2D
 var hit := false
 var delay := 0.6
+static var skin := "thorn"      # Stacheln, Eiszapfen oder Wasserstrahl
 const ANIM := {"poof": [4, 0.35], "spark": [3, 0.18], "boom": [4, 0.4]}
 
 func _init(ty: String, p: Vector2) -> void:
@@ -18,7 +19,7 @@ func _init(ty: String, p: Vector2) -> void:
 		_mk("icons", Game.icons.size()); spr.frame = Game.icons[ty]; spr.scale = Vector2(0.7, 0.7)
 		vz = 70; vel = Vector2.from_angle(randf() * TAU) * 22
 	elif ty == "bomb": _mk("icons", Game.icons.size()); spr.frame = Game.icons.bomb; spr.offset.y = -6
-	elif ty == "thorn": _mk("thorn", 3); spr.offset.y = -13
+	elif ty == "thorn": _mk(skin, 3); spr.offset.y = -13
 
 func _mk(n: String, hf: int) -> void:
 	spr = Sprite2D.new(); spr.texture = Game.tex("sprites/" + n); spr.hframes = hf; add_child(spr)
@@ -33,6 +34,17 @@ func tick(dt: float) -> void:
 	elif type == "ring":
 		queue_redraw()
 		if t > 0.35: queue_free()
+	elif type == "wave":
+		queue_redraw()
+		var r := t * vel.x
+		var q: Vector2 = (world.player.position + Vector2(0, -4) - position) * Vector2(1, 1.35)
+		if not hit and absf(q.length() - r) < 5: hit = world.player.take_hit(1, position, {"block": false}) != ""
+		if t > 2.4: queue_free()
+	elif type == "drop":
+		position += vel * dt; vel.y += 180 * dt
+		if vel == Vector2.ZERO or t < dt * 1.5: vel = Vector2(randf_range(-20, 20), -60)
+		if t > 0.45: queue_free()
+		queue_redraw()
 	elif type == "ghost":
 		modulate.a = 0.45 - t * 2.2
 		if t > 0.2: queue_free()
@@ -74,4 +86,9 @@ func _draw() -> void:
 	if type == "ring":
 		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.6))
 		draw_arc(Vector2.ZERO, 10 + t * 75, 0, TAU, 32, Color(1, 0.9, 0.7, 1 - t * 2.8), 3)
+	elif type == "wave":
+		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.74))
+		draw_arc(Vector2.ZERO, t * vel.x, 0, TAU, 48, Color(0.3, 0.6, 1, 0.5), 8)
+		draw_arc(Vector2.ZERO, t * vel.x, 0, TAU, 48, Color(0.85, 0.96, 1, 0.95), 3)
+	elif type == "drop": draw_rect(Rect2(0, 0, 2, 2), Color(0.7, 0.9, 1))
 	elif type == "leaf": draw_rect(Rect2(0, 0, 2, 2), Color(0.45, 0.72, 0.3))

@@ -68,6 +68,202 @@
   "speed": 30,
   "damage": 2,
   "ai": "knight",
+  "sight": 400,
+  "mini": true
+ },
+ "iceslime": {
+  "hp": 7,
+  "speed": 76,
+  "damage": 1,
+  "ai": "hop",
+  "sight": 85,
+  "drop": "ice_crystal",
+  "chance": 0.5,
+  "sheet": [
+   "iceslime",
+   3,
+   5,
+   6,
+   11
+  ],
+  "cold": true,
+  "weak": "fire",
+  "immune": "frost"
+ },
+ "snowwolf": {
+  "hp": 9,
+  "speed": 50,
+  "damage": 1,
+  "ai": "lunge",
+  "sight": 95,
+  "drop": "ice_crystal",
+  "chance": 0.35,
+  "sheet": [
+   "snowwolf",
+   3,
+   7,
+   9,
+   12
+  ],
+  "weak": "fire"
+ },
+ "golem": {
+  "hp": 18,
+  "speed": 18,
+  "damage": 2,
+  "ai": "golem",
+  "sight": 100,
+  "drop": "ice_crystal",
+  "chance": 1.0,
+  "sheet": [
+   "golem",
+   3,
+   8,
+   12,
+   28
+  ],
+  "cold": true,
+  "weak": "fire",
+  "immune": "frost"
+ },
+ "frostmage": {
+  "hp": 9,
+  "speed": 20,
+  "damage": 2,
+  "ai": "mage",
+  "sight": 140,
+  "drop": "mana_s",
+  "chance": 0.6,
+  "cold": true,
+  "weak": "fire",
+  "immune": "frost"
+ },
+ "clockman": {
+  "hp": 12,
+  "speed": 24,
+  "damage": 2,
+  "ai": "guard",
+  "sight": 110,
+  "drop": "iron",
+  "chance": 0.7
+ },
+ "gear": {
+  "hp": 99,
+  "speed": 70,
+  "damage": 1,
+  "ai": "gear",
+  "sight": 400,
+  "hazard": true,
+  "sheet": [
+   "gear",
+   3,
+   7,
+   9,
+   16
+  ]
+ },
+ "warden": {
+  "hp": 44,
+  "speed": 30,
+  "damage": 2,
+  "ai": "warden",
+  "sight": 400,
+  "mini": true,
+  "sheet": [
+   "warden",
+   4,
+   10,
+   15,
+   36
+  ]
+ },
+ "crab": {
+  "hp": 10,
+  "speed": 52,
+  "damage": 1,
+  "ai": "crab",
+  "sight": 95,
+  "drop": "iron",
+  "chance": 0.4,
+  "sheet": [
+   "crab",
+   3,
+   8,
+   9,
+   13
+  ],
+  "weak": "fire"
+ },
+ "jelly": {
+  "hp": 8,
+  "speed": 26,
+  "damage": 1,
+  "ai": "jelly",
+  "sight": 110,
+  "drop": "mana_s",
+  "chance": 0.4,
+  "flying": true,
+  "sheet": [
+   "jelly",
+   3,
+   6,
+   7,
+   16
+  ]
+ },
+ "naga": {
+  "hp": 10,
+  "speed": 0,
+  "damage": 1,
+  "ai": "naga",
+  "sight": 130,
+  "drop": "mana_s",
+  "chance": 0.5,
+  "flying": true,
+  "sheet": [
+   "naga",
+   3,
+   6,
+   0,
+   18
+  ]
+ },
+ "raider": {
+  "hp": 12,
+  "speed": 32,
+  "damage": 2,
+  "ai": "sword",
+  "sight": 110,
+  "drop": "iron",
+  "chance": 0.4
+ },
+ "crabking": {
+  "hp": 60,
+  "speed": 34,
+  "damage": 2,
+  "ai": "crabking",
+  "sight": 400,
+  "mini": true,
+  "sheet": [
+   "crabking",
+   3,
+   16,
+   20,
+   28
+  ]
+ },
+ "aion": {
+  "hp": 80,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
+ "neryx": {
+  "hp": 96,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
   "sight": 400
  },
  "dorngar": {

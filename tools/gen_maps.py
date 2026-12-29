@@ -3,7 +3,13 @@ from pix import *
 import json,sys
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
 M=json.load(open("data/maps.json"));T=16
-GR={"village":ramp("3c7c44","4c944c","5ca854","74bc60"),"forest":ramp("28604c","347450","428858","5ca064")}
+GR={"village":ramp("3c7c44","4c944c","5ca854","74bc60"),"forest":ramp("28604c","347450","428858","5ca064"),"lake":ramp("2c7464","3c8c70","54a47c","78c48c"),"snow":ramp("a8c4dc","c8dcec","e0eef8","ffffff")}
+PAS={"snow":ramp("6c80a0","8ca0bc","a8bcd0","c8d8e4"),"lake":ramp("a88c58","ccb078","e4cc94","f8e8bc")}
+PA0=ramp("946840","b48854","cca468","e0c088")
+DUNP={"forest":(ramp("181828","2a2c44","40465f","5c6680","7c889c","a4b0b8"),ramp("343850","444a62","525a72","626c82"),ramp("24483c","356848","508850")),
+"chrono":(ramp("1c1828","342c44","5c4c50","8c7458","b89c68","e4cc90"),ramp("2c3c5c","3c5070","4c6484","5c7898"),ramp("3c6488","5488ac","84b4cc")),
+"water":(ramp("10202c","183848","285868","3c7c84","60a4a0","a0d4c0"),ramp("1c404c","28545c","34686c","447c7c"),ramp("1c5848","2c7858","4ca070"))}
+ICE=ramp("5c9cc4","84c0dc","a4d8ec","ccf0fc","ffffff")
 PA=ramp("946840","b48854","cca468","e0c088");WA=ramp("1c4484","2860a4","3c80c0","68acdc","c8ecf8")
 SW=ramp("181828","2a2c44","40465f","5c6680","7c889c","a4b0b8");FLR=ramp("343850","444a62","525a72","626c82");MOS=ramp("24483c","356848","508850")
 def stone_face(a,x0,y0,rng,moss=.35):
@@ -18,6 +24,9 @@ def stone_face(a,x0,y0,rng,moss=.35):
         for i in range(rng.integers(4,9)): 
             h=rng.integers(2,9);x=min(15,cx+i);a[y0:y0+h,x0+x]=MOS[1];a[y0+h-1,x0+x]=MOS[2]
 def bake(k,m):
+    global SW,FLR,MOS,PA
+    SW,FLR,MOS=DUNP[m.get("pal","chrono" if m["theme"]=="snow" else "forest")];PA=PAS.get(m["theme"],PA0)
+    if m["theme"]=="snow": SW=DUNP["forest"][0];MOS=DUNP["chrono"][2]
     rng=np.random.default_rng(sum(map(ord,k)));t=m["tiles"];H,W=len(t),len(t[0]);g=np.array([list(r) for r in t]);h,w=H*T,W*T
     a=new(w,h);up=lambda c:np.kron(np.isin(g,list(c)),np.ones((T,T),bool));wat=None
     if m["theme"]!="temple":
@@ -39,7 +48,7 @@ def bake(k,m):
             else: a[y,x]=PA[0]
         # Blumen
         ys,xs=np.where(~pm&up(".")) 
-        for _ in range(W*H//(7 if k=="hainfurt" else 14)):
+        for _ in range(W*H//(7 if k=="hainfurt" else 60 if m["theme"]=="snow" else 12)):
             q=rng.integers(len(ys));x,y=xs[q],ys[q]
             if not(3<x<w-4 and 3<y<h-4): continue
             c=[hexc(v) for v in("f8f0f8","f8d850","f07890","90b0f8")][rng.integers(4)]
@@ -61,6 +70,14 @@ def bake(k,m):
                     if len(ys)==0: break
                     q=rng.integers(len(ys));A[ys[q],xs[q]:xs[q]+rng.integers(2,6)]=WA[3]
                 A[~wm]=A[~wm] if f==0 else 0
+        im=gf(up("i").astype(float),3.0)+wob*.2>.5   # Eis
+        if im.any():
+            d=edt(im);n=vnoise(h,w,16,rng);I=np.array(ICE,np.uint8);yy,xx=np.mgrid[0:h,0:w]
+            a[im]=I[np.clip(1+(n>.45)*1+(((xx+yy*2)%61)<4)*1,0,4)][im];a[im&(d<=2)]=ICE[3];a[im&(d<=1)]=ICE[4]
+            ys,xs=np.where(im&(d>4))
+            for _ in range(len(ys)//260):
+                q=rng.integers(len(ys));x,y=xs[q],ys[q]
+                for _ in range(rng.integers(5,14)): x=int(np.clip(x+rng.integers(-1,3),1,w-2));y=int(np.clip(y+rng.integers(-1,2),1,h-2)); a[y,x]=ICE[0] if im[y,x] else a[y,x]
         # Schatten unter Bäumen
         for y in range(H):
             for x in range(W):
@@ -76,8 +93,8 @@ def bake(k,m):
                 if rng.random()<.16: line(a,X+rng.integers(3,8),Y+2,X+rng.integers(4,12),Y+9,FLR[0])
         cx,cy=w//2,h//2 # Bodenmosaik
         yy,xx=np.mgrid[0:h,0:w];dd=np.hypot(xx-cx+.5,(yy-cy+.5));an=np.arctan2(yy-cy+.5,xx-cx+.5)
-        R=46 if k in("t_boss","t_mini") else 27
-        ring=(abs(dd-R)<1.6);a[ring]=SW[5];a[abs(dd-R-3)<1]=FLR[0];st=(dd<R*.8)&(dd<R*.34+R*.46*abs(((an*7/(2*np.pi))%1)-.5)*2);a[st]=hexc("6a7ca4" if k!="t_boss" else "7c5470");a[st&(dd<R*.2)]=hexc("a8bcd8" if k!="t_boss" else "c08890")
+        R=46 if k[2:] in("boss","mini") else 27
+        ring=(abs(dd-R)<1.6);a[ring]=SW[5];a[abs(dd-R-3)<1]=FLR[0];st=(dd<R*.8)&(dd<R*.34+R*.46*abs(((an*7/(2*np.pi))%1)-.5)*2);a[st]=hexc({"chrono":"b08c4c","water":"4ca8a0"}.get(m.get("pal"),"6a7ca4") if k!="t_boss" else "7c5470");a[st&(dd<R*.2)]=hexc({"chrono":"f0dc9c","water":"b0f0dc"}.get(m.get("pal"),"a8bcd8") if k!="t_boss" else "c08890")
         mo=(vnoise(h,w,24,rng)*.7+vnoise(h,w,5,rng)*.3+(rng.random((h,w))-.5)*.12)>.68;a[mo]=MOS[1];mo2=mo&(rng.random((h,w))<.2);a[mo2]=MOS[2]
         wm=up("~")
         if wm.any():
@@ -85,6 +102,11 @@ def bake(k,m):
             for f in(0,1):
                 A=a if f==0 else wat;n=vnoise(h,w,6,np.random.default_rng(f));A[wm]=np.array(WA,np.uint8)[(n>.6)*1][wm];A[wm&(d<=1.5)]=WA[3]
                 A[wm&~np.roll(wm,4,0)]=SW[2]
+    if m["theme"]=="temple":
+        im=up("i")
+        if im.any():
+            n=vnoise(h,w,14,rng);yy,xx=np.mgrid[0:h,0:w];a[im]=(np.array(ICE,np.uint8)*np.array([.72,.76,.82,1])).astype(np.uint8)[np.clip((n>.45)*1+0+(((xx+yy*2)%53)<4)*1,0,4)][im];d=edt(im);a[im&(d<=1)]=ICE[4]
+            g2=(im)&((xx%16==0)|(yy%16==0));a[g2]=ICE[0]
     isw=np.isin(g,list("#"));
     face=lambda x,y:y+1<H and not isw[y+1,x]
     for y in range(H):
@@ -100,6 +122,7 @@ def bake(k,m):
             if face(x,y): stone_face(a,X,Y,rng)
             else:
                 a[Y:Y+T,X:X+T]=SW[1]
+                if m["theme"]=="snow": a[Y:Y+T,X:X+T]=ICE[3]
                 v=rng.random((T,T));z=a[Y:Y+T,X:X+T];z[v>.93]=SW[2];z[v<.04]=SW[0]
     # Kanten & Schatten
     for y in range(H):
@@ -114,11 +137,11 @@ def bake(k,m):
             if not isw[y,x] and x>0 and isw[y,x-1] and m["theme"]=="temple":
                 s=a[Y:Y+T,X:X+4,:3];s[:]=(s*.72).astype(np.uint8)
             if g[y,x]=="O": a[Y:Y+T,X:X+T]=hexc("0c0a16");a[Y+12:Y+16,X:X+T]=SW[2];a[Y+12,X:X+T]=SW[4]
-    if k=="forest": # Portal
-        X,Y=36*T,2*T
+    if m.get("warp"): # Portal
+        X,Y=(int(v)*T for v in sorted(m["warp"])[0].split(","))
         for sx in(X-6,X+32): rect(a,sx,Y-12,6,28,SW[4]);rect(a,sx,Y-12,1,28,SW[5]);rect(a,sx+5,Y-12,1,28,SW[1]);rect(a,sx-1,Y-14,8,3,SW[5])
         rect(a,X-8,Y-19,48,6,SW[4]);rect(a,X-8,Y-19,48,1,SW[5]);rect(a,X-8,Y-14,48,1,SW[1]);rect(a,X,Y-13,32,14,hexc("0c0a16"));blob(a,X+16,Y-17,4,4,ramp("3858b8","68a8f0","c0f0ff"))
-        for q in range(22): z=int(rng.integers(X-60,X+90));a[:rng.integers(6,26),max(0,min(w-1,z))]=MOS[rng.integers(3)]
+        for q in range(22): z=int(rng.integers(X-44,X+76));a[max(0,Y-30):max(0,Y-30)+rng.integers(6,26),max(0,min(w-1,z))]=MOS[rng.integers(3)]
     if m["theme"]=="temple": # Türrahmen
         for d in m["doors"]:
             if d in"ns":
@@ -144,10 +167,10 @@ if len(sys.argv)>1:
         im=lambda n:np.array(Image.open(S+n+".png"));P=[(y,x,c) for y,r in enumerate(t) for x,c in enumerate(r)]
         L=[]
         for y,x,c in P:
-            if c=="T": n="tree%d"%((x*7+y*13)%4 if k=="forest" else (x*7+y*3)%2);s=im(n);L.append((y*16+15,s,x*16+8-s.shape[1]//2,y*16+15-s.shape[0]))
+            if c=="T": tr=m.get("trees",["tree0","tree1"]);n=tr[(x*7+y*13)%len(tr)];s=im(n);L.append((y*16+15,s,x*16+8-s.shape[1]//2,y*16+15-s.shape[0]))
             if c in"bBLF,": s=im({"b":"bush","B":"barrel","L":"lamp","F":"fence",",":"grass"}[c]);s=s[:,:16] if c=="," else s;L.append((y*16+15,s,x*16+8-s.shape[1]//2,y*16+16-s.shape[0]))
         for e in m["ent"]:
             if e[0]=="house": s=im(e[1]);L.append((e[3]*16+47,s,e[2]*16-4,e[3]*16+49-s.shape[0]))
         for _,s,x,y in sorted(L,key=lambda q:q[0]): paste(a,s,x,y)
         Image.fromarray(a).resize((a.shape[1]*2,a.shape[0]*2),0).save(f"/tmp/{k}.png")
-    for k in("hainfurt","forest","t_mini","t_e2"): comp(k)
+    for k in sys.argv[1:]: comp(k)
