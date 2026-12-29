@@ -17,6 +17,7 @@ var path: Array[Vector2i] = []     # NPC-Spaziergang
 var wait := randf_range(3, 9)
 var steps := 0.0
 var sh: Sprite2D
+var pulse := 0.0
 
 func _init(t: String, tl: Vector2i, k := "", a := []) -> void:
 	type = t; tile = tl; key = k; args = a; home = tl
@@ -42,6 +43,7 @@ func _ready() -> void:
 		"shrine": make("shrine", 2); world.light(position + Vector2(0, -26), Color(0.6, 0.85, 1), 0.7, self)
 		"npc":
 			if key.begins_with("dog"): make("dog", 2)
+			elif not Game.is_figure(Game.npcs[key].look): make(Game.npcs[key].look)
 			else: make(Game.npcs[key].look, 4, 3)
 		"block": make("block", 1, 1, Vector2(0, 0))
 		"plate": make("plate", 2); solid = false; position.y -= 0.5; z_index = -1
@@ -63,6 +65,16 @@ func _ready() -> void:
 		"core": make("core", 3); world.light(position + Vector2(0, -22), Color(1, 0.6, 0.8), 0.32, self)
 		"veil": make("veil", 3)
 		"ship": make("ship"); solid = false
+		"deco":
+			make(key, int(args[1]) if args.size() > 1 else 1); solid = int(args[0]) == 1
+			if int(args[0]) == 2: z_index = -1
+			if key in ["campfire", "stove", "lantern", "candle", "wreath"]: world.light(position + Vector2(0, -10), Color(1, 0.7, 0.36), 1.0, self)
+		"clue":
+			if args[0] != "": make(args[0], int(Game.sheets.get(args[0], 1)))
+			else: solid = false
+			if args[0] in ["thread", "track", "note_p", "feather", "crate_open"]: solid = false; z_index = -1
+			if args[0] in ["lantern", "bell", "songstone", "seedlight"]: world.light(position + Vector2(0, -12), Color(1, 0.8, 0.5) if args[0] == "lantern" else Color(0.6, 0.9, 1), 0.6, self)
+		"raft": make("raft"); position.y += 4; z_index = -1
 		"button": make("button", 2); solid = false; z_index = -1
 		"portal": make("portal", 3); world.light(position + Vector2(0, -16), Color(0.7, 0.85, 1), 0.8, self)
 		"barrier": make(args[0], 3 if args[0] == "veil" else 1)
@@ -89,13 +101,22 @@ func _ready() -> void:
 	if type == "house": position.y = (tile.y + 3) * 16; spr.offset.y = -spr.texture.get_height() + 2
 	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass", "cave", "vault"] and not hidden_: sh = world.cast(spr, position)
 
+## Glitzern auf Dingen, die es noch zu untersuchen gibt
+func _draw() -> void:
+	if type != "clue" or Game.flag(key) or args.size() < 4: return
+	var u := fmod(anim, 1.6)
+	if u > 0.7: return
+	var c := Vector2(sin(floorf(anim / 1.6) * 7.0) * 5, -8 - absf(cos(floorf(anim / 1.6) * 3.0)) * 8)
+	var r := sin(u / 0.7 * PI) * 5
+	draw_line(c - Vector2(r, 0), c + Vector2(r, 0), Color(1, 0.97, 0.7), 1); draw_line(c - Vector2(0, r), c + Vector2(0, r), Color(1, 0.97, 0.7), 1)
+
 func light_up(v: bool) -> void:
 	on = v
 	get_node("f").visible = v
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
+func can_talk() -> bool: return type in ["clue", "raft", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	anim += dt
@@ -114,10 +135,20 @@ func tick(dt: float) -> void:
 				Sfx.jingle("j_item"); world.player.hold_up(args[0])
 				Game.toast.emit("%s: %s" % [Game.t("got"), Game.t("i_" + args[0])])
 				world.props.erase(self); queue_free()
+		"clue":
+			pulse = maxf(0, pulse - dt)
+			if spr and spr.hframes > 1: spr.frame = int(Game.flag(key)) if spr.hframes == 2 else int(anim * 6) % spr.hframes
+			modulate = Color.WHITE * (1 + pulse); modulate.a = 1
+			if not Game.flag(key) and args.size() > 3: queue_redraw()
+		"deco": if spr.hframes > 1: spr.frame = int(anim * 7) % spr.hframes
+		"raft": spr.position.y = roundf(sin(anim * 2))
 		"torch", "brazier": get_node("f").frame = int(anim * 9) % 4
 		"npc":
 			if key.begins_with("dog"): spr.frame = int(anim * 4) % 2
+			elif spr.vframes == 1: pass
+			elif Game.npcs[key].has("frozen") and Game.all_true(Game.npcs[key].frozen): spr.frame_coords = Vector2i(int(home.x) % 3 * 2, 0); modulate = Color(0.55, 0.8, 1.15)
 			else:
+				modulate = Color.WHITE
 				var p: Vector2 = world.player.position - position
 				face = Actor.four(p) if p.length() < 40 else Vector2.DOWN
 				if _stroll(dt, p.length()): return
@@ -145,7 +176,7 @@ func _see_through(dt: float, to: float) -> void:
 
 ## Tagesablauf: tagsüber kleine Runden um den eigenen Platz, nachts vor der nächsten Haustür.
 func _stroll(dt: float, near: float) -> bool:
-	if world.indoor or not Game.npcs[key].has("walk"): return false
+	if world.indoor or world.cine or not Game.npcs[key].has("walk"): return false
 	if near < 34 and path.is_empty() or world.talking == self: wait = maxf(wait, 2); return false
 	if path.is_empty():
 		wait -= dt

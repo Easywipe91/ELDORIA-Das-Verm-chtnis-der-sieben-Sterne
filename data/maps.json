@@ -31,24 +31,24 @@
   ],
   "exits": {
    "e": [
-    "forest",
+    "muehlbach",
     1,
-    13
+    14
    ],
    "n": [
-    "frostpfad",
-    22,
-    27
+    "adlerpass",
+    16,
+    43
    ],
    "w": [
-    "aqualis",
-    47,
+    "schilfufer",
+    57,
     14
    ]
   },
   "wpos": [
-   88,
-   78
+   125,
+   92
   ],
   "music": "village",
   "start": [
@@ -233,8 +233,217 @@
     10,
     "herb",
     1
+   ],
+   [
+    "npc",
+    "rurik_p",
+    13,
+    14
+   ],
+   [
+    "npc",
+    "torben_p",
+    10,
+    19
+   ],
+   [
+    "npc",
+    "brom_p",
+    13,
+    8
+   ],
+   [
+    "npc",
+    "greta_p",
+    30,
+    9
+   ],
+   [
+    "npc",
+    "oskar_p",
+    9,
+    10
+   ],
+   [
+    "npc",
+    "fynn_p",
+    22,
+    14
+   ],
+   [
+    "npc",
+    "lina_p",
+    24,
+    12
+   ],
+   [
+    "clue",
+    "v_l1",
+    17,
+    15,
+    "lantern",
+    "flag:v_lat|flag:pro_done",
+    [
+     "z31"
+    ]
+   ],
+   [
+    "clue",
+    "v_l2",
+    20,
+    11,
+    "lantern",
+    "flag:v_lat|flag:pro_done",
+    [
+     "z32"
+    ]
+   ],
+   [
+    "clue",
+    "v_l3",
+    11,
+    13,
+    "lantern",
+    "flag:v_lat|flag:pro_done",
+    [
+     "z33"
+    ]
+   ],
+   [
+    "beast",
+    "hen",
+    28,
+    11
+   ],
+   [
+    "beast",
+    "hen",
+    27,
+    12
+   ],
+   [
+    "beast",
+    "hen",
+    30,
+    12
+   ],
+   [
+    "beast",
+    "cat",
+    12,
+    16
+   ],
+   [
+    "beast",
+    "duck",
+    24,
+    20
+   ],
+   [
+    "deco",
+    "heu",
+    31,
+    13,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "karren",
+    13,
+    20,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    9,
+    18,
+    1,
+    1
+   ],
+   [
+    "stroh",
+    "strohmann",
+    5,
+    14
+   ],
+   [
+    "stroh",
+    "strohmann",
+    8,
+    15
+   ],
+   [
+    "stroh",
+    "strohmann",
+    3,
+    16
    ]
-  ]
+  ],
+  "inside": {
+   "6,6": [
+    "haus0",
+    "!flag:nie"
+   ],
+   "12,6": [
+    "h_hain_0",
+    "!flag:nie"
+   ],
+   "28,7": [
+    "h_hain_1",
+    "!flag:nie"
+   ],
+   "7,18": [
+    "h_hain_2",
+    "!flag:nie"
+   ]
+  },
+  "defend": {
+   "v": {
+    "waves": [
+     [
+      "schatten"
+     ],
+     [
+      "schatten",
+      "schatten"
+     ],
+     [
+      "schatten",
+      "schatten",
+      "schatten"
+     ]
+    ],
+    "pts": [
+     [
+      12,
+      15
+     ],
+     [
+      23,
+      12
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      9
+     ]
+    ],
+    "acts": [
+     "scene:v3"
+    ],
+    "if": [
+     "flag:v_nacht",
+     "!flag:pro_done"
+    ]
+   }
+  },
+  "amb": "amb_wiese"
  },
  "forest": {
   "area": "r_forest",
@@ -263,9 +472,9 @@
    "TTTTTT...,.........,.TTTTTTTT.........,:::::::",
    "TTTTT.......~~~~~..........TT..........:::::::",
    "TTT........~~~~~~~..........................TT",
-   "TTT.,,......~~~~~.b..TT.................b..TTT",
-   "TT..................TT...,.....T...,,,......TT",
-   "TTT.....TTT.......TTTTT...::..TTT...........TT",
+   ":::.,,......~~~~~.b..TT.................b..TTT",
+   ":::::...............TT...,.....T...,,,......TT",
+   ":::.....TTT.......TTTTT...::..TTT...........TT",
    "TTT.....TTTTTTTTTTTTTTTT..::.TTTTTT.....T...TT",
    "TTTTT.TTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT",
@@ -273,24 +482,24 @@
   ],
   "exits": {
    "w": [
-    "hainfurt",
-    34,
-    12
-   ],
-   "e": [
-    "aschenlande",
-    1,
+    "muehlbach",
+    46,
     14
    ],
+   "e": [
+    "aschenstrasse",
+    1,
+    13
+   ],
    "s": [
-    "wisperwald",
-    22,
+    "nebelpfad",
+    17,
     2
    ]
   },
   "wpos": [
-   134,
-   75
+   195,
+   92
   ],
   "music": "forest",
   "trees": [
@@ -309,6 +518,21 @@
     "t_entry",
     10,
     8
+   ],
+   "0,23": [
+    "moorgrund",
+    41,
+    14
+   ],
+   "0,24": [
+    "moorgrund",
+    41,
+    14
+   ],
+   "0,25": [
+    "moorgrund",
+    41,
+    14
    ]
   },
   "start": [
@@ -330,7 +554,7 @@
    ],
    [
     "enemy",
-    "slime",
+    "igel",
     13,
     18
    ],
@@ -342,7 +566,7 @@
    ],
    [
     "enemy",
-    "bat",
+    "wasp",
     17,
     9
    ],
@@ -354,7 +578,7 @@
    ],
    [
     "enemy",
-    "wolf",
+    "keiler",
     38,
     23
    ],
@@ -366,7 +590,7 @@
    ],
    [
     "enemy",
-    "slime",
+    "igel",
     27,
     24
    ],
@@ -384,7 +608,7 @@
    ],
    [
     "enemy",
-    "bat",
+    "wasp",
     40,
     6
    ],
@@ -495,8 +719,112 @@
     19,
     "herb",
     1
+   ],
+   [
+    "barrier",
+    "flag:wurzel|flag:boss_dorngar|quest:main=done",
+    34,
+    4,
+    "barrier_wurzel",
+    "wurzel"
+   ],
+   [
+    "barrier",
+    "flag:wurzel|flag:boss_dorngar|quest:main=done",
+    35,
+    4,
+    "barrier_wurzel",
+    "wurzel"
+   ],
+   [
+    "barrier",
+    "flag:wurzel|flag:boss_dorngar|quest:main=done",
+    36,
+    4,
+    "barrier_wurzel",
+    "wurzel"
+   ],
+   [
+    "barrier",
+    "flag:wurzel|flag:boss_dorngar|quest:main=done",
+    37,
+    4,
+    "barrier_wurzel",
+    "wurzel"
+   ],
+   [
+    "barrier",
+    "flag:wurzel|flag:boss_dorngar|quest:main=done",
+    38,
+    4,
+    "barrier_wurzel",
+    "wurzel"
+   ],
+   [
+    "barrier",
+    "flag:wurzel|flag:boss_dorngar|quest:main=done",
+    39,
+    4,
+    "barrier_wurzel",
+    "wurzel"
+   ],
+   [
+    "sign",
+    "sign_moor",
+    7,
+    22
+   ],
+   [
+    "enemy",
+    "sporling",
+    24,
+    17
+   ],
+   [
+    "enemy",
+    "sporling",
+    13,
+    19
+   ],
+   [
+    "enemy",
+    "kaefer",
+    36,
+    20
+   ],
+   [
+    "beast",
+    "frog",
+    10,
+    20
+   ],
+   [
+    "beast",
+    "frog",
+    18,
+    22
+   ],
+   [
+    "clue",
+    "k1_lager",
+    27,
+    11,
+    "",
+    "flag:wurzel",
+    [
+     "z75"
+    ]
+   ],
+   [
+    "deco",
+    "campfire",
+    26,
+    11,
+    1,
+    4
    ]
-  ]
+  ],
+  "amb": "amb_wald"
  },
  "t_entry": {
   "area": "r_temple",
@@ -541,7 +869,7 @@
    ],
    [
     "enemy",
-    "bat",
+    "wasp",
     6,
     4
    ]
@@ -594,13 +922,13 @@
   "ent": [
    [
     "enemy",
-    "slime",
+    "igel",
     7,
     5
    ],
    [
     "enemy",
-    "slime",
+    "sporling",
     14,
     6
    ],
@@ -712,7 +1040,7 @@
   "ent": [
    [
     "enemy",
-    "slime",
+    "igel",
     9,
     4
    ],
@@ -1007,7 +1335,8 @@
   "start": [
    10,
    4
-  ]
+  ],
+  "mini_music": "minikampf"
  },
  "t_order": {
   "area": "r_temple",
@@ -1140,12 +1469,13 @@
   "start": [
    10,
    4
-  ]
+  ],
+  "boss_music": "b_dorngar"
  },
  "frostpfad": {
   "area": "r_frostpfad",
   "theme": "snow",
-  "amb": "amb_wind",
+  "amb": "amb_schnee",
   "trees": [
    "snowtree0",
    "snowtree0",
@@ -1185,12 +1515,12 @@
    "TTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTT"
   ],
   "wpos": [
-   84,
-   33
+   125,
+   50
   ],
   "exits": {
    "s": [
-    "hainfurt",
+    "adlerpass",
     16,
     2
    ],
@@ -1219,7 +1549,7 @@
   "ent": [
    [
     "enemy",
-    "iceslime",
+    "kobold",
     12,
     17
    ],
@@ -1231,7 +1561,7 @@
    ],
    [
     "enemy",
-    "snowwolf",
+    "kobold",
     25,
     13
    ],
@@ -1243,7 +1573,7 @@
    ],
    [
     "enemy",
-    "iceslime",
+    "walross",
     33,
     19
    ],
@@ -1261,7 +1591,7 @@
    ],
    [
     "enemy",
-    "snowwolf",
+    "kobold",
     41,
     20
    ],
@@ -1421,7 +1751,7 @@
  "winterfels": {
   "area": "r_winterfels",
   "theme": "snow",
-  "amb": "amb_wind",
+  "amb": "amb_schnee",
   "trees": [
    "snowtree0",
    "snowtree0",
@@ -1442,8 +1772,8 @@
    "T.....:..B..:..B::...:......:....T",
    "T..FF.:.....::::::::::..B...:FF..T",
    "T.T.L.:.....::::::::::......:.LT.T",
-   "T....::::::::::::::::::::::::....T",
-   "T....::::::::::::::::::::::::....T",
+   "T....:::::::::::::::::::::::::::::",
+   "T....:::::::::::::::::::::::::::::",
    "T...........L::::::::............T",
    "T............::::::::.Liiiiii....T",
    "T....HHHHH......::...iiiii~iii...T",
@@ -1455,21 +1785,26 @@
    "TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTT"
   ],
   "wpos": [
-   141,
-   37
+   125,
+   29
   ],
   "exits": {
    "s": [
     "frostpfad",
     10,
     2
+   ],
+   "e": [
+    "stillstand",
+    1,
+    14
    ]
   },
   "portals": {
    "up": [
-    "aerion",
-    16,
-    20
+    "wolkensteg",
+    21,
+    36
    ]
   },
   "start": [
@@ -1604,7 +1939,29 @@
     "old_coin",
     1
    ]
-  ]
+  ],
+  "inside": {
+   "6,9": [
+    "h_wint_3",
+    "!flag:nie"
+   ],
+   "12,7": [
+    "h_wint_4",
+    "!flag:nie"
+   ],
+   "21,7": [
+    "h_wint_5",
+    "!flag:nie"
+   ],
+   "28,9": [
+    "h_wint_6",
+    "!flag:nie"
+   ],
+   "7,19": [
+    "h_wint_7",
+    "!flag:nie"
+   ]
+  }
  },
  "c_entry": {
   "area": "r_chrono",
@@ -1652,7 +2009,7 @@
    ],
    [
     "enemy",
-    "iceslime",
+    "kobold",
     6,
     4
    ]
@@ -1708,7 +2065,7 @@
   "ent": [
    [
     "enemy",
-    "iceslime",
+    "walross",
     7,
     5
    ],
@@ -1720,7 +2077,7 @@
    ],
    [
     "enemy",
-    "iceslime",
+    "kobold",
     12,
     7
    ]
@@ -1995,7 +2352,8 @@
   "start": [
    10,
    4
-  ]
+  ],
+  "mini_music": "minikampf"
  },
  "c_fire": {
   "area": "r_chrono",
@@ -2270,7 +2628,7 @@
     4
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_aion",
   "victory": [
    "give:seal_time:1",
    "give:chrono:1",
@@ -2291,7 +2649,7 @@
   "area": "r_aqualis",
   "theme": "lake",
   "music": "lake",
-  "amb": "amb_out",
+  "amb": "amb_wasser",
   "trees": [
    "tree0",
    "tree1",
@@ -2304,8 +2662,8 @@
    "T.T......T..HHHHH.T.HHHHH.T..HHHHH..T.,,.....T...T",
    "T...........HHHHH...HHHHH....HHHHH...L...........T",
    "T.........L...:...B...:....L...:...B.............T",
-   "T.......::::::::::::::::::::::::::::::::::.......T",
-   "T.......::::::::::::::::::::::::::::::::::.......T",
+   "::::::::::::::::::::::::::::::::::::::::::.......T",
+   "::::::::::::::::::::::::::::::::::::::::::.......T",
    "T.......::.......~~~~~~~~~~~~~~~.........::......T",
    "T...T...::.....~~~~~~~~~~~~~~~~~~~.......::...T..T",
    "T.......::....~~~~~~~~~~~~~~~~~...~...T..::......T",
@@ -2332,19 +2690,24 @@
    "TTTTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "wpos": [
-   26,
-   73
+   55,
+   92
   ],
   "exits": {
    "e": [
-    "hainfurt",
+    "schilfufer",
     2,
-    12
+    13
    ],
    "s": [
-    "sahran",
+    "duenenmeer",
     24,
     2
+   ],
+   "w": [
+    "alt_aqualis",
+    43,
+    14
    ]
   },
   "warp": {
@@ -2591,7 +2954,7 @@
    ],
    [
     "enemy",
-    "slime",
+    "sporling",
     45,
     24
    ],
@@ -2640,8 +3003,44 @@
     11,
     "old_wood",
     1
+   ],
+   [
+    "enemy",
+    "kroete",
+    43,
+    22
+   ],
+   [
+    "enemy",
+    "kroete",
+    12,
+    28
+   ],
+   [
+    "enemy",
+    "puffer",
+    20,
+    29
    ]
-  ]
+  ],
+  "inside": {
+   "14,4": [
+    "h_aqua_8",
+    "!flag:nie"
+   ],
+   "22,4": [
+    "h_aqua_9",
+    "!flag:nie"
+   ],
+   "31,4": [
+    "h_aqua_10",
+    "!flag:nie"
+   ],
+   "5,22": [
+    "h_aqua_11",
+    "!flag:nie"
+   ]
+  }
  },
  "w_entry": {
   "area": "r_water",
@@ -3044,7 +3443,8 @@
   "start": [
    6,
    5
-  ]
+  ],
+  "mini_music": "minikampf"
  },
  "w_frost": {
   "area": "r_water",
@@ -3303,7 +3703,7 @@
     2
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_neryx",
   "victory": [
    "give:seal_water:1",
    "give:tide_boots:1",
@@ -3323,7 +3723,7 @@
  "aschenlande": {
   "area": "r_asche",
   "theme": "ash",
-  "amb": "amb_wind",
+  "amb": "amb_asche",
   "trees": [
    "deadtree0",
    "deadtree1"
@@ -3363,14 +3763,14 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "wpos": [
-   192,
-   77
+   265,
+   92
   ],
   "exits": {
    "w": [
-    "forest",
-    44,
-    20
+    "aschenstrasse",
+    54,
+    13
    ],
    "e": [
     "glutheim",
@@ -3465,31 +3865,31 @@
    ],
    [
     "enemy",
-    "emberslime",
+    "glutschnecke",
     17,
     12
    ],
    [
     "enemy",
-    "emberslime",
+    "funke",
     13,
     21
    ],
    [
     "enemy",
-    "firebat",
+    "aschekraehe",
     20,
     9
    ],
    [
     "enemy",
-    "firebat",
+    "aschekraehe",
     30,
     17
    ],
    [
     "enemy",
-    "lavagolem",
+    "glutkroete",
     38,
     20
    ],
@@ -3501,7 +3901,7 @@
    ],
    [
     "enemy",
-    "emberslime",
+    "glutschnecke",
     40,
     14
    ],
@@ -3586,8 +3986,8 @@
    "T......:......:....L..:.....:....T",
    "T...B..:......:::::::.:.....:..T.T",
    "T......:...L..:::::::.:.....:....T",
-   "::::::::::::::::::::::::::::::...T",
-   "::::::::::::::::::::::::::::::...T",
+   "::::::::::::::::::::::::::::::::::",
+   "::::::::::::::::::::::::::::::::::",
    "T.............:::::::............T",
    "T.............:::::::.FF.L...B...T",
    "T............L:::::::............T",
@@ -3604,6 +4004,11 @@
     "aschenlande",
     46,
     12
+   ],
+   "e": [
+    "obsidian",
+    1,
+    14
    ]
   },
   "ent": [
@@ -3706,7 +4111,7 @@
   ],
   "area": "r_glutheim",
   "theme": "ash",
-  "amb": "amb_wind",
+  "amb": "amb_asche",
   "trees": [
    "deadtree0",
    "deadtree1"
@@ -3714,13 +4119,35 @@
   "heat": true,
   "music": "glut",
   "wpos": [
-   251,
-   80
+   265,
+   71
   ],
   "start": [
    2,
    12
-  ]
+  ],
+  "inside": {
+   "7,7": [
+    "h_glut_12",
+    "!flag:nie"
+   ],
+   "14,6": [
+    "h_glut_13",
+    "!flag:nie"
+   ],
+   "22,6": [
+    "h_glut_14",
+    "!flag:nie"
+   ],
+   "28,8": [
+    "h_glut_15",
+    "!flag:nie"
+   ],
+   "8,19": [
+    "h_glut_16",
+    "!flag:nie"
+   ]
+  }
  },
  "f_entry": {
   "area": "r_forge",
@@ -3769,7 +4196,7 @@
    ],
    [
     "enemy",
-    "emberslime",
+    "funke",
     6,
     4
    ]
@@ -3826,13 +4253,13 @@
   "ent": [
    [
     "enemy",
-    "firebat",
+    "aschekraehe",
     7,
     5
    ],
    [
     "enemy",
-    "emberslime",
+    "glutschnecke",
     13,
     4
    ],
@@ -3895,7 +4322,7 @@
    ],
    [
     "enemy",
-    "emberslime",
+    "glutschnecke",
     5,
     7
    ],
@@ -3974,19 +4401,19 @@
   "ent": [
    [
     "enemy",
-    "lavagolem",
+    "glutkroete",
     10,
     4
    ],
    [
     "enemy",
-    "firebat",
+    "aschekraehe",
     14,
     7
    ],
    [
     "enemy",
-    "emberslime",
+    "glutschnecke",
     7,
     7
    ],
@@ -4060,7 +4487,7 @@
   "ent": [
    [
     "enemy",
-    "emberslime",
+    "funke",
     7,
     4
    ],
@@ -4128,7 +4555,8 @@
   "start": [
    6,
    5
-  ]
+  ],
+  "mini_music": "minikampf"
  },
  "f_gap": {
   "area": "r_forge",
@@ -4169,7 +4597,7 @@
   "ent": [
    [
     "enemy",
-    "firebat",
+    "aschekraehe",
     7,
     4
    ],
@@ -4311,7 +4739,7 @@
   "ent": [
    [
     "enemy",
-    "lavagolem",
+    "glutkroete",
     5,
     2
    ],
@@ -4375,7 +4803,7 @@
     2
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_ignar",
   "victory": [
    "give:seal_fire:1",
    "give:firerobe:1",
@@ -4424,10 +4852,10 @@
   "ent": [],
   "waves": [
    [
-    "emberslime",
-    "emberslime",
-    "firebat",
-    "firebat"
+    "funke",
+    "glutschnecke",
+    "aschekraehe",
+    "aschekraehe"
    ],
    [
     "raider",
@@ -4437,8 +4865,8 @@
    [
     "lavagolem",
     "firemage",
-    "firebat",
-    "firebat"
+    "aschekraehe",
+    "aschekraehe"
    ]
   ],
   "prize": "ring_life",
@@ -4450,7 +4878,7 @@
  "sahran": {
   "area": "r_sahran",
   "theme": "desert",
-  "amb": "amb_wind",
+  "amb": "amb_wueste",
   "trees": [
    "dune0",
    "dune1"
@@ -4492,14 +4920,14 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "wpos": [
-   62,
-   117
+   55,
+   134
   ],
   "exits": {
    "n": [
-    "aqualis",
-    24,
-    28
+    "duenenmeer",
+    32,
+    31
    ],
    "e": [
     "oase",
@@ -4507,8 +4935,8 @@
     12
    ],
    "w": [
-    "silberhafen",
-    34,
+    "klippen",
+    49,
     14
    ]
   },
@@ -4718,7 +5146,7 @@
    ],
    [
     "enemy",
-    "scarab",
+    "echse",
     9,
     22
    ],
@@ -4834,6 +5262,24 @@
     20,
     "lost_page",
     1
+   ],
+   [
+    "enemy",
+    "kaktusling",
+    30,
+    9
+   ],
+   [
+    "enemy",
+    "kaktusling",
+    10,
+    20
+   ],
+   [
+    "enemy",
+    "echse",
+    34,
+    16
    ]
   ]
  },
@@ -4851,8 +5297,8 @@
    "T......:......:....L..:.....:....T",
    "T...B..:......:::::::.:.....:..T.T",
    "T......:...L..:::::::.:.....:....T",
-   "::::::::::::::::::::::::::::::...T",
-   ":::T::::::::::::::::::::::::::c..T",
+   "::::::::::::::::::::::::::::::::::",
+   ":::T::::::::::::::::::::::::::c:::",
    "T.............:::::::............T",
    "T.............:::::::.L.....c....T",
    "T..T....~~...L:::::::............T",
@@ -4868,6 +5314,11 @@
    "w": [
     "sahran",
     46,
+    14
+   ],
+   "e": [
+    "maskental",
+    1,
     14
    ]
   },
@@ -4979,20 +5430,42 @@
   ],
   "area": "r_oase",
   "theme": "desert",
-  "amb": "amb_out",
+  "amb": "amb_wueste",
   "trees": [
    "palm0",
    "palm1"
   ],
   "music": "oasis",
   "wpos": [
-   121,
-   121
+   90,
+   134
   ],
   "start": [
    2,
    12
-  ]
+  ],
+  "inside": {
+   "7,7": [
+    "h_oase_17",
+    "!flag:nie"
+   ],
+   "14,6": [
+    "h_oase_18",
+    "!flag:nie"
+   ],
+   "22,6": [
+    "h_oase_19",
+    "!flag:nie"
+   ],
+   "28,8": [
+    "h_oase_20",
+    "!flag:nie"
+   ],
+   "27,19": [
+    "h_oase_21",
+    "!flag:nie"
+   ]
+  }
  },
  "p_entry": {
   "area": "r_pyramid",
@@ -5041,7 +5514,7 @@
    ],
    [
     "enemy",
-    "scarab",
+    "echse",
     6,
     4
    ]
@@ -5110,7 +5583,7 @@
    ],
    [
     "enemy",
-    "scarab",
+    "echse",
     12,
     7
    ]
@@ -5339,7 +5812,7 @@
    ],
    [
     "enemy",
-    "scarab",
+    "echse",
     13,
     7
    ]
@@ -5401,7 +5874,8 @@
   "start": [
    10,
    4
-  ]
+  ],
+  "mini_music": "minikampf"
  },
  "p_pegs": {
   "area": "r_pyramid",
@@ -5681,7 +6155,7 @@
     2
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_kharum",
   "victory": [
    "give:seal_earth:1",
    "give:heart_piece:1",
@@ -5700,7 +6174,7 @@
  "himmel": {
   "area": "r_himmel",
   "theme": "sky",
-  "amb": "amb_wind",
+  "amb": "amb_himmel",
   "trees": [
    "tree0",
    "blossom"
@@ -5739,8 +6213,8 @@
    "ggggggggggggggggggggggg::ggggggggggggggggggggggg"
   ],
   "wpos": [
-   242,
-   33
+   230,
+   50
   ],
   "exits": {
    "s": [
@@ -5853,13 +6327,13 @@
    ],
    [
     "enemy",
-    "cloudslime",
+    "wolkenschaf",
     13,
     20
    ],
    [
     "enemy",
-    "cloudslime",
+    "wolkenschaf",
     36,
     19
    ],
@@ -5877,7 +6351,7 @@
    ],
    [
     "enemy",
-    "spirit",
+    "gewitter",
     20,
     12
    ],
@@ -5968,8 +6442,8 @@
    "g......:......:.::.L..:.....:....g",
    "g...B..:......:::::::.:.....:..T.g",
    "g......:...L..:::::::.:.....:....g",
-   "g..:::::::::::::::::::::::::::...g",
-   "g..:::::::::::::::::::::::::::...g",
+   "g..:::::::::::::::::::::::::::::::",
+   "g..:::::::::::::::::::::::::::::::",
    "g.............:::::::......,,....g",
    "g.............:::::::.L......B...g",
    "g...gggggg...L:::::::............g",
@@ -5986,6 +6460,11 @@
     "himmel",
     23,
     27
+   ],
+   "e": [
+    "sternwarte",
+    1,
+    14
    ]
   },
   "ent": [
@@ -6083,15 +6562,15 @@
   ],
   "area": "r_aerion",
   "theme": "sky",
-  "amb": "amb_wind",
+  "amb": "amb_himmel",
   "trees": [
    "tree0",
    "blossom"
   ],
   "music": "aerion",
   "wpos": [
-   199,
-   34
+   230,
+   29
   ],
   "portals": {
    "down": [
@@ -6133,6 +6612,28 @@
     ]
    ],
    "prize": "heart_piece"
+  },
+  "inside": {
+   "7,7": [
+    "h_aeri_22",
+    "!flag:nie"
+   ],
+   "14,6": [
+    "h_aeri_23",
+    "!flag:nie"
+   ],
+   "22,6": [
+    "h_aeri_24",
+    "!flag:nie"
+   ],
+   "28,8": [
+    "h_aeri_25",
+    "!flag:nie"
+   ],
+   "26,19": [
+    "h_aeri_26",
+    "!flag:nie"
+   ]
   }
  },
  "s_entry": {
@@ -6183,7 +6684,7 @@
    ],
    [
     "enemy",
-    "cloudslime",
+    "wolkenschaf",
     6,
     4
    ]
@@ -6241,7 +6742,7 @@
   "ent": [
    [
     "enemy",
-    "spirit",
+    "gewitter",
     7,
     5
    ],
@@ -6253,7 +6754,7 @@
    ],
    [
     "enemy",
-    "cloudslime",
+    "wolkenschaf",
     10,
     3
    ]
@@ -6329,7 +6830,7 @@
    ],
    [
     "enemy",
-    "spirit",
+    "gewitter",
     10,
     2
    ],
@@ -6495,7 +6996,7 @@
    ],
    [
     "enemy",
-    "spirit",
+    "gewitter",
     13,
     7
    ]
@@ -6558,7 +7059,8 @@
   "start": [
    6,
    5
-  ]
+  ],
+  "mini_music": "minikampf"
  },
  "s_leap": {
   "area": "r_storm",
@@ -6819,7 +7321,7 @@
     5
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_zephar",
   "victory": [
    "give:seal_wind:1",
    "give:storm_boots:1",
@@ -6839,7 +7341,7 @@
  "wisperwald": {
   "area": "r_wisper",
   "theme": "mystic",
-  "amb": "amb_out",
+  "amb": "amb_mystik",
   "trees": [
    "mystic0",
    "mystic1",
@@ -6881,14 +7383,14 @@
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "wpos": [
-   163,
-   113
+   195,
+   134
   ],
   "exits": {
    "n": [
-    "forest",
-    26,
-    27
+    "nebelpfad",
+    17,
+    23
    ],
    "e": [
     "mondhain",
@@ -7029,13 +7531,13 @@
    ],
    [
     "enemy",
-    "shadowwolf",
+    "nachtmahr",
     12,
     7
    ],
    [
     "enemy",
-    "shadowwolf",
+    "nachtmahr",
     37,
     24
    ],
@@ -7047,7 +7549,7 @@
    ],
    [
     "enemy",
-    "mushling",
+    "irrlicht",
     24,
     24
    ],
@@ -7145,8 +7647,8 @@
    "T...L..:......:....L..:.....:....T",
    "T......:......:::::::.:.....:..T.T",
    "T......:...L..:::::::.:.....:L...T",
-   "::::::::::::::::::::::::::::::...T",
-   "::::::::::::::::::::::::::::::...T",
+   "::::::::::::::::::::::::::::::::::",
+   "::::::::::::::::::::::::::::::::::",
    "T.............:::::::............T",
    "T.............:::::::.,,.........T",
    "T..T.........L:::::::L......L.T..T",
@@ -7163,6 +7665,11 @@
     "wisperwald",
     44,
     21
+   ],
+   "e": [
+    "lichterhain",
+    1,
+    14
    ]
   },
   "ent": [
@@ -7233,13 +7740,6 @@
     11
    ],
    [
-    "portal",
-    "shadow",
-    27,
-    14,
-    "!quest:main8=none"
-   ],
-   [
     "shrine",
     "",
     15,
@@ -7279,11 +7779,25 @@
     6,
     "rare_flower",
     1
+   ],
+   [
+    "portal",
+    "shadow",
+    27,
+    14,
+    "quest:main8=0&!flag:k8_flucht"
+   ],
+   [
+    "portal",
+    "shadow2",
+    27,
+    14,
+    "!quest:main8=none&flag:k8_flucht|!quest:main8=none&!quest:main8=0"
    ]
   ],
   "area": "r_mond",
   "theme": "mystic",
-  "amb": "amb_out",
+  "amb": "amb_mystik",
   "trees": [
    "mystic0",
    "mystic1",
@@ -7294,24 +7808,51 @@
   "music": "moontown",
   "portals": {
    "shadow": [
+    "spiegel",
+    32,
+    13
+   ],
+   "shadow2": [
     "schatten",
     17,
     23
    ]
   },
   "wpos": [
-   218,
-   115
+   230,
+   134
   ],
   "start": [
    2,
    12
-  ]
+  ],
+  "inside": {
+   "7,7": [
+    "h_mond_27",
+    "!flag:nie"
+   ],
+   "14,6": [
+    "h_mond_28",
+    "!flag:nie"
+   ],
+   "22,6": [
+    "h_mond_29",
+    "!flag:nie"
+   ],
+   "28,8": [
+    "h_mond_30",
+    "!flag:nie"
+   ],
+   "8,19": [
+    "h_mond_31",
+    "!flag:nie"
+   ]
+  }
  },
  "silberhafen": {
   "area": "r_silber",
   "theme": "coast",
-  "amb": "amb_out",
+  "amb": "amb_kueste",
   "trees": [
    "palm0",
    "palm1",
@@ -7362,14 +7903,14 @@
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "wpos": [
-   19,
+   20,
    113
   ],
   "exits": {
    "e": [
-    "sahran",
-    1,
-    23
+    "klippen",
+    2,
+    14
    ]
   },
   "start": [
@@ -7629,12 +8170,40 @@
     5,
     "crystal_shard",
     1
+   ],
+   [
+    "enemy",
+    "puffer",
+    21,
+    33
    ]
   ],
   "hunt": {
    "time": 60,
    "need": 4,
    "prize": "gem"
+  },
+  "inside": {
+   "12,7": [
+    "h_silb_32",
+    "!flag:nie"
+   ],
+   "19,6": [
+    "h_silb_33",
+    "!flag:nie"
+   ],
+   "26,7": [
+    "h_silb_34",
+    "!flag:nie"
+   ],
+   "13,19": [
+    "h_silb_35",
+    "!flag:nie"
+   ],
+   "24,19": [
+    "h_silb_36",
+    "!flag:nie"
+   ]
   }
  },
  "v_entry": {
@@ -7685,7 +8254,7 @@
    ],
    [
     "enemy",
-    "mushling",
+    "irrlicht",
     6,
     4
    ]
@@ -8057,7 +8626,8 @@
   "start": [
    6,
    5
-  ]
+  ],
+  "mini_music": "minikampf"
  },
  "v_veil": {
   "area": "r_soul",
@@ -8321,7 +8891,7 @@
     4
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_veyra",
   "victory": [
    "give:seal_shadow:1",
    "give:heart_piece:1",
@@ -8340,7 +8910,7 @@
  "schatten": {
   "area": "r_schatten",
   "theme": "void",
-  "amb": "amb_wind",
+  "amb": "amb_leere",
   "trees": [
    "voidtree0",
    "deadtree1"
@@ -8366,7 +8936,7 @@
    "ggggggggg::::....::...::::gggggggggg",
    "gggggg...::::....::.L.::::....gggggg",
    "gggg....T....g...::...g.........gggg",
-   "gggg.T.......gggg::gggg.......T.gggg",
+   "gggg.T.......gggg::gggg.........gggg",
    "ggg...........ggg::ggg...........ggg",
    "gggg.........gggg::gggg.........gggg",
    "gggg......::::ggg::ggg::::.T....gggg",
@@ -8380,7 +8950,7 @@
    "gggggggggggggggggggggggggggggggggggg"
   ],
   "wpos": [
-   258,
+   265,
    113
   ],
   "exits": {},
@@ -8545,7 +9115,7 @@
    ],
    [
     "enemy",
-    "shadowwolf",
+    "nachtmahr",
     8,
     20
    ],
@@ -8596,6 +9166,37 @@
     16,
     "star_ore",
     1
+   ],
+   [
+    "enemy",
+    "augenranke",
+    7,
+    18
+   ],
+   [
+    "enemy",
+    "splitterling",
+    27,
+    20
+   ],
+   [
+    "enemy",
+    "augenranke",
+    22,
+    13
+   ],
+   [
+    "cave",
+    "cave_well",
+    30,
+    18,
+    "has:amulet:1",
+    "cave_zu",
+    [
+     "riss_a",
+     9,
+     8
+    ]
    ]
   ]
  },
@@ -8763,7 +9364,7 @@
   "ent": [
    [
     "enemy",
-    "lavagolem",
+    "glutkroete",
     9,
     8
    ],
@@ -9219,7 +9820,7 @@
     4
    ]
   ],
-  "boss_music": "fortress",
+  "boss_music": "b_morvath",
   "victory": [
    "give:heart_piece:1",
    "coins:200",
@@ -9280,7 +9881,7 @@
     4
    ]
   ],
-  "boss_music": "finale",
+  "boss_music": "b_vaelkor",
   "victory": [
    "quest:main8:3",
    "victory:amulet",
@@ -9413,13 +10014,13 @@
    ],
    [
     "enemy",
-    "iceslime",
+    "walross",
     6,
     4
    ],
    [
     "enemy",
-    "iceslime",
+    "kobold",
     12,
     3
    ]
@@ -9673,7 +10274,7 @@
    ],
    [
     "enemy",
-    "iceslime",
+    "kobold",
     15,
     2
    ],
@@ -9756,7 +10357,7 @@
     4
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_vitra",
   "victory": [
    "give:elem_crystal:3",
    "give:star_dust:3",
@@ -9825,7 +10426,7 @@
    ],
    [
     "enemy",
-    "scarab",
+    "echse",
     13,
     3
    ]
@@ -10154,7 +10755,7 @@
     4
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_nefrun",
   "victory": [
    "give:gem:2",
    "give:amu_guard:1",
@@ -10217,7 +10818,7 @@
    ],
    [
     "enemy",
-    "firebat",
+    "aschekraehe",
     6,
     4
    ],
@@ -10293,7 +10894,7 @@
    ],
    [
     "enemy",
-    "firebat",
+    "aschekraehe",
     13,
     3
    ],
@@ -10377,7 +10978,7 @@
    ],
    [
     "enemy",
-    "firebat",
+    "aschekraehe",
     9,
     5
    ],
@@ -10555,7 +11156,7 @@
     4
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_grahl",
   "victory": [
    "give:star_ore:4",
    "give:gem:1",
@@ -10618,7 +11219,7 @@
    ],
    [
     "enemy",
-    "mushling",
+    "irrlicht",
     4,
     4
    ],
@@ -10971,7 +11572,7 @@
     4
    ]
   ],
-  "boss_music": "boss2",
+  "boss_music": "b_lunara",
   "victory": [
    "give:ess_light:3",
    "give:elixir:1",
@@ -11109,8 +11710,8 @@
    [
     "windmage",
     "windmage",
-    "spirit",
-    "spirit"
+    "gewitter",
+    "gewitter"
    ],
    [
     "skyguard",
@@ -11440,7 +12041,7 @@
     4
    ]
   ],
-  "boss_music": "finale",
+  "boss_music": "b_astraios",
   "victory": [
    "give:star_robe:1",
    "give:ess_time:2",
@@ -11573,6 +12174,9544 @@
     "maga",
     15,
     5
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "haus0": {
+  "area": "r_haus0",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "village",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "hainfurt",
+    "open",
+    5.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett2",
+    16,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    12,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "tisch",
+    9,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    7,
+    6,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h0_bett",
+    2,
+    5,
+    "",
+    "flag:pro_done",
+    [
+     "z1"
+    ],
+    [],
+    [
+     "heal",
+     "clock:8"
+    ]
+   ],
+   [
+    "clue",
+    "h0_web",
+    15,
+    9,
+    "",
+    "!flag:nie",
+    [
+     "z2"
+    ]
+   ],
+   [
+    "clue",
+    "h0_regal",
+    6,
+    3,
+    "",
+    "!flag:nie",
+    [
+     "z3"
+    ]
+   ],
+   [
+    "clue",
+    "h0_stuhl",
+    12,
+    4,
+    "",
+    "flag:pro_done",
+    [
+     "z4"
+    ]
+   ],
+   [
+    "npc",
+    "mira_p",
+    11,
+    6
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "muehlbach": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTT.......TTTTTTT~~~TTTTTTTTTTTTTT...TTTTT",
+   "TTTTTTT.FFFFFFFFF.TT...~~~...T.......T.......TTT",
+   "TTTTT...F.......F......~~~...................TTT",
+   "TTTTT...F.......F......~~~....................TT",
+   "TTTT....F.......F......~~~...................TTT",
+   "TTTTT...F.......F....b.~~~~.....HHHHH........TTT",
+   "TTTT....FFFF..FFF......~~~~.....HHHHH......TTTTT",
+   "TTT.........::..........~~~.....HHHHH......TTTTT",
+   "TTT.........::..T.......~~~......::...........TT",
+   "TT..b.......::...T......~~~...B..::..B.........T",
+   "TT....,.....::...TT.....~~~......::........b...T",
+   "............::....L.....~~~....L.::..b..........",
+   "::::::::::::::::::::::::::::::::::::::::::::::::",
+   "::::::::::::::::::::::::::::::::::::::::::::::::",
+   ".......................~~~......................",
+   "TT.................T...~~~.....................T",
+   "TTT..,.................~~~..b...........,......T",
+   "TTT................b...~~~....,,,,.............T",
+   "TTTT...................~~~....,,,,,...........TT",
+   "TTTTT..................~~~....,,.,,..........TTT",
+   "TTTT...................~~~..................TTTT",
+   "TTTTT..................~~~..................TTTT",
+   "TTTTT.............,....~~~.................TTTTT",
+   "TTTTTT....b............~~~................TTTTTT",
+   "TTTTTTTT.............TT~~~T.............TTTTTTTT",
+   "TTTTTTTTTT.........TTTTT~TTTTTTTT.TTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT~TTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "deco",
+    "muehle",
+    34,
+    9,
+    1,
+    1
+   ],
+   [
+    "shrine",
+    "",
+    10,
+    12
+   ],
+   [
+    "npc",
+    "hanne",
+    32,
+    12
+   ],
+   [
+    "npc",
+    "veit",
+    14,
+    10
+   ],
+   [
+    "beast",
+    "sheep",
+    7,
+    20
+   ],
+   [
+    "beast",
+    "sheep",
+    16,
+    21
+   ],
+   [
+    "beast",
+    "sheep",
+    12,
+    24
+   ],
+   [
+    "beast",
+    "sheep",
+    5,
+    16
+   ],
+   [
+    "beast",
+    "hen",
+    31,
+    14
+   ],
+   [
+    "beast",
+    "hen",
+    36,
+    14
+   ],
+   [
+    "beast",
+    "duck",
+    20,
+    8
+   ],
+   [
+    "beast",
+    "duck",
+    28,
+    22
+   ],
+   [
+    "deco",
+    "scheuche",
+    32,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "heu",
+    30,
+    17,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "heu",
+    37,
+    17,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "karren",
+    38,
+    12,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    31,
+    11,
+    1,
+    1
+   ],
+   [
+    "sign",
+    "sign_muehl",
+    4,
+    12
+   ],
+   [
+    "enemy",
+    "igel",
+    37,
+    20
+   ],
+   [
+    "enemy",
+    "kaefer",
+    40,
+    22
+   ],
+   [
+    "enemy",
+    "wasp",
+    30,
+    23
+   ],
+   [
+    "enemy",
+    "nest",
+    41,
+    19
+   ],
+   [
+    "enemy",
+    "igel",
+    44,
+    17
+   ],
+   [
+    "enemy",
+    "slime",
+    19,
+    25
+   ],
+   [
+    "fish",
+    "",
+    24,
+    22
+   ],
+   [
+    "clue",
+    "m_faden",
+    44,
+    13,
+    "thread",
+    "flag:m_herde|!quest:main=1",
+    [
+     "z58"
+    ],
+    []
+   ],
+   [
+    "chest",
+    "mb1",
+    42,
+    5,
+    "iron",
+    2
+   ],
+   [
+    "chest",
+    "mb2",
+    19,
+    4,
+    "potion_s",
+    1
+   ],
+   [
+    "cave",
+    "cave_mine",
+    39,
+    4,
+    "has:amulet:1",
+    "cave_zu",
+    [
+     "dachs_a",
+     9,
+     8
+    ]
+   ]
+  ],
+  "exits": {
+   "w": [
+    "hainfurt",
+    34,
+    12
+   ],
+   "e": [
+    "forest",
+    1,
+    13
+   ]
+  },
+  "area": "r_muehl",
+  "music": "wiese",
+  "amb": "amb_wiese",
+  "start": [
+   2,
+   14
+  ],
+  "theme": "village",
+  "herd": {
+   "pen": [
+    9,
+    4,
+    7,
+    4
+   ],
+   "gate": [
+    12.5,
+    8.6
+   ],
+   "flag": "m_herde",
+   "if": [
+    "flag:m_hirt"
+   ],
+   "say": [
+    "z59"
+   ],
+   "acts": []
+  },
+  "wpos": [
+   160,
+   92
+  ]
+ },
+ "moorgrund": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.......TTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTT.TTTTTT....HHH..TTTTTTTTTTTTTTTTTTTT",
+   "TTTTT.......TT.....HHH...TT.....TTTTTTTTTTTT",
+   "TTTT..............................TTTTTTTTTT",
+   "TTT......,.........::......b.......TTTTTTTTT",
+   "TTT...........T....::..............TTTTTTTTT",
+   "TT.............T...::...............TTTTTTTT",
+   "TTT................::,.T...........TTT.TTTTT",
+   "TTT.b..............::.....................TT",
+   "TTTT.........~~~...::................,...b.T",
+   "TTTTT~......T~~~...::....TT.~~~~~T.........T",
+   "TTT~~~~~.TTT~~~~~..::.....T~~~~~~~..........",
+   "TT~~~~~~~TTTT~~~...::....TTT~~~~::::::::::::",
+   "TTT~~~~~T.TTT~~~...:::::::::::::::::::::::::",
+   "TTTTT~....::::::::::::::::::::::::..........",
+   "TTTT......::::::::::................,......T",
+   "TTT.......::.....TT.TTTTT.................TT",
+   "TTT.......::....TTTTTTTT~T...........T.TTTTT",
+   "TT....,...::......TT.T~~~~~.,.....~~~TTTTTTT",
+   "TTT...................~~~~~......~~~~~TTTTTT",
+   "TTT...................~~~~~.......~~~TTTTTTT",
+   "TTTT........b...........~....TTTTTTTTTTTTTTT",
+   "TTTTT.......................TTTTTTTTTTTTTTTT",
+   "TTTTTTTTT.TTTT.............TTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT......,......TTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.........TTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "deco",
+    "moosbart",
+    20,
+    4,
+    1,
+    1
+   ],
+   [
+    "npc",
+    "moosbart_n",
+    20,
+    5
+   ],
+   [
+    "shrine",
+    "",
+    36,
+    12
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    34,
+    17,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    22,
+    14,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    11,
+    9,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    7,
+    23,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "schaedel",
+    9,
+    24,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "boot",
+    25,
+    20,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "k1_licht1",
+    30,
+    6,
+    "seedlight",
+    "flag:k1_moos",
+    [
+     "z86"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "k1_licht2",
+    7,
+    6,
+    "seedlight",
+    "flag:k1_moos",
+    [
+     "z87"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "k1_licht3",
+    8,
+    21,
+    "seedlight",
+    "flag:k1_moos",
+    [
+     "z88"
+    ],
+    []
+   ],
+   [
+    "enemy",
+    "kroete",
+    29,
+    17
+   ],
+   [
+    "enemy",
+    "kroete",
+    22,
+    23
+   ],
+   [
+    "enemy",
+    "kroete",
+    9,
+    17
+   ],
+   [
+    "enemy",
+    "irrlicht",
+    26,
+    9
+   ],
+   [
+    "enemy",
+    "irrlicht",
+    12,
+    20
+   ],
+   [
+    "enemy",
+    "sporling",
+    17,
+    14
+   ],
+   [
+    "enemy",
+    "sporling",
+    10,
+    9
+   ],
+   [
+    "enemy",
+    "sporling",
+    31,
+    9
+   ],
+   [
+    "enemy",
+    "igel",
+    19,
+    23
+   ],
+   [
+    "beast",
+    "frog",
+    33,
+    18
+   ],
+   [
+    "beast",
+    "frog",
+    18,
+    10
+   ],
+   [
+    "beast",
+    "frog",
+    23,
+    16
+   ],
+   [
+    "chest",
+    "mg1",
+    21,
+    26,
+    "herb",
+    3
+   ],
+   [
+    "chest",
+    "mg2",
+    4,
+    20,
+    "mana_s",
+    2
+   ]
+  ],
+  "exits": {
+   "e": [
+    "forest",
+    2,
+    24
+   ]
+  },
+  "area": "r_moor",
+  "music": "moor",
+  "amb": "amb_moor",
+  "weather": "fog",
+  "start": [
+   41,
+   14
+  ],
+  "lamp": "shroom",
+  "theme": "forest",
+  "trees": [
+   "tree0",
+   "tree1",
+   "tree2",
+   "tree3"
+  ],
+  "warp": {},
+  "wpos": [
+   160,
+   71
+  ]
+ },
+ "adlerpass": {
+  "tiles": [
+   "TTTTTTTTTTTTTTT.::..TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT.::..TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT.::..TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT.::..TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTT...::......TTTTTTTTTTTT",
+   "TTTTTTTTTTTT....::....b..TTTTTTTTTTT",
+   "TTTTTTTTTTT.....::........TTTTTTTTTT",
+   "TTTTTTTTTT......::.........TTTTTTTTT",
+   "TTTTTTTTTTT.::::::........TTTTTTTTTT",
+   "TTTTTTTTTTTT::::::.......TTTTTTTTTTT",
+   "TTTTTTTTTTTT::..........TTTTTTTTTTTT",
+   "TTTTTTTT....::...T.TTTTTTTTTTTTTTTTT",
+   "TTTTTTT.....::....TTTTTTTTTTTTTTTTTT",
+   "TTTTTT..b...::.....TTTTTTTTTTTTTTTTT",
+   "TTTTTT......::.....TTTTTT.TTTTTTTTTT",
+   "TTTTT.......::::::::::::::....TTTTTT",
+   "TTTTTT......::::::::::::::.....TTTTT",
+   "TTTTTT..................::..b...TTTT",
+   "TTTTTTT.................::......TTTT",
+   "TTTTTTTT................::.......TTT",
+   "TTTTTTTTTTTT.TTTTTT.....::......TTTT",
+   "TTTTTTTTTTTTTTTTTTT.....::......TTTT",
+   "TTTTTTTTTTTTTTTTTTTT....::.....TTTTT",
+   "TTTTTTHHHHHTTTTTTTTTT...::....TTTTTT",
+   "TTTTTTHHHHH....TTTTTTTTT::..TTTTTTTT",
+   "TTTT..HHHHH......TTTTTTT::..TTTTTTTT",
+   "TTT.....:.........TTT...::..TTTTTTTT",
+   "TTT.....:......B........::....TTTTTT",
+   "TT......:....L..........::...b.TTTTT",
+   "TTT.....::::::::::::::::::.....TTTTT",
+   "TTT...B...::::::::::::::::......TTTT",
+   "TTTT............::.............TTTTT",
+   "TTTTTT.........T::.............TTTTT",
+   "TTTTTTTTTT.TTTT.::............TTTTTT",
+   "TTTTTTTTTTTTTTT.::..T.......TTTTTTTT",
+   "TTTTTTTTTTTTTT..::...TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTT....::.....TTTTTTTTTTTTT",
+   "TTTTTTTTTT......::.......TTTTTTTTTTT",
+   "TTTTTTTTTT......::.......TTTTTTTTTTT",
+   "TTTTTTTTTb......::........TTTTTTTTTT",
+   "TTTTTTTTTT......::..L....TTTTTTTTTTT",
+   "TTTTTTTTTT......::.......TTTTTTTTTTT",
+   "TTTTTTTTTTTT....::.....TTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT..::...TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "house",
+    "snow3",
+    6,
+    24
+   ],
+   [
+    "npc",
+    "gerlind",
+    11,
+    28
+   ],
+   [
+    "shrine",
+    "",
+    13,
+    32
+   ],
+   [
+    "deco",
+    "schneemann",
+    20,
+    33,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    12,
+    28,
+    1,
+    1
+   ],
+   [
+    "sign",
+    "sign_pass",
+    19,
+    38
+   ],
+   [
+    "barrier",
+    "flag:lawine|!quest:main2=0",
+    16,
+    4,
+    "barrier_kluft",
+    "kluft"
+   ],
+   [
+    "barrier",
+    "flag:lawine|!quest:main2=0",
+    17,
+    4,
+    "barrier_kluft",
+    "kluft"
+   ],
+   [
+    "clue",
+    "k2_feuer",
+    20,
+    8,
+    "campfire0",
+    "flag:k2_gerlind",
+    [
+     "z133"
+    ],
+    [
+     "scene:k2_signal"
+    ]
+   ],
+   [
+    "deco",
+    "eiszapfen",
+    28,
+    20,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "eiszapfen",
+    7,
+    16,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "eiszapfen",
+    23,
+    9,
+    1,
+    1
+   ],
+   [
+    "enemy",
+    "kobold",
+    20,
+    40
+   ],
+   [
+    "enemy",
+    "kobold",
+    27,
+    32
+   ],
+   [
+    "enemy",
+    "walross",
+    26,
+    20
+   ],
+   [
+    "enemy",
+    "kobold",
+    11,
+    16
+   ],
+   [
+    "enemy",
+    "snowwolf",
+    14,
+    18
+   ],
+   [
+    "beast",
+    "goat",
+    22,
+    30
+   ],
+   [
+    "beast",
+    "goat",
+    25,
+    33
+   ],
+   [
+    "chest",
+    "ad1",
+    30,
+    30,
+    "gem",
+    1
+   ],
+   [
+    "chest",
+    "ad2",
+    7,
+    18,
+    "hide",
+    2
+   ]
+  ],
+  "exits": {
+   "s": [
+    "hainfurt",
+    16,
+    2
+   ],
+   "n": [
+    "frostpfad",
+    22,
+    27
+   ]
+  },
+  "area": "r_pass",
+  "music": "mountain",
+  "amb": "amb_schnee",
+  "start": [
+   16,
+   43
+  ],
+  "theme": "snow",
+  "trees": [
+   "snowtree0",
+   "snowtree0",
+   "snowtree1"
+  ],
+  "chase": {
+   "look": "snow",
+   "dir": [
+    0,
+    1
+   ],
+   "from": [
+    0,
+    3
+   ],
+   "speed": 2.1,
+   "zone": [
+    0,
+    0,
+    36,
+    46
+   ],
+   "goal": [
+    4,
+    28,
+    14,
+    5
+   ],
+   "back": [
+    18,
+    9
+   ],
+   "if": [
+    "flag:k2_feuer",
+    "!flag:lawine",
+    "quest:main2=0"
+   ],
+   "flag": "lawine",
+   "acts": [
+    "scene:k2_puh"
+   ]
+  },
+  "inside": {
+   "8,26": [
+    "huette",
+    "!flag:nie"
+   ]
+  },
+  "wpos": [
+   125,
+   71
+  ]
+ },
+ "huette": {
+  "area": "r_huette",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "snowtown",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "adlerpass",
+    "open",
+    7.5,
+    27
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    9,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "bett3",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    17,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    13,
+    6,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    18,
+    8,
+    1,
+    1
+   ],
+   [
+    "npc",
+    "gerlind_i",
+    11,
+    4
+   ],
+   [
+    "clue",
+    "k2_buch",
+    6,
+    3,
+    "",
+    "!flag:nie",
+    [
+     "z134"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "stillstand": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTT.........TTTTTTTTTTTTTTT.....TTTTTTT",
+   "TTTTTTTTT...........TTTTTTTTTTTT.........TTTTT",
+   "TTTTTTTT.............TTT.TTTTTT..FF...FF..TTTT",
+   "TTTTTTTT.....................T.............TTT",
+   "TTTTTTT......::...B..............L.......b.TTT",
+   "TTTTTTT......::.............B......::.......TT",
+   "TTTT.........::....................::......TTT",
+   "TTT.b........::....................::......TTT",
+   "TT...........::.......:::::::::::::::.....TTTT",
+   "..........L..::TT.....:::::::::::::::....TTTTT",
+   "::::::::::::::::::::::::..L............TTTTTTT",
+   "::::::::::::::::::::::::...........TT.TTTTTTTT",
+   "TT...........TTTT....::..................TTTTT",
+   "TTT..........TTTT....::...................TTTT",
+   "TTTT...........TT....::....................TTT",
+   "TTTTTTT..............::.............iii....TTT",
+   "TTTTTTT..............::.......b...iiiiiii...TT",
+   "TTTTTTT...........................iiiiiii..TTT",
+   "TTTTTT............................iiiiiii..TTT",
+   "TTTTTTT............b...........TT...iii...TTTT",
+   "TTTTTTT...........T...........TTTT.......TTTTT",
+   "TTTTTTTT.........TTT.........TTTTTTTT.TTTTTTTT",
+   "TTTTTTTTTT.....TTTTTTTTT.TTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "clue",
+    "gl1",
+    13,
+    6,
+    "bell",
+    "!flag:nie",
+    [
+     "z172"
+    ]
+   ],
+   [
+    "clue",
+    "gl2",
+    25,
+    18,
+    "bell",
+    "!flag:nie",
+    [
+     "z173"
+    ]
+   ],
+   [
+    "clue",
+    "gl3",
+    37,
+    8,
+    "bell",
+    "!flag:nie",
+    [
+     "z174"
+    ]
+   ],
+   [
+    "npc",
+    "still1",
+    11,
+    8
+   ],
+   [
+    "npc",
+    "still2",
+    16,
+    7
+   ],
+   [
+    "npc",
+    "still3",
+    22,
+    20
+   ],
+   [
+    "npc",
+    "still4",
+    28,
+    19
+   ],
+   [
+    "npc",
+    "still5",
+    34,
+    10
+   ],
+   [
+    "sign",
+    "sign_still",
+    8,
+    12
+   ],
+   [
+    "shrine",
+    "",
+    6,
+    17
+   ],
+   [
+    "deco",
+    "schneemann",
+    11,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "grab",
+    33,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "grab",
+    39,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "grab",
+    40,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "eiszapfen",
+    30,
+    16,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "eiszapfen",
+    17,
+    20,
+    1,
+    1
+   ],
+   [
+    "enemy",
+    "clockman",
+    19,
+    15
+   ],
+   [
+    "enemy",
+    "kobold",
+    24,
+    11
+   ],
+   [
+    "enemy",
+    "walross",
+    37,
+    19
+   ],
+   [
+    "enemy",
+    "clockman",
+    30,
+    13
+   ],
+   [
+    "enemy",
+    "kobold",
+    12,
+    22
+   ],
+   [
+    "chest",
+    "st1",
+    14,
+    24,
+    "ice_crystal",
+    3
+   ],
+   [
+    "chest",
+    "st2",
+    41,
+    18,
+    "gem",
+    1
+   ]
+  ],
+  "exits": {
+   "w": [
+    "winterfels",
+    31,
+    13
+   ]
+  },
+  "area": "r_still",
+  "music": "chrono",
+  "amb": "amb_schnee",
+  "start": [
+   2,
+   14
+  ],
+  "weather": "",
+  "theme": "snow",
+  "trees": [
+   "snowtree0",
+   "snowtree0",
+   "snowtree1"
+  ],
+  "song": {
+   "keys": [
+    "gl1",
+    "gl2",
+    "gl3"
+   ],
+   "order": [
+    "gl1",
+    "gl2",
+    "gl3"
+   ],
+   "flag": "glocken",
+   "acts": [
+    "scene:k2_glocken"
+   ]
+  },
+  "wpos": [
+   160,
+   29
+  ]
+ },
+ "schilfufer": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTT....~....TTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTT~~~~~~~.....~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTT~~~~~~~~.......~~~~~~~~TTTTTTTTTTTTTTTTTT",
+   "TTTTTTTT.TTTTTTTT~~~~~~~~~.........~~~~~~~~~TTTTTTTT.TTTTTTT",
+   "TTTTT.......TTTT~~~~~~~~~~~.......~~~~~~~~~~~TTTT.......TTTT",
+   "TTT......,,...T~~~~~~~~~~~~~.....~~~~~~~~~~~~~TT..,......TTT",
+   "TT..b..........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T..,,.....b.TT",
+   "TT............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............T",
+   ".............L~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............T",
+   ".............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~L...........",
+   ":::::::::::::~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............",
+   ":::::::::::::~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~:::::::::::::",
+   ".............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~:::::::::::::",
+   "T............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............",
+   "T.............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............T",
+   "TT............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............T",
+   "TT.....b...,,..~~~~~~~~~~.....~~~~~~~~~~~~~~~~T......,,...TT",
+   "TTT..,........T~~~~~~~~.........~~~~~~~~~~~~~~TT.........TTT",
+   "TTTTT.......TTTT~~~~~~~.........~~~~~~~~~~~~~TTTT.......TTTT",
+   "TTTTTTTT.TTTTTTTT~~~~~~.........~~~~~~~~~~~~TTTTTTTT.TTTTTTT",
+   "TTTTTTTTTTTTTTTTTTT~~~~~~.....~~~~~~~~~~~~TTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~TTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTT.TT~TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "raft",
+    "fl",
+    46,
+    14,
+    [
+     [
+      46,
+      14
+     ],
+     [
+      41,
+      11
+     ],
+     [
+      34,
+      14
+     ],
+     [
+      27,
+      12
+     ],
+     [
+      20,
+      15
+     ],
+     [
+      13,
+      13
+     ]
+    ],
+    {
+     "2": [
+      "puffer",
+      "wasp"
+     ],
+     "3": [
+      "puffer",
+      "puffer"
+     ],
+     "4": [
+      "wasp",
+      "wasp",
+      "puffer"
+     ]
+    }
+   ],
+   [
+    "npc",
+    "jorin",
+    49,
+    12
+   ],
+   [
+    "shrine",
+    "",
+    52,
+    17
+   ],
+   [
+    "deco",
+    "boot",
+    48,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "netz",
+    54,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "netz",
+    9,
+    10,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "duck",
+    47,
+    18
+   ],
+   [
+    "beast",
+    "duck",
+    50,
+    17
+   ],
+   [
+    "beast",
+    "frog",
+    52,
+    8
+   ],
+   [
+    "fish",
+    "",
+    46,
+    17
+   ],
+   [
+    "sign",
+    "sign_schilf",
+    55,
+    17
+   ],
+   [
+    "enemy",
+    "kroete",
+    55,
+    8
+   ],
+   [
+    "enemy",
+    "kroete",
+    9,
+    18
+   ],
+   [
+    "chest",
+    "sf1",
+    30,
+    5,
+    "gem",
+    1
+   ],
+   [
+    "chest",
+    "sf2",
+    27,
+    21,
+    "pearl",
+    1
+   ]
+  ],
+  "exits": {
+   "e": [
+    "hainfurt",
+    2,
+    12
+   ],
+   "w": [
+    "aqualis",
+    47,
+    14
+   ]
+  },
+  "area": "r_schilf",
+  "boots": true,
+  "music": "wiese",
+  "amb": "amb_wasser",
+  "start": [
+   57,
+   14
+  ],
+  "theme": "lake",
+  "trees": [
+   "tree0",
+   "tree1",
+   "tree2"
+  ],
+  "defend": {
+   "liora": {
+    "waves": [
+     [
+      "shadeling",
+      "shadeling"
+     ],
+     [
+      "shadeling",
+      "kroete",
+      "shadeling"
+     ]
+    ],
+    "pts": [
+     [
+      8,
+      15
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      6,
+      13
+     ]
+    ],
+    "acts": [
+     "scene:k3_liora2"
+    ],
+    "if": [
+     "flag:sc_k3_liora",
+     "quest:main3=0"
+    ]
+   }
+  },
+  "wpos": [
+   90,
+   92
+  ]
+ },
+ "alt_aqualis": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTT.TTTTTTTTTTTT~~~~~TTT.TTTTTTTTTTTTTTT",
+   "TTTTT.........TTTTTTT~~~~~~~.......TTTTTTTTTTT",
+   "TTTT...........TTTTTTT~~~~~.........TTTTTTTTTT",
+   "TTT..#.......#..TTTTTTT~~~........#..TTTTTTTTT",
+   "TTT.............TTTTTTTT..#.......#..TTTTTTTTT",
+   "TT...............TT.TTT...#...::......TTTTTTTT",
+   "TTT......::::::::::....T......::.....TT.TTTTTT",
+   "TTT~.....:::::::::::..........::...........TTT",
+   "TT~~~....::.......::........,.::.........,..TT",
+   "T~~~~~...::....#..::...#......::.............T",
+   "T~~~~~TTT::TT.~...::........TT::TT............",
+   "T~~~~~TTT::T~~~~~.::::::::::::::::::::::::::::",
+   "T~~~~~TTT::T~~~~~.::::::::::::::::::::::::::::",
+   "T~~~~~T..::.~~~~~.............::..............",
+   "TT~~~....::...~......,.~......::............TT",
+   "TTT~.#...::...........~~~.....::....~......TTT",
+   "TTT......::..........~~~~~....::..~~~~~.TTTTTT",
+   "TTT......::.....TTT.T~~~~~....::..~~~~~TTTTTTT",
+   "TT.......::......TTTT~~~~~....::..~~~~~TTTTTTT",
+   "TTT.............TTTTTT~~~...........~TTTTTTTTT",
+   "TTT....,........TTTTTTT~T.#.......#.TTTTTTTTTT",
+   "TTTT...........TTTTTTTTTTT.........TTTTTTTTTTT",
+   "TTTTT.........TTTTTTTTTTTTTT.....TTTTTTTTTTTTT",
+   "TTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "clue",
+    "ks1",
+    30,
+    6,
+    "songstone",
+    "!flag:nie",
+    [
+     "z224"
+    ]
+   ],
+   [
+    "clue",
+    "ks2",
+    31,
+    23,
+    "songstone",
+    "!flag:nie",
+    [
+     "z225"
+    ]
+   ],
+   [
+    "clue",
+    "ks3",
+    19,
+    12,
+    "songstone",
+    "!flag:nie",
+    [
+     "z226"
+    ]
+   ],
+   [
+    "clue",
+    "ks4",
+    8,
+    24,
+    "songstone",
+    "!flag:nie",
+    [
+     "z227"
+    ]
+   ],
+   [
+    "clue",
+    "k3_tafel",
+    9,
+    6,
+    "mural1",
+    "!flag:nie",
+    [
+     "z228",
+     "z229",
+     "z230"
+    ],
+    []
+   ],
+   [
+    "deco",
+    "statue",
+    27,
+    10,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "statue",
+    33,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "statue",
+    12,
+    20,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "koralle",
+    36,
+    16,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "koralle",
+    21,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "koralle",
+    6,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "koralle",
+    28,
+    24,
+    1,
+    1
+   ],
+   [
+    "shrine",
+    "",
+    38,
+    11
+   ],
+   [
+    "enemy",
+    "crab",
+    33,
+    9
+   ],
+   [
+    "enemy",
+    "puffer",
+    27,
+    19
+   ],
+   [
+    "enemy",
+    "kroete",
+    19,
+    17
+   ],
+   [
+    "enemy",
+    "puffer",
+    11,
+    11
+   ],
+   [
+    "enemy",
+    "crab",
+    7,
+    21
+   ],
+   [
+    "enemy",
+    "jelly",
+    24,
+    18
+   ],
+   [
+    "enemy",
+    "naga",
+    23,
+    20
+   ],
+   [
+    "chest",
+    "aa1",
+    28,
+    22,
+    "pearl",
+    2
+   ],
+   [
+    "chest",
+    "aa2",
+    4,
+    8,
+    "gem",
+    1
+   ],
+   [
+    "cave",
+    "cave_mine",
+    40,
+    10,
+    "has:amulet:1",
+    "cave_zu",
+    [
+     "muschel_a",
+     9,
+     8
+    ]
+   ]
+  ],
+  "exits": {
+   "e": [
+    "aqualis",
+    2,
+    6
+   ]
+  },
+  "area": "r_alt",
+  "music": "deep",
+  "amb": "amb_wasser",
+  "start": [
+   43,
+   14
+  ],
+  "boots": true,
+  "theme": "lake",
+  "trees": [
+   "tree0",
+   "tree1",
+   "tree2"
+  ],
+  "song": {
+   "keys": [
+    "ks1",
+    "ks3",
+    "ks4",
+    "ks2"
+   ],
+   "order": [
+    "ks1",
+    "ks3",
+    "ks4",
+    "ks2"
+   ],
+   "flag": "lied",
+   "acts": [
+    "scene:k3_lied"
+   ]
+  },
+  "wpos": [
+   20,
+   92
+  ]
+ },
+ "aschenstrasse": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.........TTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.........TTlllllTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT.TTTTTTTT.....::....lllllllTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.........TTTTT....::...TTlllllTTTTTTTTTT",
+   "TTTTTTT.TTTTTT...........B.TTT....::...TTTTT.......TTTTT",
+   "TTTT.......T::::::::::::::..TT....::...TTT...........TTT",
+   "TT...b......::::::::::::::........::....T.............TT",
+   "T.................::..............::...................T",
+   "...............L..::..L...........::....................",
+   "::::::::::::::::::::::::::::::::::::::::::::::::::::::::",
+   "::::::::::::::::::::::::::::::::::::::::::::::::::::::::",
+   "..................::....................................",
+   "..................::....................................",
+   "T...........B.....::......B...........b................T",
+   "TT...........T....::.......TT...........T.........b...TT",
+   "TTTT.......TTTT...........TTTT.........TTl...........TTT",
+   "TTTTTTlllllTTT.............TTTTTTT.TTTTlllll.......TTTTT",
+   "TTTTTTlllllTTTT...........TTTTTTTTTTTTlllllllTTTTTTTTTTT",
+   "TTTTTTlllllTTTT...........TTTTTTTTTTTTTlllllTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT.......TTTTTTTTTTTTTTTTTlTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "npc",
+    "rosa",
+    20,
+    11
+   ],
+   [
+    "npc",
+    "mika",
+    16,
+    15
+   ],
+   [
+    "npc",
+    "alt_f",
+    24,
+    16
+   ],
+   [
+    "shrine",
+    "",
+    27,
+    11
+   ],
+   [
+    "deco",
+    "zelt2",
+    14,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "zelt",
+    22,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "zelt3",
+    15,
+    19,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "karren",
+    27,
+    17,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "campfire",
+    19,
+    16,
+    1,
+    4
+   ],
+   [
+    "deco",
+    "saecke",
+    12,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    25,
+    12,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "hen",
+    22,
+    17
+   ],
+   [
+    "beast",
+    "goat",
+    13,
+    14
+   ],
+   [
+    "sign",
+    "sign_astr",
+    4,
+    11
+   ],
+   [
+    "enemy",
+    "aschekraehe",
+    36,
+    8
+   ],
+   [
+    "enemy",
+    "funke",
+    40,
+    14
+   ],
+   [
+    "enemy",
+    "keiler",
+    46,
+    12
+   ],
+   [
+    "enemy",
+    "funke",
+    49,
+    16
+   ],
+   [
+    "enemy",
+    "aschekraehe",
+    35,
+    18
+   ],
+   [
+    "chest",
+    "as1",
+    34,
+    4,
+    "steel",
+    1
+   ],
+   [
+    "chest",
+    "as2",
+    51,
+    11,
+    "flint",
+    3
+   ]
+  ],
+  "exits": {
+   "w": [
+    "forest",
+    44,
+    20
+   ],
+   "e": [
+    "aschenlande",
+    1,
+    14
+   ]
+  },
+  "area": "r_astr",
+  "music": "ash",
+  "amb": "amb_asche",
+  "start": [
+   2,
+   13
+  ],
+  "theme": "ash",
+  "trees": [
+   "deadtree0",
+   "deadtree1"
+  ],
+  "defend": {
+   "camp": {
+    "waves": [
+     [
+      "aschekraehe",
+      "aschekraehe"
+     ],
+     [
+      "funke",
+      "aschekraehe",
+      "funke"
+     ],
+     [
+      "aschekraehe",
+      "funke",
+      "keiler"
+     ]
+    ],
+    "pts": [
+     [
+      20,
+      9
+     ],
+     [
+      28,
+      14
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      20,
+      20
+     ]
+    ],
+    "acts": [
+     "scene:k4_danke"
+    ],
+    "if": [
+     "flag:sc_k4_feuer",
+     "quest:main4=0"
+    ]
+   }
+  },
+  "wpos": [
+   230,
+   92
+  ]
+ },
+ "obsidian": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTlllllTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTlllllllllllTTTTTTT.TTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT..lllll..TTTT.........TTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT..........................TTTTTTTT",
+   "TTTTTTTTTTTTTTTTT................B...........T.TTTTT",
+   "TTTTTTTTTTTTTTTTT.::::::::::::::::::::::::.......TTT",
+   "TTTTTTTTTTTTTT.T..::::::::::::::::::::::::..::....TT",
+   "TTTTTTTTTTT.......::.B......................::....TT",
+   "TTTTT.TTTT........::........................::.....T",
+   "TT.......b........::..####........####......::.....T",
+   "T..............B..::........................::.....T",
+   "..................::........................::.....T",
+   "::::::::::::::::::::::::::::::#:::::::::#:::::::::.T",
+   "::::::::::::::::::::::::::::::#:::::::::#:::::::::.T",
+   "..................::........................::.....T",
+   "TT................::.........TTTT...........::.....T",
+   "TTTTT.TTTT..b.....::..####........####......::.....T",
+   "TTTTTTTTTTT.......::........................::....TT",
+   "TTTTTTTTTTTTTT.TT.::........B...............::....TT",
+   "TTTTTTTTTTTTTTTT..::::::::::::::::::::::::..::...TTT",
+   "TTTTTTTTTTTTTTTTT.::::::::::::::::::::::::...T.TTTTT",
+   "TTTTTTTTTTTTTTTTT........................B...TTTTTTT",
+   "TTTTTTTTTTTTTTTTTT..........................TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT.........TTTT.........TTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTlllllllllllTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTlllllllllllTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "clue",
+    "kf1",
+    26,
+    6,
+    "kaefig",
+    "!flag:nie",
+    [
+     "z271"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "kf2",
+    38,
+    24,
+    "kaefig",
+    "!flag:nie",
+    [
+     "z272"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "kf3",
+    47,
+    11,
+    "kaefig",
+    "!flag:nie",
+    [
+     "z273"
+    ],
+    []
+   ],
+   [
+    "sentry",
+    "wache",
+    18,
+    9,
+    [
+     [
+      18,
+      8
+     ],
+     [
+      18,
+      20
+     ]
+    ]
+   ],
+   [
+    "sentry",
+    "wache",
+    23,
+    8,
+    [
+     [
+      21,
+      7.5
+     ],
+     [
+      30,
+      7.5
+     ]
+    ]
+   ],
+   [
+    "sentry",
+    "wache",
+    33,
+    21,
+    [
+     [
+      41,
+      21.5
+     ],
+     [
+      29,
+      21.5
+     ]
+    ]
+   ],
+   [
+    "sentry",
+    "wache",
+    32,
+    14,
+    [
+     [
+      32,
+      13
+     ],
+     [
+      32,
+      16
+     ],
+     [
+      38,
+      16
+     ],
+     [
+      38,
+      13
+     ]
+    ]
+   ],
+   [
+    "sentry",
+    "wache",
+    45,
+    18,
+    [
+     [
+      45,
+      20
+     ],
+     [
+      45,
+      9
+     ]
+    ]
+   ],
+   [
+    "deco",
+    "banner",
+    20,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "banner",
+    28,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "banner",
+    42,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "zelt",
+    23,
+    24,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "zelt",
+    35,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "campfire",
+    25,
+    14,
+    1,
+    4
+   ],
+   [
+    "deco",
+    "kiste",
+    27,
+    9,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    39,
+    9,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    31,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "amboss",
+    34,
+    24,
+    1,
+    1
+   ],
+   [
+    "chest",
+    "ob1",
+    22,
+    5,
+    "steel",
+    2
+   ],
+   [
+    "chest",
+    "ob2",
+    48,
+    19,
+    "star_ore",
+    1
+   ]
+  ],
+  "exits": {
+   "w": [
+    "glutheim",
+    31,
+    12
+   ]
+  },
+  "area": "r_obs",
+  "music": "fortress",
+  "amb": "amb_asche",
+  "start": [
+   2,
+   14
+  ],
+  "theme": "ash",
+  "trees": [
+   "deadtree0",
+   "deadtree1"
+  ],
+  "sneak": {
+   "back": [
+    3,
+    14
+   ],
+   "say": "z274",
+   "if": [
+    "quest:main4=0",
+    "!flag:obs_alarm"
+   ]
+  },
+  "chase": {
+   "look": "lava",
+   "dir": [
+    -1,
+    0
+   ],
+   "from": [
+    52,
+    0
+   ],
+   "speed": 4.3,
+   "zone": [
+    0,
+    0,
+    52,
+    30
+   ],
+   "goal": [
+    0,
+    10,
+    7,
+    9
+   ],
+   "back": [
+    46,
+    14
+   ],
+   "if": [
+    "flag:obs_alarm",
+    "!flag:obs_raus",
+    "quest:main4=0"
+   ],
+   "flag": "obs_raus",
+   "acts": [
+    "scene:k4_raus"
+   ]
+  },
+  "wpos": [
+   230,
+   71
+  ]
+ },
+ "duenenmeer": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTT.....::....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT.......::......TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT........::.......TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT........::.......TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT.........::........TTTTTTTTTTTTTT.TTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.................TTTTTTTTTTT.........TTTTTTT",
+   "TTTTTTTTTTTTTTTT.................TTTTTTTTT.............TTTTT",
+   "TTTTTTTTTTTT.TTTT...........b...TTTTTTTTT...c........sssTTTT",
+   "TTTTTTTT.........T.............TTTTTTTTT............sssssTTT",
+   "TTTTTT..s..........................TTTTT...........sssssssTT",
+   "TTTTT.sssss........................c.TTT............sssssTTT",
+   "TTTT.sssssss.......c.................................sss..TT",
+   "TTTT..sssss..............................................TTT",
+   "TTT.....s................................................TTT",
+   "TTTT.....................................................TTT",
+   "TTTT.................T..................................TTTT",
+   "TTTTT...............TT....sss..........TTT.............TTTTT",
+   "TTTTTT.............TTTT..sssss........TTTTTT.........TTTTTTT",
+   "TTTTTTTT.........TTTTTTT..sss........TTTTTTTTT......TTTTTTTT",
+   "TTTTTTTTTTTT.TTTTTTTTTTTTT.........TTTTTTTTTTT......TTTTTTTT",
+   "TTTTTTTTTTT.......TTTTTTTTTTTT.....TTTTTTTTTTT.........TTTTT",
+   "TTTTTTTT.............TTTTTTTTT........TTTTTTT...........TTTT",
+   "TTTTTTT...............TTTTTT.............TTT.............TTT",
+   "TTTTTT....................................T.............c.TT",
+   "TTTTTT....................................................TT",
+   "TTTTT......................................................T",
+   "TTTTTT....................................................TT",
+   "TTTTTT.................TTT......::..........sssss.........TT",
+   "TTTTTTT....c..........TTTT......::.........sssssss.......TTT",
+   "TTTTTTTT.............TTTTTT.....::....c...TTsssss.B.....TTTT",
+   "TTTTTTTTTTT.......TTTTTTTTTT....::.......TTTTT.........TTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..::....TTTTTTTTTTTT.TTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "clue",
+    "k5_spur1",
+    22,
+    8,
+    "track",
+    "quest:main5=0",
+    [
+     "z298"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "k5_spur2",
+    13,
+    15,
+    "track",
+    "flag:k5_spur1",
+    [
+     "z299"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "k5_spur3",
+    31,
+    16,
+    "track",
+    "flag:k5_spur2",
+    [
+     "z300"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "k5_spur4",
+    48,
+    14,
+    "track",
+    "flag:k5_spur3",
+    [
+     "z301"
+    ],
+    []
+   ],
+   [
+    "npc",
+    "halima",
+    50,
+    25
+   ],
+   [
+    "beast",
+    "camel",
+    47,
+    26
+   ],
+   [
+    "beast",
+    "camel",
+    53,
+    27
+   ],
+   [
+    "beast",
+    "camel",
+    49,
+    22
+   ],
+   [
+    "deco",
+    "zelt2",
+    52,
+    22,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "zelt",
+    47,
+    23,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "campfire",
+    50,
+    27,
+    1,
+    4
+   ],
+   [
+    "deco",
+    "karren",
+    54,
+    25,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "schaedel",
+    10,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "schaedel",
+    40,
+    14,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "obelisk",
+    16,
+    25,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "obelisk",
+    30,
+    25,
+    1,
+    1
+   ],
+   [
+    "shrine",
+    "",
+    27,
+    4
+   ],
+   [
+    "sign",
+    "sign_duenen",
+    21,
+    4
+   ],
+   [
+    "enemy",
+    "echse",
+    15,
+    12
+   ],
+   [
+    "enemy",
+    "kaktusling",
+    34,
+    14
+   ],
+   [
+    "enemy",
+    "echse",
+    44,
+    14
+   ],
+   [
+    "enemy",
+    "kaktusling",
+    12,
+    25
+   ],
+   [
+    "enemy",
+    "worm",
+    36,
+    26
+   ],
+   [
+    "enemy",
+    "scorpion",
+    20,
+    27
+   ],
+   [
+    "enemy",
+    "kaktusling",
+    51,
+    16
+   ],
+   [
+    "chest",
+    "du1",
+    12,
+    28,
+    "old_coin",
+    2
+   ],
+   [
+    "chest",
+    "du2",
+    54,
+    14,
+    "gem",
+    1
+   ]
+  ],
+  "exits": {
+   "n": [
+    "aqualis",
+    24,
+    28
+   ],
+   "s": [
+    "sahran",
+    24,
+    2
+   ]
+  },
+  "area": "r_duenen",
+  "music": "desert",
+  "amb": "amb_wueste",
+  "start": [
+   24,
+   2
+  ],
+  "weather": "sand",
+  "theme": "desert",
+  "trees": [
+   "dune0",
+   "dune1"
+  ],
+  "wpos": [
+   55,
+   113
+  ]
+ },
+ "maskental": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT.....TTTTTTT.........TTTTTTTTTTT",
+   "TTTTTTTTTTTT......c..T##T...........TTTTTTTTTT",
+   "TTTTTTTTT##...........TT.............TTTTTTTTT",
+   "TTTTTTTTTT.............T.............TTTTTTTTT",
+   "TTTTTTTTTT............................T.TTTTTT",
+   "TTTTTTTTT...::...................::........TTT",
+   "TTTTTT.TTT..::...................::.......##TT",
+   "TTT.........::...................::..........T",
+   "TT..........::........TTTT.......::..........T",
+   "............::..............TT.TT::..........T",
+   "::::::::::::::::::::::::::::::::::::::::.....T",
+   "::::::::::::::::::::::::::::::::::::::::.....T",
+   "............::.....T.............::..........T",
+   "TTT.........::.......TTTTT.......::..........T",
+   "TTTTTT.TTTT.::........TTT..c.....::......c..TT",
+   "TTTTTTTTTT..::...................::........TTT",
+   "TTTTTTTTTT..::...................::..TT.TTTTTT",
+   "TTTTTTTTT.............................TTTTTTTT",
+   "TTTTTTTTTT...........................TTTTTTTTT",
+   "TTTTTTTTTT.............T.............TTTTTTTTT",
+   "TTTTTTTTTTT...........TTT...........#TTTTTTTTT",
+   "TTTTTTTTTTTT.........TTTTT#........TTTTTTTTTTT",
+   "TTTTTTTTTTTTTT.....TTTTTTTTT.....TTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "clue",
+    "bild1",
+    15,
+    5,
+    "mural1",
+    "!flag:nie",
+    [
+     "z315",
+     "z316"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "bild2",
+    30,
+    4,
+    "mural2",
+    "!flag:nie",
+    [
+     "z317"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "bild3",
+    31,
+    25,
+    "mural3",
+    "!flag:nie",
+    [
+     "z318",
+     "z319"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "bild4",
+    15,
+    25,
+    "mural4",
+    "!flag:nie",
+    [
+     "z320"
+    ],
+    []
+   ],
+   [
+    "deco",
+    "statue2",
+    12,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "statue2",
+    20,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "statue2",
+    26,
+    10,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "statue2",
+    34,
+    19,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "statue2",
+    20,
+    24,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "obelisk",
+    9,
+    11,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "obelisk",
+    28,
+    12,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "schaedel",
+    38,
+    9,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "schaedel",
+    24,
+    22,
+    1,
+    1
+   ],
+   [
+    "shrine",
+    "",
+    7,
+    17
+   ],
+   [
+    "enemy",
+    "mummy",
+    17,
+    12
+   ],
+   [
+    "enemy",
+    "scarab",
+    28,
+    9
+   ],
+   [
+    "enemy",
+    "scarab",
+    14,
+    20
+   ],
+   [
+    "enemy",
+    "mummy",
+    30,
+    19
+   ],
+   [
+    "enemy",
+    "echse",
+    37,
+    15
+   ],
+   [
+    "chest",
+    "ma1",
+    40,
+    17,
+    "gem",
+    1
+   ],
+   [
+    "chest",
+    "ma2",
+    41,
+    13,
+    "star_ore",
+    1
+   ]
+  ],
+  "exits": {
+   "w": [
+    "oase",
+    31,
+    12
+   ]
+  },
+  "area": "r_masken",
+  "music": "tomb",
+  "amb": "amb_wueste",
+  "start": [
+   2,
+   14
+  ],
+  "theme": "desert",
+  "trees": [
+   "dune0",
+   "dune1"
+  ],
+  "wpos": [
+   125,
+   134
+  ]
+ },
+ "wolkensteg": {
+  "tiles": [
+   "gggggggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggg.......ggggggggggggggggggg",
+   "ggggggggggggggg.............gggggggggggggggg",
+   "gggggggggggggg.....HHHHHH....ggggggggggggggg",
+   "ggggggggggggg.T....HHHHHH.....gggggggggggggg",
+   "ggggggggggggg...............T.gggggggggggggg",
+   "gggggggggggg...................ggggggggggggg",
+   "ggggggggggggg.................gggggggggggggg",
+   "ggggggggggggg....L............gggggggggggggg",
+   "ggggg.....gggg......:::......ggggg.....ggggg",
+   "gggg.......gggg.....:::.....ggggg.......gggg",
+   "ggg.........gggggg..:::..ggggggg.......T.ggg",
+   "gg..T........ggggggg:::gggggggg...........gg",
+   "gg...........ggggggg:::gggggggg...........gg",
+   "gg...........ggggggg:::gggggggg...........gg",
+   "ggg...,....:::::gggg:::ggggggggg.........ggg",
+   "gggg...::..:::::gg..:::..gg::::::..::...gggg",
+   "ggggg..::.gggggg...........::::::g.::..ggggg",
+   "ggggggg::gggggg.............ggggggg::ggggggg",
+   "ggggggg::gggggg.............ggggggg::ggggggg",
+   "ggggggg::ggggg...........L...gggggg::ggggggg",
+   "ggggggg::gggggg.............ggggggg::ggggggg",
+   "ggggggg::gggggg.......,.....ggggggg::ggggggg",
+   "ggggggg::ggggggg...........gggggggg::ggggggg",
+   "ggggg.......gggggg.......ggggggg.......ggggg",
+   "gggg.........ggggggg...gggggggg.........gggg",
+   "ggg..T........gggggg...ggggggg........T..ggg",
+   "ggg...........gggggg...ggggggg...........ggg",
+   "ggg.........::::gg.......ggg::::.,.......ggg",
+   "gggg........::::...........g::::........gggg",
+   "ggggg.......ggg...L.......T.gggg.......ggggg",
+   "gggggggg.gggggg.............ggggggg.gggggggg",
+   "gggggggggggggg..T............ggggggggggggggg",
+   "ggggggggggggggg.............gggggggggggggggg",
+   "ggggggggggggggg....,....,...gggggggggggggggg",
+   "gggggggggggggggg...........ggggggggggggggggg",
+   "gggggggggggggggggg.......ggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggggggg"
+  ],
+  "ent": [
+   [
+    "deco",
+    "wrack",
+    22,
+    6,
+    1,
+    1
+   ],
+   [
+    "portal",
+    "zurueck",
+    21,
+    33,
+    "!flag:nie"
+   ],
+   [
+    "portal",
+    "schiff",
+    16,
+    9,
+    "flag:k6_flug|flag:boss_zephar"
+   ],
+   [
+    "npc",
+    "wanda",
+    19,
+    9
+   ],
+   [
+    "shrine",
+    "",
+    25,
+    10
+   ],
+   [
+    "deco",
+    "kiste",
+    26,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    27,
+    9,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    24,
+    35,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "teil1",
+    6,
+    13,
+    "kiste",
+    "flag:k6_wanda",
+    [
+     "z343"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "teil2",
+    37,
+    13,
+    "netz",
+    "flag:k6_wanda",
+    [
+     "z344"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "teil3",
+    36,
+    28,
+    "note_p",
+    "flag:k6_wanda",
+    [
+     "z345"
+    ],
+    []
+   ],
+   [
+    "enemy",
+    "wolkenschaf",
+    8,
+    28
+   ],
+   [
+    "enemy",
+    "wolkenschaf",
+    34,
+    27
+   ],
+   [
+    "enemy",
+    "gewitter",
+    21,
+    21
+   ],
+   [
+    "enemy",
+    "wolkenschaf",
+    8,
+    15
+   ],
+   [
+    "enemy",
+    "harpy",
+    35,
+    16
+   ],
+   [
+    "enemy",
+    "gewitter",
+    22,
+    27
+   ],
+   [
+    "chest",
+    "ws1",
+    5,
+    30,
+    "gem",
+    1
+   ],
+   [
+    "chest",
+    "ws2",
+    24,
+    20,
+    "mana_l",
+    1
+   ]
+  ],
+  "exits": {},
+  "area": "r_steg",
+  "music": "sky",
+  "amb": "amb_himmel",
+  "start": [
+   21,
+   35
+  ],
+  "theme": "sky",
+  "trees": [
+   "tree0",
+   "blossom"
+  ],
+  "wind": [
+   [
+    12,
+    30,
+    4,
+    2,
+    0,
+    -16
+   ],
+   [
+    28,
+    30,
+    4,
+    2,
+    0,
+    16
+   ],
+   [
+    20,
+    12,
+    3,
+    7,
+    20,
+    0
+   ]
+  ],
+  "portals": {
+   "zurueck": [
+    "winterfels",
+    3,
+    16
+   ],
+   "schiff": [
+    "aerion",
+    16,
+    20
+   ]
+  },
+  "wpos": [
+   195,
+   29
+  ]
+ },
+ "sternwarte": {
+  "tiles": [
+   "gggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggg.gggggggggg.gggggg",
+   "gggggggggggggggggg.........ggg.......ggg",
+   "ggggggggggggggggHHHHH.................gg",
+   "ggggggggggggggg.HHHHH...............T.gg",
+   "gggggggggggggg..HHHHH..................g",
+   "gggggggg.gggg.....::........::::......gg",
+   "gggg..............::........::::.,....gg",
+   "ggg...T.....,.....::.................ggg",
+   "gg................::..............gggggg",
+   "............L.....::....L.......gggggggg",
+   "::::::::::::::::::::::::::::.T..gggggggg",
+   "::::::::::::::::::::::::::::....g.gggggg",
+   ".....................................ggg",
+   "ggg......,....g.........,.............gg",
+   "gggg.........gggFFF.........::::......gg",
+   "gggggggg.ggggggggg..........::::.......g",
+   "gggggggggggggggggggggg.ggg............gg",
+   "ggggggggggggggggggggggggggggg......T..gg",
+   "gggggggggggggggggggggggggggggg.......ggg",
+   "ggggggggggggggggggggggggggggggggg.gggggg",
+   "gggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggggggg"
+  ],
+  "ent": [
+   [
+    "house",
+    "house1",
+    16,
+    6
+   ],
+   [
+    "deco",
+    "fernrohr",
+    23,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "fernrohr",
+    13,
+    9,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "statue",
+    25,
+    17,
+    1,
+    1
+   ],
+   [
+    "shrine",
+    "",
+    10,
+    16
+   ],
+   [
+    "beast",
+    "cat",
+    20,
+    16
+   ],
+   [
+    "clue",
+    "k6_buch1",
+    33,
+    6,
+    "note_p",
+    "!flag:nie",
+    [
+     "z360"
+    ],
+    []
+   ],
+   [
+    "clue",
+    "k6_buch2",
+    34,
+    19,
+    "note_p",
+    "!flag:nie",
+    [
+     "z361",
+     "z362"
+    ],
+    []
+   ],
+   [
+    "enemy",
+    "wolkenschaf",
+    30,
+    18
+   ],
+   [
+    "enemy",
+    "gewitter",
+    31,
+    9
+   ],
+   [
+    "chest",
+    "sw1",
+    35,
+    9,
+    "star_dust",
+    2
+   ],
+   [
+    "chest",
+    "sw2",
+    30,
+    20,
+    "cloudcake",
+    2
+   ]
+  ],
+  "exits": {
+   "w": [
+    "aerion",
+    31,
+    12
+   ]
+  },
+  "area": "r_warte",
+  "music": "aerion",
+  "amb": "amb_himmel",
+  "start": [
+   2,
+   14
+  ],
+  "theme": "sky",
+  "trees": [
+   "tree0",
+   "blossom"
+  ],
+  "inside": {
+   "18,8": [
+    "warte_i",
+    "flag:k6_buch1&flag:k6_buch2"
+   ]
+  },
+  "wpos": [
+   265,
+   29
+  ]
+ },
+ "warte_i": {
+  "area": "r_warte",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "moontown",
+  "dark": "98a4d8",
+  "amb": "amb_himmel",
+  "cond": "flag:k6_buch1&flag:k6_buch2",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "sternwarte",
+    "open",
+    17.5,
+    9
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "fernrohr",
+    10,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    15,
+    6,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    18,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "candle",
+    13,
+    5,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "k6_letzte",
+    16,
+    7,
+    "note_p",
+    "!flag:nie",
+    [
+     "z363",
+     "z364",
+     "z365"
+    ],
+    []
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "nebelpfad": {
+  "tiles": [
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTT.....::....TTTTTTTTTTTTT",
+   "TTTTTTTTTTT......::.....TTTTTTTTTTTT",
+   "TTTTTTTTT.....L..::..L...,TTTTTTTTTT",
+   "TTTTTTTT...,.....::........TTTTTTTTT",
+   ".................::.................",
+   ".................::.................",
+   "::::::::::::::::::::::::::::::::::::",
+   "::::::::::::::::::::::::::::::::::::",
+   ".................::.................",
+   "TTTTTTTT..,......::........TTTTTTTTT",
+   "TTTTTTTTT.....L..::..L..,.TTTTTTTTTT",
+   "TTTTTTTTTTT......::.....TTTTTTTTTTTT",
+   "TTTTTTTTTTTT.....::....TTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "clue",
+    "nf0",
+    30,
+    12,
+    "thread",
+    "lost:0&!flag:nebel_frei",
+    [
+     "z387"
+    ]
+   ],
+   [
+    "clue",
+    "nf1",
+    5,
+    15,
+    "thread",
+    "lost:1&!flag:nebel_frei",
+    [
+     "z388"
+    ]
+   ],
+   [
+    "clue",
+    "nf2",
+    16,
+    20,
+    "thread",
+    "lost:2&!flag:nebel_frei",
+    [
+     "z389"
+    ]
+   ],
+   [
+    "sign",
+    "sign_nebel",
+    20,
+    5
+   ],
+   [
+    "enemy",
+    "irrlicht",
+    11,
+    13
+   ],
+   [
+    "enemy",
+    "irrlicht",
+    24,
+    14
+   ],
+   [
+    "enemy",
+    "mushling",
+    13,
+    18
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    9,
+    10,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    26,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    22,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "grab",
+    11,
+    18,
+    1,
+    1
+   ]
+  ],
+  "exits": {
+   "n": [
+    "forest",
+    26,
+    26
+   ],
+   "s": [
+    "wisperwald",
+    22,
+    2
+   ],
+   "e": [
+    "nebelpfad",
+    2,
+    13
+   ],
+   "w": [
+    "nebelpfad",
+    33,
+    13
+   ]
+  },
+  "area": "r_nebel",
+  "music": "whisper",
+  "amb": "amb_mystik",
+  "start": [
+   17,
+   2
+  ],
+  "weather": "fog",
+  "theme": "mystic",
+  "trees": [
+   "mystic0",
+   "mystic1",
+   "mystic0"
+  ],
+  "lamp": "shroom",
+  "lost": {
+   "way": [
+    "e",
+    "w",
+    "s"
+   ],
+   "back": "n",
+   "start": [
+    17,
+    13
+   ],
+   "flag": "nebel_frei"
+  },
+  "wpos": [
+   195,
+   113
+  ]
+ },
+ "lichterhain": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT.TTT~~~TTT.......TTTTTTTTTT",
+   "TTTTTTTTTTTTT........~~~T...........TTTTTTTT",
+   "TTTTTTTTTTTT...........T.............TTTTTTT",
+   "TTTTTTTTTTT..........................TTTTTTT",
+   "TTTTTTTTTTT...........................TTTTTT",
+   "TTTTTTTTTT...::.................::...TTTTTTT",
+   "TTTTTTT.TTT..::.................::...TTTTTTT",
+   "TTTT.........::.........T...,...::..TTTTTTTT",
+   "TTT......,...::....,...TTTT.....::.....TTTTT",
+   "TT...........::.......TTTTTT....::.......TTT",
+   ".............::TT.TTTT..........::.......TTT",
+   "::::::::::::::::::::::::::::::::::........TT",
+   "::::::::::::::::::::::::::::::::::.......TTT",
+   ".............::.....TTTTTTTT....::.......TTT",
+   "TTT.........T::.......TTTT......::.....TTTTT",
+   "TTTT.......T.::........TT.......::..TTTTTTTT",
+   "TTTTTTT.TTT..::.................::...TTTTTTT",
+   "TTTTTTTTTTT..::.................::...TTTTTTT",
+   "TTTTTT~~~~~...........................TTTTTT",
+   "TTTTTT~~~~~.......................,..TTTTTTT",
+   "TTTTTT~~~~~..........................TTTTTTT",
+   "TTTTTTTTTTTT....,.....~~~~~.........TTTTTTTT",
+   "TTTTTTTTTTTTT........~~~~~~~.......TTTTTTTTT",
+   "TTTTTTTTTTTTTTT.....TT~~~~~T.....TTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "clue",
+    "lh1",
+    16,
+    5,
+    "lantern",
+    "!flag:nie",
+    [
+     "z397"
+    ]
+   ],
+   [
+    "clue",
+    "lh2",
+    30,
+    5,
+    "lantern",
+    "!flag:nie",
+    [
+     "z398"
+    ]
+   ],
+   [
+    "clue",
+    "lh3",
+    31,
+    24,
+    "lantern",
+    "!flag:nie",
+    [
+     "z399"
+    ]
+   ],
+   [
+    "clue",
+    "lh4",
+    16,
+    24,
+    "lantern",
+    "!flag:nie",
+    [
+     "z400"
+    ]
+   ],
+   [
+    "clue",
+    "lh5",
+    36,
+    13,
+    "lantern",
+    "!flag:nie",
+    [
+     "z401"
+    ]
+   ],
+   [
+    "npc",
+    "ilse",
+    9,
+    12
+   ],
+   [
+    "shrine",
+    "",
+    6,
+    17
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    12,
+    6,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    21,
+    20,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    27,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    36,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "grab",
+    14,
+    20,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "grab",
+    19,
+    19,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "grab",
+    28,
+    18,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "grab",
+    34,
+    19,
+    1,
+    1
+   ],
+   [
+    "enemy",
+    "nachtmahr",
+    18,
+    10
+   ],
+   [
+    "enemy",
+    "irrlicht",
+    28,
+    20
+   ],
+   [
+    "enemy",
+    "ghost",
+    20,
+    22
+   ],
+   [
+    "enemy",
+    "nachtmahr",
+    31,
+    10
+   ],
+   [
+    "enemy",
+    "irrlicht",
+    14,
+    12
+   ],
+   [
+    "chest",
+    "li1",
+    21,
+    24,
+    "star_dust",
+    2
+   ],
+   [
+    "chest",
+    "li2",
+    35,
+    6,
+    "gem",
+    1
+   ]
+  ],
+  "exits": {
+   "w": [
+    "mondhain",
+    31,
+    12
+   ]
+  },
+  "area": "r_lichter",
+  "music": "moontown",
+  "amb": "amb_mystik",
+  "start": [
+   2,
+   14
+  ],
+  "boots": true,
+  "theme": "mystic",
+  "trees": [
+   "mystic0",
+   "mystic1",
+   "mystic0"
+  ],
+  "lamp": "shroom",
+  "wpos": [
+   265,
+   134
+  ]
+ },
+ "klippen": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT.........TTTTTTTTT.TTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTT.....::....TTTT.........TTTTTTT.TTTTTTT",
+   "TTTTTTT.TTTTTT....::...TTTT..,........TT.........TTT",
+   "TTTT.......TTT....::...TTT..............,.........TT",
+   "TT......,....TTT..::...............................T",
+   "T...........B.T...::...............................T",
+   "..................::....L...........................",
+   "..................::................................",
+   "::::::::::::::::::::::::::::::::::::::::::::::::::::",
+   "::::::::::::::::::::::::::::::::::::::::::::::::::::",
+   "................................::.......L..........",
+   "T...............................::.................T",
+   "TT...........T.............TT...::..TT.............T",
+   "TTTT.......TTTT...........T.....::....T...........TT",
+   "TTTTTTT.TTTTTTTT.........TT.....::....TT.........TTT",
+   "TTTTTTTTT~TTTTTTTTTT.TTTTT......::.....TTTTT.TTTTTTT",
+   "TTT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
+   "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTT",
+   "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTT",
+   "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+   "TTT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "npc",
+    "fiete",
+    30,
+    19
+   ],
+   [
+    "shrine",
+    "",
+    45,
+    11
+   ],
+   [
+    "deco",
+    "boot",
+    34,
+    22,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "netz",
+    36,
+    20,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "netz",
+    28,
+    18,
+    1,
+    1
+   ],
+   [
+    "sign",
+    "sign_klippen",
+    47,
+    17
+   ],
+   [
+    "fish",
+    "",
+    32,
+    22
+   ],
+   [
+    "enemy",
+    "gull",
+    22,
+    10
+   ],
+   [
+    "enemy",
+    "gull",
+    38,
+    10
+   ],
+   [
+    "enemy",
+    "puffer",
+    14,
+    16
+   ],
+   [
+    "enemy",
+    "crab",
+    24,
+    18
+   ],
+   [
+    "enemy",
+    "pirate",
+    10,
+    13
+   ],
+   [
+    "enemy",
+    "puffer",
+    36,
+    15
+   ],
+   [
+    "chest",
+    "kl1",
+    17,
+    5,
+    "pearl",
+    2
+   ],
+   [
+    "chest",
+    "kl2",
+    5,
+    10,
+    "gem",
+    1
+   ],
+   [
+    "cave",
+    "cave_mine",
+    20,
+    5,
+    "has:amulet:1",
+    "cave_zu",
+    [
+     "schmuggler_a",
+     9,
+     8
+    ]
+   ]
+  ],
+  "exits": {
+   "e": [
+    "sahran",
+    1,
+    23
+   ],
+   "w": [
+    "silberhafen",
+    34,
+    14
+   ]
+  },
+  "area": "r_klippen",
+  "music": "harbor",
+  "amb": "amb_kueste",
+  "start": [
+   49,
+   14
+  ],
+  "theme": "coast",
+  "trees": [
+   "palm0",
+   "palm1",
+   "tree0"
+  ],
+  "wpos": [
+   20,
+   134
+  ]
+ },
+ "spiegel": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "T.................::...............T",
+   "T.................::...............T",
+   "T............T....::.T...........T.T",
+   "T.T...........T...::.HHHHH.HHHHH...T",
+   "T....HHHHH........::.HHHHH.HHHHH...T",
+   "T....HHHHH........::.HHHHH.HHHHH...T",
+   "T....HHHHH.....T..::...:.....:.....T",
+   "T......:.....T..b.::.L.:..T..:...T.T",
+   "T..T...:...T..L...::...:.....:.....T",
+   "T.........b....:::::::.:.....:..T..T",
+   "T...L..:.......:::::::.:...L.:.....T",
+   "T::::::::::::::::::::::::::::::::::T",
+   "T::::::::::::::::::::::::::::::::::T",
+   "T..............:::::::..........b..T",
+   "T..........T...:::::::...........T.T",
+   "T.T.........~~~~~~::..L...HHHHH....T",
+   "T.....HHHHH.~~~~~~::...T..HHHHH....T",
+   "T.....HHHHH.~~~~~~::......HHHHH....T",
+   "T.....HHHHH..~~~..::........:......T",
+   "T...T...:.b.......:::::::::::......T",
+   "T.......:::::::::::.............T..T",
+   "T.T.........T.........T..T.........T",
+   "T..................................T",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "ent": [
+   [
+    "deco",
+    "house0",
+    29,
+    6,
+    0,
+    1
+   ],
+   [
+    "deco",
+    "house1",
+    23,
+    6,
+    0,
+    1
+   ],
+   [
+    "deco",
+    "house2",
+    7,
+    7,
+    0,
+    1
+   ],
+   [
+    "deco",
+    "house3",
+    28,
+    18,
+    0,
+    1
+   ],
+   [
+    "deco",
+    "house4",
+    8,
+    19,
+    0,
+    1
+   ],
+   [
+    "shrine",
+    "",
+    31,
+    14
+   ],
+   [
+    "npc",
+    "sp1",
+    18,
+    11
+   ],
+   [
+    "npc",
+    "sp2",
+    5,
+    10
+   ],
+   [
+    "npc",
+    "sp3",
+    25,
+    20
+   ],
+   [
+    "npc",
+    "sp4",
+    12,
+    14
+   ],
+   [
+    "portal",
+    "weiter",
+    3,
+    13,
+    "flag:k8_flucht"
+   ]
+  ],
+  "exits": {},
+  "area": "r_spiegel",
+  "music": "souls",
+  "amb": "amb_leere",
+  "start": [
+   33,
+   12
+  ],
+  "boots": true,
+  "theme": "void",
+  "trees": [
+   "voidtree0",
+   "deadtree1"
+  ],
+  "portals": {
+   "weiter": [
+    "schatten",
+    17,
+    23
+   ]
+  },
+  "defend": {
+   "selbst": {
+    "waves": [
+     [
+      "schattenkael"
+     ]
+    ],
+    "pts": [
+     [
+      12,
+      13
+     ]
+    ],
+    "music": "duell",
+    "acts": [
+     "flag:k8_sieg",
+     "scene:k8_flucht"
+    ],
+    "if": [
+     "flag:sc_k8_spiegel",
+     "quest:main8=0"
+    ]
+   }
+  },
+  "chase": {
+   "look": "shadow",
+   "dir": [
+    -1,
+    0
+   ],
+   "from": [
+    40,
+    0
+   ],
+   "speed": 4.2,
+   "zone": [
+    0,
+    0,
+    36,
+    25
+   ],
+   "goal": [
+    1,
+    10,
+    7,
+    6
+   ],
+   "back": [
+    32,
+    13
+   ],
+   "if": [
+    "flag:k8_lauf",
+    "!flag:k8_flucht"
+   ],
+   "flag": "k8_flucht",
+   "acts": [
+    "goto:schatten:17:23:n"
+   ]
+  },
+  "wpos": [
+   230,
+   113
+  ]
+ },
+ "dachs_a": {
+  "area": "r_dachs",
+  "theme": "temple",
+  "pal": "mine",
+  "music": "deep",
+  "dark": "7c7488",
+  "beam": "c0d0ff",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   2
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "muehlbach",
+    "open",
+    39,
+    5
+   ],
+   "n": [
+    "dachs_b",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "igel",
+    6,
+    4
+   ],
+   [
+    "enemy",
+    "sporling",
+    13,
+    7
+   ],
+   [
+    "enemy",
+    "kaefer",
+    13,
+    3
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leuchtpilz",
+    17,
+    2,
+    1,
+    1
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "dachs_b": {
+  "area": "r_dachs",
+  "theme": "temple",
+  "pal": "mine",
+  "music": "deep",
+  "dark": "7c7488",
+  "beam": "c0d0ff",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   1
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "dachs_a",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "igel",
+    7,
+    5
+   ],
+   [
+    "enemy",
+    "igel",
+    13,
+    5
+   ],
+   [
+    "chest",
+    "hd1",
+    10,
+    3,
+    "heart_piece",
+    1,
+    "clear"
+   ],
+   [
+    "clue",
+    "hd_nest",
+    4,
+    3,
+    "heu",
+    "!flag:nie",
+    [
+     "z446"
+    ]
+   ],
+   [
+    "deco",
+    "heu",
+    6,
+    3,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "cat",
+    15,
+    7
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "muschel_a": {
+  "area": "r_muschel",
+  "theme": "temple",
+  "pal": "water",
+  "music": "deep",
+  "dark": "7c7488",
+  "beam": "c0d0ff",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   2
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#...............~~.#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#.~~...............#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "alt_aqualis",
+    "open",
+    40,
+    11
+   ],
+   "n": [
+    "muschel_b",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "crab",
+    6,
+    4
+   ],
+   [
+    "enemy",
+    "puffer",
+    13,
+    5
+   ],
+   [
+    "deco",
+    "koralle",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "koralle",
+    16,
+    8,
+    1,
+    1
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "muschel_b": {
+  "area": "r_muschel",
+  "theme": "temple",
+  "pal": "water",
+  "music": "deep",
+  "dark": "7c7488",
+  "beam": "c0d0ff",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   1
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#.~..............~.#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#.......~..~.......#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "muschel_a",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "jelly",
+    7,
+    5
+   ],
+   [
+    "enemy",
+    "puffer",
+    13,
+    4
+   ],
+   [
+    "chest",
+    "hm1",
+    10,
+    3,
+    "pearl",
+    3,
+    "clear"
+   ],
+   [
+    "clue",
+    "hm_inschrift",
+    4,
+    4,
+    "koralle",
+    "!flag:nie",
+    [
+     "z447"
+    ]
+   ],
+   [
+    "deco",
+    "koralle",
+    16,
+    3,
+    1,
+    1
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "schmuggler_a": {
+  "area": "r_schmuggler",
+  "theme": "temple",
+  "pal": "mine",
+  "music": "deep",
+  "dark": "7c7488",
+  "beam": "c0d0ff",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   2
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "klippen",
+    "open",
+    20,
+    6
+   ],
+   "n": [
+    "schmuggler_b",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "pirate",
+    6,
+    4
+   ],
+   [
+    "enemy",
+    "pirate",
+    13,
+    6
+   ],
+   [
+    "deco",
+    "kiste",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    3,
+    1,
+    1
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "schmuggler_b": {
+  "area": "r_schmuggler",
+  "theme": "temple",
+  "pal": "mine",
+  "music": "deep",
+  "dark": "7c7488",
+  "beam": "c0d0ff",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   1
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "schmuggler_a",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "pirate",
+    7,
+    5
+   ],
+   [
+    "enemy",
+    "pirate",
+    13,
+    5
+   ],
+   [
+    "enemy",
+    "puffer",
+    10,
+    6
+   ],
+   [
+    "chest",
+    "hs1",
+    10,
+    3,
+    "gem",
+    2,
+    "clear"
+   ],
+   [
+    "clue",
+    "hs_huete",
+    4,
+    3,
+    "kiste",
+    "!flag:nie",
+    [
+     "z448"
+    ]
+   ],
+   [
+    "deco",
+    "kiste",
+    5,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    15,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "boot",
+    15,
+    8,
+    1,
+    1
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "riss_a": {
+  "area": "r_riss",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "dark": "60588c",
+  "beam": "c0d0ff",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   2
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "schatten",
+    "open",
+    30,
+    19
+   ],
+   "n": [
+    "riss_b",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "augenranke",
+    6,
+    4
+   ],
+   [
+    "enemy",
+    "splitterling",
+    13,
+    5
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "riss_b": {
+  "area": "r_riss",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "dark": "60588c",
+  "beam": "c0d0ff",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   1
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "riss_a",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "splitterling",
+    7,
+    5
+   ],
+   [
+    "enemy",
+    "splitterling",
+    13,
+    5
+   ],
+   [
+    "chest",
+    "hr1",
+    10,
+    3,
+    "star_dust",
+    3,
+    "clear"
+   ],
+   [
+    "clue",
+    "hr_brief",
+    4,
+    4,
+    "note_p",
+    "!flag:nie",
+    [
+     "z449"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_hain_0": {
+  "area": "r_h_hain_0",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "village",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "hainfurt",
+    "open",
+    11.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "amboss",
+    9,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    16,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett3",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_hain_0_t",
+    12,
+    3,
+    "note_p",
+    "!flag:nie",
+    [
+     "z453"
+    ],
+    [
+     "give:mana_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_hain_1": {
+  "area": "r_h_hain_1",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "village",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "hainfurt",
+    "open",
+    27.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "stove",
+    8,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    6,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    3,
+    7,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "cat",
+    12,
+    8
+   ],
+   [
+    "clue",
+    "h_hain_1_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z454"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_hain_2": {
+  "area": "r_h_hain_2",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "village",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "hainfurt",
+    "open",
+    6.5,
+    19
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    4,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    7,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    10,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    13,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    2,
+    8,
+    1,
+    1
+   ],
+   [
+    "npc",
+    "trude",
+    15,
+    6
+   ],
+   [
+    "clue",
+    "h_hain_2_t",
+    12,
+    3,
+    "note_p",
+    "!flag:nie",
+    [
+     "z455"
+    ],
+    [
+     "give:old_coin:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_wint_3": {
+  "area": "r_h_wint_3",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "snowtown",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "winterfels",
+    "open",
+    5.5,
+    10
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    16,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "cat",
+    12,
+    7
+   ],
+   [
+    "clue",
+    "h_wint_3_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z456"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_wint_4": {
+  "area": "r_h_wint_4",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "snowtown",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "winterfels",
+    "open",
+    11.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "amboss",
+    9,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    16,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett3",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    18,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    16,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_wint_4_t",
+    12,
+    3,
+    "note_p",
+    "!flag:nie",
+    [
+     "z457"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_wint_5": {
+  "area": "r_h_wint_5",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "snowtown",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "winterfels",
+    "open",
+    20.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett2",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "candle",
+    12,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    3,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    16,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_wint_5_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z458"
+    ],
+    [
+     "give:heart_bread:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_wint_6": {
+  "area": "r_h_wint_6",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "snowtown",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "winterfels",
+    "open",
+    27.5,
+    10
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett2",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "candle",
+    12,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    2,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_wint_6_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z459"
+    ],
+    [
+     "give:heart_bread:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_wint_7": {
+  "area": "r_h_wint_7",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "snowtown",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "winterfels",
+    "open",
+    6.5,
+    20
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    17,
+    7,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "cat",
+    12,
+    7
+   ],
+   [
+    "clue",
+    "h_wint_7_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z460"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aqua_8": {
+  "area": "r_h_aqua_8",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "lake",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aqualis",
+    "open",
+    13.5,
+    5
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_aqua_8_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z461"
+    ],
+    [
+     "give:mana_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aqua_9": {
+  "area": "r_h_aqua_9",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "lake",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aqualis",
+    "open",
+    21.5,
+    5
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett2",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "candle",
+    12,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    3,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_aqua_9_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z462"
+    ],
+    [
+     "give:mana_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aqua_10": {
+  "area": "r_h_aqua_10",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "lake",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aqualis",
+    "open",
+    30.5,
+    5
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    4,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    7,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    10,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    13,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    2,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_aqua_10_t",
+    12,
+    3,
+    "note_p",
+    "!flag:nie",
+    [
+     "z463"
+    ],
+    [
+     "give:old_coin:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aqua_11": {
+  "area": "r_h_aqua_11",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "lake",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aqualis",
+    "open",
+    4.5,
+    23
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    2,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    18,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_aqua_11_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z464"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_glut_12": {
+  "area": "r_h_glut_12",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "glut",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "glutheim",
+    "open",
+    6.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_glut_12_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z465"
+    ],
+    [
+     "give:herb:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_glut_13": {
+  "area": "r_h_glut_13",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "glut",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "glutheim",
+    "open",
+    13.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "amboss",
+    9,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    16,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett3",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    16,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_glut_13_t",
+    12,
+    3,
+    "note_p",
+    "!flag:nie",
+    [
+     "z466"
+    ],
+    [
+     "give:herb:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_glut_14": {
+  "area": "r_h_glut_14",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "glut",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "glutheim",
+    "open",
+    21.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    3,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    18,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_glut_14_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z467"
+    ],
+    [
+     "give:mana_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_glut_15": {
+  "area": "r_h_glut_15",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "glut",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "glutheim",
+    "open",
+    27.5,
+    9
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "amboss",
+    9,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    16,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett3",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_glut_15_t",
+    12,
+    3,
+    "note_p",
+    "!flag:nie",
+    [
+     "z468"
+    ],
+    [
+     "give:heart_bread:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_glut_16": {
+  "area": "r_h_glut_16",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "glut",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "glutheim",
+    "open",
+    7.5,
+    20
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    18,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    16,
+    7,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "hen",
+    12,
+    7
+   ],
+   [
+    "clue",
+    "h_glut_16_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z469"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_oase_17": {
+  "area": "r_h_oase_17",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "oasis",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "oase",
+    "open",
+    6.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    4,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    7,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    10,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    13,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    2,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_oase_17_t",
+    12,
+    3,
+    "note_p",
+    "!flag:nie",
+    [
+     "z470"
+    ],
+    [
+     "give:mana_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_oase_18": {
+  "area": "r_h_oase_18",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "oasis",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "oase",
+    "open",
+    13.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett2",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "candle",
+    12,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    2,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_oase_18_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z471"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_oase_19": {
+  "area": "r_h_oase_19",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "oasis",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "oase",
+    "open",
+    21.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    17,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_oase_19_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z472"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_oase_20": {
+  "area": "r_h_oase_20",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "oasis",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "oase",
+    "open",
+    27.5,
+    9
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "stove",
+    8,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    6,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    2,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_oase_20_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z473"
+    ],
+    [
+     "give:herb:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_oase_21": {
+  "area": "r_h_oase_21",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "oasis",
+  "dark": "d8c8b8",
+  "amb": "amb_fire",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "oase",
+    "open",
+    26.5,
+    20
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    2,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_oase_21_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z474"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aeri_22": {
+  "area": "r_h_aeri_22",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "aerion",
+  "dark": "d8c8b8",
+  "amb": "amb_himmel",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aerion",
+    "open",
+    6.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "cat",
+    12,
+    7
+   ],
+   [
+    "clue",
+    "h_aeri_22_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z475"
+    ],
+    [
+     "give:old_coin:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aeri_23": {
+  "area": "r_h_aeri_23",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "aerion",
+  "dark": "d8c8b8",
+  "amb": "amb_himmel",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aerion",
+    "open",
+    13.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett2",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "candle",
+    12,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_aeri_23_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z476"
+    ],
+    [
+     "give:heart_bread:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aeri_24": {
+  "area": "r_h_aeri_24",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "aerion",
+  "dark": "d8c8b8",
+  "amb": "amb_himmel",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aerion",
+    "open",
+    21.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    2,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_aeri_24_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z477"
+    ],
+    [
+     "give:mana_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aeri_25": {
+  "area": "r_h_aeri_25",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "aerion",
+  "dark": "d8c8b8",
+  "amb": "amb_himmel",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aerion",
+    "open",
+    27.5,
+    9
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    2,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    17,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_aeri_25_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z478"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_aeri_26": {
+  "area": "r_h_aeri_26",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "aerion",
+  "dark": "d8c8b8",
+  "amb": "amb_himmel",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "aerion",
+    "open",
+    25.5,
+    20
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    3,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_aeri_26_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z479"
+    ],
+    [
+     "give:mana_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_mond_27": {
+  "area": "r_h_mond_27",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "moontown",
+  "dark": "d8c8b8",
+  "amb": "amb_mystik",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "mondhain",
+    "open",
+    6.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    3,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_mond_27_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z480"
+    ],
+    [
+     "give:herb:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_mond_28": {
+  "area": "r_h_mond_28",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "moontown",
+  "dark": "d8c8b8",
+  "amb": "amb_mystik",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "mondhain",
+    "open",
+    13.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "stove",
+    8,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    6,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    2,
+    7,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "frog",
+    12,
+    7
+   ],
+   [
+    "clue",
+    "h_mond_28_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z481"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_mond_29": {
+  "area": "r_h_mond_29",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "moontown",
+  "dark": "d8c8b8",
+  "amb": "amb_mystik",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "mondhain",
+    "open",
+    21.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett2",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "candle",
+    12,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_mond_29_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z482"
+    ],
+    [
+     "give:herb:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_mond_30": {
+  "area": "r_h_mond_30",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "moontown",
+  "dark": "d8c8b8",
+  "amb": "amb_mystik",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "mondhain",
+    "open",
+    27.5,
+    9
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    16,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    18,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_mond_30_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z483"
+    ],
+    [
+     "give:mana_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_mond_31": {
+  "area": "r_h_mond_31",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "moontown",
+  "dark": "d8c8b8",
+  "amb": "amb_mystik",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "mondhain",
+    "open",
+    7.5,
+    20
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    3,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_mond_31_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z484"
+    ],
+    [
+     "give:heart_bread:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_silb_32": {
+  "area": "r_h_silb_32",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "harbor",
+  "dark": "d8c8b8",
+  "amb": "amb_kueste",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "silberhafen",
+    "open",
+    11.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    4,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    7,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    10,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    13,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    3,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_silb_32_t",
+    12,
+    3,
+    "note_p",
+    "!flag:nie",
+    [
+     "z485"
+    ],
+    [
+     "give:potion_s:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_silb_33": {
+  "area": "r_h_silb_33",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "harbor",
+  "dark": "d8c8b8",
+  "amb": "amb_kueste",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "silberhafen",
+    "open",
+    18.5,
+    7
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    3,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_silb_33_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z486"
+    ],
+    [
+     "give:old_coin:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_silb_34": {
+  "area": "r_h_silb_34",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "harbor",
+  "dark": "d8c8b8",
+  "amb": "amb_kueste",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "silberhafen",
+    "open",
+    25.5,
+    8
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    3,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "bett2",
+    18,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "candle",
+    12,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    2,
+    7,
+    1,
+    1
+   ],
+   [
+    "beast",
+    "cat",
+    12,
+    8
+   ],
+   [
+    "clue",
+    "h_silb_34_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z487"
+    ],
+    [
+     "give:old_coin:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_silb_35": {
+  "area": "r_h_silb_35",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "harbor",
+  "dark": "d8c8b8",
+  "amb": "amb_kueste",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "silberhafen",
+    "open",
+    12.5,
+    20
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "stove",
+    8,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "regal2",
+    13,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    16,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    6,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "topf",
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "saecke",
+    17,
+    8,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "leiter",
+    2,
+    7,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_silb_35_t",
+    11,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z488"
+    ],
+    [
+     "give:herb:1",
+     "stat:haus"
+    ]
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "h_silb_36": {
+  "area": "r_h_silb_36",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "harbor",
+  "dark": "d8c8b8",
+  "amb": "amb_kueste",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "silberhafen",
+    "open",
+    23.5,
+    20
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "bett",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    10,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stuhl",
+    8,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal",
+    15,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    16,
+    7,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    2,
+    8,
+    1,
+    1
+   ],
+   [
+    "clue",
+    "h_silb_36_t",
+    12,
+    2,
+    "note_p",
+    "!flag:nie",
+    [
+     "z489"
+    ],
+    [
+     "give:herb:1",
+     "stat:haus"
+    ]
    ]
   ],
   "start": [

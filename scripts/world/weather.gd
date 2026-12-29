@@ -16,7 +16,7 @@ func _init() -> void:
 
 func tick(dt: float) -> void:
 	t += dt
-	kind = "" if world.indoor else Game.weather(world.theme)
+	kind = "" if world.indoor else world.m.get("weather", Game.weather(world.theme)) if Game.force_weather == "-" else Game.force_weather
 	for k in amt: amt[k] = move_toward(amt[k], 1.0 if k == kind else 0.0, dt * (0.3 if t > 0.5 else 99))
 	rain = maxf(amt.rain, amt.storm)
 	Game.raining = kind in ["rain", "storm"]

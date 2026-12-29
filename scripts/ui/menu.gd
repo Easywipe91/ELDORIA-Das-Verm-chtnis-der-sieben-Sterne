@@ -8,10 +8,9 @@ const CATS := ["weapon", "shield", "armor", "ring", "amulet", "boots", "tool", "
 var sorting := 0
 ## Bilder der Enden: [Karte, Ausschnitt, Tönung, Figuren [Bild, x, y, Reihe, geht], Text]
 const SLIDES := {
-	"i": [["hainfurt", Vector2(130, 70), Color(0.42, 0.5, 0.95), [["mira", 146, 98, 0, 0], ["kael", 166, 98, 0, 0], ["dog", 210, 104, 0, 0]], "intro1"],
-		["schmiede", Vector2(0, 0), Color(0.3, 0.34, 0.75), [["kael", 160, 112, 1, 0]], "intro2"],
-		["hainfurt", Vector2(130, 70), Color(0.5, 0.36, 0.72), [["MORVATH", 214, 104, 0, 1], ["mira", 176, 100, 2, 1], ["shadeguard", 146, 98, 2, 1], ["shademage", 250, 96, 2, 1], ["shadeguard", 286, 104, 2, 1]], "intro3"],
-		["hainfurt", Vector2(130, 70), Color(1, 0.86, 0.74), [["kael", 150, 98, 2, 0], ["rurik", 178, 98, 0, 0]], "intro4"]],
+	"i": [["schmiede", Vector2(0, 0), Color(0.75, 0.8, 1.1), [["magus", 118, 100, 0, 0], ["CORE", 160, 78, 0, 0], ["maga", 202, 100, 0, 0], ["eldrin", 142, 118, 1, 0], ["elenya", 178, 118, 1, 0]], "intro1"],
+		["schatten", Vector2(120, 20), Color(0.55, 0.4, 0.75), [["shademage", 160, 96, 0, 0]], "intro2"],
+		["hainfurt", Vector2(130, 70), Color(1, 0.8, 0.66), [["mira", 146, 98, 0, 0], ["kael", 166, 98, 0, 0], ["dog", 210, 104, 0, 0]], "intro3"]],
 	"a": [["herz", Vector2(0, 0), Color(1, 0.85, 0.95), [["kael", 160, 100, 1, 0], ["CORE", 160, 78, 0, 0]], "ea1"],
 		["herz", Vector2(0, 0), Color(1.1, 1.05, 1), [["kael", 142, 98, 2, 0], ["elenya", 178, 98, 0, 0]], "ea2"],
 		["schatten", Vector2(120, 20), Color(0.75, 0.7, 0.95), [["arvand", 160, 96, 0, 0]], "ea3"],
@@ -418,9 +417,13 @@ func _quests(r: Array) -> void:
 		var k: String = r[top().i][4]
 		var dn := Game.quest(k) == "done"
 		text(Vector2(160, 44), Game.t("done" if dn else "active"), Color("80e0a0") if dn else GOLD)
+		if dn and Game.lang.has("rec_" + k):
+			var y := 58.0
+			for l in wrapt(Game.t("rec_" + k), 128): text(Vector2(160, y), l, DIM); y += 11
 		if not dn:
 			var y := 58.0
-			for l in wrapt(Game.t("q_%s_%s" % [k, Game.quest(k)]), 128): text(Vector2(160, y), l); y += 11
+			var g: Dictionary = Game.goal() if k.begins_with("main") else {}
+			for l in wrapt(Game.t(g.get("t", "q_%s_%s" % [k, Game.quest(k)])), 128): text(Vector2(160, y), l); y += 11
 			var nd: Dictionary = Game.quests[k].get("need", {})
 			for q in nd: icon(Vector2(158, y - 4), q, 0.75); text(Vector2(174, y + 5), "%d/%d" % [mini(int(nd[q]), Game.count(q)), nd[q]], GOLD)
 			if k == "wager": text(Vector2(160, y + 4), "%d/6" % mini(6, int(Game.s.kills) - int(Game.s.marks.get("wager_kills", 0))), GOLD)
@@ -458,7 +461,7 @@ func _controls(r: Array) -> void:
 func _map() -> void:
 	panel(Rect2(12, 10, 296, 148))
 	var cur: String = Game.s.map
-	center(25, Game.t(Game.area()), GOLD)
+	center(22, Game.t(Game.area()), GOLD)
 	if Game.maps[cur].has("doors"): _dungeon_map(cur)
 	else: _world_map(cur)
 
@@ -473,7 +476,7 @@ func _dungeon_map(cur: String) -> void:
 		var q := Rect2(60 + m.cell[0] * 42, 32 + m.cell[1] * 24, 36, 19)
 		for d in m.doors: if d in ["n", "e"]: draw_rect(Rect2(q.get_center() + Vector2(-2, -13), Vector2(4, 5)) if d == "n" else Rect2(q.end.x, q.get_center().y - 2, 6, 4), Color("8070b0"))
 		draw_rect(q, Color("0c0a18")); draw_rect(q.grow(-1), Color("5868a0") if seen else Color("38344c"))
-		if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(7, 6, 18, 16))
+		if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(7, 4, 18, 16))
 		if comp:
 			var c := 0
 			for e in m.ent: if e[0] == "chest" and not Game.flag("chest_" + e[1]): c += 1
@@ -483,23 +486,30 @@ func _dungeon_map(cur: String) -> void:
 	for k in ["dmap", "compass", "big_key"]: icon(Vector2(268, y), k, 1, Color(1, 1, 1, 1.0 if Game.count(k) > 0 else 0.2)); y += 20
 
 func _world_map(cur: String) -> void:
+	for k in Game.maps:      # Wege zwischen den Gebieten
+		var a: Dictionary = Game.maps[k]
+		if a.has("wpos") and Game.s.visited.has(k): for d in a.get("exits", {}): var z: Dictionary = Game.maps[a.exits[d][0]]; draw_line(Vector2(a.wpos[0] + 14, a.wpos[1] + 9), Vector2(z.wpos[0] + 14, z.wpos[1] + 9), Color("8a6c44"), 2)
 	for k in Game.maps:
 		var m: Dictionary = Game.maps[k]
 		if not m.has("wpos"): continue
-		var sc := 1.1   # Pixel je Kachel
 		var h: int = m.tiles.size()
+		var sc := minf(0.6, 20.0 / h)   # Pixel je Kachel
 		var r := Rect2(Vector2(m.wpos[0], m.wpos[1]), (Vector2(m.tiles[0].length(), h) * sc).round())
 		draw_rect(r.grow(2), Color("6a5030")); draw_rect(r.grow(1), Color("0c0a18"))
 		if not Game.s.visited.has(k):
-			draw_rect(r, Color("201a38")); text(r.position + Vector2(0, r.size.y / 2 + 6), "?", DIM, 19, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+			draw_rect(r, Color("201a38")); text(r.position + Vector2(0, r.size.y / 2 + 4), "?", DIM, 10, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 			continue
 		draw_texture_rect(Game.tex("maps/" + k), r, false)
-		for yy in h: for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2((r.position + Vector2(xx, yy) * sc).floor(), Vector2(2, 2)), Color({"snow": "6c98a8", "ash": "2c2028", "desert": "b88448", "sky": "3c8450", "mystic": "4c50a8", "coast": "3c7c48", "void": "4c3468"}.get(m.theme, "245c3c")))
+		for yy in h: for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2((r.position + Vector2(xx, yy) * sc).floor(), Vector2(1, 1)), Color({"snow": "6c98a8", "ash": "2c2028", "desert": "b88448", "sky": "3c8450", "mystic": "4c50a8", "coast": "3c7c48", "void": "4c3468"}.get(m.theme, "245c3c")))
 		for e in m.ent:
 			var p: Vector2 = r.position + Vector2(e[2], e[3]) * sc
-			if e[0] == "house": draw_rect(Rect2(p, Vector2(5, 3)), Color("b05840"))
+			if e[0] == "house": draw_rect(Rect2(p, Vector2(3, 2)), Color("b05840"))
 			if e[0] == "dig" and Game.flag("pick_map" + e[1].substr(3)) and not Game.flag(e[1]): draw_line(p - Vector2(3, 3), p + Vector2(3, 3), Color("ff4050"), 2); draw_line(p + Vector2(3, -3), p + Vector2(-3, 3), Color("ff4050"), 2)
-			if e[0] == "cave": icon(p - Vector2(4, 5), "vault_key", 0.5)
+			if e[0] == "cave": draw_circle(p + Vector2(0, 1), 1.5, Color("ffc850"))
 			if e[0] == "shrine": draw_circle(p + Vector2(1, 1), 1.5, Color("a0f0ff"))
-		for w in m.get("warp", {}): var p: PackedStringArray = w.split(","); icon(r.position + Vector2(int(p[0]), int(p[1])) * sc - Vector2(4, 5), "seal_light", 0.5)
-		if k == cur and fmod(t, 0.7) < 0.45: draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 3, Color("f04050")); draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 1.5, Color.WHITE)
+		for w in m.get("warp", {}): var p: PackedStringArray = w.split(","); icon(r.position + Vector2(int(p[0]), int(p[1])) * sc - Vector2(3, 4), "seal_light", 0.4)
+		if k == cur and fmod(t, 0.7) < 0.45: draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 2.5, Color("f04050")); draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 1.2, Color.WHITE)
+	var g := Game.goal()
+	if g.get("map", "") != "" and Game.maps[g.map].has("wpos"):
+		var q := Vector2(Game.maps[g.map].wpos[0] + 14, Game.maps[g.map].wpos[1] - 5 + 2 * sin(t * 5))
+		draw_colored_polygon(PackedVector2Array([q + Vector2(-5, -5), q + Vector2(5, -5), q + Vector2(0, 3)]), Color("0c0a18")); draw_colored_polygon(PackedVector2Array([q + Vector2(-3, -4), q + Vector2(3, -4), q + Vector2(0, 1)]), GOLD)

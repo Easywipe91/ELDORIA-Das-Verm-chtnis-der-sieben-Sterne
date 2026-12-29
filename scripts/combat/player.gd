@@ -248,7 +248,7 @@ func _use_item() -> void:
 			if id == "nova": world.nova(position); return
 			if id == "ray": world.ray(position + Vector2(0, -7) + face * 8, face); return
 			if id == "chrono": world.slow_t = sp.time; Sfx.play("charge", 0); world.fx("ring", position)
-			else: Sfx.play("magic"); world.shoot(id, position + Vector2(0, -7) + face * 8, face * sp.speed, Game.spell_damage(id), true)
+			else: Sfx.play("feuer" if id.begins_with("fire") else "magic"); world.shoot(id, position + Vector2(0, -7) + face * 8, face * sp.speed, Game.spell_damage(id), true)
 		"shade":
 			if Game.s.mp < 4: Sfx.play("no"); Game.toast.emit(Game.t("no_magic")); return
 			Game.s.mp -= 4; item_cd = 0.4; shade = 3.2; Sfx.play("magic"); world.fx("poof", position + Vector2(0, -10))
@@ -387,7 +387,7 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 ## Merkt festen Boden. Taut Eis unter Kael, geht es dorthin zurück.
 func _ground() -> void:
 	var tl := Vector2i(floori(position.x / 16), floori((position.y - 3) / 16))
-	if airborne(): return
+	if airborne() or world.story and not world.story.ride.is_empty(): return
 	if state == S.MOVE and not world.free_at(position, hw, bh, 0): position = world.unstick(position)
 	var c: String = world.tile_at(tl)
 	if not c in ["~", "l", "g", "v"]: safe = position
@@ -450,7 +450,7 @@ func _visual() -> void:
 		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
 		var a := swing_angle(swing_v() if state == S.ATTACK else 0.0)
 		blade.rotation = a
-		blade.position = Vector2(cos(a) * 8.4, -9 + sin(a) * 6.6)
+		blade.position = Vector2(cos(a) * 8.4, -11 + sin(a) * 6.6)
 		blade.show_behind_parent = sin(a) < -0.15 if dr.y != 0 else sin(a) < -0.6
 		blade.modulate = Color(1.5, 1.7, 2.0) if full or mode != "slash" and state == S.ATTACK else Color.WHITE
 	modulate = Color(0.55, 0.4, 0.9, 0.5 if shade > 0.7 or fmod(shade, 0.16) < 0.08 else 0.8) if shade > 0 else (Color(0.75, 0.75, 0.8, 0.55) if hidden_t > 0 else Color.WHITE)
@@ -465,7 +465,7 @@ func _draw_trail() -> void:
 		trail.draw_circle(e, 3, Color("303848")); trail.draw_circle(e, 2, Color("d8e0ec"))
 	if state == S.HAMMER:
 		var a := face.angle() + lerpf(-1.9, 0.25, clampf(t / 0.26, 0, 1)) * (-1.0 if face.x < 0 else 1.0)
-		var h := Vector2(0, -9)
+		var h := Vector2(0, -11)
 		var tip := h + Vector2.from_angle(a) * 17
 		trail.draw_line(h, tip, Color("2c1c18"), 4); trail.draw_line(h, tip, Color("a87040"), 2)
 		var n := Vector2.from_angle(a + PI / 2)
@@ -495,7 +495,7 @@ func _draw_slash() -> void:
 	var r: float = w().reach + (4.0 if has("long") else 0.0) + 11 + (w().charge_reach if mode == "charged" else 0.0)
 	var col: Color = {"sun_blade": Color(1, 0.8, 0.45), "moon_blade": Color(0.8, 0.8, 1), "star_blade": Color(1, 0.95, 0.65), "star_sword": Color(0.95, 0.8, 1)}.get(Game.s.weapon, Color(0.92, 0.97, 1))
 	if mode != "slash": col = col.lerp(Color(0.5, 0.85, 1), 0.6)
-	var c := Vector2(0, -9)
+	var c := Vector2(0, -11)
 	var n := 14 if mode == "slash" else 26
 	for l in [[1.0, 0.55, 0.38], [0.98, 0.3, 0.95]] + ([[1.22, 0.7, 0.22]] if mode != "slash" else []):     # weiche Sichel, darüber heller Rand
 		var pts := PackedVector2Array(); var cols := PackedColorArray(); var inn := []

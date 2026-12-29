@@ -22,8 +22,14 @@ var save_dir := "user://"
 var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "wide": true, "bigtext": false, "smooth": true, "fps": false, "sens": 5, "full": false, "binds": {}}
 var _tex := {}
 
+var scenes := {}
+var steps := {}
+var flag_n := 0                 # zählt jede Änderung, damit Karten nur dann nachsehen
+## Bildzahl mehrteiliger Weltobjekte
+const sheets := {"bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
+
 func _ready() -> void:
-	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets"]:
+	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps"]:
 		set(n, JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % n)))
 	if not OS.get_locale_language() == "de": set_.lang = 1
 	load_settings()
@@ -60,12 +66,32 @@ func tex(n: String) -> Texture2D:
 # --- Spielstand -------------------------------------------------------------
 func new_state() -> void:
 	s = {"map": "hainfurt", "pos": [6 * 16 + 8, 8 * 16], "hp": 8, "max_hp": 8, "mp": 20.0, "max_mp": 20, "coins": 0,
-		"inv": {"amulet": 1, "clothes": 1, "boots": 1}, "weapon": "", "shield": "", "item": "", "amu": "amulet", "fav": [], "stat": {}, "secret": {}, "seen": {}, "best": {}, "comp": "", "ng": 0, "lamp": false, "flags": {}, "quests": {"main": 0}, "marks": {},
+		"inv": {"amulet": 1, "clothes": 1, "boots": 1}, "weapon": "", "shield": "", "item": "", "amu": "amulet", "fav": [], "stat": {}, "secret": {}, "seen": {}, "best": {}, "comp": "", "guest": "", "ng": 0, "lamp": false, "flags": {"pro_done": true}, "quests": {"main": 0}, "marks": {},
 		"kills": 0, "clock": 8.0, "time": 0.0, "diff": 1, "visited": {},
 		"dung": {}, "armor": "clothes", "ring": "", "buff": {}}
 
 func flag(f: String) -> bool: return s.flags.has(f)
-func set_flag(f: String) -> void: s.flags[f] = true
+func set_flag(f: String) -> void: s.flags[f] = true; flag_n += 1
+
+## Wer Kael begleitet: Reisegefährten der Geschichte gehen vor.
+func mate() -> String: return s.guest if s.guest != "" else s.comp
+func guest_line() -> String:
+	var k := "g_%s_%s" % [s.guest, s.map]
+	return k if lang.has(k) else "g_%s" % s.guest
+
+## Aktuelles Ziel der Hauptgeschichte: {t: Text, map: Karte, ...}
+func goal() -> Dictionary:
+	if not flag("pro_done"): return _open("vor")
+	for i in range(1, 9):
+		var q := "main" if i == 1 else "main%d" % i
+		var st := quest(q)
+		if st in ["done", "none"]: continue
+		var g := _open("%s:%s" % [q, st])
+		return g if not g.is_empty() else {"t": "q_%s_%s" % [q, st], "map": ""}
+	return {}
+func _open(k: String) -> Dictionary:
+	for x in steps.get(k, []): if not all_true(x.until): return x
+	return {}
 func area() -> String: return maps[s.map].area
 func bag(id: String) -> Dictionary:
 	if not id in DUNGEON_ITEMS: return s.inv
@@ -214,9 +240,11 @@ func quest(q: String) -> String:
 	if not s.quests.has(q): return "none"
 	return "done" if int(s.quests[q]) < 0 else str(int(s.quests[q]))
 
-func set_quest(q: String, v: String) -> void: s.quests[q] = -1 if v == "done" else int(v)
+func set_quest(q: String, v: String) -> void: flag_n += 1; s.quests[q] = -1 if v == "done" else int(v)
 
 func check(c: String) -> bool:
+	if "|" in c: return Array(c.split("|")).any(check)
+	if "&" in c: return Array(c.split("&")).all(check)
 	if c.begins_with("!"): return not check(c.substr(1))
 	var p := c.split(":")
 	match p[0]:
@@ -224,9 +252,13 @@ func check(c: String) -> bool:
 		"has": return count(p[1]) >= int(p[2])
 		"kills": return int(s.kills) - int(s.marks.get(p[1], 0)) >= int(p[2])
 		"night": return is_night()
+		"lost": return int(s.marks.get("lost", 0)) == int(p[1])
 		"rain": return raining
 		"stat": return float(s.stat.get(p[1], 0)) >= float(p[2])
 		"comp": return s.comp == p[1]
+		"guest": return s.guest == p[1]
+		"flags": return s.flags.keys().filter(func(k): return k.begins_with(p[1])).size() >= int(p[2])
+		"from": return s.clock >= float(p[1])
 		"quest": return quest(p[1].split("=")[0]) == p[1].split("=")[1]
 	push_error("Unbekannte Bedingung " + c)
 	return false
@@ -249,6 +281,10 @@ func act(a: String) -> bool:
 		"coins": s.coins = int(s.coins) + int(p[1]); toast.emit("+%s" % p[1])
 		"quest": set_quest(p[1], p[2])
 		"flag": set_flag(p[1])
+		"unflag": s.flags.erase(p[1]); flag_n += 1
+		"guest": s.guest = p[1] if p.size() > 1 else ""
+		"clock": s.clock = float(p[1])
+		"spend": s.coins = maxi(0, int(s.coins) - int(p[1]))
 		"stat": stat(p[1])
 		"comp": s.comp = "" if s.comp == p[1] else p[1]
 		"mark": s.marks[p[1]] = s.kills
@@ -303,6 +339,11 @@ func migrate(d: Dictionary, _from: int) -> Dictionary:
 		if quests.has(nx) and base.quests.get("main%d" % i, 0) == -1 and not base.quests.has(nx): base.quests[nx] = 0
 	for k in ["clothes", "boots"]: base.inv[k] = 1      # seit 0.10.0 eigene Gegenstände
 	if base.armor == "": base.armor = "clothes"
+	if not d.has("guest"):      # Stände vor 1.1.0: Vorspiel und übersprungene Vorgeschichten gelten als erlebt
+		base.flags["pro_done"] = true
+		for z in [["main", "wurzel", -1], ["main2", "lawine", 1], ["main3", "liora_da", 1], ["main6", "k6_flug", 1], ["main7", "nebel_frei", 1], ["main8", "k8_flucht", 1]]:
+			var q := int(base.quests.get(z[0], 0))
+			if base.quests.has(z[0]) and (q == -1 or z[2] > 0 and q >= z[2]): base.flags[z[1]] = true
 	for k in base.inv: base.seen[k] = true
 	return base
 

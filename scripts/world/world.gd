@@ -5,6 +5,8 @@ signal talk(npc: String, lines: Array, actions: Array)
 signal died
 signal quick
 signal tip(key: String)
+signal bark(who: String, key: String)
+signal goal(key: String)
 const SOLID := "THBLFb#~Ilgv"
 const OPP := {"n": Vector2(0, -1), "s": Vector2(0, 1), "w": Vector2(-1, 0), "e": Vector2(1, 0)}
 var id := ""
@@ -57,6 +59,8 @@ var npc_grid := AStarGrid2D.new()
 var touched := false          # wurde Kael in diesem Raum getroffen?
 var fxl: LightFx
 var torches: Array[PointLight2D] = []
+var story: Story
+var cine: Cine
 
 ## Geworfener Schatten: gekippte schwarze Kopie des Sprites. Die Gruppe verhindert doppelte Dunkelheit.
 func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
@@ -70,8 +74,10 @@ func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
 
 func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
+	cine = null
 	props.clear(); solids.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
+	if i != id: lost_i = 0
 	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; archery = {}; hunt = {}; talking = null; mate = null; dim = 1.0; wave_n = 0; slow_t = 0; fire_t = 0
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
@@ -104,13 +110,14 @@ func load_map(i: String, pos: Vector2) -> void:
 				var q := Sprite2D.new(); q.texture = g.texture; q.region_enabled = true; q.region_rect = Rect2(x * 16, y * 16 - 8, 16, 24)
 				q.centered = false; q.offset = Vector2(0, -24); q.position = Vector2(x * 16, y * 16 + 16); ents.add_child(q)
 	if indoor:
-		for x in [4, 14]: add_prop(Prop.new("torch", Vector2i(x, 0)))
+		for x in ([4, 14] if not m.has("home") else []): add_prop(Prop.new("torch", Vector2i(x, 0)))
 		light(player.position, Color(0.8, 0.85, 1), 0.45, player)
 		if fancy:
 			for y in range(1, size.y - 1): for x in range(1, size.x - 1):
 				if tiles[y][x] == "#" and tiles[y][x - 1] != "#" and tiles[y][x + 1] != "#":
 					var o := LightOccluder2D.new(); o.occluder = OccluderPolygon2D.new()
 					o.occluder.polygon = PackedVector2Array([Vector2(2, 8), Vector2(14, 8), Vector2(14, 14), Vector2(2, 14)]); o.position = Vector2(x, y) * 16; add_child(o)
+	story = Story.new(); add_child(story); story.setup(self)
 	for e in m.ent: _spawn_ent(e)
 	sync_mate()
 	for dr in m.get("doors", {}): _make_gate(dr, m.doors[dr])
@@ -124,6 +131,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	reset_physics_interpolation()
 	Sfx.ambience(m.get("amb", "amb_cave" if indoor else "amb_out"))
 	if not arena: Sfx.music(m.music)
+	tick_goal()
 
 func _spawn_ent(e: Array) -> void:
 	var tl := Vector2i(int(e[2]), int(e[3]))
@@ -141,6 +149,13 @@ func _spawn_ent(e: Array) -> void:
 		"house":
 			add_prop(Prop.new("house", tl, e[1]))
 			add_prop(Prop.new("housedoor", tl + Vector2i(2, 2), e[1]))
+		"sentry":
+			if Game.all_true(m.sneak["if"]): var w := spawn(e[1], Vector2(tl) * 16 + Vector2(8, 14)) as Wildlife; for a in e[4]: w.pts.append(Cine.at(a[0], a[1]))
+		"stroh": if Game.flag("v_uebung") and not Game.flag("v_stroh") and not Game.flag("pro_done"): spawn(e[1], Vector2(tl) * 16 + Vector2(8, 14)).set_meta("stroh", 1)
+		"beast":
+			var c := Critter.new(e[1]); c.world = self; c.position = Vector2(tl) * 16 + Vector2(8, 14); c.home = c.position; ents.add_child(c)
+			if e[1] in ["sheep", "goat"] and m.has("herd") and Game.flag(m.herd.flag): var g: Array = m.herd.pen; c.position = Vector2(g[0] + 1.5 + randf() * (g[2] - 3), g[1] + 1.5 + randf() * (g[3] - 3)) * 16; c.home = c.position; c.safe = true
+		"clue": if Game.check(e[5]): add_prop(Prop.new("clue", tl, e[1], e.slice(4)))
 		"portal": if Game.check(e[4]): add_prop(Prop.new("portal", tl, e[1]))
 		"barrier": if not Game.check(e[1]): add_prop(Prop.new("barrier", tl, e[4], [e[5] if e.size() > 5 else "barrier", e[1]]))
 		"pick": if not Game.flag("pick_" + e[1]): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
@@ -153,7 +168,7 @@ func add_prop(p: Prop) -> void:
 	if p.solid: solids[p.tile] = p
 
 func spawn(i: String, p: Vector2) -> Enemy:
-	var e := Enemy.new()
+	var e: Enemy = Wildlife.new() if Game.enemies[i].has("wild") else Enemy.new()
 	e.world = self; e.position = p; e.home = p
 	e.setup(i)
 	ents.add_child(e)
@@ -200,10 +215,11 @@ func _watch() -> void:
 
 ## Begleiter passend zum Spielstand erscheinen oder verschwinden lassen
 func sync_mate() -> void:
-	if mate and mate.id == Game.s.comp: return
+	var want := Game.mate()
+	if mate and mate.id == want: return
 	if mate: fx("poof", mate.position + Vector2(0, -8)); mate.queue_free(); mate = null
-	if Game.s.comp == "": return
-	mate = Companion.new(Game.s.comp); mate.world = self; mate.position = player.position - player.face * 10; ents.add_child(mate)
+	if want == "": return
+	mate = Companion.new(want); mate.world = self; mate.position = player.position - player.face * 10; ents.add_child(mate)
 
 ## Verborgenes in der Nähe: Grabstellen, brüchige Wände, Truhen
 func secrets_near(r: float) -> Array:
@@ -258,6 +274,7 @@ func blocked(tl: Vector2i, kind: int) -> bool:
 		if kind != 0: return kind != 3
 		c = tile_at(tl.clamp(Vector2i.ZERO, size - Vector2i.ONE))
 		return c in SOLID
+	if c in "~l" and kind == 0 and story and not story.ride.is_empty(): return false
 	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or Game.count("tide_boots") > 0)): return solids.has(tl) and kind != 3
 	if c in ["I", "P", "o", "c"]: return solids.has(tl)
 	if c == "M" or c == "N": return (c == "M") == full or solids.has(tl)
@@ -380,6 +397,7 @@ func tick(dt: float) -> void:
 	cam = _cam_target()   # direkt folgen, sonst zittert die Figur um einen Pixel
 	_apply_cam()
 	_check_exit()
+	if story and cine == null: story.tick(dt)
 
 func _light_color() -> void:
 	var c := Color(0.8, 0.8, 0.94)
@@ -412,7 +430,8 @@ func _light_color() -> void:
 
 func _cam_target() -> Vector2:
 	var b := Vector2(size) * 16
-	var c := player.position - (Game.view / 2).floor() + Vector2(0, -10)
+	var c: Vector2 = player.position - (Game.view / 2).floor() + Vector2(0, -10)
+	if cine and cine.cam != null: c = cine.cam - Game.view / 2 + Vector2(0, 24)      # Platz für das Dialogfenster
 	var v := Game.view
 	c.x = clampf(c.x, 0, b.x - v.x) if b.x > v.x else (b.x - v.x) / 2
 	c.y = clampf(c.y, 0, b.y - v.y) if b.y > v.y else (b.y - v.y) / 2
@@ -426,6 +445,7 @@ func _apply_cam() -> void:
 func shake(a: float) -> void: shake_ = maxf(shake_, a)
 
 func _check_exit() -> void:
+	if story and not story.ride.is_empty(): return
 	var p := player.position
 	var tl := Vector2i(floori(p.x / 16), floori((p.y - 3) / 16))
 	var k := "%d,%d" % [tl.x, tl.y]
@@ -439,6 +459,7 @@ func _check_exit() -> void:
 	elif p.y < 9: dr = "n"
 	elif p.y > size.y * 16 - 2: dr = "s"
 	if dr == "": return
+	if m.has("lost") and _lost(dr): return
 	if m.has("exits") and m.exits.has(dr):
 		var x: Array = m.exits[dr]
 		leave.emit(x[0], Vector2(x[1] * 16 + 8, clampf(tl.y, x[2] - 1, x[2] + 1) * 16 + 12) if dr in ["w", "e"] else Vector2(x[1] * 16 + 16, x[2] * 16 + 12), OPP[dr])
@@ -467,6 +488,7 @@ func interact() -> void:
 	var p := target()
 	if p == null:
 		if not hunt.is_empty(): _hunt_dig(); return
+		if mate and Game.s.guest != "" and mate.position.distance_to(player.position) < 30: Sfx.play("ok"); talk.emit(mate.id, [Game.guest_line()], []); return
 		if mate and mate.position.distance_to(player.position) < 30 and foes().filter(func(e): return e.position.distance_to(player.position) < 120).is_empty(): Sfx.play("ok"); talk.emit("" if mate.id == "dog" else mate.id, ["bye_" + mate.id], ["comp:" + mate.id])
 		return
 	if p.type == "npc": talking = p; p.path.clear()
@@ -482,6 +504,15 @@ func interact() -> void:
 		"moon": turn_moon(p)
 		"glass": if race.is_empty() and not solved: talk.emit("", ["trial_time"], ["race"])
 		"sign": Sfx.play("ok"); talk.emit("", [p.key], [])
+		"raft": if story.ride.is_empty(): story.start_ride(p)
+		"clue":
+			var say: Array = p.args[2]
+			if m.has("song") and p.key in m.song.keys and story.note(p): return
+			Sfx.play("ok")
+			var first := not Game.flag(p.key)
+			Game.set_flag(p.key)
+			if first and p.args.size() > 3: Sfx.play("pickup"); fx("ring", p.position + Vector2(0, -6))
+			talk.emit("", say, p.args[3] if first and p.args.size() > 3 else (p.args[4] if p.args.size() > 4 else []))
 		"shrine":
 			if not Game.s.visited.has("shrine_" + id): Game.stat("shrine")
 			if id == "forest" and (Game.s.clock > 23 or Game.s.clock < 1): Game.stat("stars")
@@ -497,8 +528,10 @@ func interact() -> void:
 			p.on = true; p.spr.frame = 1; Game.set_flag(p.key); Game.give(p.args[0], int(p.args[1])); Sfx.play("grass"); Sfx.jingle("j_item"); player.hold_up(p.args[0]); fx("poof", p.position)
 			Game.toast.emit("%s: %s%s" % [Game.t("got"), Game.t("i_" + p.args[0]), " ×%d" % p.args[1] if p.args[1] > 1 else ""])
 		"housedoor":
-			if p.key == "house4" and Game.count("village_key") > 0: Sfx.play("door"); talk.emit("", [], ["goto:haus:9:8"]); return
-			if p.key == "house0": Game.s.clock = 8.0; talk.emit("", ["home_rest"], ["heal"])
+			var ik := "%d,%d" % [p.tile.x, p.tile.y]
+			if m.get("inside", {}).has(ik) and Game.check(m.inside[ik][1]): Sfx.play("door"); talk.emit("", [], ["goto:%s:9:8" % m.inside[ik][0]]); return
+			if p.key == "house4" and id == "hainfurt" and Game.count("village_key") > 0: Sfx.play("door"); talk.emit("", [], ["goto:haus:9:8"]); return
+			if p.key == "house0" and id == "hainfurt": Game.s.clock = 8.0; talk.emit("", ["home_rest"], ["heal"])
 			else: talk.emit("", ["house_locked"], [])
 		"portal": talk.emit("", [], ["portal:" + p.key])
 		"core": var c := Game.rule_for("forge" if p.key == "forge" else "heart"); Sfx.play("magic"); talk.emit("", c.say, c.get("do", []))
@@ -568,6 +601,15 @@ func _hunt(dt: float) -> void:
 
 ## Sperren, deren Bedingung nach einem Gespräch erfüllt ist, verschwinden sofort.
 func refresh() -> void:
+	if cine == null: refresh_npcs()
+	if story and Game.flag_n != story_n:      # Hinweise erscheinen oder verschwinden mit der Geschichte
+		story_n = Game.flag_n
+		for e in m.ent: if e[0] in ["clue", "portal"]:
+			var had := props.filter(func(q): return q.type == e[0] and q.key == e[1])
+			var on := Game.check(e[5] if e[0] == "clue" else e[4])
+			if on and had.is_empty(): _spawn_ent(e)
+			elif not on and not had.is_empty(): solids.erase(had[0].tile); props.erase(had[0]); had[0].queue_free()
+	tick_goal()
 	for q in props: if q.type == "dig" and Game.flag("pick_map" + q.key.substr(3)): q.visible = true
 	for p in props.duplicate():
 		if p.type == "barrier" and Game.check(p.args[1]): solids.erase(p.tile); props.erase(p); fx("poof", p.position + Vector2(0, -8)); p.queue_free()
@@ -575,6 +617,64 @@ func refresh() -> void:
 func remove_npc(k: String) -> void:
 	for p in props.duplicate():
 		if p.type == "npc" and p.key == k: fx("poof", p.position + Vector2(0, -6)); solids.erase(p.tile); props.erase(p); p.queue_free()
+
+## Leute erscheinen und gehen, sobald sich ihre Bedingung ändert
+func refresh_npcs() -> void:
+	for e in m.ent: if e[0] == "npc":
+		var on := Game.all_true(Game.npcs[e[1]].get("show", []))
+		var had := props.filter(func(q): return q.type == "npc" and q.key == e[1])
+		if on and had.is_empty() and not solids.has(Vector2i(int(e[2]), int(e[3]))): _spawn_ent(e)
+		elif not on and not had.is_empty(): solids.erase(had[0].tile); props.erase(had[0]); had[0].queue_free()
+
+var story_n := -1
+var goal_seen := ""
+func tick_goal() -> void:
+	var g := Game.goal()
+	var k: String = g.get("t", "")
+	if k != goal_seen and k != "": goal_seen = k; goal.emit(k)
+
+# --- Szenen
+func play_scene(k: String) -> void:
+	if cine: return
+	Controls.rumble(0, 0, 0)
+	cine = Cine.new(); add_child(cine); cine.start(self, k)
+
+func cine_tick(dt: float) -> void:
+	cine.tick(dt)
+	if cine: cine_breathe(dt)
+
+## Während gesprochen wird, lebt die Szene weiter
+func cine_breathe(dt: float) -> void:
+	age += dt; wt += dt
+	cine.fades(dt)
+	for e in ents.get_children(): if not e.is_queued_for_deletion() and (e is Puppet or e is Fx or e is Critter or e is Prop): e.tick(dt)
+	for n in [floor_, over]: for e in n.get_children(): if e is Fx or e is Weather: e.tick(dt)
+	if fxl: fxl.tick(dt)
+	if water: water.visible = fmod(wt, 1.1) < 0.55
+	shake_ = maxf(0, shake_ - dt * 18)
+	_light_color(); cam = _cam_target(); _apply_cam()
+
+func near_shore(p: Vector2) -> Vector2:
+	for r in range(12, 70, 3): for a in 16:
+		var q := p + Vector2.from_angle(a * TAU / 16) * r
+		if free_at(q, 5, 7, 1) and tile_at(Vector2i((q / 16).floor())) != "~": return q
+	return p
+
+## Irrweg: nur die richtige Folge von Ausgängen führt weiter, sonst landet man wieder am Anfang
+var lost_i := 0:
+	set(v): lost_i = v; Game.s.marks["lost"] = v; Game.flag_n += 1
+func _lost(dr: String) -> bool:
+	var l: Dictionary = m.lost
+	if Game.flag(l.flag): return false
+	if lost_i == 0 and dr == l.back: return false
+	if dr == l.way[lost_i]:
+		lost_i += 1; Sfx.play("save", 0)
+		if lost_i >= l.way.size(): lost_i = 0; Game.set_flag(l.flag); Sfx.jingle("j_secret"); Game.toast.emit(Game.t("lost_done")); return false
+	else: lost_i = 0; Sfx.play("no"); Game.toast.emit(Game.t("lost_wrong"))
+	var n := lost_i
+	leave.emit(id, Cine.at(l.start[0], l.start[1]), OPP[dr])
+	lost_i = n
+	return true
 
 # --- Kampf-Hilfen -------------------------------------------------------------------
 func strike(r: Rect2, dmg: int, from: Vector2, kb: float, how: String, done: Array) -> void:
@@ -667,7 +767,7 @@ func _clear_tile(q: Prop) -> void:
 func _ignite(p: Prop) -> void:
 	if p.on or solved: return
 	p.light_up(true)
-	Sfx.play("charge", 0)
+	Sfx.play("feuer")
 	if boss is Boss: return      # im Bosskampf zählt der Gegner selbst
 	if fire_t <= 0: fire_t = float(m.get("fire_time", 9))
 	if props.all(func(q): return q.type != "brazier" or q.on): solve()

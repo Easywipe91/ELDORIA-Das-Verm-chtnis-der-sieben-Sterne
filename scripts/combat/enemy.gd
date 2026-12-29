@@ -24,7 +24,7 @@ func setup(i: String) -> void:
 	hp = int(ceilf(d.hp * [0.75, 1.0, 1.35][int(Game.s.diff)] * (1 + 0.5 * int(Game.s.ng))))
 	tm = randf_range(0.4, 1.1)
 	if d.get("flying", false): kind = 2; z = 12
-	if id in HUMAN or d.has("human"): make_sprite(id, 9, 3)
+	if id in HUMAN or d.has("human"): make_sprite(d.get("look", id), 9, 3)
 	elif id == "mini": make_sprite("mini", 3); hw = 9; bh = 9; shadow = 13
 	elif d.has("sheet"):
 		make_sprite(d.sheet[0], int(d.sheet[1])); hw = d.sheet[2]; shadow = d.sheet[3]
@@ -64,7 +64,9 @@ func _touch() -> void:
 	if st in ["stun", "gone", "under", "bubble", "frozen", "dizzy", "inhale"] or d.ai == "ghost" and st != "dash": return
 	if hurt_rect().grow(-2).intersects(world.player.hurt_rect()):
 		var r: String = world.player.take_hit(int(d.damage), position, {"block": not st in ["charge", "spin"] and not hazard(), "cold": d.get("cold", false)})
-		if r == "block": knock = -to_p().normalized() * 130
+		if r == "block":
+			knock = -to_p().normalized() * 130
+			if self is Wildlife: (self as Wildlife).blocked_by_shield()
 		elif r == "hit" and id == "bat": go("flee", 0.9)
 
 func _roam(dt: float, sp := 0.35) -> void:
@@ -602,8 +604,8 @@ func _draw() -> void:
 		var k := 0.0 if st == "wind" else clampf(1 - tm / 0.16, 0, 1)
 		var a := face.angle() + lerpf(-1.9, 1.45, k) * (-1 if face.x < 0 else 1)      # gleiche Winkel wie im Figurenblatt
 		var v := Vector2.from_angle(a)
-		var c := Vector2(v.x * 8.4, -9 + v.y * 6.6)
-		if st == "swing": draw_arc(Vector2(0, -9), 19, face.angle() - 1.9 * (-1 if face.x < 0 else 1), a, 14, Color(1, 1, 1, 0.35), 3)
+		var c := Vector2(v.x * 8.4, -11 + v.y * 6.6)
+		if st == "swing": draw_arc(Vector2(0, -11), 19, face.angle() - 1.9 * (-1 if face.x < 0 else 1), a, 14, Color(1, 1, 1, 0.35), 3)
 		draw_line(c - v * 2, c + v * 14, Color(0.1, 0.07, 0.15), 4)
 		draw_line(c + v, c + v * 13, Color(0.72, 0.78, 0.88), 2)
 		draw_line(c + v.orthogonal() * 2.5, c - v.orthogonal() * 2.5, Color(0.6, 0.42, 0.2), 2)

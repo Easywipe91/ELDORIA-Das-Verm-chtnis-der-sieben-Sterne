@@ -11,7 +11,7 @@ func _init(i: String) -> void:
 	id = i; kind = 2; hw = 3
 	if id != "elira": cd = 1.5
 	if id == "dog": make_sprite("dog", 2)
-	else: make_sprite(id, 9, 3)
+	else: make_sprite(Game.npcs[id].look if Game.npcs.has(id) else id, 9, 3)
 
 func tick(dt: float) -> void:
 	base_tick(dt)
@@ -37,7 +37,7 @@ func tick(dt: float) -> void:
 		if face.x != 0: spr.scale.x = face.x
 	else:
 		var c := walk_frame(dist) if going else (22 if fmod(dist + cd, 3.1) < 0.1 else 0)
-		if act > 0: c = 15 if id == "elira" else 11
+		if act > 0: c = 15 if id in ["elira", "eldrin"] else 11
 		spr.frame_coords = Vector2i(c, dir_row()); spr.scale.x = -1 if face.x < 0 else 1
 
 func _help(p: Player) -> void:
@@ -50,10 +50,16 @@ func _help(p: Player) -> void:
 			if cd <= 0:
 				cd = 0.4
 				var b = null
-				for e in world.foes(): if not e is Boss and e.position.distance_to(position) < 95 and (b == null or e.position.distance_to(position) < b.position.distance_to(position)): b = e
+				for e in world.foes(): if not e is Boss and e.d.ai != "sentry" and e.position.distance_to(position) < 95 and (b == null or e.position.distance_to(position) < b.position.distance_to(position)): b = e
 				if b:
 					var v: Vector2 = b.hurt_rect().get_center() + Vector2(0, 7) - position
 					face = four(v); act = 0.25; cd = 2.4; Sfx.play("swing"); world.shoot("knife", position, v.normalized() * 190, 3 + int(Game.s.ng) * 2, true)
+		"eldrin":
+			if cd <= 0:
+				cd = 0.4
+				var b = null
+				for e in world.foes(): if not e is Boss and e.d.ai != "sentry" and e.position.distance_to(position) < 100 and (b == null or e.position.distance_to(position) < b.position.distance_to(position)): b = e
+				if b: var v: Vector2 = b.hurt_rect().get_center() + Vector2(0, 7) - position; face = four(v); act = 0.4; cd = 3.4; Sfx.play("magic"); world.shoot("lorb", position, v.normalized() * 130, 4, true)
 		"dog":      # holt Beute und zeigt Verborgenes an
 			for f in world.ents.get_children(): if f is Fx and f.pickup() and f.t > 0.6 and f.position.distance_to(p.position) < 80: f.position = f.position.move_toward(p.position, 3)
 			for q in world.secrets_near(70): if not sniffed.has(q.tile): sniffed[q.tile] = true; Game.toast.emit(Game.t("comp_sniff")); Sfx.play("charge", 0); world.fx("ring", q.position)

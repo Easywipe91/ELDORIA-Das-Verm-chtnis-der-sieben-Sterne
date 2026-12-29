@@ -29,12 +29,14 @@ func _ready() -> void:
 	world.talk.connect(func(n, a, b): dialog.start(n, a, b))
 	world.quick.connect(func(): if not Game.usable().is_empty(): menu.push("quick"))
 	world.tip.connect(func(k): hud.tip = Game.t(k); hud.tip_t = 7.0)
+	world.bark.connect(func(n, k): hud.bark = [n, k, 5.5])
+	world.goal.connect(func(k): if playing: hud.goal = [k, 6.0])
 	world.died.connect(func(): over_t = 1.8)
 	dialog.finished.connect(_after_talk)
 	menu.command.connect(_cmd)
 	title()
 	var a := OS.get_cmdline_user_args()
-	if Array(a).any(func(x): return x.begins_with("--o") or x in ["--q", "--s", "--atlas", "--trailer"]) or a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
+	if Array(a).any(func(x): return x.begins_with("--o") or x in ["--q", "--reise", "--bilder", "--s", "--atlas", "--trailer"]) or a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
 		auto_step = false
 		add_child(load("res://tests/runner.gd").new())
 
@@ -70,10 +72,15 @@ func step(dt: float) -> void:
 	if over_t >= 0:
 		over_t -= dt
 		if over_t < 0: menu.push("over")
-	if dialog.open: dialog.tick(dt); return
+	if world.cine and Controls.just("pause"): dialog.open = false; dialog.visible = false; world.cine.skip(); return
+	if dialog.open:
+		dialog.tick(dt)
+		if world.cine: world.cine_breathe(dt)
+		return
 	if menu.open(): menu.tick(dt); return
 	if fishing.open: fishing.tick(dt); return
 	if not playing: return
+	if world.cine: world.cine_tick(dt); return
 	if over_t < 0 and world.player.state != Player.S.DEAD:
 		if Controls.just("pause"): menu.push("pause"); return
 		if Controls.just("inventory"): menu.push("inv"); return
@@ -108,12 +115,13 @@ func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
 	menu.in_game = true
 	world.load_map(m, pos)
 	world.player.face = dir
+	hud.bark = []
 	hud.show_area(Game.maps[m].area)
 	if world.arena and world.boss:
 		hud.ghost_hp = world.boss.hp
 		dialog.start("", ["intro_" + world.boss.id], [])
 		Sfx.play("roar")
-		Sfx.music("boss" if world.boss is Enemy else Game.maps[m].get("boss_music", "boss"))
+		Sfx.music(Game.maps[m].get("mini_music", "boss") if world.boss is Enemy else Game.maps[m].get("boss_music", "boss"))
 
 func _cmd(c: String, a: int) -> void:
 	if c.begins_with("end:"):
@@ -145,11 +153,11 @@ func _cmd(c: String, a: int) -> void:
 			Game.new_game_plus(); menu.close()
 			do_fade(func(): enter("hainfurt", Vector2(Game.s.pos[0], Game.s.pos[1])); Game.save_game(); Game.toast.emit(Game.t("ng_start")))
 		"new":
-			Game.new_state()
+			Game.new_state(); Game.s.flags.erase("pro_done")
 			Game.s.diff = a % 10
 			Game.slot = a / 10
 			menu.close(); menu.intro_i = 0; menu.push("intro")
-		"intro_done": do_fade(func(): enter("hainfurt", Vector2(Game.s.pos[0], Game.s.pos[1])); Game.save_game(); Game.toast.emit(Game.t("hint_controls")), 1.1)      # das letzte Bild bleibt stehen, bis es schwarz ist
+		"intro_done": do_fade(func(): Game.s.clock = 18.6; enter("haus0", Vector2(160, 100)); Game.save_game(); Game.toast.emit(Game.t("hint_controls")), 1.1)      # das letzte Bild bleibt stehen, bis es schwarz ist
 		"continue": _load(Game.last_slot())
 		"load": _load(a)
 		"retry": _load(Game.slot)
@@ -177,7 +185,9 @@ func _after_talk(acts: Array) -> void:
 			"mirror": menu.push("mirror")
 			"end": _cmd(a, 0)
 			"race": world.start_race()
-			"goto": _leave(p[1], Vector2(int(p[2]) * 16 + 8, int(p[3]) * 16 + 12), Vector2.UP)
+			"scene": world.play_scene(p[1])
+			"defend": world.story.start_fight(p[1])
+			"goto": _leave(p[1], Vector2(int(p[2]) * 16 + 8, int(p[3]) * 16 + 12), Vector2.UP if p.size() < 5 else Puppet.DIR[p[4]])
 			"portal": var d: Array = Game.maps[world.id].portals[p[1]]; Sfx.play("magic"); _leave(d[0], Vector2(d[1] * 16 + 8, d[2] * 16 + 12), Vector2.DOWN)
 			"hide": world.remove_npc(p[1])
 			"victory": world.player.hold_up(p[1]); Sfx.music(world.m.music); Game.save_game()

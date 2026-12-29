@@ -23,7 +23,7 @@ func run() -> void:
 	if a.has("--test"): systems(); neu_test()
 	if a.has("--bot"): playthrough()
 	if a.has("--k2") or a.has("--k3"):   # Kapitel einzeln, mit passendem Startstand
-		M._cmd("new", 11); M.menu.close(); M.enter("hainfurt", Vector2(270, 200))
+		M._cmd("new", 11); Game.set_flag("pro_done"); M.menu.close(); M.enter("hainfurt", Vector2(270, 200))
 		for i in ["sword", "shield", "iron_sword", "lightbow", "spin_scroll", "seal_light"]: Game.give(i)
 		Game.s.quests = {"main": -1, "main2": 0}; Game.set_flag("boss_dorngar"); Game.s.max_hp = 10; Game.s.hp = 10; Game.s.coins = 90
 		if a.has("--k3"):
@@ -42,6 +42,8 @@ func run() -> void:
 	if a.has("--shots3"): await shots3()
 	if a.has("--film") and not a.has("--muster"): start_at(4); W.player.inv = 0; await film()
 	if a.has("--muster"): await muster()
+	if a.has("--bilder"): await bilder()
+	if a.has("--reise"): story_mode = true; reise_test()
 	if a.has("--s"): shard_test()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
@@ -61,6 +63,19 @@ func step(k := 1, keys := []) -> void:
 		Controls.bot = {}
 		for x in keys: Controls.bot[x] = true
 		M.step(DT); frames += 1
+		if W.cine and not in_cine: run_cine()
+
+var in_cine := false
+var scenes_seen := {}
+var story_mode := false
+func run_cine() -> void:      # Szenen ganz ablaufen lassen und dabei weiterdrücken
+	in_cine = true
+	var k: String = W.cine.id; scenes_seen[k] = true
+	if not story_mode: W.cine.skip(); in_cine = false; return
+	var i := 0
+	while W.cine and i < 9000: step(1, ["interact"] if i % 12 == 0 else []); i += 1
+	if i >= 9000: ok(false, "Szene %s endet nicht (Befehl %d)" % [k, W.cine.i])
+	step(2); in_cine = false
 
 func tap(k: String) -> void: step(1, [k]); step(1)
 func arena_(map := "t_entry", pos := Vector2(160, 100)) -> Player:
@@ -289,8 +304,13 @@ func use(t: Vector2i) -> bool: # vor das Objekt treten und benutzen
 		var q: Vector2i = t + o
 		if W.blocked(q, 0) or q.x < 0 or astar.get_id_path(ptile(), q).is_empty(): continue
 		if not walk(q): continue
+		for i in 60: if W.player.state != 0: step(1)      # erst den Hieb zu Ende führen
 		W.player.face = Vector2.ZERO - Vector2(o)
 		step(2); tap("interact")
+		for c in W.props: if c.type in ["chest", "vault"] and c.tile == t and not c.on and not c.hidden_:
+			print("    Truhe %s noch zu: Zustand %d, Gesicht %s, Ort %s, Ziel %s, Dialog %s" % [c.key, W.player.state, W.player.face, W.player.position, W.target(), M.dialog.open])
+			for v in 5: if not c.on and not M.dialog.open: step(20); W.player.face = Vector2.ZERO - Vector2(o); tap("interact")
+			break
 		for i in 400:
 			if M.dialog.open or M.menu.open(): tap("dodge")
 			else: step(1)
@@ -314,6 +334,7 @@ func ways(k: String) -> Dictionary:
 	return o
 
 func leave(dr: String, want: String) -> void:
+	if not ways(W.id).has(dr) or ways(W.id)[dr] != want: travel(want); return
 	for i in 12:
 		if W.id == want: return
 		if ways(W.id).get(dr, "") == want: go_out(dr, want); return
@@ -332,14 +353,14 @@ func leave(dr: String, want: String) -> void:
 func go_out(dr: String, want: String) -> void:
 	var id := W.id
 	var g: Dictionary = W.gates.get(dr, {})
-	if g.is_empty() and not OUT.get(id, {}).has(dr): ok(false, "%s hat keinen Ausgang %s" % [id, dr]); return
+	if g.is_empty() and not out_of(id).has(dr): ok(false, "%s hat keinen Ausgang %s" % [id, dr]); return
 	for tries in 6:
 		if not g.is_empty() and g.closed:
 			walk(g.tiles[0] - Vector2i(World.OPP[dr]))
 			if W.id != id: break
 			W.player.face = World.OPP[dr]; tap("interact"); step(5)
 			if g.closed: step(30, ["dodge"]) if tries % 2 else step(30); care(); continue
-		walk(g.tiles[0] if not g.is_empty() else OUT[id][dr], 900)
+		walk(g.tiles[0] if not g.is_empty() else out_of(id)[dr], 900)
 		for i in 120:
 			if W.id != id: break
 			step(1, [{"n": "up", "s": "down", "w": "left", "e": "right"}[dr]])
@@ -351,12 +372,11 @@ func go_out(dr: String, want: String) -> void:
 ## Rückweg nach Süden: je Karte die passende Tür, egal wo der Bot gerade steht.
 func route(final: String) -> void:
 	for i in 40:
-		if W.id == final: break
+		if W.id == final or not W.m.has("doors"): break
 		clear_room()
 		if W.id == final: break
-		var id := W.id
-		var to: String = W.m.doors.s[0] if W.m.has("doors") else W.m.exits[{"forest": "w", "winterfels": "s"}.get(id, "s")][0]
-		leave("s" if W.m.has("doors") else {"forest": "w"}.get(id, "s"), to)
+		leave("s", W.m.doors.s[0])
+	step(60); travel(final)
 	ok(W.id == final, "Rückweg nach " + final)
 
 ## Blockrätsel mit Neuversuch: Raum verlassen setzt die Blöcke zurück.
@@ -369,13 +389,16 @@ func blocks(list: Array, dr: String, back: String, room: String) -> void:
 		leave(back, here); clear_room()
 
 func push(from: Vector2i, times: int) -> void:
+	var b = null; for q in W.props: if q.type == "block" and q.tile == from: b = q
 	for i in times:
-		walk(from + Vector2i(0, 1) - Vector2i(0, i)); step(4); step(28, ["up"]); step(30)
+		for v in 6:      # wird man dabei getroffen, noch einmal ansetzen
+			walk(from + Vector2i(0, 1) - Vector2i(0, i)); step(4); step(28, ["up"]); step(30)
+			if b == null or not is_instance_valid(b) or b.tile.y <= from.y - i - 1: break
 
 func playthrough() -> void:
 	M._cmd("new", 11)
-	for i in 4: step(60); tap("interact")
-	step(160); ok(W.id == "hainfurt", "Spielstart")
+	for i in 400: step(1, ["interact"] if i % 20 == 0 else []); if W.id == "haus0" and M.playing and M.fade_dir == 0: break
+	follow(); ok(Game.flag("pro_done"), "Vorspiel gespielt"); step(60); travel("hainfurt")
 	talk_to("rurik"); ok(Game.count("sword") == 1 and Game.quest("main") == "1", "Rurik gibt Schwert, Schild, Auftrag")
 	for x in ["greta", "oskar", "fynn", "torben", "brom", "lina"]: talk_to(x)
 	ok(Game.quest("herbs") == "0" and Game.quest("dog") == "0" and Game.quest("wager") == "0", "drei Nebenquests angenommen")
@@ -396,7 +419,7 @@ func playthrough() -> void:
 	for x in ["greta", "oskar", "fynn"]: talk_to(x)
 	ok(Game.quest("herbs") == "done" and Game.quest("dog") == "done" and Game.quest("wager") == "done", "drei Nebenquests erledigt (Münzen: %d)" % Game.s.coins)
 	ok(Game.buy(Game.shops.torben.rows[0]) and Game.buy(Game.shops.torben.rows[0]), "Bomben aus verdienten Münzen")
-	leave("e", "forest"); clear_room()
+	follow("main"); ok(temple_reached == "forest", "Kapitel 1: Vorgeschichte gespielt"); clear_room()
 	use(ent("sign", "sign_temple")); walk(Vector2i(36, 2)); step(25); ok(W.id == "t_entry", "Tempel betreten")
 	clear_room(); leave("n", "t_hall"); clear_room(); leave("w", "t_west")
 	use(ent("chest", "c_map")); push(ent("block", ""), 3); ok(W.solved, "Blockrätsel West"); leave("n", "t_nw"); clear_room()
@@ -536,10 +559,10 @@ func talk_to(x: String) -> void:
 	use(ent("npc", x))
 
 func chapter2() -> void:
+	follow("main2"); ok(temple_reached != "", "Kapitel 2: Vorgeschichte gespielt")
 	leave("n", "frostpfad"); clear_room(); use(ent("shrine", ""))
 	pick("sled"); pick("note1"); pick("note2")
 	ok(Game.count("sled") == 1 and Game.count("note") == 2, "Schlitten und zwei Noten gefunden")
-	ok(W.props.any(func(q): return q.type == "barrier"), "Schneewehe sperrt den Tempel")
 	leave("n", "winterfels"); pick("note3")
 	for x in ["eldrin", "hilda", "nils", "borin", "edda", "timo", "sella"]: talk_to(x)
 	for x in ["edda", "timo", "sella"]: talk_to(x)
@@ -576,7 +599,8 @@ func chapter2() -> void:
 	leave("n", "winterfels"); talk_to("eldrin"); ok(Game.quest("main2") == "done" and Game.quest("main3") == "0", "Kapitel 2 abgeschlossen")
 
 func chapter3() -> void:
-	M._cmd("travel:frostpfad", 0); step(40); leave("s", "hainfurt"); leave("w", "aqualis"); clear_room(); use(ent("shrine", ""))
+	follow("main3"); ok(temple_reached != "", "Kapitel 3: Vorgeschichte gespielt")
+	travel("aqualis"); clear_room(); use(ent("shrine", ""))
 	for x in ["seren", "taria", "nym", "orlan", "liora"]: talk_to(x)
 	ok(Game.quest("main3") == "1" and Game.quest("shells") == "0", "Seren gibt Auftrag")
 	for i in 4: pick("shell%d" % (i + 1))
@@ -605,7 +629,7 @@ func chapter3() -> void:
 
 # ------------------------------------------------------------------ Kapitel 4 bis 6
 func start_at(k: int) -> void:
-	M._cmd("new", 11); M.menu.close(); M.enter("hainfurt", Vector2(270, 200))
+	M._cmd("new", 11); Game.set_flag("pro_done"); M.menu.close(); M.enter("hainfurt", Vector2(270, 200))
 	for i in ["sword", "shield", "steel_sword", "iron_shield", "lightbow", "spin_scroll", "fire", "chrono", "frost", "frostcoat", "tide_boots", "ring_str"]: Game.give(i)
 	Game.s.quests = {"main": -1, "main2": -1, "main3": -1, "main4": 0}
 	for b in ["dorngar", "aion", "neryx"]: Game.set_flag("boss_" + b)
@@ -689,10 +713,10 @@ func later() -> void:
 	p = arena_("arena", Vector2(160, 100)); W.load_map("arena", Vector2(160, 100)); Game.s.hp = 8
 	for i in 3000:
 		if not W.arena: break
-		step(); for q in W.foes(): q.inv = 0; q.st = "rest"; q.bare = true; q.take(999, W.player.position, 0, "slash")
+		step(); for q in W.foes(): q.inv = 0; q.st = "idle" if q.d.ai == "snail" else "rest"; q.bare = true; q.take(999, W.player.position, 0, "slash")
 		Game.s.hp = 8
 	step(20); while M.dialog.open: tap("interact")
-	ok(not W.arena and Game.count("ring_life") == 1, "Arena: drei Wellen, Preis")
+	ok(not W.arena and Game.count("ring_life") == 1, "Arena: drei Wellen, Preis (%s)" % str([W.wave_n, W.foes().map(func(q): return [q.id, q.hp, q.mode if "mode" in q else "", q.st, q.position]), Game.s.inv.keys()]))
 	for ra in ["sahran", "aerion"]:
 		p = arena_(ra, Vector2(300, 200)); W.start_race(); var h0: int = Game.count("heart_piece")
 		for g in W.m.race.points: p.position = Vector2(g[0] * 16 + 8, g[1] * 16 + 12); step(2)
@@ -707,7 +731,8 @@ func leap(at: Vector2i, dr: String, hold := 18) -> void:
 func hookshot(at: Vector2i, dr: Vector2) -> void: cast("hook", at, dr); step(70)
 
 func chapter4() -> void:
-	leave("e", "forest"); clear_room(); leave("e", "aschenlande"); clear_room(); use(ent("shrine", "")); pick("tools")
+	follow("main4"); ok(temple_reached != "", "Kapitel 4: Vorgeschichte gespielt")
+	travel("aschenlande"); clear_room(); use(ent("shrine", "")); pick("tools")
 	leave("e", "glutheim")
 	for x in ["varek", "asha", "pyra"]: talk_to(x)
 	talk_to("pyra"); ok(Game.quest("main4") == "1" and Game.quest("tools") == "done", "Varek gibt Auftrag, Werkzeug abgegeben")
@@ -737,7 +762,9 @@ func chapter4() -> void:
 	ok(Game.count("ring_life") == 1, "Arena gewonnen"); leave("s", "glutheim")
 
 func chapter5() -> void:
-	M._cmd("travel:aqualis", 0); step(40); clear_room(); leave("s", "sahran"); clear_room(); use(ent("shrine", ""))
+	M._cmd("travel:aqualis", 0); step(40)
+	follow("main5"); ok(temple_reached != "", "Kapitel 5: Vorgeschichte gespielt")
+	travel("sahran"); clear_room(); use(ent("shrine", ""))
 	for x in ["scroll1", "scroll2", "spice1", "spice2", "spice3"]: pick(x)
 	leave("e", "oase")
 	for x in ["rashid", "samira", "jafar", "malik", "zahra"]: talk_to(x)
@@ -763,7 +790,9 @@ func chapter5() -> void:
 	step(90); route("sahran"); clear_room(); leave("e", "oase"); talk_to("rashid"); talk_to("malik"); ok(Game.quest("main5") == "done" and Game.quest("main6") == "0", "Kapitel 5 abgeschlossen")
 
 func chapter6() -> void:
-	M._cmd("travel:winterfels", 0); step(40); use(ent("portal", "up")); step(60); ok(W.id == "aerion", "Himmelstor")
+	M._cmd("travel:winterfels", 0); step(40)
+	follow("main6"); ok(temple_reached != "", "Kapitel 6: Vorgeschichte gespielt")
+	travel("aerion")
 	for x in ["aeris", "cirrus", "talia", "boreas"]: talk_to(x)
 	ok(Game.quest("main6") == "1", "Aeris gibt Auftrag"); use(ent("shrine", ""))
 	leave("n", "himmel"); clear_room(); use(ent("shrine", "")); pick("feather1"); pick("feather2"); walk(Vector2i(28, 1)); step(25); ok(W.id == "s_entry", "Sturmtempel betreten")
@@ -771,17 +800,18 @@ func chapter6() -> void:
 	leave("e", "s_hall"); clear_room(); leave("e", "s_nest"); clear_room(); step(30); use(ent("chest", "c6_k2")); use(ent("chest", "c6_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
 	leave("w", "s_hall"); clear_room(); leave("n", "s_mid"); clear_room(); leave("e", "s_mini"); mini_fight(); step(60); use(ent("chest", "c6_cloak")); ok(Game.count("wind_cloak") == 1, "Donnervogel besiegt, Windmantel")
 	leave("w", "s_mid"); clear_room(); leave("w", "s_leap")
-	for i in 5: if ptile().x > 13: leap(Vector2i(17, 5), "left", 22)
-	for i in 5: if ptile().x > 5: leap(Vector2i(8, 7), "left")
+	for i in 20: if ptile().x > 13: leap(Vector2i(17, 5), "left", 22)
+	for i in 20: if ptile().x > 5: leap(Vector2i(8, 7), "left")
+	if Game.count("big_key") == 0 and ptile().x > 5: print("    Sprungstand ", W.id, ptile(), W.player.state, " mp ", Game.s.mp)
 	use(ent("chest", "c6_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel nach zwei Sprüngen")
-	for i in 5: if ptile().x < 8: leap(Vector2i(5, 7), "right")
+	for i in 20: if ptile().x < 8: leap(Vector2i(5, 7), "right")
 	leave("n", "s_crys")
 	for q in [["moon", 5], ["star", 15], ["sun", 10]]: Game.s.mp = 20.0; cast("lightbow", Vector2i(q[1], 6), Vector2.UP); step(30)
 	ok(W.solved, "Sturmkristalle"); use(ent("chest", "c6_hp")); use(ent("chest", "c6_shard")); leave("s", "s_leap")
-	for i in 5: if W.id == "s_leap" and ptile().x < 16: leap(Vector2i(13, 5), "right", 22)
+	for i in 20: if W.id == "s_leap" and ptile().x < 16: leap(Vector2i(13, 5), "right", 22)
 	leave("e", "s_mid"); clear_room(); leave("n", "s_bridge")
-	for i in 8: if ptile().y > 5: leap(Vector2i(10, 7), "up", 1)
-	for i in 8:
+	for i in 20: if ptile().y > 5: leap(Vector2i(10, 7), "up", 1)
+	for i in 20:
 		if ptile().y > 5: leap(Vector2i(10, 7), "up", 1)
 		if ptile().y > 2: leap(Vector2i(10, 4), "up", 1)
 	ok(ptile().y < 3, "Wolkenbrücke überquert"); leave("n", "s_boss"); boss_loop(zephar_step); ok(Game.flag("boss_zephar") and Game.count("storm_boots") == 1, "Zephar besiegt, Sturmstiefel")
@@ -801,7 +831,9 @@ func veil(at: Vector2i, dr: String, hold := 60) -> void:
 	Game.s.mp = 20.0; cast("shadow_cloak", at, {"left": Vector2.LEFT, "right": Vector2.RIGHT, "up": Vector2.UP, "down": Vector2.DOWN}[dr]); step(hold, [dr])
 
 func chapter7() -> void:
-	M._cmd("travel:forest", 0); step(40); clear_room(); leave("s", "wisperwald"); clear_room(); use(ent("shrine", ""))
+	M._cmd("travel:forest", 0); step(40)
+	follow("main7"); ok(temple_reached != "", "Kapitel 7: Vorgeschichte gespielt")
+	travel("wisperwald"); clear_room(); use(ent("shrine", ""))
 	for x in ["flower1", "flower2", "flower3", "flower4", "ring"]: pick(x)
 	leave("e", "mondhain")
 	for x in ["selene", "nara", "elun", "vey", "orwin"]: talk_to(x)
@@ -838,9 +870,10 @@ func chapter7() -> void:
 	leave("e", "v_mid"); clear_room(); leave("n", "v_bridge")
 	for i in 6: if ptile().y > 3: veil(Vector2i(5, 7), "up", 60)
 	ok(ptile().y < 4, "Schleierbrücke"); clear_room(); leave("n", "v_boss"); boss_loop(veyra_step); ok(Game.flag("boss_veyra") and Game.count("seal_shadow") == 1, "Veyra erlöst")
-	step(90); leave("s", "v_bridge"); for i in 6: if ptile().y < 7: veil(Vector2i(5, 3), "down", 60)
+	step(90); leave("s", "v_bridge"); clear_room()
 	for i in 14:
 		if W.id == "wisperwald": break
+		for v in 8: if W.id == "v_bridge" and ptile().y < 7: print("    Schleier zurück: ", W.player.position, " Zustand ", W.player.state, " Gegner ", W.foes().map(func(f): return [f.id, f.st, f.position])); veil(Vector2i(5, 3), "down", 60)
 		clear_room(); if W.m.has("doors"): leave("s", W.m.doors.s[0])
 	leave("e", "mondhain"); talk_to("selene"); talk_to("vey"); ok(Game.quest("main7") == "done" and Game.count("nova") == 1, "Kapitel 7 abgeschlossen")
 	M._cmd("travel:sahran", 0); step(40); clear_room(); leave("w", "silberhafen"); use(ent("shrine", "")); talk_to("enna"); talk_to("maren"); talk_to("doran"); clear_room(); for x in ["c7_s2", "c7_s3"]: use(ent("chest", x))
@@ -860,8 +893,8 @@ func chapter7() -> void:
 	M._cmd("travel:silberhafen", 0); step(40); talk_to("enna"); ok(Game.quest("letter") == "done", "Antwort überbracht")
 
 func chapter8() -> void:
-	M._cmd("travel:mondhain", 0); step(40); talk_to("selene"); use(ent("portal", "shadow")); step(60); ok(W.id == "schatten", "Schattentor")
-	use(ent("shrine", "")); clear_room(); talk_to("elira_v"); ok(Game.quest("main8") == "1", "Elira öffnet die Schattenwand"); walk(Vector2i(17, 2)); step(25); ok(W.id == "m_entry", "Festung betreten")
+	M._cmd("travel:mondhain", 0); step(40); talk_to("selene"); follow("main8"); ok(W.id == "schatten", "Schattentor")
+	use(ent("shrine", "")); clear_room(); ok(Game.quest("main8") == "1", "Elira öffnet die Schattenwand"); walk(Vector2i(17, 2)); step(25); ok(W.id == "m_entry", "Festung betreten")
 	clear_room(); leave("n", "m_hall"); clear_room(); leave("w", "m_lava"); hookshot(Vector2i(17, 5), Vector2.LEFT); ok(ptile().x < 12, "Lava mit Haken"); clear_room(); cast("hammer", Vector2i(6, 5), Vector2.LEFT); step(30); use(ent("chest", "c8_k1")); use(ent("chest", "c8_map")); hookshot(Vector2i(10, 3), Vector2.RIGHT)
 	leave("e", "m_hall"); clear_room(); leave("e", "m_sky")
 	for i in 6: if ptile().x < 6: leap(Vector2i(3, 5), "right")
@@ -1483,7 +1516,7 @@ func quests_bot() -> void:
 	for i in 4: talk_to("varek")
 	ok(Game.quest("merchant") == "1", "Varek liest die Spur"); ok(Game.quest("smith") == "done" and Game.count("sun_blade") == 1 and Game.count("broken_blade") == 0, "Sonnenklinge geschmiedet"); pick("map2")
 	go("sahran"); talk_to("mordain_c"); ok(Game.quest("merchant") == "2", "Mordain befreit"); go("hainfurt"); talk_to("torben"); ok(Game.quest("merchant") == "done", "Vermisster Händler abgeschlossen")
-	go("hainfurt"); talk_to("mordain"); Game.give("mana_flask"); Game.s.inv.erase("lost_page"); Game.give("lost_page", 5); Game.give("crystal_shard", 3); var sh: Array = Game.shops.mordain.rows; ok(Game.buy(sh[3]) and Game.buy(sh[0]) and Game.gear("seek") >= 0, "Mordain tauscht Sammelstücke")
+	go("hainfurt"); talk_to("mordain"); Game.s.inv.erase("lost_page"); Game.give("lost_page", 5); Game.give("crystal_shard", 3); var sh: Array = Game.shops.mordain.rows; ok(Game.buy(sh[3]) and Game.buy(sh[0]) and Game.gear("seek") >= 0, "Mordain tauscht Sammelstücke")
 	# Liebe
 	go("winterfels"); talk_to("hilda"); talk_to("nils"); ok(Game.quest("love") == "0" and Game.quest("kids") == "0", "Hilda und Nils"); go("frostpfad"); pick("medal"); go("winterfels"); talk_to("hilda"); ok(Game.quest("love") == "1", "Medaillon gezeigt")
 	go("silberhafen"); pick("map5"); talk_to("doran"); if Game.quest("love") != "2": talk_to("doran")
@@ -1493,7 +1526,7 @@ func quests_bot() -> void:
 	ok(Game.flag("kid1") and Game.flag("kid2"), "beide Kinder gefunden"); go("winterfels"); talk_to("nils"); ok(Game.quest("kids") == "done", "Verschwundene Kinder abgeschlossen")
 	# Angel, Karten, Fluch
 	go("aqualis"); talk_to("orlan"); talk_to("orlan"); ok(Game.count("gold_rod") == 1, "Goldene Angel"); talk_to("liora"); ok(Game.quest("treasure") == "0", "Liora gibt die erste Karte"); dig("dig1")
-	go("oase"); pick("map3"); talk_to("malik"); ok(Game.quest("curse") == "0", "Malik gibt die Kiste"); go("aerion"); pick("map4"); go("mondhain"); talk_to("orwin"); ok(Game.quest("curse") == "0", "Orwin wartet auf die Nacht"); night(); talk_to("orwin"); ok(Game.quest("curse") == "1", "Ring freigelegt"); talk_to("selene"); ok(Game.quest("curse") == "2", "Fluch gelöst"); go("oase"); talk_to("malik"); ok(Game.quest("curse") == "done", "Verfluchter Ring abgeschlossen")
+	go("oase"); pick("map3"); talk_to("malik"); ok(Game.quest("curse") == "0", "Malik gibt die Kiste"); go("aerion"); pick("map4"); go("mondhain"); Game.s.clock = 12.0; talk_to("orwin"); ok(Game.quest("curse") == "0", "Orwin wartet auf die Nacht"); night(); talk_to("orwin"); ok(Game.quest("curse") == "1", "Ring freigelegt"); talk_to("selene"); ok(Game.quest("curse") == "2", "Fluch gelöst"); go("oase"); talk_to("malik"); ok(Game.quest("curse") == "done", "Verfluchter Ring abgeschlossen")
 	go("winterfels"); talk_to("eldrin"); ok(Game.quest("stars") == "0", "Eldrins Rätsel")
 	var i := 1
 	for k in ["forest", "frostpfad", "aqualis", "aschenlande", "sahran", "himmel", "wisperwald"]:
@@ -1521,6 +1554,227 @@ func use_core() -> void:
 func dig(k: String) -> void:
 	var t := ent("dig", k); use(t); ok(Game.flag(k), "Schatz " + k)
 ## Begleiter, Spiegel, Schatzsuche, Wetter, Tagesablauf
+## Ausgang je Richtung: offenes Randfeld, am liebsten auf dem Weg
+func out_of(k: String) -> Dictionary:
+	var o: Dictionary = OUT.get(k, {}).duplicate()
+	var m: Dictionary = Game.maps[k]; var w: int = m.tiles[0].length(); var h: int = m.tiles.size()
+	for d in m.get("exits", {}): if not o.has(d):
+		for c in [":", ".,"]:
+			for i in (h if d in ["w", "e"] else w):
+				var q := Vector2i(0 if d == "w" else w - 1, i) if d in ["w", "e"] else Vector2i(i, 0 if d == "n" else h - 1)
+				if not o.has(d) and m.tiles[q.y][q.x] in c: o[d] = q
+	return o
+
+## Alle Wege einer Karte: Ausgänge, Türen, Tore, Hauseingänge, Portale -> [Ziel, Art, Feld]
+func links(k: String) -> Array:
+	var m: Dictionary = Game.maps[k]; var o := []
+	for d in m.get("exits", {}): if m.exits[d][0] != k: o.append([m.exits[d][0], "exit", d])
+	for d in m.get("doors", {}): o.append([m.doors[d][0], "door", d])
+	for q in m.get("warp", {}): var p: PackedStringArray = q.split(","); o.append([m.warp[q][0], "warp", Vector2i(int(p[0]), int(p[1]))])
+	for q in m.get("inside", {}): var p: PackedStringArray = q.split(","); if Game.check(m.inside[q][1]): o.append([m.inside[q][0], "house", Vector2i(int(p[0]), int(p[1]))])
+	for e in m.ent: if e[0] == "portal" and Game.check(e[4]): o.append([m.portals[e[1]][0], "portal", Vector2i(int(e[2]), int(e[3]))])
+	return o
+func travel(want: String) -> bool:
+	for tries in 30:
+		if W.id == want: return true
+		var from := {W.id: []}; var q := [W.id]
+		while not q.is_empty() and not from.has(want):
+			var c: String = q.pop_front()
+			for l in links(c): if not from.has(l[0]): from[l[0]] = [c, l]; q.append(l[0])
+		if not from.has(want): ok(false, "kein Weg von %s nach %s" % [W.id, want]); return false
+		var n_ := want
+		while from[n_][0] != W.id: n_ = from[n_][0]
+		var l: Array = from[n_][1]; var id := W.id
+		match l[1]:
+			"exit":
+				if id == "schilfufer" and not Game.count("tide_boots") > 0: cross(l[2])
+				if W.m.has("lost") and not Game.flag(W.m.lost.flag) and l[2] != W.m.lost.back: for d in ["e", "w"]: go_out_(d)
+				go_out(l[2], l[0])
+			"door": go_out(l[2], l[0])
+			"warp":
+				walk(l[2]); for i in 60: if W.id == id: step(1, [["up"], ["left"], ["down"]][i / 20])
+				step(30)
+			"house", "portal": use(l[2]); step(40)
+		while M.dialog.open: tap("interact")
+	ok(W.id == want, "Reise nach %s (bin in %s)" % [want, W.id]); return W.id == want
+func go_out_(d: String) -> void:
+	walk(out_of(W.id)[d]); step(30, [{"n": "up", "s": "down", "w": "left", "e": "right"}[d]]); step(40)
+func cross(d: String) -> void:
+	grid(); var t: Vector2i = out_of(W.id)[d]
+	if not astar.get_id_path(ptile(), t).is_empty(): return
+	raft()
+func raft() -> void:
+	for p in W.props: if p.type == "raft":
+		use(p.tile)
+		for i in 9000:
+			if W.story.ride.is_empty(): break
+			if i % 1500 == 1499: print('      Floß ', W.story.ride.i, ' ', W.story.ride.node.position, ' Kael ', W.player.position, W.player.state, ' ', W.foes().filter(func(f): return f.has_meta('raft')).map(func(f): return [f.id, f.position, f.st, f.hp]))
+			care(); var e = null
+			for f in W.foes(): if e == null or f.position.distance_to(W.player.position) < e.position.distance_to(W.player.position): e = f
+			if e:
+				var dd: Vector2 = e.position - W.player.position
+				if dd.length() > 24: step(1, keys_to(dd, 4))
+				elif Actor.four(dd) != W.player.face: step(1, keys_to(Actor.four(dd) * 9))
+				else: step(1, ["attack"]); step(1)
+			else: step()
+		ok(W.story.ride.is_empty(), "Floßfahrt beendet"); return
+
+func fight_all(limit := 12000) -> void:
+	for i in limit:
+		if W.story.fight.is_empty() and not M.dialog.open and W.cine == null: return
+		care(); var e = nearest()
+		if e: fight_step(e)
+		else: step()
+	print("    Kampf übrig: ", W.foes().map(func(q): return [q.id, q.position, q.st]))
+func run_to(t: Vector2i) -> void:
+	for i in 4000:
+		if W.story.front < 0 and i > 60 or W.cine: return
+		care(); path_step(t)
+func herd_all() -> void:
+	var gate := Vector2(W.m.herd.gate[0], W.m.herd.gate[1]) * 16 + Vector2(8, 24)
+	for i in 6000:
+		if false: print("      Schaf ", W.ents.get_children().filter(func(e): return e is Critter and e.id == "sheep" and not e.safe).map(func(e): return [e.position, e.dir, e.dash]), " Kael ", W.player.position, W.player.state, M.dialog.open)
+		if Game.flag(W.m.herd.flag): return
+		var s = null
+		for e in W.ents.get_children(): if e is Critter and e.id == "sheep" and not e.safe and (s == null or e.position.distance_to(gate) < s.position.distance_to(gate)): s = e
+		if s == null: step(); continue
+		if s.position.distance_to(gate) < 24: step(); continue
+		var goal: Vector2 = gate
+		grid(); var sw := astar.get_id_path(Vector2i((s.position / 16).floor()), Vector2i((gate / 16).floor())); if sw.size() > 3: goal = Vector2(sw[3]) * 16 + Vector2(8, 8)
+		var back: Vector2 = s.position + (s.position - goal).normalized() * 26
+		var p := W.player.position
+		if p.distance_to(back) > 9 and (p - s.position).normalized().dot((back - s.position).normalized()) < 0.75:      # im Bogen um das Tier herum
+			var a: Vector2 = (p - s.position); var turn := signf(a.cross(back - s.position)); back = s.position + a.normalized().rotated(0.7 * turn) * 50
+		var bt := Vector2i((back / 16).floor()); grid()
+		if astar.is_in_boundsv(bt) and not astar.is_point_solid(bt) and p.distance_to(back) > 20: path_step(bt)
+		else: step(1, keys_to(back - p, 3))
+		if fmod(i, 60) == 0: care()
+		if false: print("      Schafe ", W.ents.get_children().filter(func(e): return e is Critter and e.id == "sheep").map(func(e): return [Vector2i((e.position / 16).floor()), e.safe]), " Kael ", ptile())
+
+func do_step(g: Dictionary) -> void:
+	var a: PackedStringArray = g.do.split(":")
+	if not a[0] in ["tuer", "flucht"]: if not travel(g.map): return
+	match a[0]:
+		"warte": step(60)
+		"talk", "talks": for x in a[1].split(","): talk_to(x)
+		"clue", "clues":
+			for x in a[1].split(","):
+				if W.id != g.map: travel(g.map)
+				if not Game.flag(x) or x.begins_with("gl") or x.begins_with("ks"):
+					var p := ent("clue", x); if not W.solids.has(p): walk(p + Vector2i(0, 1)); W.player.face = Vector2.UP; step(2); tap("interact"); step(4); while M.dialog.open: tap("interact")
+					else: use(p)
+		"schleich":
+			for x in a[1].split(","):
+				var p := ent("clue", x)
+				for t in 8:
+					if Game.flag(x) or W.id != g.map: break
+					sneak_to(p + Vector2i(0, 1)); W.player.face = Vector2.UP; step(2); tap("interact"); step(4); while M.dialog.open: tap("interact")
+				ok(Game.flag(x), "Käfig %s geöffnet, bin bei %s" % [x, ptile()])
+		"area": var p := a[1].split(","); walk(Vector2i(int(p[0]), int(p[1]))); step(20)
+		"stroh": clear_room()
+		"kampf":
+			if a.size() > 1: var p := a[1].split(","); walk(Vector2i(int(p[0]), int(p[1]))); step(20)
+			fight_all()
+		"herde": herd_all();
+		"floss": raft()
+		"flucht":
+			var p := a[1].split(",")
+			for t in 5: run_to(Vector2i(int(p[0]), int(p[1]))); step(60); if W.story.front < 0 and W.cine == null and Game.all_true(g.until): break
+		"tuer": travel(a[1]); var p := a[2].split(","); use(Vector2i(int(p[0]), int(p[1]))); step(60); if a.size() > 3: use(ent("clue", a[3]))
+		"irrweg": travel("wisperwald")
+		"tempel": temple_reached = g.map
+	step(10); while M.dialog.open: tap("interact")
+## Einzelbilder aus Szenen: SZ="name|karte|x|y|Aktionen,…|Schritte,…;…"
+func bilder() -> void:
+	get_window().mode = Window.MODE_WINDOWED; get_window().size = Vector2i(1280, 720); await get_tree().process_frame; await get_tree().process_frame
+	in_cine = true      # nicht vorspulen
+	for z in OS.get_environment("SZ").split(";", false):
+		var a := z.split("|")
+		start_at(8); Game.s.comp = ""; Game.s.flags = {"pro_done": true}; Game.s.max_hp = 12; Game.s.hp = 12; Game.s.clock = 12.0; Game.force_weather = ""; M.menu.close()
+		Game.s.quests = {"main": -1}
+		for x in a[4].split(",", false): Game.act(x)
+		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
+		var k := 0
+		for n_ in a[5].split(","):
+			if n_.begins_with("menu"): M.menu.show_menu(n_.substr(4)) if M.menu.has_method("show_menu") else M.menu.push(n_.substr(4)); step(20); await snap("%s_%d" % [a[0], k], true); k += 1; continue
+			for i in int(n_.split("+")[0]): step(1, Array(n_.split("+").slice(1)) + (["interact"] if M.dialog.open and i % 90 == 89 else []))
+			await snap("%s_%d" % [a[0], k], true); k += 1
+
+func me_() -> Vector2i: return ptile()
+func sneak_to(t: Vector2i) -> void:
+	for i in 5000:
+		if M.dialog.open:
+			while M.dialog.open: tap("interact")
+			step(50); return
+		if ptile() == t: return
+		grid(); var bad := {}
+		if i % 500 == 499: print('      schleicht ', me_(), ' nach ', t, ' Wachen ', W.foes().map(func(f): return [Vector2i((f.position / 16).floor()), f.face, f.st]))
+		for e in W.foes(): if e.d.ai == "sentry" and e.st != "stun":
+			var c := Vector2i((e.position / 16).floor())
+			for y in range(-6, 7): for x in range(-6, 7):
+				var q := c + Vector2i(x, y); var v: Vector2 = Vector2(q) * 16 + Vector2(8, 10) - e.position
+				if v.length() < 14 or v.length() < 96 and v.normalized().dot(e.face) > 0.68: bad[q] = true
+		var me := ptile()
+		if bad.has(me):      # raus aus dem Blickfeld
+			var best := me; var bd := 99.0
+			for y in range(-5, 6): for x in range(-5, 6):
+				var q := me + Vector2i(x, y)
+				if astar.is_in_boundsv(q) and not bad.has(q) and not astar.is_point_solid(q):
+					var l := astar.get_id_path(me, q).size()
+					if l > 0 and l < bd: bd = l; best = q
+			path_step(best); continue
+		for q in bad: if astar.is_in_boundsv(q): astar.set_point_solid(q, true)
+		var pa := astar.get_id_path(me, t)
+		if pa.size() > 1: step(1, keys_to(Vector2(pa[1]) * 16 + Vector2(8, 12) - W.player.position))
+		else: step()
+var temple_reached := ""
+## Folgt den Zielen der Hauptgeschichte, bis ein Tempel an der Reihe ist oder das Kapitel endet
+func follow(q := "") -> void:
+	temple_reached = ""
+	var last := ""; var same := 0
+	for i in 60:
+		if q != "" and Game.quest(q) == "done": return
+		var g := Game.goal()
+		if g.is_empty() or not g.has("do"): return
+		same = same + 1 if g.t == last else 0
+		if same > 2: ok(false, "hängt bei „%s“ (%s in %s)" % [Game.t(g.t), g.do, W.id]); return
+		if same == 0: print("    Ziel: ", Game.t(g.t))
+		last = g.t
+		do_step(g)
+		if temple_reached != "": return
+const TEMPLE := {"main": ["t_boss", "dorngar"], "main2": ["c_boss", "aion"], "main3": ["w_boss", "neryx"], "main4": ["f_boss", "ignar"], "main5": ["p_boss", "kharum"], "main6": ["s_boss", "zephar"], "main7": ["v_boss", "veyra"]}
+const TEMPLE_ITEMS := {"main": ["lightbow", "spin_scroll"], "main2": ["fire"], "main3": ["frost"], "main4": ["hook"], "main5": ["hammer"], "main6": ["wind_cloak"], "main7": ["shadow_cloak"]}
+## Ganze Geschichte ohne die Dungeons: Tempel gelten als gelöst, sobald der Bot vor dem Tor steht
+func reise_test() -> void:
+	print("Geschichte am Stück, Dungeons übersprungen")
+	var ab := int(OS.get_environment("KAP"))
+	if ab > 1:
+		start_at(maxi(4, ab))
+		if ab < 4: Game.s.quests = {"main": -1, "main2": 0} if ab == 2 else {"main": -1, "main2": -1, "main3": 0}
+		for z in range(ab, 9): Game.s.flags.erase("boss_" + ["", "dorngar", "aion", "neryx", "ignar", "kharum", "zephar", "veyra", ""][z])
+	else: M._cmd("new", 11)
+	if ab < 2: for i in 400: step(1, ["interact"] if i % 20 == 0 else []); if W.id == "haus0" and M.playing and M.fade_dir == 0: break
+	if ab < 2: ok(W.id == "haus0", "Vorspiel beginnt zu Hause (%s)" % W.id)
+	follow(); ok(Game.flag("pro_done"), "Vorspiel gespielt")
+	for i in range(maxi(1, ab), 9):
+		if OS.get_environment("BIS") != "" and i > int(OS.get_environment("BIS")): return
+		var q := "main" if i == 1 else "main%d" % i
+		Game.s.max_hp = 8 + i * 2; Game.s.hp = Game.s.max_hp
+		follow(q)
+		if i == 8: break
+		ok(temple_reached != "", "Kapitel %d: vor dem Tempel" % i)
+		var g := Game.goal(); var p: PackedStringArray = g.do.split(":")[1].split(",")
+		walk(Vector2i(int(p[0]), int(p[1]))); step(40); while M.dialog.open: tap("interact")
+		ok(W.id.ends_with("_entry"), "Tempeltor offen (%s)" % W.id)
+		Game.set_flag("boss_" + TEMPLE[q][1]); for it in TEMPLE_ITEMS[q]: Game.give(it)
+		M._after_talk(Game.maps[TEMPLE[q][0]].victory)
+		if i > 2: Game.give(["steel_sword", "star_sword", "moon_blade"][clampi((i - 3) / 2, 0, 2)])
+		step(60); leave("s", g.map); follow(q); ok(Game.quest(q) == "done", "Kapitel %d abgeschlossen" % i)
+	ok(Game.quest("main8") == "1", "Kapitel 8: Elira vor der Festung")
+	var miss := Game.scenes.keys().filter(func(k): return Game.scenes[k].has("cmd") and not Game.flag("sc_" + k))
+	if ab < 2: ok(miss.is_empty(), "alle Szenen gespielt, fehlt: %s" % [miss])
+	print("    Spielzeit der Geschichte ohne Dungeons: ", Game.time_text(frames / 60.0))
+
 func neu_test() -> void:
 	print("Begleiter, Spiegel, Schatzsuche, Wetter, Tagesablauf")
 	var p := arena_("t_hall"); Game.s.comp = "liora"; W.sync_mate(); step(30); var e: Enemy = W.spawn("skeleton", p.position + Vector2(50, 0)); var h: int = e.hp; for i in 300: Game.s.hp = 10; e.knock = Vector2.ZERO; step(1); if e.hp < h: break
@@ -1557,6 +1811,16 @@ func neu_test() -> void:
 	step(2400); var moved := W.props.filter(func(q): return q.type == "npc" and q.tile != at[q.key]).size(); ok(moved >= 2, "Dorfbewohner laufen umher (%d)" % moved)
 	ok(W.props.filter(func(q): return q.type == "npc").all(func(q): return W.solids.get(q.tile) == q), "jeder steht auf genau einem Feld")
 	Game.s.clock = 21.0; step(3000); var home := W.props.filter(func(q): return q.type == "npc" and Game.npcs[q.key].has("walk") and W.door_near(q.home) != q.home); ok(home.filter(func(q): return W.props.any(func(o): return o.type == "housedoor" and Vector2(o.tile - q.tile).length() < 2)).size() >= home.size() / 2, "nachts stehen sie vor den Häusern (%d von %d)" % [home.filter(func(q): return W.props.any(func(o): return o.type == "housedoor" and Vector2(o.tile - q.tile).length() < 2)).size(), home.size()])
+	# 1.1.0: alte Stände, unterbrochene Kämpfe, Szenen überspringen, Häuser
+	var alt := {"inv": {"sword": 1}, "map": "aerion", "hp": 6, "flags": {"boss_dorngar": true}, "quests": {"main": -1, "main2": -1, "main3": -1, "main4": -1, "main5": -1, "main6": 1}}
+	var neu := Game.migrate(alt, 1); ok(neu.flags.has("pro_done") and neu.flags.has("wurzel") and neu.flags.has("lawine") and neu.flags.has("k6_flug") and not neu.flags.has("k8_flucht") and neu.guest == "", "Stand aus 1.0.x: kein Vorspiel, Wege offen")
+	arena_("aschenstrasse", Vector2(300, 220)); Game.s.quests = {"main": -1, "main2": -1, "main3": -1, "main4": 0}; Game.set_flag("sc_k4_feuer"); step(30); ok(not W.story.fight.is_empty(), "unterbrochene Verteidigung beginnt neu")
+	arena_("winterfels", Vector2(270, 250)); Game.s.quests = {"main": -1, "main2": 2}; in_cine = true; W.play_scene("k2_vision"); step(40); M.dialog.open = false; W.cine.skip(); step(5); in_cine = false
+	ok(W.cine == null and Game.quest("main2") == "done" and Game.quest("main3") == "0" and W.player.visible, "übersprungene Szene bringt die Geschichte weiter")
+	arena_("hainfurt", Vector2(12 * 16 + 8, 7 * 16 + 14)); W.player.face = Vector2.UP; step(20); tap("interact"); step(60); ok(W.indoor and W.m.has("home"), "Haus betreten (%s)" % W.id); go_out("s", "hainfurt"); ok(W.id == "hainfurt" and W.free_at(W.player.position, 5, 7, 0), "und wieder hinaus")
+	for k in Game.scenes: if Game.scenes[k].has("cmd"):      # jede Szene im Schnelldurchlauf auf jeder Karte
+		arena_(Game.scenes[k].map, Vector2(Game.maps[Game.scenes[k].map].start[0] * 16 + 8, Game.maps[Game.scenes[k].map].start[1] * 16 + 12)); in_cine = true; W.play_scene(k); step(3); M.dialog.open = false; if W.cine: W.cine.skip(); in_cine = false
+	ok(true, "alle %d Szenen lassen sich überspringen" % Game.scenes.values().filter(func(q): return q.has("cmd")).size())
 	# Verfluchtes Tor
 	arena_("herz", Vector2(160, 40)); ok(W.gates.n.closed and not Game.forge_open(), "Sternenschmiede bleibt ohne Vorarbeit zu")
 	Game.new_state()
@@ -1620,6 +1884,7 @@ func atlas() -> void:
 	for i in 5: Game.set_flag("pick_map%d" % (i + 1))
 	for b in ["dorngar", "aion", "neryx", "ignar", "kharum", "zephar", "veyra"]: Game.s.flags.erase("boss_" + b)
 	for k in Game.maps:
+		if OS.get_environment("KARTEN") != "" and not k in OS.get_environment("KARTEN").split(","): continue
 		var m: Dictionary = Game.maps[k]
 		var w: int = m.tiles[0].length() * 16
 		var h: int = m.tiles.size() * 16

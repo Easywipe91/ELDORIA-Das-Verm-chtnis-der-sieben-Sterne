@@ -1,0 +1,624 @@
+{
+ "vor": [
+  {
+   "map": "haus0",
+   "until": [
+    "flag:sc_v1"
+   ],
+   "do": "warte",
+   "t": "z49"
+  },
+  {
+   "map": "hainfurt",
+   "until": [
+    "flag:v_lat"
+   ],
+   "do": "talk:greta_p",
+   "t": "z50"
+  },
+  {
+   "map": "hainfurt",
+   "until": [
+    "flag:v_l1",
+    "flag:v_l2",
+    "flag:v_l3"
+   ],
+   "do": "clues:v_l1,v_l2,v_l3",
+   "t": "z51"
+  },
+  {
+   "map": "hainfurt",
+   "until": [
+    "flag:v_uebung"
+   ],
+   "do": "talk:rurik_p",
+   "t": "z52"
+  },
+  {
+   "map": "hainfurt",
+   "until": [
+    "flag:v_stroh"
+   ],
+   "do": "stroh",
+   "t": "z53"
+  },
+  {
+   "map": "hainfurt",
+   "until": [
+    "flag:pro_done"
+   ],
+   "do": "kampf",
+   "t": "z54"
+  }
+ ],
+ "main:0": [
+  {
+   "map": "hainfurt",
+   "until": [
+    "!quest:main=0"
+   ],
+   "do": "talk:rurik",
+   "t": "z116"
+  }
+ ],
+ "main:1": [
+  {
+   "map": "muehlbach",
+   "until": [
+    "flag:m_hanne"
+   ],
+   "do": "talk:hanne",
+   "t": "z117"
+  },
+  {
+   "map": "muehlbach",
+   "until": [
+    "flag:m_hirt"
+   ],
+   "do": "talk:veit",
+   "t": "z118"
+  },
+  {
+   "map": "muehlbach",
+   "until": [
+    "flag:m_herde"
+   ],
+   "do": "herde",
+   "t": "z119"
+  },
+  {
+   "map": "muehlbach",
+   "until": [
+    "flag:m_lohn"
+   ],
+   "do": "talk:veit",
+   "t": "z120"
+  },
+  {
+   "map": "muehlbach",
+   "until": [
+    "flag:m_faden"
+   ],
+   "do": "clue:m_faden",
+   "t": "z121"
+  },
+  {
+   "map": "forest",
+   "until": [
+    "flag:sc_k1_elira"
+   ],
+   "do": "area:6,13",
+   "t": "z122"
+  },
+  {
+   "map": "moorgrund",
+   "until": [
+    "flag:k1_moos"
+   ],
+   "do": "talk:moosbart_n",
+   "t": "z123"
+  },
+  {
+   "map": "moorgrund",
+   "until": [
+    "flag:k1_licht1",
+    "flag:k1_licht2",
+    "flag:k1_licht3"
+   ],
+   "do": "clues:k1_licht1,k1_licht2,k1_licht3",
+   "t": "z124"
+  },
+  {
+   "map": "moorgrund",
+   "until": [
+    "flag:wurzel"
+   ],
+   "do": "talk:moosbart_n",
+   "t": "z125"
+  },
+  {
+   "map": "forest",
+   "until": [
+    "flag:sc_k1_tor"
+   ],
+   "do": "area:36,6",
+   "t": "z126"
+  },
+  {
+   "map": "forest",
+   "until": [
+    "!quest:main=1"
+   ],
+   "do": "tempel:36,2",
+   "t": "z127"
+  }
+ ],
+ "main:2": [
+  {
+   "map": "forest",
+   "until": [
+    "flag:sc_k1_ende"
+   ],
+   "do": "area:36,5",
+   "t": "z128"
+  },
+  {
+   "map": "hainfurt",
+   "until": [
+    "!quest:main=2"
+   ],
+   "do": "talk:elira",
+   "t": "z129"
+  }
+ ],
+ "main2:0": [
+  {
+   "map": "adlerpass",
+   "until": [
+    "flag:k2_gerlind"
+   ],
+   "do": "talk:gerlind",
+   "t": "z200"
+  },
+  {
+   "map": "adlerpass",
+   "until": [
+    "flag:k2_feuer"
+   ],
+   "do": "clue:k2_feuer",
+   "t": "z201"
+  },
+  {
+   "map": "adlerpass",
+   "until": [
+    "flag:lawine"
+   ],
+   "do": "flucht:8,29",
+   "t": "z202"
+  },
+  {
+   "map": "huette",
+   "until": [
+    "flag:sc_k2_huette"
+   ],
+   "do": "tuer:adlerpass:8,26",
+   "t": "z203"
+  },
+  {
+   "map": "winterfels",
+   "until": [
+    "flag:k2_eldrin"
+   ],
+   "do": "talk:eldrin",
+   "t": "z204"
+  },
+  {
+   "map": "stillstand",
+   "until": [
+    "flag:glocken"
+   ],
+   "do": "clues:gl1,gl2,gl3",
+   "t": "z205"
+  }
+ ],
+ "main2:1": [
+  {
+   "map": "frostpfad",
+   "until": [
+    "!quest:main2=1"
+   ],
+   "do": "tempel:36,2",
+   "t": "z206"
+  }
+ ],
+ "main2:2": [
+  {
+   "map": "winterfels",
+   "until": [
+    "!quest:main2=2"
+   ],
+   "do": "talk:eldrin",
+   "t": "z207"
+  }
+ ],
+ "main3:0": [
+  {
+   "map": "schilfufer",
+   "until": [
+    "flag:sc_k3_dieb"
+   ],
+   "do": "area:55,14",
+   "t": "z247"
+  },
+  {
+   "map": "schilfufer",
+   "until": [
+    "flag:raft_fl"
+   ],
+   "do": "floss",
+   "t": "z248"
+  },
+  {
+   "map": "schilfufer",
+   "until": [
+    "flag:liora_da"
+   ],
+   "do": "kampf:9,13",
+   "t": "z249"
+  },
+  {
+   "map": "aqualis",
+   "until": [
+    "flag:k3_seren"
+   ],
+   "do": "talk:seren",
+   "t": "z250"
+  },
+  {
+   "map": "alt_aqualis",
+   "until": [
+    "flag:k3_tafel"
+   ],
+   "do": "clue:k3_tafel",
+   "t": "z251"
+  },
+  {
+   "map": "alt_aqualis",
+   "until": [
+    "flag:lied"
+   ],
+   "do": "clues:ks1,ks3,ks4,ks2",
+   "t": "z252"
+  }
+ ],
+ "main3:1": [
+  {
+   "map": "aqualis",
+   "until": [
+    "!quest:main3=1"
+   ],
+   "do": "tempel:24,13",
+   "t": "z253"
+  }
+ ],
+ "main3:2": [
+  {
+   "map": "aqualis",
+   "until": [
+    "!quest:main3=2"
+   ],
+   "do": "talk:seren",
+   "t": "z254"
+  }
+ ],
+ "main4:0": [
+  {
+   "map": "aschenstrasse",
+   "until": [
+    "flag:k4_camp"
+   ],
+   "do": "kampf:19,14",
+   "t": "z290"
+  },
+  {
+   "map": "glutheim",
+   "until": [
+    "flag:k4_varek"
+   ],
+   "do": "talk:varek",
+   "t": "z291"
+  },
+  {
+   "map": "obsidian",
+   "until": [
+    "flag:kf1",
+    "flag:kf2",
+    "flag:kf3"
+   ],
+   "do": "schleich:kf1,kf2,kf3",
+   "t": "z292"
+  },
+  {
+   "map": "obsidian",
+   "until": [
+    "flag:obs_raus"
+   ],
+   "do": "flucht:3,14",
+   "t": "z293"
+  },
+  {
+   "map": "glutheim",
+   "until": [
+    "!quest:main4=0"
+   ],
+   "do": "talk:varek",
+   "t": "z294"
+  }
+ ],
+ "main4:1": [
+  {
+   "map": "aschenlande",
+   "until": [
+    "!quest:main4=1"
+   ],
+   "do": "tempel:28,2",
+   "t": "z295"
+  }
+ ],
+ "main4:2": [
+  {
+   "map": "aschenlande",
+   "until": [
+    "flag:sc_k4_morvath"
+   ],
+   "do": "area:28,4",
+   "t": "z296"
+  },
+  {
+   "map": "glutheim",
+   "until": [
+    "!quest:main4=2"
+   ],
+   "do": "talk:varek",
+   "t": "z297"
+  }
+ ],
+ "main5:0": [
+  {
+   "map": "duenenmeer",
+   "until": [
+    "flag:k5_spur1",
+    "flag:k5_spur2",
+    "flag:k5_spur3",
+    "flag:k5_spur4"
+   ],
+   "do": "clues:k5_spur1,k5_spur2,k5_spur3,k5_spur4",
+   "t": "z337"
+  },
+  {
+   "map": "duenenmeer",
+   "until": [
+    "flag:k5_halima"
+   ],
+   "do": "talk:halima",
+   "t": "z338"
+  },
+  {
+   "map": "oase",
+   "until": [
+    "flag:k5_rashid"
+   ],
+   "do": "talk:rashid",
+   "t": "z339"
+  },
+  {
+   "map": "maskental",
+   "until": [
+    "flag:bild1",
+    "flag:bild2",
+    "flag:bild3",
+    "flag:bild4"
+   ],
+   "do": "clues:bild1,bild2,bild4,bild3",
+   "t": "z340"
+  }
+ ],
+ "main5:1": [
+  {
+   "map": "sahran",
+   "until": [
+    "!quest:main5=1"
+   ],
+   "do": "tempel:24,26",
+   "t": "z341"
+  }
+ ],
+ "main5:2": [
+  {
+   "map": "oase",
+   "until": [
+    "!quest:main5=2"
+   ],
+   "do": "talk:rashid",
+   "t": "z342"
+  }
+ ],
+ "main6:0": [
+  {
+   "map": "wolkensteg",
+   "until": [
+    "flag:k6_wanda"
+   ],
+   "do": "talk:wanda",
+   "t": "z378"
+  },
+  {
+   "map": "wolkensteg",
+   "until": [
+    "flag:teil1",
+    "flag:teil2",
+    "flag:teil3"
+   ],
+   "do": "clues:teil3,teil1,teil2",
+   "t": "z379"
+  },
+  {
+   "map": "wolkensteg",
+   "until": [
+    "flag:k6_flug"
+   ],
+   "do": "talk:wanda",
+   "t": "z380"
+  },
+  {
+   "map": "aerion",
+   "until": [
+    "flag:k6_aeris"
+   ],
+   "do": "talk:aeris",
+   "t": "z381"
+  },
+  {
+   "map": "sternwarte",
+   "until": [
+    "flag:k6_buch1",
+    "flag:k6_buch2"
+   ],
+   "do": "clues:k6_buch1,k6_buch2",
+   "t": "z382"
+  },
+  {
+   "map": "warte_i",
+   "until": [
+    "flag:k6_letzte"
+   ],
+   "do": "tuer:sternwarte:18,8:k6_letzte",
+   "t": "z383"
+  }
+ ],
+ "main6:1": [
+  {
+   "map": "himmel",
+   "until": [
+    "!quest:main6=1"
+   ],
+   "do": "tempel:28,1",
+   "t": "z384"
+  }
+ ],
+ "main6:2": [
+  {
+   "map": "himmel",
+   "until": [
+    "flag:sc_k6_ende"
+   ],
+   "do": "area:28,3",
+   "t": "z385"
+  },
+  {
+   "map": "aerion",
+   "until": [
+    "!quest:main6=2"
+   ],
+   "do": "talk:aeris",
+   "t": "z386"
+  }
+ ],
+ "main7:0": [
+  {
+   "map": "nebelpfad",
+   "until": [
+    "flag:nebel_frei"
+   ],
+   "do": "irrweg",
+   "t": "z414"
+  },
+  {
+   "map": "mondhain",
+   "until": [
+    "flag:k7_selene"
+   ],
+   "do": "talk:selene",
+   "t": "z415"
+  },
+  {
+   "map": "lichterhain",
+   "until": [
+    "flag:lh1",
+    "flag:lh2",
+    "flag:lh3",
+    "flag:lh4",
+    "flag:lh5"
+   ],
+   "do": "clues:lh1,lh2,lh4,lh3,lh5",
+   "t": "z416"
+  }
+ ],
+ "main7:1": [
+  {
+   "map": "wisperwald",
+   "until": [
+    "!quest:main7=1"
+   ],
+   "do": "tempel:36,2",
+   "t": "z417"
+  }
+ ],
+ "main7:2": [
+  {
+   "map": "mondhain",
+   "until": [
+    "!quest:main7=2"
+   ],
+   "do": "talk:selene",
+   "t": "z418"
+  }
+ ],
+ "main8:0": [
+  {
+   "map": "spiegel",
+   "until": [
+    "flag:k8_sp1",
+    "flag:k8_sp2",
+    "flag:k8_sp3",
+    "flag:k8_sp4"
+   ],
+   "do": "talks:sp1,sp4,sp2,sp3",
+   "t": "z441"
+  },
+  {
+   "map": "spiegel",
+   "until": [
+    "flag:k8_sieg"
+   ],
+   "do": "kampf:16,13",
+   "t": "z442"
+  },
+  {
+   "map": "spiegel",
+   "until": [
+    "flag:k8_flucht"
+   ],
+   "do": "flucht:5,13",
+   "t": "z443"
+  },
+  {
+   "map": "schatten",
+   "until": [
+    "!quest:main8=0"
+   ],
+   "do": "talk:elira_v",
+   "t": "z444"
+  }
+ ],
+ "main8:1": [
+  {
+   "map": "schatten",
+   "until": [
+    "!quest:main8=1"
+   ],
+   "do": "tempel:17,2",
+   "t": "z445"
+  }
+ ]
+}

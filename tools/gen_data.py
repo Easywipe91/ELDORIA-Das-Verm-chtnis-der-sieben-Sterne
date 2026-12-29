@@ -753,12 +753,14 @@ for k,l in SCATTER.items():
         for i in range(n):
             q=[p for p in f if all(abs(p[0]-u[0])+abs(p[1]-u[1])>5 for u in used)] or f
             p=R.choice(q);used.append(p);M[k]["ent"].append(["pick","x_%s_%s%d"%(k,it,i),p[0],p[1],it,1])
+exec(open("tools/inhalt_reise.py").read())
 dump("maps",M)
 # Texte zuletzt: alle Schlüssel vorhanden
 dump("lang",L)
 # --- Prüfung: jedes Objekt ist von der Karte aus erreichbar
 ERR=[]
 SOL="THFBL~#XbIlgPoc"
+SKIP=("deco","beast","sentry","stroh","raft")
 for k,m in M.items():
     t=m["tiles"];W,H=len(t[0]),len(t);seen={tuple(m["start"])};st=list(seen)
     sol={(e[2],e[3]) for e in m["ent"] if e[0] in("sign","chest","npc","shrine","crystal","brazier","core","vault","cave","lens","prism","goal","moon","glass","altar","dig","mirror")}
@@ -769,8 +771,8 @@ for k,m in M.items():
             if 0<=p[0]<W and 0<=p[1]<H and p not in seen and p not in sol and t[p[1]][p[0]] not in SOL.replace("X","").replace("I","").translate({ord(c):None for c in "lgPo"+("~" if k[:2]=="w_" or m.get("boots") else "")}): seen.add(p);st.append(p)
     assert tuple(m["start"]) not in sol and t[m["start"][1]][m["start"][0]] not in SOL,k
     for e in m["ent"]:
-        if e[0] in("house","ship"): continue
-        if e[0] in("fish","boss") or e[1] in("naga","jelly","salamander","harpy","spirit","firebat"): continue
+        if e[0] in("house","ship") or e[0] in SKIP: continue
+        if e[0] in("fish","boss") or e[1] in("naga","jelly","salamander","harpy","spirit","firebat","wasp","puffer","irrlicht","gewitter","aschekraehe","funke","wolkenschaf","splitterling"): continue
         x,y=e[2],e[3]
         if t[y][x] in SOL: ERR.append((k,e[:4],t[y][x]))
         elif not any((x+a,y+b) in seen for a,b in((0,1),(1,0),(-1,0),(0,-1))): ERR.append((k,e[:4],"unerreichbar"))

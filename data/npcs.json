@@ -4,6 +4,21 @@
   "rules": [
    {
     "if": [
+     "quest:main=0",
+     "has:sword:1"
+    ],
+    "say": [
+     "z55",
+     "z56",
+     "z57"
+    ],
+    "do": [
+     "give:shield:1",
+     "quest:main:1"
+    ]
+   },
+   {
+    "if": [
      "quest:main=0"
     ],
     "say": [
@@ -39,7 +54,10 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "show": [
+   "flag:pro_done"
+  ]
  },
  "torben": {
   "look": "torben",
@@ -103,6 +121,9 @@
      "shop:torben"
     ]
    }
+  ],
+  "show": [
+   "flag:pro_done"
   ]
  },
  "brom": {
@@ -127,6 +148,9 @@
      "shop:brom"
     ]
    }
+  ],
+  "show": [
+   "flag:pro_done"
   ]
  },
  "greta": {
@@ -188,7 +212,10 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "show": [
+   "flag:pro_done"
+  ]
  },
  "oskar": {
   "look": "oskar",
@@ -230,7 +257,10 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "show": [
+   "flag:pro_done"
+  ]
  },
  "fynn": {
   "look": "fynn",
@@ -274,7 +304,10 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "show": [
+   "flag:pro_done"
+  ]
  },
  "lina": {
   "look": "lina",
@@ -351,7 +384,10 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "show": [
+   "flag:pro_done"
+  ]
  },
  "elira": {
   "look": "elira",
@@ -361,9 +397,27 @@
    "!quest:main8=1",
    "!quest:main8=2",
    "!quest:main8=3",
-   "!comp:elira"
+   "!comp:elira",
+   "!guest:elira",
+   "!quest:main2=0"
   ],
   "rules": [
+   {
+    "if": [
+     "quest:main=2"
+    ],
+    "say": [
+     "z130",
+     "z131",
+     "z132"
+    ],
+    "do": [
+     "quest:main:done",
+     "quest:main2:0",
+     "ending:end_title",
+     "guest:elira"
+    ]
+   },
    {
     "if": [
      "quest:main8=done"
@@ -454,7 +508,8 @@
   "look": "dog",
   "show": [
    "quest:dog=done",
-   "!comp:dog"
+   "!comp:dog",
+   "flag:pro_done"
   ],
   "rules": [
    {
@@ -479,6 +534,22 @@
  "eldrin": {
   "look": "eldrin",
   "rules": [
+   {
+    "if": [
+     "quest:main2=0",
+     "!flag:k2_eldrin"
+    ],
+    "say": [
+     "z165",
+     "z166",
+     "z167",
+     "z168"
+    ],
+    "do": [
+     "flag:k2_eldrin",
+     "guest:eldrin"
+    ]
+   },
    {
     "if": [
      "quest:main6=done",
@@ -542,13 +613,10 @@
      "quest:main2=2"
     ],
     "say": [
-     "eldrin4",
-     "eldrin5"
+     "z192"
     ],
     "do": [
-     "quest:main2:done",
-     "quest:main3:0",
-     "ending:end_2"
+     "scene:k2_vision"
     ]
    },
    {
@@ -556,6 +624,9 @@
      "eldrin6"
     ]
    }
+  ],
+  "show": [
+   "!guest:eldrin"
   ]
  },
  "hilda": {
@@ -642,6 +713,15 @@
   "rules": [
    {
     "if": [
+     "quest:main2=0"
+    ],
+    "say": [
+     "z169"
+    ],
+    "do": []
+   },
+   {
+    "if": [
      "flag:boss_aion",
      "quest:kids=none"
     ],
@@ -701,7 +781,10 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "frozen": [
+   "quest:main2=0"
+  ]
  },
  "borin": {
   "look": "borin",
@@ -789,12 +872,38 @@
    }
   ],
   "show": [
-   "!comp:liora"
+   "!comp:liora",
+   "!guest:liora",
+   "flag:liora_da|has:tide_boots:1|quest:main3=done"
   ]
  },
  "seren": {
   "look": "seren",
   "rules": [
+   {
+    "if": [
+     "quest:main3=0",
+     "!flag:k3_seren"
+    ],
+    "say": [
+     "z220",
+     "z221",
+     "z222"
+    ],
+    "do": [
+     "flag:k3_seren"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=0",
+     "!flag:lied"
+    ],
+    "say": [
+     "z223"
+    ],
+    "do": []
+   },
    {
     "if": [
      "quest:main3=0"
@@ -820,14 +929,10 @@
      "quest:main3=2"
     ],
     "say": [
-     "seren3",
-     "seren4",
-     "seren5"
+     "z239"
     ],
     "do": [
-     "quest:main3:done",
-     "quest:main4:0",
-     "ending:end_3"
+     "scene:k3_rueck"
     ]
    },
    {
@@ -904,6 +1009,31 @@
   "rules": [
    {
     "if": [
+     "quest:main4=0",
+     "!flag:k4_varek"
+    ],
+    "say": [
+     "z267",
+     "z268",
+     "z269"
+    ],
+    "do": [
+     "flag:k4_varek",
+     "guest:liora"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=0",
+     "!flag:obs_raus"
+    ],
+    "say": [
+     "z270"
+    ],
+    "do": []
+   },
+   {
+    "if": [
      "quest:main4=done",
      "quest:smith=none"
     ],
@@ -965,12 +1095,14 @@
      "quest:main4=0"
     ],
     "say": [
-     "varek1",
-     "varek2",
-     "varek3"
+     "z281",
+     "z282",
+     "z283"
     ],
     "do": [
-     "quest:main4:1"
+     "quest:main4:1",
+     "guest:",
+     "give:heart_piece:1"
     ]
    },
    {
@@ -1022,6 +1154,30 @@
  "rashid": {
   "look": "rashid",
   "rules": [
+   {
+    "if": [
+     "quest:main5=0",
+     "!flag:k5_rashid"
+    ],
+    "say": [
+     "z311",
+     "z312",
+     "z313"
+    ],
+    "do": [
+     "flag:k5_rashid"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=0",
+     "!flag:sc_k5_wahrheit"
+    ],
+    "say": [
+     "z314"
+    ],
+    "do": []
+   },
    {
     "if": [
      "quest:main5=0"
@@ -1076,6 +1232,30 @@
  "aeris": {
   "look": "aeris",
   "rules": [
+   {
+    "if": [
+     "quest:main6=0",
+     "!flag:k6_aeris"
+    ],
+    "say": [
+     "z356",
+     "z357",
+     "z358"
+    ],
+    "do": [
+     "flag:k6_aeris"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=0",
+     "!flag:sc_k6_vater"
+    ],
+    "say": [
+     "z359"
+    ],
+    "do": []
+   },
    {
     "if": [
      "quest:main6=0"
@@ -1577,6 +1757,15 @@
   "rules": [
    {
     "if": [
+     "quest:main2=0"
+    ],
+    "say": [
+     "z170"
+    ],
+    "do": []
+   },
+   {
+    "if": [
      "quest:sled=none"
     ],
     "say": [
@@ -1615,11 +1804,23 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "frozen": [
+   "quest:main2=0"
+  ]
  },
  "sella": {
   "look": "sella",
   "rules": [
+   {
+    "if": [
+     "quest:main2=0"
+    ],
+    "say": [
+     "z171"
+    ],
+    "do": []
+   },
    {
     "if": [
      "quest:melody=none"
@@ -1661,7 +1862,10 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "frozen": [
+   "quest:main2=0"
+  ]
  },
  "taria": {
   "look": "taria",
@@ -1794,6 +1998,30 @@
  "selene": {
   "look": "selene",
   "rules": [
+   {
+    "if": [
+     "quest:main7=0",
+     "!flag:k7_selene"
+    ],
+    "say": [
+     "z393",
+     "z394",
+     "z395"
+    ],
+    "do": [
+     "flag:k7_selene"
+    ]
+   },
+   {
+    "if": [
+     "quest:main7=0",
+     "!flag:sc_k7_mutter"
+    ],
+    "say": [
+     "z396"
+    ],
+    "do": []
+   },
    {
     "if": [
      "quest:curse=1"
@@ -2559,6 +2787,908 @@
     "if": [],
     "say": [
      "maga1"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "kael": {
+  "look": "kael",
+  "rules": []
+ },
+ "fuerst": {
+  "look": "fuerst",
+  "rules": []
+ },
+ "mira_s": {
+  "look": "mira",
+  "rules": []
+ },
+ "vater": {
+  "look": "vater",
+  "rules": []
+ },
+ "stimme": {
+  "look": "shademage",
+  "rules": []
+ },
+ "koenigin": {
+  "look": "koenigin",
+  "rules": []
+ },
+ "koenig": {
+  "look": "arvand",
+  "rules": []
+ },
+ "mira_p": {
+  "look": "mira",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z5"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "!flag:pro_done",
+   "!flag:v_nacht"
+  ]
+ },
+ "greta_p": {
+  "look": "greta",
+  "rules": [
+   {
+    "if": [
+     "!flag:v_lat"
+    ],
+    "say": [
+     "z15",
+     "z16"
+    ],
+    "do": [
+     "flag:v_lat"
+    ]
+   },
+   {
+    "if": [],
+    "say": [
+     "z17"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "!flag:pro_done",
+   "!flag:v_nacht"
+  ]
+ },
+ "fynn_p": {
+  "look": "fynn",
+  "rules": [
+   {
+    "if": [
+     "!flag:v_fynn"
+    ],
+    "say": [
+     "z18",
+     "z19"
+    ],
+    "do": [
+     "flag:v_fynn"
+    ]
+   },
+   {
+    "if": [],
+    "say": [
+     "z20"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "!flag:pro_done",
+   "!flag:v_nacht"
+  ]
+ },
+ "oskar_p": {
+  "look": "oskar",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z21",
+     "z22"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "!flag:pro_done",
+   "!flag:v_nacht"
+  ]
+ },
+ "brom_p": {
+  "look": "brom",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z23",
+     "z24"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "!flag:pro_done",
+   "!flag:v_nacht"
+  ]
+ },
+ "lina_p": {
+  "look": "lina",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z25"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "!flag:pro_done",
+   "!flag:v_nacht"
+  ]
+ },
+ "torben_p": {
+  "look": "torben",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z26"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "!flag:pro_done",
+   "!flag:v_nacht"
+  ]
+ },
+ "rurik_p": {
+  "look": "rurik",
+  "rules": [
+   {
+    "if": [
+     "!flag:v_uebung"
+    ],
+    "say": [
+     "z27",
+     "z28"
+    ],
+    "do": [
+     "give:sword:1",
+     "flag:v_uebung"
+    ]
+   },
+   {
+    "if": [
+     "!flag:v_stroh"
+    ],
+    "say": [
+     "z29"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z30"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "!flag:pro_done",
+   "!flag:v_nacht"
+  ]
+ },
+ "hanne": {
+  "look": "hanne",
+  "rules": [
+   {
+    "if": [
+     "quest:main=1",
+     "!flag:m_hanne"
+    ],
+    "say": [
+     "z60",
+     "z61",
+     "z62"
+    ],
+    "do": [
+     "flag:m_hanne"
+    ]
+   },
+   {
+    "if": [
+     "quest:main=1",
+     "!flag:m_herde"
+    ],
+    "say": [
+     "z63"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "flag:boss_dorngar"
+    ],
+    "say": [
+     "z64"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z65"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "veit": {
+  "look": "veit",
+  "rules": [
+   {
+    "if": [
+     "quest:main=1",
+     "!flag:m_hirt"
+    ],
+    "say": [
+     "z66",
+     "z67"
+    ],
+    "do": [
+     "flag:m_hirt"
+    ]
+   },
+   {
+    "if": [
+     "flag:m_hirt",
+     "!flag:m_herde"
+    ],
+    "say": [
+     "z68"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "flag:m_herde",
+     "!flag:m_lohn"
+    ],
+    "say": [
+     "z69",
+     "z70"
+    ],
+    "do": [
+     "flag:m_lohn",
+     "coins:20",
+     "give:heart_bread:1"
+    ]
+   },
+   {
+    "if": [],
+    "say": [
+     "z71"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "elira_f": {
+  "look": "elira",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z76"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "quest:main=1",
+   "flag:sc_nie"
+  ]
+ },
+ "moosbart_n": {
+  "look": "moosbart",
+  "rules": [
+   {
+    "if": [
+     "quest:main=1",
+     "!flag:k1_moos"
+    ],
+    "say": [
+     "z89",
+     "z90",
+     "z91"
+    ],
+    "do": [
+     "flag:k1_moos"
+    ]
+   },
+   {
+    "if": [
+     "flag:k1_licht1",
+     "flag:k1_licht2",
+     "flag:k1_licht3",
+     "!flag:wurzel"
+    ],
+    "say": [
+     "z92",
+     "z93"
+    ],
+    "do": [
+     "flag:wurzel",
+     "give:herb:2"
+    ]
+   },
+   {
+    "if": [
+     "flag:k1_moos",
+     "!flag:wurzel"
+    ],
+    "say": [
+     "z94"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "flag:boss_dorngar"
+    ],
+    "say": [
+     "z95"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z96"
+    ],
+    "do": []
+   }
+  ],
+  "face": [
+   27,
+   44,
+   38,
+   34
+  ]
+ },
+ "gerlind": {
+  "look": "gerlind",
+  "rules": [
+   {
+    "if": [
+     "quest:main2=0",
+     "!flag:k2_gerlind"
+    ],
+    "say": [
+     "z135",
+     "z136",
+     "z137"
+    ],
+    "do": [
+     "flag:k2_gerlind"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=0",
+     "!flag:lawine"
+    ],
+    "say": [
+     "z138"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "quest:main2=0",
+     "!flag:sc_k2_huette"
+    ],
+    "say": [
+     "z139"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z140"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "gerlind_i": {
+  "look": "gerlind",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z141"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "flag:lawine"
+  ]
+ },
+ "still1": {
+  "look": "lumi",
+  "rules": [
+   {
+    "if": [
+     "!flag:glocken"
+    ],
+    "say": [
+     "z175"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z176"
+    ],
+    "do": []
+   }
+  ],
+  "frozen": [
+   "!flag:glocken"
+  ]
+ },
+ "still2": {
+  "look": "pip",
+  "rules": [
+   {
+    "if": [
+     "!flag:glocken"
+    ],
+    "say": [
+     "z177"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z178"
+    ],
+    "do": []
+   }
+  ],
+  "frozen": [
+   "!flag:glocken"
+  ]
+ },
+ "still3": {
+  "look": "hilda",
+  "rules": [
+   {
+    "if": [
+     "!flag:glocken"
+    ],
+    "say": [
+     "z179"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z180"
+    ],
+    "do": []
+   }
+  ],
+  "frozen": [
+   "!flag:glocken"
+  ]
+ },
+ "still4": {
+  "look": "borin",
+  "rules": [
+   {
+    "if": [
+     "!flag:glocken"
+    ],
+    "say": [
+     "z181"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z182"
+    ],
+    "do": []
+   }
+  ],
+  "frozen": [
+   "!flag:glocken"
+  ]
+ },
+ "still5": {
+  "look": "alma2",
+  "rules": [
+   {
+    "if": [
+     "!flag:glocken"
+    ],
+    "say": [
+     "z183"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z184"
+    ],
+    "do": []
+   }
+  ],
+  "frozen": [
+   "!flag:glocken"
+  ]
+ },
+ "jorin": {
+  "look": "jorin",
+  "rules": [
+   {
+    "if": [
+     "quest:main3=0",
+     "!flag:sc_k3_liora"
+    ],
+    "say": [
+     "z208",
+     "z209"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z210"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "rosa": {
+  "look": "rosa",
+  "rules": [
+   {
+    "if": [
+     "flag:boss_ignar"
+    ],
+    "say": [
+     "z261"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "flag:k4_camp"
+    ],
+    "say": [
+     "z262"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z263"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "mika": {
+  "look": "mika",
+  "rules": [
+   {
+    "if": [
+     "flag:k4_camp"
+    ],
+    "say": [
+     "z264"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z265"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "alt_f": {
+  "look": "orwin",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z266"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "liora_s": {
+  "look": "liora",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
+ },
+ "halima": {
+  "look": "halima",
+  "rules": [
+   {
+    "if": [
+     "quest:main5=0",
+     "!flag:k5_halima"
+    ],
+    "say": [
+     "z302",
+     "z303",
+     "z304"
+    ],
+    "do": [
+     "flag:k5_halima",
+     "give:curry:1",
+     "give:potion_l:1",
+     "guest:liora"
+    ]
+   },
+   {
+    "if": [],
+    "say": [
+     "z305"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "wanda": {
+  "look": "wanda",
+  "rules": [
+   {
+    "if": [
+     "quest:main6=0",
+     "!flag:k6_wanda"
+    ],
+    "say": [
+     "z346",
+     "z347",
+     "z348"
+    ],
+    "do": [
+     "flag:k6_wanda"
+    ]
+   },
+   {
+    "if": [
+     "flag:teil1",
+     "flag:teil2",
+     "flag:teil3",
+     "!flag:k6_flug"
+    ],
+    "say": [
+     "z349",
+     "z350"
+    ],
+    "do": [
+     "scene:k6_flug"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=0",
+     "!flag:k6_flug"
+    ],
+    "say": [
+     "z351"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z352"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "ilse": {
+  "look": "ilse",
+  "rules": [
+   {
+    "if": [
+     "quest:main7=done"
+    ],
+    "say": [
+     "z402"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z403"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "fiete": {
+  "look": "orlan",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "z419",
+     "z420"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "sp1": {
+  "look": "rurik",
+  "rules": [
+   {
+    "if": [
+     "!flag:k8_sp1"
+    ],
+    "say": [
+     "z421",
+     "z422"
+    ],
+    "do": [
+     "flag:k8_sp1",
+     "hide:sp1"
+    ]
+   }
+  ],
+  "show": [
+   "!flag:k8_sp1",
+   "quest:main8=0"
+  ]
+ },
+ "sp2": {
+  "look": "greta",
+  "rules": [
+   {
+    "if": [
+     "!flag:k8_sp2"
+    ],
+    "say": [
+     "z423",
+     "z424"
+    ],
+    "do": [
+     "flag:k8_sp2",
+     "hide:sp2"
+    ]
+   }
+  ],
+  "show": [
+   "!flag:k8_sp2",
+   "quest:main8=0"
+  ]
+ },
+ "sp3": {
+  "look": "fynn",
+  "rules": [
+   {
+    "if": [
+     "!flag:k8_sp3"
+    ],
+    "say": [
+     "z425",
+     "z426"
+    ],
+    "do": [
+     "flag:k8_sp3",
+     "hide:sp3"
+    ]
+   }
+  ],
+  "show": [
+   "!flag:k8_sp3",
+   "quest:main8=0"
+  ]
+ },
+ "sp4": {
+  "look": "mira",
+  "rules": [
+   {
+    "if": [
+     "!flag:k8_sp4"
+    ],
+    "say": [
+     "z427",
+     "z428"
+    ],
+    "do": [
+     "flag:k8_sp4",
+     "hide:sp4"
+    ]
+   }
+  ],
+  "show": [
+   "!flag:k8_sp4",
+   "quest:main8=0"
+  ]
+ },
+ "schattenkael_n": {
+  "look": "schattenkael",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
+ },
+ "elenya": {
+  "look": "elenya",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
+ },
+ "trude": {
+  "look": "trude",
+  "rules": [
+   {
+    "if": [
+     "!flag:pro_done"
+    ],
+    "say": [
+     "z450"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "quest:main8=done"
+    ],
+    "say": [
+     "z451"
+    ],
+    "do": []
+   },
+   {
+    "if": [],
+    "say": [
+     "z452"
     ],
     "do": []
    }

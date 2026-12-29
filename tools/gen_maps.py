@@ -26,7 +26,30 @@ def stone_face(a,x0,y0,rng,moss=.35):
         cx=rng.integers(2,12)
         for i in range(rng.integers(4,9)): 
             h=rng.integers(2,9);x=min(15,cx+i);a[y0:y0+h,x0+x]=MOS[1];a[y0+h-1,x0+x]=MOS[2]
+def stube(k,m):
+    """Wohnraum: Dielen, verputzte Wände mit Balken, Tür unten."""
+    rng=np.random.default_rng(sum(map(ord,k)));h,w=176,320;a=new(w,h);D=ramp("6c4430","8c5c3c","a87048","c08858");rot=rng.random()
+    PZ=[ramp("b8a07c","dcc8a0","f0e4c4"),ramp("8ca0a8","b8ccd0","dcecec"),ramp("b89080","dcb8a0","f4dcc8"),ramp("94a07c","bcc89c","e0e8c4"),ramp("9488ac","bcb0d0","e0d8ec")][int(rng.integers(5)) if k!="haus0" else 0];BK=ramp("38241c","5c3c28","84583c","a87c54")
+    for y in range(h):
+        r=y//8
+        for x in range(w):
+            q=(x+(r*37)%64)%64;l=1+((r*7+(x+(r*37)%64)//64*3)%3==0)
+            if y%8==7: l=0
+            elif q==0: l=0
+            elif y%8==0: l+=1
+            a[y,x]=D[min(3,l)]
+    for _ in range(260): x,y=rng.integers(16,w-24),rng.integers(34,h-18);a[y,x:x+rng.integers(3,9)]=D[1]
+    rect(a,0,0,w,30,PZ[1]);rect(a,0,0,w,5,BK[1]);rect(a,0,5,w,1,BK[0]);rect(a,0,24,w,6,BK[2]);rect(a,0,24,w,1,BK[3]);rect(a,0,29,w,1,BK[0]);s=a[30:36,:,:3];s[:]=(s*.62).astype(np.uint8)
+    for x in range(0,w,40): rect(a,x+14,5,5,19,BK[1]);rect(a,x+14,5,1,19,BK[3])
+    for x in(60,220): # Fenster
+        rect(a,x,7,26,15,BK[0]);rect(a,x+2,8,22,12,hexc("98c8e8"));rect(a,x+2,8,22,4,hexc("d0ecff"));rect(a,x+12,8,2,12,BK[2]);rect(a,x-2,21,30,3,BK[3])
+        for i in range(12): rect(a,x+2+i*2,17+(i%2),2,2,hexc(("508850","78b060")[i%2]))
+    for x0 in(0,w-12): rect(a,x0,0,12,h,BK[1]);rect(a,x0+(11 if x0==0 else 0),0,1,h,BK[0]);rect(a,x0+(2 if x0==0 else 9),0,1,h,BK[2])
+    rect(a,0,h-14,w,14,BK[1]);rect(a,0,h-14,w,1,BK[3]);rect(a,9*16,h-14,32,14,D[2]);rect(a,9*16,h-6,32,6,hexc("fff0b8"));rect(a,9*16+4,h-22,24,9,hexc("a03848"));rect(a,9*16+6,h-20,20,5,hexc("d06858"))
+    for sx in(9*16-3,11*16): rect(a,sx,h-14,3,14,BK[3])
+    a[...,3]=255;save(a,f"assets/maps/{k}.png")
 def bake(k,m):
+    if m.get("home"): return stube(k,m)
     global SW,FLR,MOS,PA,WA
     WA=ramp("1c4484","2860a4","3c80c0","68acdc","c8ecf8")
     SW,FLR,MOS=DUNP[m.get("pal","chrono" if m["theme"]=="snow" else "forest")];PA=PAS.get(m["theme"],PA0)
@@ -186,8 +209,9 @@ def bake(k,m):
             if not isw[y,x] and x>0 and isw[y,x-1] and m["theme"]=="temple":
                 s=a[Y:Y+T,X:X+4,:3];s[:]=(s*.72).astype(np.uint8)
             if g[y,x]=="O": a[Y:Y+T,X:X+T]=hexc("0c0a16");a[Y+12:Y+16,X:X+T]=SW[2];a[Y+12,X:X+T]=SW[4]
-    if m.get("warp"): # Portal
-        X,Y=(int(v)*T for v in sorted(m["warp"])[0].split(","))
+    fr=[q for q in sorted(m.get("warp",{})) if g[int(q.split(",")[1]),int(q.split(",")[0])]=="O"]
+    if fr: # Portal
+        X,Y=(int(v)*T for v in fr[0].split(","))
         for sx in(X-6,X+32): rect(a,sx,Y-12,6,28,SW[4]);rect(a,sx,Y-12,1,28,SW[5]);rect(a,sx+5,Y-12,1,28,SW[1]);rect(a,sx-1,Y-14,8,3,SW[5])
         rect(a,X-8,Y-19,48,6,SW[4]);rect(a,X-8,Y-19,48,1,SW[5]);rect(a,X-8,Y-14,48,1,SW[1]);rect(a,X,Y-13,32,14,hexc("0c0a16"));blob(a,X+16,Y-17,4,4,ramp("3858b8","68a8f0","c0f0ff"))
         for q in range(22): z=int(rng.integers(X-44,X+76));a[max(0,Y-30):max(0,Y-30)+rng.integers(6,26),max(0,min(w-1,z))]=MOS[rng.integers(3)]

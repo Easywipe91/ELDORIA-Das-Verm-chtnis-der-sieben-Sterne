@@ -588,6 +588,7 @@ a=new(16,16);blob(a,8,8,6,6,FL);blob(a,8,8,3,3,ramp("ffd850","fffcd0"));f.append
 a=new(16,16);line(a,1,8,14,8,IC_[2],5);line(a,3,8,15,8,IC_[4],2);f.append(a)
 a=new(16,16);blob(a,8,8,6.5,6.5,ramp("184888","3088d0","80d8f8","ffffff"));line(a,8,8,8,4,hexc("ffffff"));line(a,8,8,11,9,hexc("ffffff"));f.append(outline(a))
 a=new(16,16);blob(a,8,8,4,4,ramp("2060b0","50a0e0","c0f0ff","ffffff"));f.append(outline(a))
+a=new(16,16);blob(a,8,8,4.2,4.2,ramp("88a8cc","c4dcf0","f0f8ff","ffffff"));f.append(outline(a));f=[outline(new(16,16)) if x is None else x for x in f]
 save(np.concatenate(f,1),S+"proj.png")
 # Schneebäume und -dächer
 SNW=ramp("88a8cc","b8d4ec","e4f4ff","ffffff")

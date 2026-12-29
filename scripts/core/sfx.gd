@@ -45,6 +45,9 @@ func play(n: String, vary := 0.06) -> void:
 	p.pitch_scale = randf_range(1 - vary, 1 + vary)
 	p.play()
 
+func tone(semi: int) -> void:
+	play("glocke", 0); _players[_i].pitch_scale = pow(2.0, semi / 12.0)
+
 func jingle(n: String) -> void:
 	play(n, 0)
 	_music.volume_db = -22

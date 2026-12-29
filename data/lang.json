@@ -300,16 +300,16 @@
   "By morning her house was empty. Kael took the amulet and went to Rurik, the old guard."
  ],
  "intro1": [
-  "In der Nacht fiel ein Stern über Hainfurt.",
-  "One night a star fell over Hainfurt."
+  "Vor tausend Jahren schmiedeten sieben Sternenmagier das Herz der Schöpfung. Sieben Siegel halten es seitdem verschlossen.",
+  "A thousand years ago seven star mages forged the Heart of Creation. Seven seals have kept it closed ever since."
  ],
  "intro2": [
-  "„Kael … das Amulett … schütze es.“ Die Stimme deines Vaters.",
-  "'Kael … the amulet … protect it.' Your father's voice."
+  "Einer von ihnen wollte es für sich allein. Sie verbannten ihn ins Schattenreich. Dort flüstert er noch immer.",
+  "One of them wanted it for himself. They banished him to the Shadow Realm. There he whispers to this day."
  ],
  "intro3": [
-  "Schatten kamen. Morvath nahm Tante Mira mit sich.",
-  "Shadows came. Morvath carried off Aunt Mira."
+  "Aber das ist nur eine Geschichte, die man sich in Hainfurt beim Sternenfest erzählt. So wie heute Abend.",
+  "But that is only a story they tell in Hainfurt at the Star Festival. Like tonight."
  ],
  "rurik1": [
   "Kael! Nimm Schwert und Schild. Im Waldtempel im Nordosten liegt ein Siegel – dorthin zog der Schatten.",
@@ -4670,5 +4670,2573 @@
  "sens": [
   "Stick-Empfindlichkeit",
   "Stick sensitivity"
+ ],
+ "goal": [
+  "Neues Ziel",
+  "New goal"
+ ],
+ "skip": [
+  "Überspringen",
+  "Skip"
+ ],
+ "run": [
+  "Lauf!",
+  "Run!"
+ ],
+ "again": [
+  "Noch einmal!",
+  "Try again!"
+ ],
+ "song_wrong": [
+  "Der Klang verhallt.",
+  "The sound fades."
+ ],
+ "lost_wrong": [
+  "Der Nebel führt dich im Kreis.",
+  "The fog leads you in a circle."
+ ],
+ "lost_done": [
+  "Der Nebel lichtet sich.",
+  "The fog lifts."
+ ],
+ "r_haus0": [
+  "Kaels Zuhause",
+  "Kael's Home"
+ ],
+ "n_kael": [
+  "Kael",
+  "Kael"
+ ],
+ "n_fuerst": [
+  "Morvath",
+  "Morvath"
+ ],
+ "n_mira_s": [
+  "Tante Mira",
+  "Aunt Mira"
+ ],
+ "n_vater": [
+  "Vater",
+  "Father"
+ ],
+ "n_stimme": [
+  "???",
+  "???"
+ ],
+ "n_koenigin": [
+  "Königin Isolde",
+  "Queen Isolde"
+ ],
+ "n_koenig": [
+  "König Arvand",
+  "King Arvand"
+ ],
+ "z1": [
+  "Dein Bett. Du ruhst dich aus.",
+  "Your bed. You take a rest."
+ ],
+ "z2": [
+  "Miras Webstuhl. Darauf ein roter Schal, noch nicht fertig.",
+  "Mira's loom. On it a red scarf, not yet finished."
+ ],
+ "z3": [
+  "Zwischen den Büchern steckt eine Zeichnung: Vater, Mutter und ein kleiner Kael unter sieben Sternen.",
+  "A drawing is tucked between the books: father, mother and little Kael beneath seven stars."
+ ],
+ "z4": [
+  "Der Ofen ist kalt. Miras Tasse steht noch da.",
+  "The stove is cold. Mira's cup is still there."
+ ],
+ "z5": [
+  "Hol bei Greta die Laternen. Und lass dich nicht von Fynn aufhalten!",
+  "Fetch the lanterns from Greta. And don't let Fynn hold you up!"
+ ],
+ "n_mira_p": [
+  "Tante Mira",
+  "Aunt Mira"
+ ],
+ "z6": [
+  "Da bist du ja! Heute ist Sternenfest, und du träumst am Ofen.",
+  "There you are! It's the Star Festival, and you're dreaming by the stove."
+ ],
+ "z7": [
+  "Siebzehn Jahre alt und immer noch Mehl im Haar.",
+  "Seventeen years old and still flour in your hair."
+ ],
+ "z8": [
+  "Das ist kein Mehl. Das ist Asche.",
+  "That's not flour. That's ash."
+ ],
+ "z9": [
+  "Noch besser.",
+  "Even better."
+ ],
+ "z10": [
+  "Hier. Das Amulett deiner Mutter. Du bist jetzt alt genug.",
+  "Here. Your mother's amulet. You're old enough now."
+ ],
+ "z11": [
+  "Sie hat es nie abgelegt. Bis zu dem Tag, an dem sie dich mir gebracht hat.",
+  "She never took it off. Until the day she brought you to me."
+ ],
+ "z12": [
+  "Hat sie gesagt, wann sie wiederkommt?",
+  "Did she say when she'd be back?"
+ ],
+ "z13": [
+  "Sie hat gesagt: Pass auf ihn auf. Das habe ich getan.",
+  "She said: look after him. And that I did."
+ ],
+ "z14": [
+  "So. Genug davon. Greta hat die Laternen für den Dorfplatz. Holst du sie bitte?",
+  "There. Enough of that. Greta has the lanterns for the village square. Would you fetch them?"
+ ],
+ "z15": [
+  "Die Laternen? Drei Stück, frisch geölt. Häng sie an die Pfosten am Platz.",
+  "The lanterns? Three of them, freshly oiled. Hang them on the posts by the square."
+ ],
+ "z16": [
+  "Jede steht für einen, der nicht hier sein kann. So machen wir das seit immer.",
+  "Each one stands for someone who can't be here. That's how we've always done it."
+ ],
+ "z17": [
+  "Am Brunnen, beim Schrein und vor Broms Schmiede.",
+  "By the pond, near the shrine and outside Brom's smithy."
+ ],
+ "n_greta_p": [
+  "Greta",
+  "Greta"
+ ],
+ "z18": [
+  "Wetten, ich sehe heute den ersten Stern vor dir?",
+  "Bet I'll spot the first star before you?"
+ ],
+ "z19": [
+  "Wenn ich gewinne, darf ich dein Holzschwert haben. Wenn du gewinnst … überlege ich mir was.",
+  "If I win I get your wooden sword. If you win … I'll think of something."
+ ],
+ "z20": [
+  "Ich gucke schon. Lenk mich nicht ab!",
+  "I'm already looking. Don't distract me!"
+ ],
+ "n_fynn_p": [
+  "Fynn",
+  "Fynn"
+ ],
+ "z21": [
+  "Flocke hat die Festwurst gefressen. Alle sieben Meter.",
+  "Flocke ate the festival sausage. All seven yards of it."
+ ],
+ "z22": [
+  "Ich bin nicht böse. Ich bin beeindruckt.",
+  "I'm not angry. I'm impressed."
+ ],
+ "n_oskar_p": [
+  "Oskar",
+  "Oskar"
+ ],
+ "z23": [
+  "Dein Vater stand auch immer da, wo du jetzt stehst. Hat Fragen gestellt, bis die Glut aus war.",
+  "Your father always stood right where you are now. Asked questions until the embers died."
+ ],
+ "z24": [
+  "Er wollte wissen, wie man Sterne schmiedet. Ich sagte: gar nicht. Er hat nur gelächelt.",
+  "He wanted to know how to forge stars. I said: you don't. He just smiled."
+ ],
+ "n_brom_p": [
+  "Brom",
+  "Brom"
+ ],
+ "z25": [
+  "Meine Mutter Alma hat dieses Fest geliebt. Heute hängt eine Laterne für sie.",
+  "My mother Alma loved this festival. There's a lantern for her tonight."
+ ],
+ "n_lina_p": [
+  "Lina",
+  "Lina"
+ ],
+ "z26": [
+  "Sternenwaffeln! Eine Münze, zwei Münzen, für dich umsonst. Erzähl es keinem.",
+  "Star waffles! One coin, two coins, free for you. Don't tell anyone."
+ ],
+ "n_torben_p": [
+  "Torben",
+  "Torben"
+ ],
+ "z27": [
+  "Schon wieder nur geträumt? Zeig mir, dass dein Arm noch wach ist.",
+  "Daydreaming again? Show me your arm is still awake."
+ ],
+ "z28": [
+  "Da drüben stehen drei Strohmänner. Schlag sie um. Und halt die Taste gedrückt, wenn du richtig ausholen willst.",
+  "Three straw men over there. Knock them down. And hold the button if you want a proper swing."
+ ],
+ "z29": [
+  "Die Strohmänner stehen westlich vom Platz.",
+  "The straw men are west of the square."
+ ],
+ "z30": [
+  "Nicht schlecht. Dein Vater hat drei Anläufe gebraucht.",
+  "Not bad. It took your father three tries."
+ ],
+ "n_rurik_p": [
+  "Rurik",
+  "Rurik"
+ ],
+ "z31": [
+  "Die Laterne brennt. Für deinen Vater.",
+  "The lantern is lit. For your father."
+ ],
+ "z32": [
+  "Die Laterne brennt. Für deine Mutter.",
+  "The lantern is lit. For your mother."
+ ],
+ "z33": [
+  "Die Laterne brennt. Für alle, die noch unterwegs sind.",
+  "The lantern is lit. For everyone still on the road."
+ ],
+ "z34": [
+  "Schau, der erste Stern.",
+  "Look, the first star."
+ ],
+ "z35": [
+  "Den hab ich zuerst gesehen!",
+  "I saw it first!"
+ ],
+ "z36": [
+  "Der … der ist runtergefallen.",
+  "It … it fell down."
+ ],
+ "z37": [
+  "Kael … hörst du mich? Das Amulett … gib es ihm nicht.",
+  "Kael … can you hear me? The amulet … don't give it to him."
+ ],
+ "z38": [
+  "Vater?",
+  "Father?"
+ ],
+ "z39": [
+  "Alle in die Häuser! Sofort! Kael, hinter mich.",
+  "Everyone inside! Now! Kael, behind me."
+ ],
+ "z40": [
+  "Kael! Bist du verletzt?",
+  "Kael! Are you hurt?"
+ ],
+ "z41": [
+  "So klein ist also das Dorf, in dem man einen Stern versteckt.",
+  "So this is how small a village can be, and still hide a star."
+ ],
+ "z42": [
+  "Du bekommst ihn nicht.",
+  "You won't have him."
+ ],
+ "z43": [
+  "Ihn? Nein. Nur das, was er um den Hals trägt.",
+  "Him? No. Only what he wears around his neck."
+ ],
+ "z44": [
+  "Aber eine Tante, die sich vor einen Jungen stellt … Dafür wird er mir überallhin folgen.",
+  "But an aunt who steps in front of a boy … For that he will follow me anywhere."
+ ],
+ "z45": [
+  "Kael! Folge dem Faden!",
+  "Kael! Follow the thread!"
+ ],
+ "z46": [
+  "Kein Traum.",
+  "Not a dream."
+ ],
+ "z47": [
+  "Ihr Schal ist weg. Und hier … ein roter Faden. Er führt zur Tür hinaus.",
+  "Her scarf is gone. And here … a red thread. It leads out the door."
+ ],
+ "z48": [
+  "Folge dem Faden, hat sie gesagt. Rurik weiß bestimmt, was zu tun ist.",
+  "Follow the thread, she said. Rurik will know what to do."
+ ],
+ "z49": [
+  "Sprich mit Tante Mira.",
+  "Talk to Aunt Mira."
+ ],
+ "z50": [
+  "Hol bei Greta im Osten des Dorfes die Festlaternen.",
+  "Fetch the festival lanterns from Greta in the east of the village."
+ ],
+ "z51": [
+  "Zünde die drei Laternen rund um den Dorfplatz an.",
+  "Light the three lanterns around the village square."
+ ],
+ "z52": [
+  "Rurik wartet am Platz auf dich.",
+  "Rurik is waiting for you at the square."
+ ],
+ "z53": [
+  "Schlag Ruriks drei Strohmänner um.",
+  "Knock down Rurik's three straw men."
+ ],
+ "z54": [
+  "Verteidige das Dorf!",
+  "Defend the village!"
+ ],
+ "z55": [
+  "Du lebst. Gut. Das ganze Dorf hat die Nacht kein Auge zugetan.",
+  "You're alive. Good. No one in the village slept a wink."
+ ],
+ "z56": [
+  "Dieser Morvath kam aus dem Osten, und dorthin ist er zurück. Durch Mühlbach, zum alten Waldtempel.",
+  "This Morvath came from the east, and that's where he went. Through Mühlbach, to the old Forest Temple."
+ ],
+ "z57": [
+  "Ich kann das Dorf nicht allein lassen. Aber mein Schild kann mit dir gehen. Er hat schon Schlimmeres gesehen.",
+  "I can't leave the village alone. But my shield can go with you. It has seen worse."
+ ],
+ "r_muehl": [
+  "Mühlbach",
+  "Millbrook"
+ ],
+ "z58": [
+  "Ein roter Wollfaden im Dornbusch. Er zeigt nach Osten.",
+  "A red woolen thread in the brambles. It points east."
+ ],
+ "z59": [
+  "Alle vier Schafe sind im Gatter.",
+  "All four sheep are in the pen."
+ ],
+ "sign_muehl": [
+  "Mühlbach. Westen: Hainfurt. Osten: Flüsterpfad.",
+  "Millbrook. West: Hainfurt. East: Whisper Path."
+ ],
+ "z60": [
+  "Du bist Miras Junge! Ich hab sie gesehen. Heute Nacht, auf der Straße.",
+  "You're Mira's boy! I saw her. Last night, on the road."
+ ],
+ "z61": [
+  "Ein schwarzer Reiter ohne Pferd. Und sie ging neben ihm, ganz gerade, als ginge sie einkaufen.",
+  "A black rider without a horse. And she walked beside him, back straight, as if going to market."
+ ],
+ "z62": [
+  "Unterwegs hat sie an ihrem Schal gezupft. Veit hat gesehen, wo. Aber der steht vor seinem leeren Gatter und weint.",
+  "On the way she was picking at her scarf. Veit saw where. But he's standing at his empty pen, crying."
+ ],
+ "z63": [
+  "Veit steht nördlich der Straße am Gatter.",
+  "Veit is at the pen, north of the road."
+ ],
+ "z64": [
+  "Die Mühle dreht sich wieder, seit der Wald atmet. Hier, ein Brot für unterwegs.",
+  "The mill has been turning ever since the forest started breathing again. Here, bread for the road."
+ ],
+ "z65": [
+  "Die Mühle steht. Kein Wind seit dem Sternenfall. Als hielte alles die Luft an.",
+  "The mill stands still. No wind since the star fell. As if everything were holding its breath."
+ ],
+ "n_hanne": [
+  "Hanne",
+  "Hanne"
+ ],
+ "z66": [
+  "Der Schatten ist mitten durch meine Herde gegangen. Vier sind weg. Lotte, Dotte, Motte und der andere.",
+  "The shadow walked right through my flock. Four are gone. Lotte, Dotte, Motte and the other one."
+ ],
+ "z67": [
+  "Geh einfach hinter ihnen her, dann laufen sie vor dir weg. Treib sie durchs Tor ins Gatter.",
+  "Just walk behind them and they'll run from you. Drive them through the gate into the pen."
+ ],
+ "z68": [
+  "Von hinten, ganz ruhig. Schafe sind klüger, als sie aussehen. Nicht viel, aber klüger.",
+  "From behind, nice and calm. Sheep are smarter than they look. Not by much, but smarter."
+ ],
+ "z69": [
+  "Alle vier! Sogar der andere!",
+  "All four! Even the other one!"
+ ],
+ "z70": [
+  "Die Frau hat Fäden fallen lassen. Rote. Einer hängt ganz im Osten am Dornbusch. Und sie hat gezwinkert.",
+  "The lady was dropping threads. Red ones. One is stuck on the brambles, far to the east. And she winked."
+ ],
+ "z71": [
+  "Der andere heißt jetzt Kael.",
+  "The other one is called Kael now."
+ ],
+ "n_veit": [
+  "Veit",
+  "Veit"
+ ],
+ "z72": [
+  "Mühlbach. Als Kind war mir das hier das Ende der Welt.",
+  "Millbrook. As a child I thought this was the end of the world."
+ ],
+ "z73": [
+  "Ihr Schal. Sie zieht ihn auf, Faden für Faden.",
+  "Her scarf. She's unravelling it, thread by thread."
+ ],
+ "z74": [
+  "Kluge Mira. Ich komme.",
+  "Clever Mira. I'm coming."
+ ],
+ "z75": [
+  "Die Feuerstelle ist noch warm.",
+  "The fire pit is still warm."
+ ],
+ "barrier_wurzel": [
+  "Schwarze Wurzeln versperren das Tor. Sie zucken, wenn man näher kommt.",
+  "Black roots block the gate. They twitch when you come near."
+ ],
+ "sign_moor": [
+  "Westen: Moorgrund. Bei Nebel nicht den Lichtern folgen.",
+  "West: Mossfen. In fog, do not follow the lights."
+ ],
+ "z76": [
+  "Hier … hinter dem Farn.",
+  "Here … behind the fern."
+ ],
+ "n_elira_f": [
+  "Elira",
+  "Elira"
+ ],
+ "z77": [
+  "Das Siegel des Lichts, Hüterin. Wo ist der Schlüssel?",
+  "The seal of light, keeper. Where is the key?"
+ ],
+ "z78": [
+  "Den hat ein Eichhörnchen.",
+  "A squirrel has it."
+ ],
+ "z79": [
+  "Du schlägst zu, als hättest du es gestern gelernt.",
+  "You fight as if you learned it yesterday."
+ ],
+ "z80": [
+  "Vorgestern.",
+  "The day before."
+ ],
+ "z81": [
+  "Dieses Amulett … Du bist Aldrics Sohn.",
+  "That amulet … You are Aldric's son."
+ ],
+ "z82": [
+  "Ich bin Elira, Hüterin des Lichts. Ich habe geschworen, sieben Siegel zu bewachen. Heute Nacht habe ich das erste verloren.",
+  "I am Elira, keeper of light. I swore to guard seven seals. Last night I lost the first."
+ ],
+ "z83": [
+  "Und Mira? Meine Tante? Er hat sie mitgenommen.",
+  "And Mira? My aunt? He took her."
+ ],
+ "z84": [
+  "Dann haben wir denselben Weg.",
+  "Then we share the same road."
+ ],
+ "z85": [
+  "Der Tempel ist zugewachsen. Nur einer kann die Wurzeln lösen: Moosbart, die alte Eiche im Moor. Komm.",
+  "The temple is overgrown. Only one can loosen the roots: Mossbeard, the old oak in the fen. Come."
+ ],
+ "g_elira": [
+  "Ich bin bei dir. Geh voran.",
+  "I'm with you. Lead on."
+ ],
+ "g_elira_forest": [
+  "Früher sang dieser Wald. Hör mal: nichts.",
+  "This forest used to sing. Listen: nothing."
+ ],
+ "g_elira_moorgrund": [
+  "Die grünen Lichter sind freundlich. Die, die tanzen, nicht.",
+  "The green lights are friendly. The ones that dance are not."
+ ],
+ "r_moor": [
+  "Moorgrund",
+  "Mossfen"
+ ],
+ "z86": [
+  "Ein Lichtkeim. Er schmiegt sich in deine Hand wie ein Küken.",
+  "A light seed. It nestles in your hand like a chick."
+ ],
+ "z87": [
+  "Ein zweiter Lichtkeim. Elira summt, und er summt mit.",
+  "A second light seed. Elira hums, and it hums along."
+ ],
+ "z88": [
+  "Der dritte. Unter dem Moos liegt ein altes Holzpferd mit einem K.",
+  "The third. Beneath the moss lies an old wooden horse marked with a K."
+ ],
+ "z89": [
+  "Hrrmm. Kleine Füße. Ein Fuß riecht nach Stern.",
+  "Hrrmm. Small feet. One foot smells of star."
+ ],
+ "z90": [
+  "Dorngar war mein Sohn. Wächter des Waldes, sanft wie Regen. Dann kam der Schwarze und trieb ihm einen Dorn ins Auge.",
+  "Dorngar was my son. Guardian of the forest, gentle as rain. Then the black one came and drove a thorn into his eye."
+ ],
+ "z91": [
+  "Bringt mir drei Lichtkeime aus dem Moor. Damit kann ich die Wurzeln bitten, euch durchzulassen.",
+  "Bring me three light seeds from the fen. With them I can ask the roots to let you pass."
+ ],
+ "z92": [
+  "Warm. Hrrmm. So warm war es hier lange nicht.",
+  "Warm. Hrrmm. It hasn't been this warm for a long time."
+ ],
+ "z93": [
+  "Die Wurzeln schlafen jetzt. Kind, wenn du meinem Sohn begegnest: Triff den Dorn, nicht das Herz.",
+  "The roots are asleep now. Child, when you meet my son: strike the thorn, not the heart."
+ ],
+ "z94": [
+  "Drei Keime. Einer im Norden, einer im Westen, einer im Süden. Hrrmm.",
+  "Three seeds. One north, one west, one south. Hrrmm."
+ ],
+ "z95": [
+  "Er schläft. Ich höre ihn schnarchen, durch die Wurzeln. Danke, kleiner Stern.",
+  "He sleeps. I can hear him snoring through the roots. Thank you, little star."
+ ],
+ "z96": [
+  "Hrrmm. Der Tempel liegt nördlich vom Flüsterpfad.",
+  "Hrrmm. The temple lies north of the Whisper Path."
+ ],
+ "n_moosbart_n": [
+  "Moosbart",
+  "Mossbeard"
+ ],
+ "z97": [
+  "Bleib auf den hellen Wegen. Das Moor vergisst niemanden.",
+  "Stay on the light paths. The fen forgets no one."
+ ],
+ "z98": [
+  "Dein Vater hat hier Pilze gesammelt. Falsche. Wir waren drei Tage krank.",
+  "Your father picked mushrooms here. The wrong ones. We were sick for three days."
+ ],
+ "z99": [
+  "Vor dem Tempel sollte man nicht müde sein. Und nicht hungrig. Iss.",
+  "One shouldn't be tired before the temple. Nor hungry. Eat."
+ ],
+ "z100": [
+  "Wie war er? Mein Vater.",
+  "What was he like? My father."
+ ],
+ "z101": [
+  "Laut. Er sang falsch und immer zuerst.",
+  "Loud. He sang off-key and always first."
+ ],
+ "z102": [
+  "Er und Elenya, deine Mutter, haben die Siegel mit uns bewacht. Bis einer unserer Freunde etwas zurückhaben wollte, das man nicht zurückbekommt.",
+  "He and Elenya, your mother, guarded the seals with us. Until one of our friends wanted something back that cannot be had back."
+ ],
+ "z103": [
+  "Morvath?",
+  "Morvath?"
+ ],
+ "z104": [
+  "Damals hieß er anders. Schlaf jetzt. Ich halte Wache.",
+  "He had another name then. Sleep now. I'll keep watch."
+ ],
+ "z105": [
+  "Du redest im Schlaf. Etwas von einem Schaf namens Kael.",
+  "You talk in your sleep. Something about a sheep named Kael."
+ ],
+ "z106": [
+  "Ab hier kann ich dich nicht begleiten. Das Licht im Tempel ist mein eigenes. Es würde uns verraten.",
+  "I can't go with you from here. The light in the temple is my own. It would give us away."
+ ],
+ "z107": [
+  "Such den Lichtbogen. Und denk an Moosbart: der Dorn, nicht das Herz.",
+  "Find the light bow. And remember Mossbeard: the thorn, not the heart."
+ ],
+ "z108": [
+  "Es ist wieder da. Hörst du? Er singt.",
+  "It's back. Do you hear it? The forest is singing."
+ ],
+ "z109": [
+  "Mira!",
+  "Mira!"
+ ],
+ "z110": [
+  "Ein Siegel also. Behalt es. Ich brauche nur, dass du sie alle weckst.",
+  "One seal, then. Keep it. All I need is for you to wake them all."
+ ],
+ "z111": [
+  "Er redet mit dir, als wärst du sein Werkzeug, Kael. Das hat er mit mir auch versucht.",
+  "He talks to you as if you were his tool, Kael. He tried that with me, too."
+ ],
+ "z112": [
+  "Schweig. Bitte.",
+  "Silence. Please."
+ ],
+ "z113": [
+  "Er hat bitte gesagt.",
+  "He said please."
+ ],
+ "z114": [
+  "Ja. Das macht mir am meisten Angst.",
+  "Yes. That scares me the most."
+ ],
+ "z115": [
+  "Sie sind nach Norden, zu den Frostgipfeln. Ruh dich in Hainfurt aus. Wir treffen uns dort.",
+  "They went north, to the Frost Peaks. Rest in Hainfurt. I'll meet you there."
+ ],
+ "z116": [
+  "Der rote Faden führt hinaus ins Dorf. Sprich mit Rurik.",
+  "The red thread leads out into the village. Talk to Rurik."
+ ],
+ "z117": [
+  "Geh nach Osten, nach Mühlbach. Frag dort nach Mira.",
+  "Go east to Millbrook. Ask about Mira there."
+ ],
+ "z118": [
+  "Sprich mit dem Hirten Veit am Gatter.",
+  "Talk to Veit, the shepherd, at the pen."
+ ],
+ "z119": [
+  "Treib die vier Schafe ins Gatter.",
+  "Drive the four sheep into the pen."
+ ],
+ "z120": [
+  "Frag Veit, was er gesehen hat.",
+  "Ask Veit what he saw."
+ ],
+ "z121": [
+  "Such den roten Faden im Osten von Mühlbach.",
+  "Find the red thread in the east of Millbrook."
+ ],
+ "z122": [
+  "Folge dem Weg in den Flüsterpfad.",
+  "Follow the road into the Whisper Path."
+ ],
+ "z123": [
+  "Geh mit Elira ins Moor im Südwesten des Waldes. Such Moosbart, die alte Eiche.",
+  "Go with Elira to the fen in the south-west of the forest. Find Mossbeard, the old oak."
+ ],
+ "z124": [
+  "Sammle drei Lichtkeime im Moor.",
+  "Gather three light seeds in the fen."
+ ],
+ "z125": [
+  "Bring Moosbart die Lichtkeime.",
+  "Bring Mossbeard the light seeds."
+ ],
+ "z126": [
+  "Das Tor im Norden des Waldes ist frei. Ruh dich am Lagerfeuer aus und geh zum Waldtempel.",
+  "The gate in the north of the forest is open. Rest at the campfire, then go to the Forest Temple."
+ ],
+ "z127": [
+  "Befreie Dorngar im Waldtempel von dem Dorn.",
+  "Free Dorngar of the thorn in the Forest Temple."
+ ],
+ "z128": [
+  "Verlass den Tempel.",
+  "Leave the temple."
+ ],
+ "z129": [
+  "Kehr nach Hainfurt zurück und sprich mit Elira.",
+  "Return to Hainfurt and talk to Elira."
+ ],
+ "z130": [
+  "Das halbe Dorf hat gefragt, ob du noch lebst. Fynn hat gewettet. Auf dich.",
+  "Half the village asked if you're still alive. Fynn made a bet. On you."
+ ],
+ "z131": [
+  "Ich bin Hüterin des Lichts, aber heute hast du es getragen. Danke.",
+  "I am the keeper of light, but today it was you who carried it. Thank you."
+ ],
+ "z132": [
+  "Morvath bringt Mira zu den Frostgipfeln. In Winterfels lebt Eldrin, der Letzte von uns, der die Zeit versteht.",
+  "Morvath is taking Mira to the Frost Peaks. In Winterfels lives Eldrin, the last of us who understands time."
+ ],
+ "g_elira_adlerpass": [
+  "Kälte macht ehrlich. Deshalb wohnen hier so wenige.",
+  "Cold makes you honest. That's why so few live here."
+ ],
+ "g_elira_winterfels": [
+  "Eldrin mag keine Fragen. Stell sie trotzdem.",
+  "Eldrin doesn't like questions. Ask them anyway."
+ ],
+ "g_eldrin": [
+  "Zeit ist kein Fluss, Junge. Eher ein sehr alter Hund.",
+  "Time is no river, boy. More like a very old dog."
+ ],
+ "r_pass": [
+  "Adlerpass",
+  "Eagle Pass"
+ ],
+ "z133": [
+  "Der Signalbrenner von Winterfels. Du schlägst Funken in das trockene Holz.",
+  "The signal beacon of Winterfels. You strike sparks into the dry wood."
+ ],
+ "barrier_kluft": [
+  "Die Brücke ist fort. Darunter geht es sehr, sehr weit hinab.",
+  "The bridge is gone. Below it goes down a very, very long way."
+ ],
+ "sign_pass": [
+  "Adlerpass. Hütte: immer offen. Pass: meistens.",
+  "Eagle Pass. Hut: always open. Pass: mostly."
+ ],
+ "z134": [
+  "Das Hüttenbuch. Vor siebzehn Jahren: „Aldric und Elenya, mit Bündel. Das Bündel schreit.“",
+  "The hut's guest book. Seventeen years ago: 'Aldric and Elenya, with bundle. The bundle is screaming.'"
+ ],
+ "r_huette": [
+  "Gerlinds Hütte",
+  "Gerlind's Hut"
+ ],
+ "z135": [
+  "Halt! Weiter oben ist Schluss. Die Brücke hat der Schwarze mitgenommen. Einfach so, mit einer Handbewegung.",
+  "Stop! Further up it's over. The black one took the bridge. Just like that, with a wave of his hand."
+ ],
+ "z136": [
+  "Ganz oben steht ein Signalbrenner. Wenn der brennt, schicken sie aus Winterfels eine Seilschaft. Normalerweise.",
+  "At the very top there's a signal beacon. When it burns, Winterfels sends a rope team. Normally."
+ ],
+ "z137": [
+  "Aber leise da oben. Der Hang ist geladen wie eine Armbrust.",
+  "But keep quiet up there. That slope is loaded like a crossbow."
+ ],
+ "z138": [
+  "Der Brenner steht oben am Pass. Und nicht niesen!",
+  "The beacon is at the top of the pass. And don't sneeze!"
+ ],
+ "z139": [
+  "Rein in die Stube, bevor euch die Nasen abfallen!",
+  "Into the parlour with you, before your noses fall off!"
+ ],
+ "z140": [
+  "Die Lawine liegt noch immer in der Kluft. Beste Brücke, die wir je hatten.",
+  "The avalanche still fills the gorge. Best bridge we ever had."
+ ],
+ "n_gerlind": [
+  "Gerlind",
+  "Gerlind"
+ ],
+ "z141": [
+  "Suppe ist im Topf. Fragen auch.",
+  "Soup's in the pot. So are questions."
+ ],
+ "n_gerlind_i": [
+  "Gerlind",
+  "Gerlind"
+ ],
+ "z142": [
+  "Kael, warte, hörst du …",
+  "Kael, wait, do you hear …"
+ ],
+ "z143": [
+  "Lauf! Zur Hütte! LAUF!",
+  "Run! To the hut! RUN!"
+ ],
+ "z144": [
+  "Ich sagte: leise.",
+  "I said: quiet."
+ ],
+ "z145": [
+  "Ich war leise. Der Berg war laut.",
+  "I was quiet. The mountain was loud."
+ ],
+ "z146": [
+  "Ha! Die Kluft ist voll bis zum Rand. Da braucht ihr keine Seilschaft mehr.",
+  "Ha! The gorge is filled to the brim. You won't need a rope team now."
+ ],
+ "z147": [
+  "Aber nicht mehr heute. Rein mit euch, es gibt Suppe.",
+  "But not tonight. Inside with you, there's soup."
+ ],
+ "z148": [
+  "Dich kenne ich. Also, nicht dich. Aber deine Lautstärke.",
+  "I know you. Well, not you. But your volume."
+ ],
+ "z149": [
+  "Vor siebzehn Jahren standen zwei in der Tür, mit einem Bündel. Sie wollten über den Pass, mitten im Winter.",
+  "Seventeen years ago two people stood in that doorway with a bundle. They wanted to cross the pass, in the dead of winter."
+ ],
+ "z150": [
+  "Meine Eltern?",
+  "My parents?"
+ ],
+ "z151": [
+  "Deine Mutter hat die ganze Nacht gesungen. Dein Vater hat die ganze Nacht aus dem Fenster gesehen.",
+  "Your mother sang all night. Your father looked out of the window all night."
+ ],
+ "z152": [
+  "Einer war hinter ihnen her. Aber er klopfte am Morgen ganz höflich. Fragte, ob die Königin hier vorbeigekommen sei. Die war da schon ein Jahr tot.",
+  "Someone was after them. But in the morning he knocked, quite politely. Asked if the queen had come by. She had been dead for a year."
+ ],
+ "z153": [
+  "Morgen, Kael. Morgen erzähle ich dir, wer er war.",
+  "Tomorrow, Kael. Tomorrow I'll tell you who he was."
+ ],
+ "z154": [
+  "Der Pass ist frei. Und zieht die Mützen über die Ohren!",
+  "The pass is clear. And pull your caps over your ears!"
+ ],
+ "z155": [
+  "Du wolltest wissen, wer er war.",
+  "You wanted to know who he was."
+ ],
+ "z156": [
+  "Arvand. König Arvand. Unser Freund. Er hat gelacht wie ein Kind, wenn deine Mutter gesungen hat.",
+  "Arvand. King Arvand. Our friend. He laughed like a child when your mother sang."
+ ],
+ "z157": [
+  "Dann starb Isolde, seine Frau. Und jemand hat ihm eingeflüstert, das ließe sich ändern.",
+  "Then Isolde died, his wife. And someone whispered to him that this could be changed."
+ ],
+ "z158": [
+  "Und deshalb ist meine Mutter weg.",
+  "And that's why my mother is gone."
+ ],
+ "z159": [
+  "Ja. Und deshalb gehe ich nicht mit nach Winterfels. Eldrin und ich haben seit damals kein Wort gewechselt.",
+  "Yes. And that is why I won't go with you to Winterfels. Eldrin and I haven't spoken a word since then."
+ ],
+ "z160": [
+  "Sag ihm … sag ihm, die Suppe war gut. Er versteht das.",
+  "Tell him … tell him the soup was good. He'll understand."
+ ],
+ "z161": [
+  "Hallo?",
+  "Hello?"
+ ],
+ "z162": [
+  "Die Schneeflocken … sie fallen nicht. Sie hängen in der Luft.",
+  "The snowflakes … they're not falling. They're hanging in the air."
+ ],
+ "z163": [
+  "Nicht anfassen! Wer die Stillen berührt, wird selber still.",
+  "Don't touch! Whoever touches the Still becomes still himself."
+ ],
+ "z164": [
+  "Wer bist du, dass du dich noch bewegst?",
+  "Who are you, that you still move?"
+ ],
+ "z165": [
+  "Das Amulett. Natürlich. Es hält dich im Takt.",
+  "The amulet. Of course. It keeps you in rhythm."
+ ],
+ "z166": [
+  "Du siehst aus wie Aldric. Hoffentlich singst du besser.",
+  "You look like Aldric. I hope you sing better."
+ ],
+ "z167": [
+  "… Die Suppe war gut? Das hat sie gesagt? Hm. Es zieht hier. Meine Augen tränen.",
+  "… The soup was good? She said that? Hm. There's a draft in here. My eyes are watering."
+ ],
+ "z168": [
+  "Drei Glocken im Tal östlich von hier hielten unsere Zeit. Morvath hat sie zum Schweigen gebracht. Ich komme mit, bevor du die falsche läutest.",
+  "Three bells in the valley east of here kept our time. Morvath silenced them. I'm coming along before you ring the wrong one."
+ ],
+ "z169": [
+  "Er bewegt sich nicht. Vor seiner Nase hängt eine Schneeflocke in der Luft.",
+  "He doesn't move. A snowflake hangs in the air in front of his nose."
+ ],
+ "z170": [
+  "Mitten im Sprung stehen geblieben. Seine Mütze schwebt eine Handbreit über ihm.",
+  "Frozen mid-jump. His cap floats a hand's width above him."
+ ],
+ "z171": [
+  "Ihr Mund ist offen, als sänge sie. Man hört nichts.",
+  "Her mouth is open as if singing. There is no sound."
+ ],
+ "r_still": [
+  "Tal des Stillstands",
+  "Valley of Stillness"
+ ],
+ "z172": [
+  "Die Glocke der Kinder. Klein und hell.",
+  "The children's bell. Small and bright."
+ ],
+ "z173": [
+  "Die Glocke am Brunnen. Sie riecht nach Mittagessen.",
+  "The bell by the well. It smells of lunch."
+ ],
+ "z174": [
+  "Die Glocke der Alten. Tief wie ein Seufzer.",
+  "The elders' bell. Deep as a sigh."
+ ],
+ "sign_still": [
+  "Am Morgen ruft die Glocke der Kinder, am Mittag die Glocke am Brunnen, am Abend die Glocke der Alten.",
+  "In the morning calls the children's bell, at noon the bell by the well, in the evening the elders' bell."
+ ],
+ "z175": [
+  "Ein Mädchen, einen Schneeball in der Hand. Er schmilzt nicht.",
+  "A girl holding a snowball. It isn't melting."
+ ],
+ "z176": [
+  "Hab ich getroffen? Hab ich ihn getroffen?",
+  "Did I hit him? Did I hit him?"
+ ],
+ "n_still1": [
+  "Ida",
+  "Ida"
+ ],
+ "z177": [
+  "Ein Junge duckt sich. Schon sehr lange, wie es scheint.",
+  "A boy ducking. For a very long time, it seems."
+ ],
+ "z178": [
+  "Daneben! Ha! … Warum ist es plötzlich Winter? Eben war doch auch Winter.",
+  "Missed! Ha! … Why is it suddenly winter? It was winter just now, too."
+ ],
+ "n_still2": [
+  "Lasse",
+  "Lasse"
+ ],
+ "z179": [
+  "Eine Frau am Brunnen. Der Eimer hängt schräg in der Luft, das Wasser auch.",
+  "A woman at the well. The bucket hangs tilted in the air, and so does the water."
+ ],
+ "z180": [
+  "Huch! Jetzt ist die Suppe kalt.",
+  "Oh! Now the soup's gone cold."
+ ],
+ "n_still3": [
+  "Berta",
+  "Berta"
+ ],
+ "z181": [
+  "Ein Mann hat gerade niesen wollen. Man wünscht es ihm sehr.",
+  "A man was about to sneeze. You really wish he could."
+ ],
+ "z182": [
+  "HATSCHI! … Oh, das tat gut. Wie lange stand ich da?",
+  "ACHOO! … Oh, that was good. How long was I standing there?"
+ ],
+ "n_still4": [
+  "Ulf",
+  "Ulf"
+ ],
+ "z183": [
+  "Eine alte Frau vor einem Grabstein. Eine Träne hängt an ihrem Kinn wie ein Stern.",
+  "An old woman before a gravestone. A tear hangs from her chin like a star."
+ ],
+ "z184": [
+  "Es war gar nicht schlimm, Junge. Ich konnte einfach etwas länger an ihn denken.",
+  "It wasn't so bad, boy. I just got to think of him a little longer."
+ ],
+ "n_still5": [
+  "Uroma Svea",
+  "Uroma Svea"
+ ],
+ "z185": [
+  "Hier spielten jeden Nachmittag siebzehn Kinder. Heute ist dieser Nachmittag drei Wochen alt.",
+  "Seventeen children played here every afternoon. This afternoon is now three weeks old."
+ ],
+ "z186": [
+  "Lies das Schild, Junge. Glocken haben Manieren. Eine nach der anderen.",
+  "Read the sign, boy. Bells have manners. One after the other."
+ ],
+ "z187": [
+  "Hörst du? Tick. Tack. Das schönste Geräusch der Welt.",
+  "Do you hear? Tick. Tock. The most beautiful sound in the world."
+ ],
+ "z188": [
+  "Aber im Chronostempel sitzt Aion, der Wächter der Zeit, und Morvath hat ihn verdorben. Solange er lebt, wird wieder alles stehen bleiben.",
+  "But in the Temple of Time sits Aion, the guardian of time, and Morvath has corrupted him. While he rages, everything will stop again."
+ ],
+ "z189": [
+  "Der Tempel liegt im Osten der Frostgipfel. Ich löse die Schneewehe davor.",
+  "The temple lies in the east of the Frost Peaks. I'll clear the snowdrift."
+ ],
+ "z190": [
+  "Weiter gehe ich nicht. Aion hat mich unterrichtet. Ich kann nicht zusehen.",
+  "I go no further. Aion was my teacher. I cannot watch."
+ ],
+ "z191": [
+  "Feuer mag er nicht. Und wirf ihm zurück, was er dir zuwirft.",
+  "He dislikes fire. And throw back whatever he throws at you."
+ ],
+ "z192": [
+  "Die Schneeflocken fallen wieder. Komm her. Halt den Kristall ans Licht.",
+  "The snowflakes are falling again. Come here. Hold the crystal to the light."
+ ],
+ "z193": [
+  "Sie hieß Isolde, nicht wahr? Ihr sagt ihren Namen im Schlaf.",
+  "Her name was Isolde, wasn't it? You say it in your sleep."
+ ],
+ "z194": [
+  "Ich schlafe nicht.",
+  "I do not sleep."
+ ],
+ "z195": [
+  "Doch. Im Stehen. Wie ein altes Pferd.",
+  "You do. Standing up. Like an old horse."
+ ],
+ "z196": [
+  "Wenn die sieben Siegel wach sind, öffnet sich das Herz der Schöpfung. Dann ist sie wieder da. Und alles hier wird nie geschehen sein.",
+  "When the seven seals are awake, the Heart of Creation opens. Then she will be back. And none of this will ever have happened."
+ ],
+ "z197": [
+  "Und mein Junge? Wird der auch nie geschehen sein?",
+  "And my boy? Will he never have happened either?"
+ ],
+ "z198": [
+  "Er hat nicht geantwortet. Merk dir das.",
+  "He didn't answer. Remember that."
+ ],
+ "z199": [
+  "Sie ziehen nach Westen, über die Seen von Aqualis. Frag dort nach Seren. Und Kael? Dein Vater wäre stolz.",
+  "They are heading west, across the lakes of Aqualis. Ask for Seren there. And Kael? Your father would be proud."
+ ],
+ "z200": [
+  "Geh von Hainfurt nach Norden über den Adlerpass.",
+  "Go north from Hainfurt over Eagle Pass."
+ ],
+ "z201": [
+  "Steig zum Gipfel und entzünde den Signalbrenner.",
+  "Climb to the summit and light the signal beacon."
+ ],
+ "z202": [
+  "Flieh vor der Lawine zur Hütte!",
+  "Flee from the avalanche to the hut!"
+ ],
+ "z203": [
+  "Wärm dich in Gerlinds Hütte auf.",
+  "Warm up in Gerlind's hut."
+ ],
+ "z204": [
+  "Überquere den Pass und die Frostgipfel. Such Eldrin in Winterfels.",
+  "Cross the pass and the Frost Peaks. Find Eldrin in Winterfels."
+ ],
+ "z205": [
+  "Läute die drei Glocken im Tal östlich von Winterfels in der richtigen Reihenfolge.",
+  "Ring the three bells in the valley east of Winterfels in the right order."
+ ],
+ "z206": [
+  "Besiege Aion im Chronostempel, im Osten der Frostgipfel.",
+  "Defeat Aion in the Temple of Time, in the east of the Frost Peaks."
+ ],
+ "z207": [
+  "Kehre zu Eldrin nach Winterfels zurück.",
+  "Return to Eldrin in Winterfels."
+ ],
+ "r_schilf": [
+  "Schilfufer",
+  "Reedshore"
+ ],
+ "sign_schilf": [
+  "Fähre über den See. Der Fährmann hat Geduld. Der See auch.",
+  "Ferry across the lake. The ferryman is patient. So is the lake."
+ ],
+ "z208": [
+  "Das Mädchen hat dein Geld? Ha. Meins auch. Und sie hat mein Ruder.",
+  "The girl has your money? Ha. Mine too. And she has my oar."
+ ],
+ "z209": [
+  "Nimm das Floß. Es kennt den Weg, die Strömung macht den Rest. Pass auf die Kugelfische auf.",
+  "Take the raft. It knows the way, the current does the rest. Mind the pufferfish."
+ ],
+ "z210": [
+  "Das Floß fährt hin und her, so oft du magst. Ich zähle nicht mit.",
+  "The raft goes back and forth as often as you like. I'm not counting."
+ ],
+ "n_jorin": [
+  "Jorin",
+  "Jorin"
+ ],
+ "z211": [
+  "He! Mein Beutel!",
+  "Hey! My purse!"
+ ],
+ "z212": [
+  "Nichts Persönliches! Du hast nur so ein Gesicht!",
+  "Nothing personal! You just have that kind of face!"
+ ],
+ "z213": [
+  "Sie macht das jede Woche. Letzte Woche war ich dran.",
+  "She does that every week. Last week it was me."
+ ],
+ "z214": [
+  "Du solltest uns den Jungen bringen, Diebin. Nicht seinen Geldbeutel.",
+  "You were supposed to bring us the boy, thief. Not his purse."
+ ],
+ "z215": [
+  "Ich habe schlecht zugehört. Passiert mir ständig.",
+  "I wasn't listening. Happens to me all the time."
+ ],
+ "z216": [
+  "Du hast mir geholfen. Nachdem ich dich ausgeraubt habe.",
+  "You helped me. After I robbed you."
+ ],
+ "z217": [
+  "Ich wollte meinen Beutel zurück.",
+  "I wanted my purse back."
+ ],
+ "z218": [
+  "Hier. Es sind mehr Münzen drin als vorher. Frag nicht.",
+  "Here. There are more coins in it than before. Don't ask."
+ ],
+ "z219": [
+  "Liora. Ich kenne hier jede Insel und jeden Ausgang. Und ich weiß, wer heute Nacht mit einer Frau mit rotem Schal über den See ist.",
+  "Liora. I know every island here and every way out. And I know who crossed the lake last night with a woman in a red scarf."
+ ],
+ "g_liora": [
+  "Ich folge dir nicht. Ich gehe nur zufällig in dieselbe Richtung.",
+  "I'm not following you. I just happen to be going the same way."
+ ],
+ "g_liora_alt_aqualis": [
+  "Hier liegt eine ganze Stadt unter Wasser. Mit allen Schmuckkästchen.",
+  "There's a whole city under water here. Jewellery boxes and all."
+ ],
+ "g_liora_aschenstrasse": [
+  "Das war mal eine Handelsstraße. Hier hab ich laufen gelernt. Schnell laufen.",
+  "This used to be a trade road. This is where I learned to walk. Fast."
+ ],
+ "z220": [
+  "Du trägst Sternenlicht. Ich bin Seren, Priesterin des Sees.",
+  "You carry starlight. I am Seren, priestess of the lake."
+ ],
+ "z221": [
+  "Neryx hat uns beschützt, solange es Aqualis gibt. Jetzt zieht sie Boote in die Tiefe und weint dabei.",
+  "Neryx has protected us for as long as Aqualis has existed. Now she drags boats into the deep, and weeps as she does."
+ ],
+ "z222": [
+  "Früher sang man ihr ein Lied, dann kam sie ans Ufer wie ein Hund. Die alte Stadt im Westen kannte es noch. Wir haben es vergessen.",
+  "People used to sing her a song and she'd come to shore like a dog. The old city in the west still knew it. We have forgotten."
+ ],
+ "z223": [
+  "Alt-Aqualis liegt westlich der Stadt, halb im Wasser. Vier Klangsteine stehen dort noch.",
+  "Old Aqualis lies west of town, half under water. Four singing stones still stand there."
+ ],
+ "r_alt": [
+  "Alt-Aqualis",
+  "Old Aqualis"
+ ],
+ "z224": [
+  "Der Stein summt tief: die Welle.",
+  "The stone hums low: the wave."
+ ],
+ "z225": [
+  "Der Stein klingt hell: die Möwe.",
+  "The stone rings bright: the gull."
+ ],
+ "z226": [
+  "Der Stein klingt wie Regen: die Muschel.",
+  "The stone sounds like rain: the shell."
+ ],
+ "z227": [
+  "Der Stein klingt wie ein Lachen: das Kind.",
+  "The stone sounds like laughter: the child."
+ ],
+ "z228": [
+  "Eine Steintafel mit vier Versen. „Zuerst rollt die Welle ans Land.“",
+  "A stone tablet with four verses. 'First the wave rolls ashore.'"
+ ],
+ "z229": [
+  "„Sie bringt die Muschel, die das Kind findet.“",
+  "'It brings the shell, which the child finds.'"
+ ],
+ "z230": [
+  "„Und über allem lacht zuletzt die Möwe.“",
+  "'And above it all, last of all, laughs the gull.'"
+ ],
+ "z231": [
+  "Vier Steine, ein Lied. Irgendwo steht bestimmt die Reihenfolge. Leute schreiben immer alles auf.",
+  "Four stones, one song. The order must be written somewhere. People always write everything down."
+ ],
+ "z232": [
+  "Das Wasser … es hört zu.",
+  "The water … it's listening."
+ ],
+ "z233": [
+  "Das kam vom Tempel. Sie hat geantwortet.",
+  "That came from the temple. She answered."
+ ],
+ "z234": [
+  "Das war kein Brüllen. Das war „Hilfe“. Glaub mir, den Ton kenne ich.",
+  "That was no roar. That was 'help'. Believe me, I know that tone."
+ ],
+ "z235": [
+  "Seren hat den Steg geöffnet, ich sehe die Fackeln. Komm!",
+  "Seren has opened the causeway, I can see the torches. Come on!"
+ ],
+ "z236": [
+  "Also, ich warte hier. Ich bin … wasserscheu.",
+  "Well, I'll wait here. I'm … not a water person."
+ ],
+ "z237": [
+  "Du bist auf einem See aufgewachsen.",
+  "You grew up on a lake."
+ ],
+ "z238": [
+  "Eben.",
+  "Exactly."
+ ],
+ "z239": [
+  "Sie singt wieder. Hör doch, der ganze See! Setz dich zu mir. Es gibt etwas, das Neryx dir zeigen will.",
+  "She's singing again. Listen, the whole lake! Sit with me. There is something Neryx wants to show you."
+ ],
+ "z240": [
+  "Arvand, du trittst mir auf die Füße.",
+  "Arvand, you're stepping on my feet."
+ ],
+ "z241": [
+  "Das ist Hofprotokoll.",
+  "That is court protocol."
+ ],
+ "z242": [
+  "Noch ein Lied, Elenya! Der König will sich weiter blamieren!",
+  "One more song, Elenya! The king wishes to embarrass himself further!"
+ ],
+ "z243": [
+  "Isolde? … Isolde!",
+  "Isolde? … Isolde!"
+ ],
+ "z244": [
+  "Sie ist nicht fort, mein König. Nur … verlegt. Ich weiß, wo. Hol mir nur sieben kleine Steine.",
+  "She is not gone, my king. Only … misplaced. I know where. Just bring me seven little stones."
+ ],
+ "z245": [
+  "Das ist Morvath. Das war Morvath. Und irgendjemand flüstert ihm noch immer ins Ohr.",
+  "That is Morvath. That was Morvath. And someone is still whispering in his ear."
+ ],
+ "z246": [
+  "Er hat Mira in die Aschenlande gebracht, östlich vom Flüsterpfad. Der Weg dorthin ist jetzt frei.",
+  "He has taken Mira to the Ashlands, east of the Whisper Path. The way there is open now."
+ ],
+ "z247": [
+  "Geh von Hainfurt nach Westen zum Schilfufer.",
+  "Go west from Hainfurt to Reedshore."
+ ],
+ "z248": [
+  "Nimm das Floß über den See und hol deinen Beutel zurück.",
+  "Take the raft across the lake and get your purse back."
+ ],
+ "z249": [
+  "Hilf der Diebin am anderen Ufer!",
+  "Help the thief on the far shore!"
+ ],
+ "z250": [
+  "Geh mit Liora nach Aqualis und sprich mit Seren.",
+  "Go to Aqualis with Liora and talk to Seren."
+ ],
+ "z251": [
+  "Such im versunkenen Alt-Aqualis, westlich der Stadt, nach dem Lied für Neryx.",
+  "Search sunken Old Aqualis, west of town, for Neryx's song."
+ ],
+ "z252": [
+  "Spiel das Lied auf den vier Klangsteinen: Welle, Muschel, Kind, Möwe.",
+  "Play the song on the four singing stones: wave, shell, child, gull."
+ ],
+ "z253": [
+  "Rette Neryx im Versunkenen Tempel auf der Insel.",
+  "Save Neryx in the Sunken Temple on the island."
+ ],
+ "z254": [
+  "Kehre zu Seren zurück.",
+  "Return to Seren."
+ ],
+ "r_astr": [
+  "Aschenstraße",
+  "Ash Road"
+ ],
+ "sign_astr": [
+  "Westen: Flüsterpfad. Osten: Aschenlande. Lager der Vertriebenen: Bitte leise, die Kinder schlafen.",
+  "West: Whisper Path. East: Ashlands. Camp of the displaced: please be quiet, the children are sleeping."
+ ],
+ "z255": [
+  "Alle zu den Karren! Die Krähen kommen wieder!",
+  "Everyone to the carts! The crows are back!"
+ ],
+ "z256": [
+  "Du da, mit dem Schwert! Kannst du damit umgehen, oder trägst du es nur spazieren?",
+  "You there, with the sword! Can you use it, or are you just taking it for a walk?"
+ ],
+ "z257": [
+  "Drei Nächte haben wir nicht geschlafen. Heute schlafen wir.",
+  "We haven't slept in three nights. Tonight we will."
+ ],
+ "z258": [
+  "Bist du Kael? Eine Frau mit rotem Schal hat gesagt, ich soll auf Kael warten. Sie hat mir den Schal geschenkt. Also, das Stück, das noch übrig war.",
+  "Are you Kael? A woman with a red scarf told me to wait for Kael. She gave me the scarf. Well, the piece that was left."
+ ],
+ "z259": [
+  "Du darfst ihn mal halten. Aber dann will ich ihn wiederhaben.",
+  "You can hold it for a bit. But then I want it back."
+ ],
+ "z260": [
+  "Morvaths Männer treiben alle Schmiede nach Glutheim. Mein Mann ist dabei. Frag dort nach Varek.",
+  "Morvath's men are herding every smith to Glutheim. My husband is among them. Ask for Varek there."
+ ],
+ "z261": [
+  "Er ist wieder da! Verrußt, müde und hungrig wie zehn. Danke.",
+  "He's back! Sooty, tired and hungry as ten. Thank you."
+ ],
+ "z262": [
+  "Glutheim liegt ganz im Osten. Halt dich an die Straße, meide die roten Stellen.",
+  "Glutheim is far to the east. Stick to the road, avoid the red patches."
+ ],
+ "z263": [
+  "Wir ziehen weiter, sobald die Kinder wieder laufen können.",
+  "We'll move on as soon as the children can walk again."
+ ],
+ "n_rosa": [
+  "Rosa",
+  "Rosa"
+ ],
+ "z264": [
+  "Wenn du sie findest, sag ihr, der Schal kratzt. Aber er ist warm.",
+  "When you find her, tell her the scarf is scratchy. But it's warm."
+ ],
+ "z265": [
+  "Ich warte auf jemanden.",
+  "I'm waiting for someone."
+ ],
+ "n_mika": [
+  "Mika",
+  "Mika"
+ ],
+ "z266": [
+  "Die Krähen haben früher Nüsse gebracht. Jetzt bringen sie Glut. Selbst die Vögel hat er durcheinandergemacht.",
+  "The crows used to bring nuts. Now they bring embers. He even got the birds confused."
+ ],
+ "n_alt_f": [
+  "Opa Friedl",
+  "Opa Friedl"
+ ],
+ "z267": [
+  "Du riechst nach Seewasser, Junge. Varek, Schmiedemeister. Setz dich nicht, der Hocker ist heiß.",
+  "You smell of lake water, boy. Varek, master smith. Don't sit, the stool is hot."
+ ],
+ "z268": [
+  "Morvath lässt Ignar eine Krone schmieden, aus der Kraft der Siegel. Und wer sich weigert zu helfen, sitzt im Obsidianlager.",
+  "Morvath has Ignar forging a crown from the power of the seals. And whoever refuses to help sits in the obsidian camp."
+ ],
+ "z269": [
+  "Drei meiner Leute. Ohne sie kriege ich das Tor zur Schmiede nicht auf. Das Mädchen da hinten sagt, sie kennt einen Weg hinein.",
+  "Three of my people. Without them I can't open the gate to the forge. That girl back there says she knows a way in."
+ ],
+ "z270": [
+  "Das Lager liegt östlich von hier. Lass dich nicht sehen. Von hinten sind die Wachen allerdings nur Menschen mit Helm.",
+  "The camp is east of here. Don't let them see you. From behind, though, guards are just people with helmets."
+ ],
+ "r_obs": [
+  "Obsidianlager",
+  "Obsidian Camp"
+ ],
+ "z271": [
+  "„Endlich! Ich hab drei Tage lang nur mein eigenes Brot gegessen.“ Der erste Schmied schleicht davon.",
+  "'Finally! I've eaten nothing but my own bread for three days.' The first smith sneaks off."
+ ],
+ "z272": [
+  "„Rosas Mann, freut mich. Pssst. Ja, ich gehe ja schon.“ Der zweite Schmied schleicht davon.",
+  "'Rosa's husband, pleased to meet you. Shhh. Yes, I'm going.' The second smith sneaks off."
+ ],
+ "z273": [
+  "„Ich habe ihnen erzählt, ich sei Bäcker. Sie wollten Brötchen.“ Der dritte Schmied schleicht davon.",
+  "'I told them I was a baker. They wanted bread rolls.' The third smith sneaks off."
+ ],
+ "z274": [
+  "„He! Wer da?“ Sie werfen dich hinaus. Zum Glück halten sie dich für einen Dorfjungen.",
+  "'Hey! Who goes there?' They throw you out. Luckily they take you for a village boy."
+ ],
+ "z275": [
+  "Das war kein Alarm. Das war der Berg. Ignar schürt zu heiß!",
+  "That was no alarm. That was the mountain. Ignar is stoking it too hot!"
+ ],
+ "z276": [
+  "Die Wachen rennen schon. Das sollten wir auch!",
+  "The guards are already running. So should we!"
+ ],
+ "z277": [
+  "Haha! Hast du deren Gesichter gesehen?",
+  "Haha! Did you see their faces?"
+ ],
+ "z278": [
+  "Ich habe nur meine Füße gesehen.",
+  "I only saw my feet."
+ ],
+ "z279": [
+  "Weißt du … mein Bruder ist auch in so einem Lager. Irgendwo. Kett heißt er.",
+  "You know … my brother is in a camp like that, too. Somewhere. His name is Kett."
+ ],
+ "z280": [
+  "Vergiss es. Varek wartet.",
+  "Forget it. Varek is waiting."
+ ],
+ "z281": [
+  "Alle drei! Und kaum angesengt. Das Tor im Norden der Aschenlande ist offen.",
+  "All three! And hardly singed. The gate in the north of the Ashlands is open."
+ ],
+ "z282": [
+  "Deine Tante war hier. Sie hat mir etwas für dich gegeben: „Sag ihm, er soll essen.“ Und dann noch: Mut.",
+  "Your aunt was here. She left something for you: 'Tell him to eat.' And then also: courage."
+ ],
+ "z283": [
+  "Ignar war mein Lehrling. Er hatte immer kalte Hände. Hol ihn mir zurück, wenn es geht.",
+  "Ignar was my apprentice. He always had cold hands. Bring him back to me, if you can."
+ ],
+ "z284": [
+  "Drei Siegel hast du geweckt. Vier. Du bist fleißiger als alle meine Männer.",
+  "Three seals you have awakened. Four. You work harder than all my men."
+ ],
+ "z285": [
+  "Wo ist Mira?",
+  "Where is Mira?"
+ ],
+ "z286": [
+  "Deine Mutter hat genauso geschaut.",
+  "Your mother had the same look."
+ ],
+ "z287": [
+  "Elenya? … Das Amulett. Sie ist IN dem Amulett?",
+  "Elenya? … The amulet. She is IN the amulet?"
+ ],
+ "z288": [
+  "Steh auf, Junge. Geh nach Hause. Bitte.",
+  "Get up, boy. Go home. Please."
+ ],
+ "z289": [
+  "Mutter? … Bist du da?",
+  "Mother? … Are you there?"
+ ],
+ "z290": [
+  "Geh durch den Flüsterpfad nach Osten auf die Aschenstraße.",
+  "Go east through the Whisper Path onto the Ash Road."
+ ],
+ "z291": [
+  "Durchquere die Aschenlande und frag in Glutheim nach Varek.",
+  "Cross the Ashlands and ask for Varek in Glutheim."
+ ],
+ "z292": [
+  "Schleich mit Liora ins Obsidianlager östlich von Glutheim und befrei drei Schmiede.",
+  "Sneak into the obsidian camp east of Glutheim with Liora and free three smiths."
+ ],
+ "z293": [
+  "Raus hier! Lauf nach Westen!",
+  "Get out! Run west!"
+ ],
+ "z294": [
+  "Kehr zu Varek zurück.",
+  "Return to Varek."
+ ],
+ "z295": [
+  "Halte Ignar in der Schmiede des Feuers auf, im Norden der Aschenlande.",
+  "Stop Ignar in the Forge of Fire, in the north of the Ashlands."
+ ],
+ "z296": [
+  "Verlass die Schmiede.",
+  "Leave the forge."
+ ],
+ "z297": [
+  "Kehr zu Varek nach Glutheim zurück.",
+  "Return to Varek in Glutheim."
+ ],
+ "n_liora_s": [
+  "Liora",
+  "Liora"
+ ],
+ "r_duenen": [
+  "Dünenmeer",
+  "Sea of Dunes"
+ ],
+ "z298": [
+  "Kamelspuren, halb verweht. Sie führen nach Westen.",
+  "Camel tracks, half blown away. They lead west."
+ ],
+ "z299": [
+  "Eine Dattel. Noch weich. Weiter nach Osten, am Treibsand vorbei.",
+  "A date. Still soft. On to the east, past the quicksand."
+ ],
+ "z300": [
+  "Hier hat jemand Pfeifenasche ausgeklopft. Die Spur dreht nach Osten.",
+  "Someone knocked out a pipe here. The trail turns east."
+ ],
+ "z301": [
+  "Ein roter Faden an einem Kaktus! Und Hufspuren nach Süden.",
+  "A red thread on a cactus! And hoofprints going south."
+ ],
+ "sign_duenen": [
+  "Dünenmeer. Wer nichts mehr sieht, folge den Spuren. Wer keine Spuren sieht, bete.",
+  "Sea of Dunes. If you can't see, follow the tracks. If you see no tracks, pray."
+ ],
+ "z302": [
+  "Jemand kommt AUS dem Sturm? Zu Fuß? Setz dich, trink, sei verrückt, aber sei es im Zelt.",
+  "Someone comes OUT of the storm? On foot? Sit, drink, be mad if you must, but do it in the tent."
+ ],
+ "z303": [
+  "Wir liegen hier seit vier Tagen. Der Sturm ist nicht von der Wüste. Die Wüste ist höflich, die lässt einen vorher warnen.",
+  "We've been stuck here for four days. This storm isn't of the desert. The desert is polite, it gives you a warning."
+ ],
+ "z304": [
+  "Du folgst der Krone? Sie ist zur Pyramide. Rashid in der Oase weiß mehr. Nimm die südliche Rinne, und nimm das hier.",
+  "You're following the crown? It went to the pyramid. Rashid at the oasis knows more. Take the southern gully, and take this."
+ ],
+ "z305": [
+  "Die Kamele mögen dich. Das ist selten. Mich mögen sie nicht.",
+  "The camels like you. That's rare. They don't like me."
+ ],
+ "n_halima": [
+  "Halima",
+  "Halima"
+ ],
+ "z306": [
+  "Na, Sternenkind. Du hast lange gebraucht.",
+  "Well, star child. Took you long enough."
+ ],
+ "z307": [
+  "Wie kommst du hierher?",
+  "How did you get here?"
+ ],
+ "z308": [
+  "Kamel geliehen.",
+  "Borrowed a camel."
+ ],
+ "z309": [
+  "Gestohlen.",
+  "Stole a camel."
+ ],
+ "z310": [
+  "Geliehen, bevor du gefragt hast. Ich komme mit. Ich … hab hier etwas zu erledigen.",
+  "Borrowed before you asked. I'm coming along. I … have something to take care of here."
+ ],
+ "g_liora_duenenmeer": [
+  "Sand. In den Schuhen, im Brot, im Herzen.",
+  "Sand. In my shoes, in my bread, in my heart."
+ ],
+ "g_liora_maskental": [
+  "Hier liegen Könige. Und keiner hat aufgepasst, als man sie bestohlen hat. Sagt man.",
+  "Kings lie here. And no one was watching when they were robbed. So they say."
+ ],
+ "z311": [
+  "Fremder mit dem Stern! Rashid grüßt dich. Trink erst. Reden ist trocken.",
+  "Stranger with the star! Rashid greets you. Drink first. Talking is dry work."
+ ],
+ "z312": [
+  "Kharum, der alte Pharao, ist erwacht. Er hört nur auf den, der die Wahrheit der Masken kennt.",
+  "Kharum, the old pharaoh, has awoken. He listens only to those who know the truth of the masks."
+ ],
+ "z313": [
+  "Vier Wandbilder im Tal östlich der Oase erzählen sie. Mein Großvater konnte sie lesen. Ich habe nur seinen Schnurrbart geerbt.",
+  "Four murals in the valley east of the oasis tell it. My grandfather could read them. I only inherited his moustache."
+ ],
+ "z314": [
+  "Das Tal der Masken, gleich im Osten. Vier Bilder.",
+  "The Valley of Masks, just to the east. Four pictures."
+ ],
+ "r_masken": [
+  "Tal der Masken",
+  "Valley of Masks"
+ ],
+ "z315": [
+  "Sieben Magier um einen goldenen Kreis: das Herz der Schöpfung.",
+  "Seven mages around a golden circle: the Heart of Creation."
+ ],
+ "z316": [
+  "Sechs halten sich an den Händen. Der siebte hält ein Messer hinter dem Rücken.",
+  "Six are holding hands. The seventh holds a knife behind his back."
+ ],
+ "z317": [
+  "Ein König und eine Königin tanzen. Hinter ihnen steht ein Schatten, dem jemand die Augen ausgekratzt hat.",
+  "A king and a queen are dancing. Behind them stands a shadow whose eyes someone has scratched out."
+ ],
+ "z318": [
+  "Der Schatten beugt sich zum Ohr des Königs. Darunter steht ein Name: Vaelkor.",
+  "The shadow leans towards the king's ear. Beneath it is a name: Vaelkor."
+ ],
+ "z319": [
+  "„Er nahm der Königin den Atem und bot dem König Trost.“",
+  "'He took the queen's breath and offered the king comfort.'"
+ ],
+ "z320": [
+  "Eine Frau legt ihr eigenes Licht in ein Amulett und gibt es einem Kind.",
+  "A woman places her own light into an amulet and gives it to a child."
+ ],
+ "z321": [
+  "Er hat sie getötet. Dieser Vaelkor. Er hat die Königin getötet, damit Arvand ihm gehorcht.",
+  "He killed her. This Vaelkor. He killed the queen so that Arvand would obey him."
+ ],
+ "z322": [
+  "Und Morvath weiß es nicht.",
+  "And Morvath doesn't know."
+ ],
+ "z323": [
+  "Das letzte Bild … das ist sie. Meine Mutter. Sie ist nicht weggegangen. Sie war die ganze Zeit hier.",
+  "The last picture … that's her. My mother. She didn't leave. She was here the whole time."
+ ],
+ "z324": [
+  "Kael, ich muss dir was sagen. Nachher. Erst die Pyramide.",
+  "Kael, I have to tell you something. Later. The pyramid first."
+ ],
+ "z325": [
+  "Rashid hat die Sandverwehung räumen lassen. Der Eingang liegt im Süden der Wüste.",
+  "Rashid had the sand drift cleared. The entrance is in the south of the desert."
+ ],
+ "z326": [
+  "Ich halte dir den Rücken frei. Geh.",
+  "I'll watch your back. Go."
+ ],
+ "z327": [
+  "Du hast uns gesagt, wohin er geht. Jeden Schritt. Gut gemacht, Diebin.",
+  "You told us where he was going. Every step. Well done, thief."
+ ],
+ "z328": [
+  "Und jetzt lass Kett frei. Das war die Abmachung.",
+  "Now let Kett go. That was the deal."
+ ],
+ "z329": [
+  "Welche Abmachung?",
+  "What deal?"
+ ],
+ "z330": [
+  "Du hast alles gehört.",
+  "You heard everything."
+ ],
+ "z331": [
+  "Ja.",
+  "Yes."
+ ],
+ "z332": [
+  "Mein kleiner Bruder. Sie haben ihn seit dem Winter. Ich dachte, wenn ich ihnen nur sage, wo du bist …",
+  "My little brother. They've had him since winter. I thought if I just told them where you were …"
+ ],
+ "z333": [
+  "Schrei mich an. Bitte. Das wäre leichter.",
+  "Shout at me. Please. That would be easier."
+ ],
+ "z334": [
+  "Morvath tut auch alles für jemanden, den er liebt.",
+  "Morvath would also do anything for someone he loves."
+ ],
+ "z335": [
+  "Aber du hast gerade aufgehört damit.",
+  "But you just stopped."
+ ],
+ "z336": [
+  "Ich hole Kett. Allein. Und dann stehe ich in deiner Schuld, Sternenkind. Das hasse ich.",
+  "I'm going to get Kett. Alone. And then I'll owe you, star child. I hate that."
+ ],
+ "z337": [
+  "Geh von Aqualis nach Süden ins Dünenmeer und folge den Spuren der Karawane.",
+  "Go south from Aqualis into the Sea of Dunes and follow the caravan's tracks."
+ ],
+ "z338": [
+  "Die Karawane lagert im Südosten des Dünenmeers.",
+  "The caravan is camped in the south-east of the dunes."
+ ],
+ "z339": [
+  "Durchquere Sahran und sprich in der Oase mit Rashid.",
+  "Cross Sahran and talk to Rashid at the oasis."
+ ],
+ "z340": [
+  "Lies die vier Wandbilder im Tal der Masken, östlich der Oase.",
+  "Read the four murals in the Valley of Masks, east of the oasis."
+ ],
+ "z341": [
+  "Bezwinge Kharum in der Wüstenpyramide, im Süden von Sahran.",
+  "Defeat Kharum in the Desert Pyramid, in the south of Sahran."
+ ],
+ "z342": [
+  "Kehr zu Rashid in die Oase zurück.",
+  "Return to Rashid at the oasis."
+ ],
+ "r_steg": [
+  "Wolkensteg",
+  "Cloudwalk"
+ ],
+ "z343": [
+  "Ein Propeller, tief in der Wiese. Du ziehst ihn heraus wie eine Rübe.",
+  "A propeller, deep in the meadow. You pull it out like a turnip."
+ ],
+ "z344": [
+  "Segeltuch, um einen Baum gewickelt. Ein Wolkenschaf hatte es als Decke.",
+  "Sailcloth, wrapped around a tree. A cloud sheep was using it as a blanket."
+ ],
+ "z345": [
+  "Eine Wetterkarte und ein Kompass. Die Nadel zeigt auf dein Amulett.",
+  "A weather map and a compass. The needle points at your amulet."
+ ],
+ "z346": [
+  "Nicht lachen. Es IST gelandet. Nur nicht dort, wo ich wollte.",
+  "Don't laugh. It DID land. Just not where I wanted."
+ ],
+ "z347": [
+  "Käpt’n Wanda, und das ist die Sturmvogel. War die Sturmvogel. Wird wieder die Sturmvogel.",
+  "Captain Wanda, and this is the Stormbird. Was the Stormbird. Will be the Stormbird again."
+ ],
+ "z348": [
+  "Du willst nach Aerion? Ohne Schiff wächst dir da höchstens ein Bart. Mir fehlen Propeller, Segel und Kompass. Liegt alles auf den Inseln verstreut.",
+  "You want to get to Aerion? Without a ship all you'll get is a beard. I'm missing a propeller, a sail and a compass. Scattered all over the islands."
+ ],
+ "z349": [
+  "Propeller. Segel. Kompass! Du bist angeheuert.",
+  "Propeller. Sail. Compass! You're hired."
+ ],
+ "z350": [
+  "Festhalten. Und falls ich „Hoppla“ sage: nicht nach unten sehen.",
+  "Hold tight. And if I say 'whoops': don't look down."
+ ],
+ "z351": [
+  "Propeller, Segel, Kompass. Westen, Osten, Südosten, glaube ich. Ich war beim Abstürzen etwas abgelenkt.",
+  "Propeller, sail, compass. West, east, south-east, I think. I was a little distracted while crashing."
+ ],
+ "z352": [
+  "Die Sturmvogel steht bereit. Geh einfach durch das Leuchten, das ist der Einstieg.",
+  "The Stormbird is ready. Just walk through the glow, that's the way in."
+ ],
+ "n_wanda": [
+  "Käpt’n Wanda",
+  "Käpt’n Wanda"
+ ],
+ "z353": [
+  "Hoppla.",
+  "Whoops."
+ ],
+ "z354": [
+  "Aerion! Ich sage ja: gelandet.",
+  "Aerion! Like I said: landed."
+ ],
+ "z355": [
+  "Dein Vater ist auch mal mit mir geflogen. Aldric, der Sternengucker. Hat die ganze Fahrt gekotzt und danach „noch mal“ gerufen.",
+  "Your father flew with me once, too. Aldric, the stargazer. Threw up the whole way and then shouted 'again'."
+ ],
+ "z356": [
+  "Ein Kind der Erde, hier oben! Und du hast sein Kinn. Aldrics Kinn.",
+  "A child of the earth, up here! And you have his chin. Aldric's chin."
+ ],
+ "z357": [
+  "Er hat drei Jahre in unserer Sternwarte gearbeitet. In seiner letzten Nacht hat er die Tür von innen verriegelt. Nur ein Stern könne sie öffnen, sagte er.",
+  "He worked in our observatory for three years. On his last night he bolted the door from the inside. Only a star could open it, he said."
+ ],
+ "z358": [
+  "Zephar tobt vor dem Sturmtempel. Ohne Aldrics Aufzeichnungen kommt niemand durch die Windwand. Die Sternwarte liegt im Osten.",
+  "Zephar is raging before the Temple of Storms. Without Aldric's notes no one gets through the wall of wind. The observatory is in the east."
+ ],
+ "z359": [
+  "Die Sternwarte ist im Osten der Insel. Nimm dir Zeit. Er hätte sie sich genommen.",
+  "The observatory is in the east of the island. Take your time. He would have."
+ ],
+ "r_warte": [
+  "Sternwarte",
+  "Observatory"
+ ],
+ "z360": [
+  "Aldrics Notizen: „Der Wind ist kein Feind. Er will nur wissen, ob du es ernst meinst.“",
+  "Aldric's notes: 'The wind is not an enemy. It only wants to know if you mean it.'"
+ ],
+ "z361": [
+  "„Isolde war nicht krank. Ich habe die Sterne dreimal nachgerechnet. Jemand hat sie ausgeblasen wie eine Kerze.“",
+  "'Isolde was not ill. I checked the stars three times. Someone blew her out like a candle.'"
+ ],
+ "z362": [
+  "„Arvand glaubt mir nicht. Er glaubt dem anderen.“",
+  "'Arvand doesn't believe me. He believes the other one.'"
+ ],
+ "z363": [
+  "Die letzte Seite. Die Tinte ist verwischt.",
+  "The last page. The ink is smudged."
+ ],
+ "z364": [
+  "„Elenya, wenn du das liest, hat es nicht geklappt. Ich halte ihn am Herz der Schöpfung auf, solange ich kann. Versteck den Jungen.“",
+  "'Elenya, if you're reading this, it didn't work. I will hold him off at the Heart of Creation for as long as I can. Hide the boy.'"
+ ],
+ "z365": [
+  "„Und sag ihm, die Sterne waren nie so hell wie in der Nacht, als er kam.“",
+  "'And tell him the stars were never as bright as on the night he arrived.'"
+ ],
+ "z366": [
+  "Wenn du das hier siehst, habe ich den Kristall richtig eingestellt. Oder falsch, und du bist Wanda. Hallo, Wanda.",
+  "If you can see this, I set the crystal correctly. Or incorrectly, and you're Wanda. Hello, Wanda."
+ ],
+ "z367": [
+  "Kael. Du bist jetzt so groß wie … nein, ich rate lieber nicht. Du bist bestimmt größer, als ich denke.",
+  "Kael. By now you're as tall as … no, I'd better not guess. You're surely taller than I think."
+ ],
+ "z368": [
+  "Ich konnte Arvand nicht retten. Das ist das Einzige, was mir leidtut. Nicht, dass ich ihn aufgehalten habe. Dass ich ihn nicht erreicht habe.",
+  "I couldn't save Arvand. That's the only thing I regret. Not that I stopped him. That I didn't reach him."
+ ],
+ "z369": [
+  "Wenn du ihn triffst: Er ist unter all dem noch da. Er mochte Erdbeerkuchen.",
+  "If you meet him: he's still there beneath all that. He liked strawberry cake."
+ ],
+ "z370": [
+  "Vater, ich …",
+  "Father, I …"
+ ],
+ "z371": [
+  "Die Windwand öffnet sich für den, der singt. Falsch singen ist erlaubt. Ich hab dich lieb, kleiner Stern.",
+  "The wall of wind opens for whoever sings. Singing off-key is allowed. I love you, little star."
+ ],
+ "z372": [
+  "Kael! Du bist ja ganz dünn geworden!",
+  "Kael! You've grown so thin!"
+ ],
+ "z373": [
+  "Arvand! Vaelkor hat Isolde getötet! Mein Vater hat es bewiesen!",
+  "Arvand! Vaelkor killed Isolde! My father proved it!"
+ ],
+ "z374": [
+  "… Was hast du gesagt?",
+  "… What did you say?"
+ ],
+ "z375": [
+  "Er lügt, mein König. Alle lügen. Nur ich nicht. Komm. Es ist fast so weit.",
+  "He lies, my king. Everyone lies. Except me. Come. It is almost time."
+ ],
+ "z376": [
+  "Fast … so weit.",
+  "Almost … time."
+ ],
+ "z377": [
+  "Er hat gezögert, Kael! Er hat GEZÖGERT!",
+  "He hesitated, Kael! He HESITATED!"
+ ],
+ "z378": [
+  "Tritt durch das Himmelstor in Winterfels.",
+  "Step through the sky gate in Winterfels."
+ ],
+ "z379": [
+  "Such Propeller, Segel und Kompass der Sturmvogel auf den Inseln.",
+  "Find the Stormbird's propeller, sail and compass on the islands."
+ ],
+ "z380": [
+  "Bring Käpt’n Wanda die Teile.",
+  "Bring Captain Wanda the parts."
+ ],
+ "z381": [
+  "Sprich mit Aeris in Aerion.",
+  "Talk to Aeris in Aerion."
+ ],
+ "z382": [
+  "Such in der Sternwarte im Osten nach den Aufzeichnungen deines Vaters.",
+  "Search the observatory in the east for your father's notes."
+ ],
+ "z383": [
+  "Die Tür der Sternwarte ist offen. Geh hinein.",
+  "The observatory door is open. Go inside."
+ ],
+ "z384": [
+  "Besiege Zephar im Tempel des Sturms, auf den Himmelsinseln nördlich von Aerion.",
+  "Defeat Zephar in the Temple of Storms, on the Sky Islands north of Aerion."
+ ],
+ "z385": [
+  "Verlass den Tempel.",
+  "Leave the temple."
+ ],
+ "z386": [
+  "Kehr zu Aeris zurück.",
+  "Return to Aeris."
+ ],
+ "r_nebel": [
+  "Nebelpfad",
+  "Mistway"
+ ],
+ "z387": [
+  "Ein roter Faden! Hier entlang.",
+  "A red thread! This way."
+ ],
+ "z388": [
+  "Noch ein Faden. Gut gemacht, Mira.",
+  "Another thread. Well done, Mira."
+ ],
+ "z389": [
+  "Der dritte Faden. Der Nebel wird dünner.",
+  "The third thread. The fog is thinning."
+ ],
+ "sign_nebel": [
+  "Nebelpfad. Glaub nicht deinen Ohren. Glaub dem, was rot ist.",
+  "Mistway. Don't trust your ears. Trust what is red."
+ ],
+ "z390": [
+  "Kael! Hier drüben, im Norden! Komm schnell!",
+  "Kael! Over here, to the north! Come quickly!"
+ ],
+ "z391": [
+  "Nein, hier! Im Süden! Ich habe Kuchen gebacken!",
+  "No, here! To the south! I baked a cake!"
+ ],
+ "z392": [
+  "Das ist nicht ihre Stimme. Mira backt keinen Kuchen. Mira verbrennt Kuchen.",
+  "That's not her voice. Mira doesn't bake cakes. Mira burns cakes."
+ ],
+ "z393": [
+  "Leise. Heute Nacht ist Lichterfest. Wir geben den Verlorenen ihre Namen zurück.",
+  "Hush. Tonight is the Festival of Lights. We give the lost their names back."
+ ],
+ "z394": [
+  "Ich bin Selene. Veyra, die Hüterin der Seelen, lässt niemanden mehr gehen. Ihr Tempel hört nur auf den, der seine eigene Trauer kennt.",
+  "I am Selene. Veyra, keeper of souls, no longer lets anyone leave. Her temple listens only to those who know their own grief."
+ ],
+ "z395": [
+  "Im Lichterhain östlich des Dorfes stehen fünf Laternen. Eine davon wartet schon lange auf dich.",
+  "In the Grove of Lights east of the village stand five lanterns. One of them has been waiting for you for a long time."
+ ],
+ "z396": [
+  "Der Lichterhain, gleich östlich. Lass dir Zeit.",
+  "The Grove of Lights, just to the east. Take your time."
+ ],
+ "r_lichter": [
+  "Lichterhain",
+  "Grove of Lights"
+ ],
+ "z397": [
+  "Die Laterne flackert auf. Ein Kinderlachen: „Mama, noch mal das Lied!“",
+  "The lantern flickers to life. A child's laugh: 'Mama, sing it again!'"
+ ],
+ "z398": [
+  "Licht. Ein Mann singt falsch, jemand wirft ein Kissen nach ihm.",
+  "Light. A man sings off-key, someone throws a pillow at him."
+ ],
+ "z399": [
+  "Licht. Schritte im Schnee. „Schlaf, kleiner Stern. Es ist nicht mehr weit.“",
+  "Light. Footsteps in the snow. 'Sleep, little star. It's not much farther.'"
+ ],
+ "z400": [
+  "Licht. Miras Haustür. „Pass auf ihn auf.“ — „Und du?“ — „Ich auch. Nur von innen.“",
+  "Light. Mira's front door. 'Look after him.' — 'And you?' — 'So will I. Only from within.'"
+ ],
+ "z401": [
+  "Die letzte Laterne ist warm, noch bevor du sie berührst.",
+  "The last lantern is warm even before you touch it."
+ ],
+ "z402": [
+  "Jetzt brennen alle fünf. So hell war es hier nie.",
+  "Now all five are lit. It's never been this bright here."
+ ],
+ "z403": [
+  "Ich mache die Laternen. Die Namen kommen von allein.",
+  "I make the lanterns. The names come on their own."
+ ],
+ "n_ilse": [
+  "Ilse",
+  "Ilse"
+ ],
+ "z404": [
+  "Da bist du.",
+  "There you are."
+ ],
+ "z405": [
+  "Ich habe dich überall gesucht.",
+  "I've been looking for you everywhere."
+ ],
+ "z406": [
+  "Ich weiß. Ich war dabei. Ich habe jedes Mal die Augen zugemacht, wenn du gesprungen bist.",
+  "I know. I was there. I closed my eyes every time you jumped."
+ ],
+ "z407": [
+  "Mein Licht hält das Amulett zusammen, und das Amulett hält dich. Wenn alles vorbei ist, wirst du wählen müssen. Nicht jetzt. Aber bald.",
+  "My light holds the amulet together, and the amulet holds you. When all of this is over, you will have to choose. Not now. But soon."
+ ],
+ "z408": [
+  "Hab keine Angst vor Veyra. Sie kann nur nicht loslassen. Das kennst du ja.",
+  "Don't be afraid of Veyra. She just can't let go. You know how that feels."
+ ],
+ "z409": [
+  "Bleibst du?",
+  "Will you stay?"
+ ],
+ "z410": [
+  "Immer. Nur leise.",
+  "Always. Just quietly."
+ ],
+ "z411": [
+  "Ich habe Licht gesehen, bis nach Hainfurt. … War sie das?",
+  "I saw the light, all the way from Hainfurt. … Was that her?"
+ ],
+ "z412": [
+  "Der Seelentempel liegt nördlich im Flüsterwald. Ich begleite dich bis zur Tür.",
+  "The Temple of Souls lies north in the Whisperwood. I'll walk with you to its door."
+ ],
+ "z413": [
+  "Hier endet mein Licht. Deins nicht.",
+  "This is where my light ends. Yours doesn't."
+ ],
+ "z414": [
+  "Geh im Flüsterpfad nach Süden. Folge im Nebel nur den roten Fäden.",
+  "Go south from the Whisper Path. In the fog, follow only the red threads."
+ ],
+ "z415": [
+  "Durchquere den Flüsterwald und sprich in Mondhain mit Selene.",
+  "Cross the Whisperwood and talk to Selene in Moongrove."
+ ],
+ "z416": [
+  "Entzünde die fünf Laternen im Lichterhain, östlich von Mondhain.",
+  "Light the five lanterns in the Grove of Lights, east of Moongrove."
+ ],
+ "z417": [
+  "Erlöse Veyra im Tempel verlorener Seelen, im Norden des Flüsterwalds.",
+  "Free Veyra in the Temple of Lost Souls, in the north of the Whisperwood."
+ ],
+ "z418": [
+  "Kehr zu Selene nach Mondhain zurück.",
+  "Return to Selene in Moongrove."
+ ],
+ "r_klippen": [
+  "Klippenstraße",
+  "Cliff Road"
+ ],
+ "sign_klippen": [
+  "Klippenstraße. Westen: Silberhafen. Nicht an der Kante tanzen.",
+  "Cliff Road. West: Silver Harbor. No dancing near the edge."
+ ],
+ "z419": [
+  "Sechzig Jahre bin ich zur See gefahren. Seekrank war ich auch sechzig Jahre.",
+  "Sixty years I sailed the seas. Sixty years I was seasick, too."
+ ],
+ "z420": [
+  "Siehst du die Höhle da oben? Schmuggler. Haben mir mal eine Kiste Hüte verkauft. Alle zu klein.",
+  "See that cave up there? Smugglers. Once sold me a crate of hats. All too small."
+ ],
+ "n_fiete": [
+  "Fiete",
+  "Fiete"
+ ],
+ "r_spiegel": [
+  "Das andere Hainfurt",
+  "The Other Hainfurt"
+ ],
+ "z421": [
+  "Du bist weggelaufen. Du hättest hier sein müssen, als sie wiederkamen.",
+  "You ran away. You should have been here when they came back."
+ ],
+ "z422": [
+  "… Nein. Du hast mir mein Schild zurückgebracht, Junge. Geh weiter.",
+  "… No. You brought my shield honour, boy. Go on."
+ ],
+ "n_sp1": [
+  "Rurik?",
+  "Rurik?"
+ ],
+ "z423": [
+  "Wir haben drei Laternen für dich aufgehängt. Du hast sie nicht einmal gesehen.",
+  "We hung three lanterns for you. You didn't even see them."
+ ],
+ "z424": [
+  "… Doch. Du trägst sie ja mit dir. Alle drei.",
+  "… You did. You're carrying them. All three."
+ ],
+ "n_sp2": [
+  "Greta?",
+  "Greta?"
+ ],
+ "z425": [
+  "Ich hab gewettet, dass du zurückkommst. Ich verliere immer.",
+  "I bet you'd come back. I always lose."
+ ],
+ "z426": [
+  "… Aber nicht diesmal, oder? Sag, dass ich diesmal gewinne.",
+  "… But not this time, right? Tell me I'll win this time."
+ ],
+ "n_sp3": [
+  "Fynn?",
+  "Fynn?"
+ ],
+ "z427": [
+  "Ich bin für dich gegangen, Kael. Und du hast einen Umweg nach dem anderen gemacht.",
+  "I went away for you, Kael. And you took one detour after another."
+ ],
+ "z428": [
+  "… Umwege nennt man das, wenn man anderen hilft? Dann hab ich dich richtig erzogen.",
+  "… Is that what they call helping others? Then I raised you right."
+ ],
+ "n_sp4": [
+  "Mira?",
+  "Mira?"
+ ],
+ "z429": [
+  "Hainfurt? … Nein. Es ist falsch herum.",
+  "Hainfurt? … No. It's the wrong way round."
+ ],
+ "z430": [
+  "Dies ist das Dorf, vor dem du Angst hast. Sprich ruhig mit ihnen. Sie haben dir so viel zu sagen.",
+  "This is the village you are afraid of. Do talk to them. They have so much to tell you."
+ ],
+ "z431": [
+  "Du glaubst ihnen. Das ist dein Fehler. Ich bin der Teil von dir, der es besser weiß.",
+  "You believe them. That is your mistake. I am the part of you that knows better."
+ ],
+ "z432": [
+  "Gib auf. Dann tut es nicht mehr weh.",
+  "Give up. Then it won't hurt any more."
+ ],
+ "z433": [
+  "Weh tut es sowieso. Dann kann ich auch weitergehen.",
+  "It hurts either way. So I might as well keep going."
+ ],
+ "n_schattenkael_n": [
+  "Schatten-Kael",
+  "Shadow Kael"
+ ],
+ "z434": [
+  "Es fällt auseinander. Das Leuchten im Westen, da muss ich hin!",
+  "It's falling apart. That glow in the west, I have to get there!"
+ ],
+ "z435": [
+  "Du hast lange gebraucht. Das hier ist Kett. Er isst alles, also pass auf deinen Proviant auf.",
+  "Took you long enough. This is Kett. He eats everything, so watch your food."
+ ],
+ "z436": [
+  "Elira und ich haben geredet. Zum ersten Mal seit siebzehn Jahren. Hauptsächlich über Suppe.",
+  "Elira and I talked. For the first time in seventeen years. Mostly about soup."
+ ],
+ "z437": [
+  "Ich habe euch alle hergeflogen und nur zweimal „Hoppla“ gesagt.",
+  "I flew you all here and only said 'whoops' twice."
+ ],
+ "z438": [
+  "Ihr hättet nicht kommen müssen.",
+  "You didn't have to come."
+ ],
+ "z439": [
+  "Doch. Genau das ist der Unterschied zwischen dir und Arvand. Er ist allein hierhergegangen.",
+  "We did. That is exactly the difference between you and Arvand. He came here alone."
+ ],
+ "z440": [
+  "Elira wartet oben an der Festung. Gehen wir es zu Ende.",
+  "Elira is waiting up at the fortress. Let's finish this."
+ ],
+ "z441": [
+  "Tritt in Mondhain durch das Schattentor und sprich mit den Bewohnern.",
+  "Step through the shadow gate in Moongrove and talk to the villagers."
+ ],
+ "z442": [
+  "Stell dich deinem Schatten.",
+  "Face your shadow."
+ ],
+ "z443": [
+  "Lauf nach Westen zum Licht!",
+  "Run west, towards the light!"
+ ],
+ "z444": [
+  "Sprich vor Morvaths Festung mit Elira.",
+  "Talk to Elira in front of Morvath's fortress."
+ ],
+ "z445": [
+  "Bezwing Morvath in seiner Festung. Vergiss nicht, wer er war.",
+  "Defeat Morvath in his fortress. Don't forget who he was."
+ ],
+ "cave_zu": [
+  "Der Eingang ist verschüttet.",
+  "The entrance is buried."
+ ],
+ "z446": [
+  "Ein Dachs hat hier alles gesammelt, was glänzt. Löffel, Knöpfe, ein Fensterglas. Und sieben gleiche Socken.",
+  "A badger has collected everything shiny here. Spoons, buttons, a pane of glass. And seven matching socks."
+ ],
+ "r_dachs": [
+  "Dachsbau",
+  "Badger's Den"
+ ],
+ "z447": [
+  "Zwischen den Korallen steckt eine Flasche. „Suche Brieffreundin. Bin Fisch. Bitte ernst nehmen.“",
+  "A bottle is stuck in the corals. 'Seeking pen pal. Am fish. Please take seriously.'"
+ ],
+ "r_muschel": [
+  "Muschelgrotte",
+  "Shell Grotto"
+ ],
+ "z448": [
+  "Eine Kiste voller Hüte. Alle zu klein.",
+  "A crate full of hats. All too small."
+ ],
+ "r_schmuggler": [
+  "Schmugglerhöhle",
+  "Smugglers' Cave"
+ ],
+ "z449": [
+  "Ein Zettel in königlicher Handschrift: „Isolde, heute habe ich deinen Garten gegossen. Es war niemand da, der sich gefreut hat.“",
+  "A note in royal handwriting: 'Isolde, today I watered your garden. There was no one there to be glad.'"
+ ],
+ "r_riss": [
+  "Riss der Erinnerung",
+  "Rift of Memory"
+ ],
+ "n_elenya": [
+  "Elenya",
+  "Elenya"
+ ],
+ "z450": [
+  "Ist das Fest schon vorbei? Nein? Gut. Ich ruhe nur kurz die Augen aus. Seit gestern.",
+  "Is the festival over? No? Good. I'm just resting my eyes. Since yesterday."
+ ],
+ "z451": [
+  "Ich hab's gleich gewusst. Der Junge hat Ohren wie ein Held.",
+  "I knew it all along. That boy has a hero's ears."
+ ],
+ "z452": [
+  "Als ich jung war, gab es acht Siegel. Eins haben wir verlegt. Nein, warte. Das war ein Löffel.",
+  "When I was young there were eight seals. We misplaced one. No, wait. That was a spoon."
+ ],
+ "n_trude": [
+  "Oma Trude",
+  "Oma Trude"
+ ],
+ "z453": [
+  "An der Wand hängt ein winziges Schwert aus Holz. Eingeritzt: „Für A., 6 Jahre. Nicht anstecken!“",
+  "A tiny wooden sword hangs on the wall. Carved into it: 'For A., age 6. Do not set on fire!'"
+ ],
+ "r_h_hain_0": [
+  "Broms Werkstatt",
+  "Brom's Workshop"
+ ],
+ "z454": [
+  "Hundert Gläser, alle beschriftet. „Gegen Husten.“ „Gegen Kummer.“ „Gegen Fynn.“",
+  "A hundred jars, all labelled. 'For coughs.' 'For sorrow.' 'For Fynn.'"
+ ],
+ "r_h_hain_1": [
+  "Gretas Kräuterküche",
+  "Greta's Herb Kitchen"
+ ],
+ "z455": [
+  "Das Rechnungsbuch. Neben Miras Namen steht jede Woche: „bezahlt“. Bezahlt hat sie nie.",
+  "The ledger. Next to Mira's name it says 'paid' every week. She never paid."
+ ],
+ "r_h_hain_2": [
+  "Torbens Laden",
+  "Torben's Shop"
+ ],
+ "z456": [
+  "Ein Topf, so groß wie ein Kind. Daneben ein Hocker mit Zahnspuren.",
+  "A pot the size of a child. Next to it, a stool with tooth marks."
+ ],
+ "r_h_wint_3": [
+  "Hildas Stube",
+  "Hilda's Parlour"
+ ],
+ "z457": [
+  "Ein Brief an Brom in Hainfurt, nie abgeschickt: „Dein Stahl ist zu weich. Meine Meinung über dich auch.“",
+  "A letter to Brom in Hainfurt, never sent: 'Your steel is too soft. So is my opinion of you.'"
+ ],
+ "r_h_wint_4": [
+  "Borins Schmiede",
+  "Borin's Smithy"
+ ],
+ "z458": [
+  "Zwölf Uhren, alle gehen unterschiedlich. An einer steht: „Elira, Teezeit“. Sie ist die einzige, die geputzt ist.",
+  "Twelve clocks, each showing a different time. One is labelled 'Elira, tea time'. It's the only one that has been dusted."
+ ],
+ "r_h_wint_5": [
+  "Eldrins Turmzimmer",
+  "Eldrin's Study"
+ ],
+ "z459": [
+  "Eine Eiskristall-Sammlung. Jeder Kristall hat einen Vornamen.",
+  "A collection of ice crystals. Each one has a first name."
+ ],
+ "r_h_wint_6": [
+  "Eddas Labor",
+  "Edda's Lab"
+ ],
+ "z460": [
+  "Unter dem Bett liegen drei zerbrochene Schlitten und ein Plan für den vierten.",
+  "Three broken sleds under the bed, and a plan for the fourth."
+ ],
+ "r_h_wint_7": [
+  "Timos Zuhause",
+  "Timo's Home"
+ ],
+ "z461": [
+  "Muscheln auf jedem Brett. Hält man sie alle zugleich ans Ohr, hört man Applaus.",
+  "Shells on every shelf. Hold them all to your ear at once and you hear applause."
+ ],
+ "r_h_aqua_8": [
+  "Tarias Haus",
+  "Taria's House"
+ ],
+ "z462": [
+  "Ein Liederbuch. Die letzte Seite fehlt. Jemand hat „tut mir leid“ an den Rand geschrieben.",
+  "A songbook. The last page is missing. Someone wrote 'sorry' in the margin."
+ ],
+ "r_h_aqua_9": [
+  "Haus der Priesterin",
+  "The Priestess's House"
+ ],
+ "z463": [
+  "Ein Schild: „Krabben werden nicht zurückgenommen.“",
+  "A sign: 'No returns on crabs.'"
+ ],
+ "r_h_aqua_10": [
+  "Nyms Laden",
+  "Nym's Shop"
+ ],
+ "z464": [
+  "An der Wand der Umriss eines riesigen Fischs. Darunter: „So groß war er. Ehrlich.“",
+  "On the wall, the outline of a giant fish. Beneath it: 'He was this big. Honest.'"
+ ],
+ "r_h_aqua_11": [
+  "Orlans Hütte",
+  "Orlan's Hut"
+ ],
+ "z465": [
+  "Ein Glas voller Glühwürmchen. Der Deckel ist offen. Sie bleiben trotzdem.",
+  "A jar of fireflies. The lid is off. They stay anyway."
+ ],
+ "r_h_glut_12": [
+  "Ashas Kammer",
+  "Asha's Chamber"
+ ],
+ "z466": [
+  "Neben der Esse hängen kleine Handschuhe. „Ignar“ steht darauf, in Kinderschrift.",
+  "Small gloves hang by the forge. 'Ignar' is written on them in a child's hand."
+ ],
+ "r_h_glut_13": [
+  "Vareks Esse",
+  "Varek's Forge"
+ ],
+ "z467": [
+  "Siebzehn Pokale. Sechzehn davon sind Eierbecher.",
+  "Seventeen trophies. Sixteen of them are egg cups."
+ ],
+ "r_h_glut_14": [
+  "Korbs Quartier",
+  "Korb's Quarters"
+ ],
+ "z468": [
+  "Eine Liste: „Dinge, die ich nicht anzünden darf“. Sie ist sehr lang und angesengt.",
+  "A list: 'Things I must not set on fire'. It is very long, and singed."
+ ],
+ "r_h_glut_15": [
+  "Pyras Werkstatt",
+  "Pyra's Workshop"
+ ],
+ "z469": [
+  "Drei gemachte Betten. Auf jedem liegt ein Brötchen, falls sie heimkommen.",
+  "Three beds, neatly made. On each lies a bread roll, in case they come home."
+ ],
+ "r_h_glut_16": [
+  "Haus der Gesellen",
+  "Journeymen's House"
+ ],
+ "z470": [
+  "Du atmest ein. Du bereust es. Du atmest noch mal ein.",
+  "You breathe in. You regret it. You breathe in again."
+ ],
+ "r_h_oase_17": [
+  "Samiras Gewürzkammer",
+  "Samira's Spice Room"
+ ],
+ "z471": [
+  "Ein Buch über Vaelkor. Jemand hat jede Seite herausgerissen, auf der sein Gesicht zu sehen war.",
+  "A book about Vaelkor. Someone tore out every page that showed his face."
+ ],
+ "r_h_oase_18": [
+  "Jafars Bibliothek",
+  "Jafar's Library"
+ ],
+ "z472": [
+  "Das Porträt eines alten Mannes mit prächtigem Schnurrbart. Er sieht aus, als wüsste er etwas.",
+  "A portrait of an old man with a magnificent moustache. He looks as if he knows something."
+ ],
+ "r_h_oase_19": [
+  "Rashids Haus",
+  "Rashid's House"
+ ],
+ "z473": [
+  "Ein Rezept: „Eine Prise. Nein. Zwei. Ach was, alles.“",
+  "A recipe: 'A pinch. No. Two. Oh, never mind, all of it.'"
+ ],
+ "r_h_oase_20": [
+  "Zahras Küche",
+  "Zahra's Kitchen"
+ ],
+ "z474": [
+  "Ein Paar Laufschuhe mit Flügeln aus Papier. Der linke Flügel ist etwas größer.",
+  "A pair of running shoes with paper wings. The left wing is slightly bigger."
+ ],
+ "r_h_oase_21": [
+  "Kenos Zimmer",
+  "Keno's Room"
+ ],
+ "z475": [
+  "Alle Möbel sind am Boden festgebunden. Die Katze nicht.",
+  "All the furniture is tied down. The cat is not."
+ ],
+ "r_h_aeri_22": [
+  "Cirrus’ Haus",
+  "Cirrus's House"
+ ],
+ "z476": [
+  "Eine Liste aller Winde, mit Namen und Geburtstagen. Heute hat keiner.",
+  "A list of all winds, with names and birthdays. None today."
+ ],
+ "r_h_aeri_23": [
+  "Aeris’ Archiv",
+  "Aeris's Archive"
+ ],
+ "z477": [
+  "Ein Drachen aus Seide. Daran ein Zettel: „Wenn du das findest, bin ich zu hoch gestiegen.“",
+  "A silk kite. Attached is a note: 'If you find this, I climbed too high.'"
+ ],
+ "r_h_aeri_24": [
+  "Talias Zimmer",
+  "Talia's Room"
+ ],
+ "z478": [
+  "Drei Pullover, übereinander gestrickt. Ohne Öffnung für den Kopf.",
+  "Three sweaters, knitted one over the other. With no opening for the head."
+ ],
+ "r_h_aeri_25": [
+  "Boreas’ Stube",
+  "Boreas's Parlour"
+ ],
+ "z479": [
+  "Unter dem Kissen liegt ein Kinderschuh. Er passt auf deinen Daumen.",
+  "A baby shoe lies under the pillow. It fits on your thumb."
+ ],
+ "r_h_aeri_26": [
+  "Aldrics altes Zimmer",
+  "Aldric's Old Room"
+ ],
+ "z480": [
+  "Der Spiegel ist verhängt. „Nicht wecken“, steht auf dem Tuch.",
+  "The mirror is covered. 'Do not wake', says the cloth."
+ ],
+ "r_h_mond_27": [
+  "Veys Haus",
+  "Vey's House"
+ ],
+ "z481": [
+  "Etwas im Topf blinzelt. Du beschließt, nichts gesehen zu haben.",
+  "Something in the pot blinks. You decide you saw nothing."
+ ],
+ "r_h_mond_28": [
+  "Orwins Küche",
+  "Orwin's Kitchen"
+ ],
+ "z482": [
+  "Gepresste Mondblumen in einem Buch. Sie leuchten im Dunkeln weiter, damit man die Seite wiederfindet.",
+  "Pressed moonflowers in a book. They keep glowing in the dark, so you can find your page."
+ ],
+ "r_h_mond_29": [
+  "Naras Zimmer",
+  "Nara's Room"
+ ],
+ "z483": [
+  "Ein leeres Ringkästchen. Der Abdruck darin ist noch zu sehen.",
+  "An empty ring box. You can still see the imprint inside."
+ ],
+ "r_h_mond_30": [
+  "Eluns Kammer",
+  "Elun's Chamber"
+ ],
+ "z484": [
+  "Zwei Tassen auf dem Tisch. Eine wird seit Jahren jeden Abend frisch gefüllt.",
+  "Two cups on the table. One has been freshly filled every night for years."
+ ],
+ "r_h_mond_31": [
+  "Selenes Haus",
+  "Selene's House"
+ ],
+ "z485": [
+  "Kisten bis zur Decke. Auf einer steht: „Liora, NICHT anfassen.“ Sie ist leer.",
+  "Crates up to the ceiling. One says: 'Liora, DO NOT touch.' It's empty."
+ ],
+ "r_h_silb_32": [
+  "Ketts Lager",
+  "Kett's Storeroom"
+ ],
+ "z486": [
+  "Eine Seekarte. Mitten im Ozean ist ein Kreis: „Hier war es schön.“",
+  "A sea chart. In the middle of the ocean there's a circle: 'It was nice here.'"
+ ],
+ "r_h_silb_33": [
+  "Kapitänshaus",
+  "Captain's House"
+ ],
+ "z487": [
+  "Siebenundvierzig Briefe, alle an Orwin. Nur einer wurde abgeschickt.",
+  "Forty-seven letters, all to Orwin. Only one was ever sent."
+ ],
+ "r_h_silb_34": [
+  "Ennas Zimmer",
+  "Enna's Room"
+ ],
+ "z488": [
+  "Ein Kochbuch: „101 Arten, Hering zu servieren“. Die Seite „Kuchen“ klebt.",
+  "A cookbook: '101 ways to serve herring'. The 'cake' page is sticky."
+ ],
+ "r_h_silb_35": [
+  "Marens Fischküche",
+  "Maren's Fish Kitchen"
+ ],
+ "z489": [
+  "Eine Hängematte, ein Papagei aus Holz, und trotzdem hast du das Gefühl, er sieht dich an.",
+  "A hammock, a wooden parrot, and still you feel it's watching you."
+ ],
+ "r_h_silb_36": [
+  "Yagos Absteige",
+  "Yago's Digs"
+ ],
+ "z490": [
+  "So weit war ich noch nie von zu Hause weg. Die Luft schmeckt nach Blech.",
+  "I've never been this far from home. The air tastes of tin."
+ ],
+ "z491": [
+  "Guck mal, wie blau. Schade, dass man Wasser nicht verkaufen kann. Obwohl …",
+  "Look how blue. Shame you can't sell water. Although …"
+ ],
+ "z492": [
+  "Hier wächst nichts mehr. Nur Rauch.",
+  "Nothing grows here any more. Only smoke."
+ ],
+ "z493": [
+  "So viele Hämmer. Und keiner lacht dabei.",
+  "So many hammers. And no one laughs."
+ ],
+ "z494": [
+  "Früher sind wir hier Wettrennen gelaufen. Kett hat immer geschummelt. Er ist sechs.",
+  "We used to race here. Kett always cheated. He's six."
+ ],
+ "z495": [
+  "Vater ist hier jeden Tag langgegangen. Ich trete in seine Fußstapfen. Wörtlich.",
+  "Father walked here every day. I'm following in his footsteps. Literally."
+ ],
+ "z496": [
+  "Der Wald leuchtet. Mira hätte jetzt längst eine Tasche voller Pilze.",
+  "The forest is glowing. Mira would have a bag full of mushrooms by now."
+ ],
+ "z497": [
+  "Fast da, Mira.",
+  "Almost there, Mira."
+ ],
+ "z498": [
+  "Das Meer. Es hört einfach nicht auf.",
+  "The sea. It just doesn't stop."
+ ],
+ "z499": [
+  "Hier hat er gewohnt.",
+  "He lived here."
+ ],
+ "z500": [
+  "Siehst du die gelben Felder? Das ist, was die Wachen sehen. Bleib draußen.",
+  "See the yellow patches? That's what the guards can see. Stay out of them."
+ ],
+ "z501": [
+  "So viele Lichter. Und jedes hat mal jemand geliebt.",
+  "So many lights. And each was someone's love."
+ ],
+ "z502": [
+  "Karren, Koffer, Kinderschuhe. Hier sind Leute geflohen.",
+  "Carts, suitcases, children's shoes. People fled through here."
+ ],
+ "z503": [
+  "Halt durch, Mira.",
+  "Hold on, Mira."
+ ],
+ "rec_main": [
+  "Ein Stern fiel, Morvath nahm Mira mit. Mit Elira hast du Moosbart geholfen und Dorngar vom Dorn befreit.",
+  "A star fell, Morvath took Mira. With Elira you helped Mossbeard and freed Dorngar of the thorn."
+ ],
+ "rec_main2": [
+  "Hinter der Lawine stand die Zeit still. Eldrins Glocken haben sie geweckt. Morvath war einmal König Arvand.",
+  "Beyond the avalanche time stood still. Eldrin's bells woke it. Morvath was once King Arvand."
+ ],
+ "rec_main3": [
+  "Liora stahl deinen Beutel und fand dein Vertrauen. Neryx singt wieder. Isoldes Tod machte Arvand zu Morvath.",
+  "Liora stole your purse and found your trust. Neryx sings again. Isolde's death turned Arvand into Morvath."
+ ],
+ "rec_main4": [
+  "Du hast die Schmiede befreit und Ignar aufgehalten. Morvath spürte Elenya in deinem Amulett.",
+  "You freed the smiths and stopped Ignar. Morvath sensed Elenya in your amulet."
+ ],
+ "rec_main5": [
+  "Die Masken zeigen: Vaelkor hat Isolde getötet. Liora hat dich verraten und es bereut.",
+  "The masks reveal: Vaelkor killed Isolde. Liora betrayed you, and regretted it."
+ ],
+ "rec_main6": [
+  "In der Sternwarte hast du deinen Vater gehört. Arvand hat gezögert, als er die Wahrheit hörte.",
+  "In the observatory you heard your father. Arvand hesitated when he heard the truth."
+ ],
+ "rec_main7": [
+  "Zwischen den Laternen stand deine Mutter. Sie war die ganze Zeit bei dir.",
+  "Among the lanterns stood your mother. She was with you all along."
+ ],
+ "rec_main8": [
+  "Du hast dich deinem Schatten gestellt, Arvand erreicht und Vaelkor besiegt.",
+  "You faced your shadow, reached Arvand and defeated Vaelkor."
  ]
 }

@@ -8,6 +8,8 @@ var i := 0
 var shown := 0.0
 var open := false
 
+func face_of(n: String) -> Rect2: var f: Array = Game.npcs[n].get("face", [6, 3, 20, 19]); return Rect2(f[0], f[1], f[2], f[3])
+
 func start(n: String, l: Array, a: Array) -> void:
 	npc = n; lines = l; acts = a; i = 0; shown = 0; open = true
 	visible = true
@@ -35,7 +37,7 @@ func _draw() -> void:
 		var dog := npc.begins_with("dog")
 		panel(Rect2(12, 128, 42, 42))
 		var tx := Game.tex("sprites/" + ("dog" if dog else Game.npcs[npc].look))
-		draw_texture_rect_region(tx, Rect2(16, 134, 32, 22) if dog else Rect2(14, 131, 38, 36), Rect2(0, 0, 16, 11) if dog else Rect2(6, 5, 20, 19))
+		draw_texture_rect_region(tx, Rect2(16, 134, 32, 22) if dog else Rect2(14, 131, 38, 36), Rect2(0, 0, 16, 11) if dog else face_of(npc))
 		x = 60
 		text(Vector2(x, 136), Game.t("n_" + npc), GOLD)
 	if Game.set_.bigtext:       # große Schrift: Kasten nach oben vergrößern

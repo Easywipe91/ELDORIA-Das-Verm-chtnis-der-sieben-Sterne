@@ -22,6 +22,8 @@ func _init(ty: String, p: Vector2) -> void:
 		vz = 70; vel = Vector2.from_angle(randf() * TAU) * 22
 	elif ty == "bomb": _mk("icons", Game.icons.size()); spr.frame = Game.icons.bomb; spr.offset.y = -6
 	elif ty == "thorn": _mk(skin, 3); spr.offset.y = -13
+	elif ty == "glut": z_index = -1
+	elif ty == "strike": z_index = 6
 
 func _mk(n: String, hf: int) -> void:
 	spr = Sprite2D.new(); spr.texture = Game.tex("sprites/" + n); spr.hframes = hf; add_child(spr)
@@ -54,6 +56,16 @@ func tick(dt: float) -> void:
 		var q: Vector2 = (world.player.position + Vector2(0, -4) - position) * Vector2(1, 1.35)
 		if not hit and absf(q.length() - r) < 5: hit = world.player.take_hit(1, position, {"block": false}) != ""
 		if t > 2.4: queue_free()
+	elif type == "glut":      # brennende Spur
+		queue_redraw()
+		if t > 0.4 and t < 3.0 and Rect2(position - Vector2(7, 6), Vector2(14, 9)).has_point(world.player.position + Vector2(0, -2)): world.player.take_hit(1, position, {"block": false, "el": "fire"})
+		if t > 3.4: queue_free()
+	elif type == "strike":      # fällt vom Himmel: Glut, Blitz oder Eis
+		queue_redraw()
+		if t > 0.5 and not hit:
+			hit = true; world.fx("ring", position); Sfx.play("boom" if mode == "bolt" else "hit"); world.shake(2)
+			if world.player.position.distance_to(position) < 15: world.player.take_hit(1, position, {"block": false, "el": mode})
+		if t > 0.75: queue_free()
 	elif type == "drop":
 		position += vel * dt; vel.y += 180 * dt
 		if vel == Vector2.ZERO or t < dt * 1.5: vel = Vector2(randf_range(-20, 20), -60)
@@ -120,5 +132,18 @@ func _draw() -> void:
 		var h := minf(1, t / 0.7) * 14
 		draw_line(Vector2.ZERO, Vector2(0, -h), Color("3c8450"), 2)
 		for i in 6: draw_circle(Vector2(0, -h) + Vector2.from_angle(i * TAU / 6 + t) * h * 0.35, h * 0.22, Color("f078a8") if i % 2 else Color("ffc0d8"))
+	elif type == "glut":
+		var q := minf(1, t * 3) * clampf((3.4 - t) * 2, 0, 1)
+		draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.55))
+		draw_circle(Vector2.ZERO, 8 * q, Color(0.7, 0.12, 0.05, 0.6)); draw_circle(Vector2.ZERO, 6 * q, Color(1, 0.45, 0.1, 0.8)); draw_circle(Vector2(sin(t * 9) * 1.5, 0), 3 * q, Color(1, 0.85, 0.35))
+	elif type == "strike":
+		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.55)); draw_arc(Vector2.ZERO, 14, 0, TAU, 24, Color(1, 0.3, 0.2, 0.4 + 0.4 * sin(t * 25)), 1.5); draw_set_transform(Vector2.ZERO)
+		if mode == "bolt":
+			if t > 0.5:
+				var p0 := Vector2(0, -90)
+				for i in 6: var p1 := Vector2(sin(i * 5.3 + position.x) * 7 if i < 5 else 0.0, -75 + i * 15); draw_line(p0, p1, Color("70c0ff"), 4); draw_line(p0, p1, Color.WHITE, 1.5); p0 = p1
+		elif t < 0.5:
+			var y := -70 * (1 - t / 0.5)
+			draw_circle(Vector2(0, y - 4), 4, Color("a82010" if mode == "ember" else "5898d0")); draw_circle(Vector2(0, y - 4), 2.6, Color("ffc040" if mode == "ember" else "e0f8ff"))
 	elif type == "drop": draw_rect(Rect2(0, 0, 2, 2), Color(0.7, 0.9, 1))
 	elif type == "leaf": draw_rect(Rect2(0, 0, 2, 2), Color(0.45, 0.72, 0.3))

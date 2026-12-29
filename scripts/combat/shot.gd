@@ -1,6 +1,6 @@
 class_name Shot extends Actor
 ## Projektile: arrow, light, orb, seed.
-const FR := {"arrow": 0, "light": 1, "orb": 2, "seed": 3, "fire": 4, "frost": 5, "time": 6, "water": 7, "ember": 8, "sand": 9, "bolt": 10, "gust": 11, "shadow": 12, "soul": 13, "knife": 14, "farrow": 15, "iarrow": 16, "sarrow": 17, "lorb": 18, "earth": 13}
+const FR := {"arrow": 0, "light": 1, "orb": 2, "seed": 3, "fire": 4, "frost": 5, "time": 6, "water": 7, "ember": 8, "sand": 9, "bolt": 10, "gust": 11, "shadow": 12, "soul": 13, "knife": 14, "farrow": 15, "iarrow": 16, "sarrow": 17, "lorb": 18, "earth": 13, "snow": 19}
 const HOW := {"farrow": "fire", "iarrow": "frost", "sarrow": "light", "lorb": "light"}   # wirkt wie
 var done := []
 const MAGIC := ["orb", "time"]
@@ -15,7 +15,7 @@ func _init(i: String, p: Vector2, vel: Vector2, dm: int, own: bool) -> void:
 	kind = 3; hw = 2; bh = 4; shadow = 0
 	position = p + Vector2(0, 7)
 	z = 7
-	make_sprite("proj", 19)
+	make_sprite("proj", 20)
 	spr.centered = true
 	spr.offset = Vector2.ZERO
 	spr.frame = FR[i]
