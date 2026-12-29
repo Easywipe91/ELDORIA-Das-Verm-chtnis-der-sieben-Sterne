@@ -73,7 +73,16 @@ func run_cine() -> void:      # Szenen ganz ablaufen lassen und dabei weiterdrü
 	var k: String = W.cine.id; scenes_seen[k] = true
 	if not story_mode: W.cine.skip(); in_cine = false; return
 	var i := 0
-	while W.cine and i < 9000: step(1, ["interact"] if i % 12 == 0 else []); i += 1
+	var warn := {}
+	while W.cine and i < 9000:
+		step(1, ["interact"] if i % 12 == 0 else []); i += 1
+		if W.cine == null or W.cine.black > 0.95: continue
+		for z in W.cine.puppets:      # Beine bewegen sich, niemand läuft durch Wände, Wasser oder Luft
+			var u: Puppet = W.cine.puppets[z]
+			if u.gone or not u.visible: continue
+			if u.going and u.smooth and not u.spr.frame_coords.x in range(1, 9): warn[z + " gleitet"] = u.position
+			if W.tile_at(Vector2i(((u.position - Vector2(0, 3)) / 16).floor())) in ["~", "g", "l", "#", "T", "H", "B", "F", "L", "b"]: warn[z + " steht in " + W.tile_at(Vector2i(((u.position - Vector2(0, 3)) / 16).floor()))] = u.position / 16
+	if not warn.is_empty(): print("    SZENE %s %s: %s" % [k, W.id, warn])
 	if i >= 9000: ok(false, "Szene %s endet nicht (Befehl %d)" % [k, W.cine.i])
 	step(2); in_cine = false
 
@@ -1821,6 +1830,10 @@ func neu_test() -> void:
 	for k in Game.scenes: if Game.scenes[k].has("cmd"):      # jede Szene im Schnelldurchlauf auf jeder Karte
 		arena_(Game.scenes[k].map, Vector2(Game.maps[Game.scenes[k].map].start[0] * 16 + 8, Game.maps[Game.scenes[k].map].start[1] * 16 + 12)); in_cine = true; W.play_scene(k); step(3); M.dialog.open = false; if W.cine: W.cine.skip(); in_cine = false
 	ok(true, "alle %d Szenen lassen sich überspringen" % Game.scenes.values().filter(func(q): return q.has("cmd")).size())
+	var pg := arena_("t_entry", Vector2(100, 100)); for q in W.foes(): q.queue_free()
+	var wo: Enemy = W.spawn("wolf", pg.position + Vector2(75, 0)); var wv := wo.position; step(50); ok(wo.position != wv, "Wolf läuft"); pg.hold_up("coin"); pg.inv = 0; var wp := wo.position; var hp0 := int(Game.s.hp); step(50)
+	ok(wo.position == wp and int(Game.s.hp) == hp0, "beim Einsammeln stehen auch die Gegner still"); step(100); ok(not is_instance_valid(wo) or wo.position != wp, "danach geht es weiter")
+	var weg := W.route(Vector2(5 * 16 + 8, 15 * 16 + 14), Vector2(18 * 16 + 8, 14 * 16)); ok(weg.size() >= 1, "Figuren finden ihren Weg")
 	# Verfluchtes Tor
 	arena_("herz", Vector2(160, 40)); ok(W.gates.n.closed and not Game.forge_open(), "Sternenschmiede bleibt ohne Vorarbeit zu")
 	Game.new_state()

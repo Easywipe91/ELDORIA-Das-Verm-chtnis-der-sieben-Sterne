@@ -3,6 +3,7 @@ class_name Puppet extends Actor
 const DIR := {"n": Vector2.UP, "s": Vector2.DOWN, "w": Vector2.LEFT, "e": Vector2.RIGHT}
 var going := false
 var goal := Vector2.ZERO
+var way: Array[Vector2] = []     # Wegpunkte um Hindernisse herum
 var sp := 48.0
 var dist := 0.0
 var an := randf() * 3
@@ -21,7 +22,11 @@ func _init(l: String) -> void:
 	else: make_sprite(l, 3)
 	if l == "fuerst": spr.scale = Vector2(1.25, 1.25); shadow = 9
 
-func go(p: Vector2, s: float) -> void: goal = p; sp = s; going = true; pose = -1
+func go(p: Vector2, s: float) -> void:
+	way = world.route(position, p); goal = way.pop_front(); going = true; pose = -1
+	var l := position.distance_to(goal); var q := goal
+	for w in way: l += q.distance_to(w); q = w
+	sp = clampf(l / 3.5, s, maxf(s, 95.0))      # weite Wege im Laufschritt
 func jump() -> void: hop = 0.36
 
 func tick(dt: float) -> void:
@@ -32,8 +37,12 @@ func tick(dt: float) -> void:
 		var d := goal - position
 		if d.length() > 1: face = four(d, face)
 		position = position.move_toward(goal, sp * dt); dist += sp * dt
-		if position.distance_to(goal) < 0.5: going = false
-	if not smooth: spr.frame = int(dist / 5) % 2 if going else (int(an * 3) % 2 if look == "dog" else 0); if face.x != 0 and look == "dog": spr.scale.x = face.x
+		if position.distance_to(goal) < 0.5:
+			if way.is_empty(): going = false
+			else: goal = way.pop_front()
+	if not smooth:
+		spr.frame = int(dist / 5) % 2 if going else (int(an * 3) % 2 if look == "dog" else 0)
+		if face.x != 0 and look == "dog": spr.scale.x = face.x
 	else:
 		var c := walk_frame(dist) if going else (pose if pose >= 0 else (22 if fmod(an, 3.7) < 0.13 else (21 if fmod(an, 1.7) < 0.75 else 0)))
 		spr.frame_coords = Vector2i(c, dir_row()); spr.scale.x = absf(spr.scale.x) * (-1 if face.x < 0 else 1)

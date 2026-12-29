@@ -232,6 +232,34 @@ func npc_path(a: Vector2i, b: Vector2i) -> Array[Vector2i]:
 	var o: Array[Vector2i] = []
 	if npc_grid.is_in_boundsv(b) and not npc_grid.is_point_solid(b): o.assign(npc_grid.get_id_path(a, b).slice(1))
 	return o if o.size() < 26 else ([] as Array[Vector2i])
+
+## Weg für Figuren in Szenen: gerade, wenn frei, sonst um Häuser, Bäume und Wasser herum
+func _step_ok(tl: Vector2i) -> bool: return not blocked(tl, 1) or solids.has(tl) and solids[tl].type == "npc" and not tile_at(tl) in SOLID
+func _line_ok(a: Vector2, b: Vector2) -> bool:
+	var n := maxi(1, int(a.distance_to(b) / 4))
+	for i in range(0, n + 1):
+		var q := a.lerp(b, float(i) / n)
+		for o in [Vector2(-4, -3), Vector2(4, -3)]: if not _step_ok(Vector2i(((q + o) / 16).floor())): return false
+	return true
+func route(a: Vector2, b: Vector2) -> Array[Vector2]:
+	var o: Array[Vector2] = [b]
+	if _line_ok(a, b): return o
+	var g := AStarGrid2D.new(); g.region = Rect2i(Vector2i.ZERO, size); g.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES; g.update()
+	for y in size.y: for x in size.x: g.set_point_solid(Vector2i(x, y), not _step_ok(Vector2i(x, y)))
+	var s := Vector2i(((a - Vector2(0, 3)) / 16).floor()); var e := Vector2i(((b - Vector2(0, 3)) / 16).floor())
+	if not g.is_in_boundsv(s) or not g.is_in_boundsv(e): return o
+	g.set_point_solid(s, false); g.set_point_solid(e, false)
+	var ids := g.get_id_path(s, e)
+	if ids.size() < 2: return o
+	var pts: Array[Vector2] = []
+	for t in ids.slice(1, -1): pts.append(Vector2(t) * 16 + Vector2(8, 11))
+	pts.append(b); o.clear()
+	var c := a
+	while not pts.is_empty():      # Ecken glätten
+		var k := 0
+		for i in range(pts.size() - 1, 0, -1): if _line_ok(c, pts[i]): k = i; break
+		c = pts[k]; o.append(c); pts = pts.slice(k + 1)
+	return o
 func door_near(p: Vector2i) -> Vector2i:
 	var b := p
 	var bd := 14.0
@@ -380,16 +408,16 @@ func tick(dt: float) -> void:
 	player.tick(dt)
 	if slow_t > 0: dt *= 0.3   # alles außer Kael läuft langsamer
 	_watch()
+	var still := player.state == Player.S.GET      # Kael hält einen Fund hoch: Gegner, Geschosse und Uhren warten
 	for e in ents.get_children():
+		if still and (e is Actor and not (e is Companion or e is Critter) or e is Fx and e.type in ["thorn", "wave"]): continue
 		if e != player and not e.is_queued_for_deletion() and (e is Actor or e is Prop or e is Fx): e.tick(dt)
 	for n in [floor_, over]:
 		for e in n.get_children(): if e is Fx or e is Prop or e is Weather: e.tick(dt)
 	if fxl: fxl.tick(dt)
 	_ice(dt)
-	_race(dt)
-	_archery(dt)
-	_hunt(dt)
-	if boss is Boss and arena: replay_t += dt
+	if not still: _race(dt); _archery(dt); _hunt(dt)
+	if not still and boss is Boss and arena: replay_t += dt
 	_plates()
 	wt += dt
 	if water: water.visible = fmod(wt, 1.1) < 0.55
@@ -397,7 +425,7 @@ func tick(dt: float) -> void:
 	cam = _cam_target()   # direkt folgen, sonst zittert die Figur um einen Pixel
 	_apply_cam()
 	_check_exit()
-	if story and cine == null: story.tick(dt)
+	if story and cine == null and not still: story.tick(dt)
 
 func _light_color() -> void:
 	var c := Color(0.8, 0.8, 0.94)

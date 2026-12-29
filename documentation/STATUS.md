@@ -1,4 +1,6 @@
-# Entwicklungsstand 1.1.0
+# Entwicklungsstand 1.1.1
+
+**1.1.1:** Figuren in Szenen bewegen wieder die Beine, drehen sich und gehen um Häuser, Bäume und Wasser herum. Kael landet nicht mehr im Teich, das Lagerfeuer im Schattenreich steht auf festem Boden. Beim Hochhalten eines Fundes warten auch Gegner und Geschosse. Vier neue Gegnerarten streifen umher, statt stillzustehen. `--reise` prüft jetzt in jeder Szene Laufanimation und Untergrund.
 
 **1.1.0:** Die Reise zwischen den Tempeln ist jetzt ein eigener Teil des Spiels.
 - Vorspiel und Vorgeschichte in allen acht Kapiteln: 42 gespielte Szenen, 23 Zwischenrufe, Ziel-Anzeige und Rückblick im Questlog.

@@ -118,7 +118,7 @@ func finish() -> void:
 	Game.set_flag("sc_" + id)
 	if puppets.has("kael"):
 		var p: Puppet = puppets.kael
-		world.player.position = p.position if world.free_at(p.position, 5, 7, 0) else world.near_free(p.position)
+		world.player.position = p.position if world.free_at(p.position, 5, 7, 1) or not world.story.ride.is_empty() else world.near_free(p.position)
 		world.player.face = p.face; world.player.visible = true
 	if world.mate: if puppets.has(world.mate.id): world.mate.position = puppets[world.mate.id].position; world.mate.trail.clear(); world.mate.visible = true
 	for n in puppets:

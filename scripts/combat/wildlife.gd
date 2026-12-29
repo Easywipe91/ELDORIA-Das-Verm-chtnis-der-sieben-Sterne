@@ -141,7 +141,9 @@ func _ai_thrower(dt: float) -> void:
 func _ai_slide(dt: float) -> void:
 	match st:
 		"idle":
-			if sees(): move(to_p().normalized() * d.speed * dt); face = four(to_p(), face); if tm <= 0: go("wind", 0.7)
+			if sees():
+				move(to_p().normalized() * d.speed * dt); face = four(to_p(), face)
+				if tm <= 0: go("wind", 0.7)
 			else: _roam(dt)
 		"wind": telegraph(true); if tm <= 0: tint.a = 0; aim = to_p().normalized() * 190; go("dash", 2.0); Sfx.play("push")
 		"dash":
@@ -156,7 +158,9 @@ func _ai_puff(dt: float) -> void:
 	z = 7 + sin(anim * 3) * 2
 	match st:
 		"idle":
-			if sees(): move(to_p().normalized() * d.speed * dt); if to_p().length() < 58 and tm <= 0: go("wind", 0.8)
+			if sees():
+				move(to_p().normalized() * d.speed * dt)
+				if to_p().length() < 58 and tm <= 0: go("wind", 0.8)
 			else: _roam(dt)
 		"wind":
 			telegraph(true)
@@ -236,7 +240,9 @@ func _ai_gust(dt: float) -> void:
 	z = 8 + sin(anim * 2) * 3
 	match st:
 		"idle":
-			if sees(): move(to_p().normalized().rotated(1.1 * side) * d.speed * dt); if tm <= 0: go("wind", 0.8)
+			if sees():
+				move(to_p().normalized().rotated(1.1 * side) * d.speed * dt)
+				if tm <= 0: go("wind", 0.8)
 			else: _roam(dt)
 		"wind": telegraph(true); if tm <= 0: tint.a = 0; aim = to_p().normalized(); go("blow", 1.0); Sfx.play("dodge")
 		"blow":
@@ -306,7 +312,9 @@ func _ai_shard(dt: float) -> void:
 	z = 7 + sin(anim * 2.4) * 3
 	match st:
 		"idle":
-			if sees(): move((to_p().normalized() * (1.0 if to_p().length() > 70 else -0.7) + to_p().normalized().orthogonal() * side * 0.7) * d.speed * dt); if tm <= 0: go("wind", 0.4)
+			if sees():
+				move((to_p().normalized() * (1.0 if to_p().length() > 70 else -0.7) + to_p().normalized().orthogonal() * side * 0.7) * d.speed * dt)
+				if tm <= 0: go("wind", 0.4)
 			else: _roam(dt)
 		"wind":
 			telegraph(true)

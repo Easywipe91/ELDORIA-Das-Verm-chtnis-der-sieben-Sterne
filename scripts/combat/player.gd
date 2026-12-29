@@ -102,7 +102,7 @@ func tick(dt: float) -> void:
 		S.HOOK: _hook(dt)
 		S.HAMMER: _hammer()
 		S.HURT: if t > 0.2: set_state(S.MOVE)
-		S.GET: if t > 1.1: got_icon = ""; set_state(S.MOVE)
+		S.GET: if t > 1.1: got_icon = ""; set_state(S.MOVE); if world.foes().any(func(e): return e.position.distance_to(position) < 70): inv = maxf(inv, 0.6)      # kurzer Schutz, wenn jemand daneben steht
 	base_tick(dt)
 	_visual()
 
