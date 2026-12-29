@@ -18,8 +18,14 @@ func tick(dt: float) -> void:
 func _draw() -> void:
 	if world == null or world.player == null: return
 	var s := Game.s
+	var ox := Game.view.x - 320
+	var oy := Game.view.y - 180
+	var pad := maxf(0, floorf((Game.view.x - 460) / 2))   # auf sehr breiten Monitoren zur Mitte rücken
+	draw_set_transform(Vector2(pad, 0))
+	var row := 8 * ((int(s.max_hp) / 2 - 1) / 10)
 	for i in int(s.max_hp) / 2:
 		draw_texture_rect_region(Game.tex("sprites/hearts"), Rect2(5 + (i % 10) * 9, 5 + i / 10 * 8, 9, 8), Rect2(clampi(int(s.hp) - i * 2, 0, 2) * 9, 0, 9, 8))
+	draw_set_transform(Vector2(pad, row))
 	draw_rect(Rect2(5, 15, 52, 5), Color("0c0a18")); draw_rect(Rect2(6, 16, 50, 3), Color("2c3058"))
 	draw_rect(Rect2(6, 16, roundf(50.0 * s.mp / s.max_mp), 3), Color("4c90f0")); draw_rect(Rect2(6, 16, roundf(50.0 * s.mp / s.max_mp), 1), Color("a8d8ff"))
 	icon(Vector2(3, 21), "coin", 0.75); text(Vector2(16, 31), str(int(s.coins)))
@@ -27,14 +33,17 @@ func _draw() -> void:
 	var bx := 62
 	for k in s.buff:     # laufende Nahrungswirkung
 		text(Vector2(bx, 21), "%s %d" % [Game.t("buff_" + k), ceilf(s.buff[k][1])], Color("90e8a0")); bx += 50
+	draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if world.fire_t > 0 and not world.solved: center(40, "%d" % ceilf(world.fire_t), Color("ff9850"), 19)
 	if world.slow_t > 0: draw_rect(Rect2(120, 6, 80, 4), Color("0c0a18")); draw_rect(Rect2(121, 7, 78 * world.slow_t / Game.weapons.chrono.time, 2), Color("90d8ff"))
 	# Itemfeld
+	draw_set_transform(Vector2(ox - pad, 0))
 	draw_rect(Rect2(291, 4, 24, 24), Color("0c0a18")); draw_rect(Rect2(292, 5, 22, 22), Color("d0a850")); draw_rect(Rect2(293, 6, 20, 20), Color("1c1732", 0.95))
 	if s.item != "":
 		icon(Vector2(295, 8), s.item)
 		if Game.items[s.item].stack > 1: text(Vector2(305, 26), str(Game.count(s.item)))
 	glyph(Vector2(288 - maxf(0, width(Controls.glyph("item")) - 6), 22), "item")
+	draw_set_transform(Vector2(floorf(ox / 2), oy))
 	if world.boss and world.age > 0.3:
 		var b = world.boss
 		var mx: float = b.max_hp if b is Boss else ceilf(b.d.hp * [0.75, 1.0, 1.35][int(s.diff)])
@@ -42,15 +51,18 @@ func _draw() -> void:
 		draw_rect(Rect2(69, 164, 182, 8), Color("0c0a18")); draw_rect(Rect2(70, 165, 180, 6), Color("3a2038"))
 		draw_rect(Rect2(70, 165, roundf(180 * clampf(ghost_hp / mx, 0, 1)), 6), Color("f8e0a0")); draw_rect(Rect2(70, 165, roundf(180 * clampf(b.hp / mx, 0, 1)), 6), Color("c83048")); draw_rect(Rect2(70, 165, roundf(180 * clampf(b.hp / mx, 0, 1)), 2), Color("f87080"))
 		if b is Boss: for i in [1, 2]: draw_rect(Rect2(70 + 60 * i, 165, 1, 6), Color("0c0a18"))
+	draw_set_transform(Vector2.ZERO)
 	var tg := world.target()
 	var g := world.front_gate()
 	if (tg or g != "") and not world.arena:
 		var p := (tg.position + Vector2(0, -34 if tg.type == "npc" and not tg.key.begins_with("dog") else -26) if tg else world.player.position + Vector2(0, -38)) + world.position
 		glyph(p + Vector2(-5, sin(world.age * 4)), "interact")
+	draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if area_t > 0:
 		var a := minf(1, area_t) * minf(1, (2.6 - area_t) * 3)
 		center(58, Game.t(area), Color(GOLD, a), 19)
 		draw_rect(Rect2(120, 63, 80, 1), Color(GOLD, a * 0.7))
+	draw_set_transform(Vector2(pad, oy))
 	var y := 142.0 if not world.boss else 128.0
 	for x in toasts:
 		var w := width(x[0]) + 10

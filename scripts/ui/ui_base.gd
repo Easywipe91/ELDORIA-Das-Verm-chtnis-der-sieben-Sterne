@@ -20,6 +20,7 @@ func text(p: Vector2, s: String, c := INK, sz := 10, al := HORIZONTAL_ALIGNMENT_
 	draw_string(f, (p + Vector2(1, 1)).round(), s, al, w, sz, Color(0.05, 0.03, 0.1, 0.8 * c.a))
 	draw_string(f, p.round(), s, al, w, sz, c)
 
+func full() -> Rect2: return Rect2(-position, Game.view)
 func center(y: float, s: String, c := INK, sz := 10) -> void: text(Vector2(0, y), s, c, sz, HORIZONTAL_ALIGNMENT_CENTER, 320)
 func width(s: String, sz := 10) -> float: return (font if sz <= 10 else big).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
 

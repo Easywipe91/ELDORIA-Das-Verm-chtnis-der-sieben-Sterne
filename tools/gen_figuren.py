@@ -47,7 +47,43 @@ def fig(name,p,d=None,u=None,s=None):
             fr.append(outline(c))
         out.append(np.concatenate(fr,1))
     save(np.concatenate(out,0),S+name+".png")
-fig("kael",P(("1c1c40","343868","5460a0","98acdc"),("1c3c74","2c68ac","5ca4dc"),("801c34","d03444","ff7c68")))
+KH=("1c1c40","343868","5460a0","98acdc");KS=("801c34","d03444","ff7c68")
+CLOTH={"":("1c3c74","2c68ac","5ca4dc"),"leather":("4c2814","885028","c48c50"),"frostcoat":("3c6c98","78b4d8","c0ecfc"),"firerobe":("701c10","c0401c","f88c38"),"skyplate":("50587c","98a4c4","e8f0ff")}
+# 7/8 = Zierfarbe der Rüstung: Schulterstücke, Fellkragen, Goldsaum
+def trim(p,a,b): q=dict(p);q["7"]=p["7"];q["y"]=hexc(a);q["z"]=hexc(b);return q
+AR={"":((None,None,None),None),
+"leather":(({13:"_yyz__________zyy_",14:"yzzy__________yzzy",18:"___y_y_y__y_y_y___"},{13:"_yyz__________zyy_",14:"yzzy__________yzzy"},{14:"_______zzy________",15:"_______yyy________"}),("34180c","a87040")),
+"frostcoat":(({12:"___yzzzzzzzzzzy___",13:"__yz__________zy__",19:"___zyzyzzyzyzz____"},{12:"___yzzzzzzzzzzy___",19:"___zyzyzzyzyzz____"},{12:"___zzzzzzzzzz_____",19:"____zyzyzzyzy_____"}),("c8d8e8","ffffff")),
+"firerobe":(({14:"_y______zz______y_",18:"___y___zyyz___y___",19:"___zyzyzyyzyzyz___"},{19:"___zyzyzyzyzyzy___"},{18:"____y___zy___y____",19:"____zyzyzyzyzyz___"}),("e8a830","fff090")),
+"skyplate":(({13:"_zzy__________yzz_",14:"zyyz__yzzzzy__zyyz",15:"______zyyyyz______",16:"_______zyyz_______"},{13:"_zzy__________yzz_",14:"zyyz__yzzzzy__zyyz",15:"______zyyyyz______"},{14:"_____yzzy_zyy_____",15:"______zyyy________"}),("a87c28","ffe070"))}
+CAPE=({},{12:"_____zyyyyyyz_____",13:"____zyyyyyyyyz____",14:"____zyyyyyyyyz____",15:"___zyyyyyyyyyyz___",16:"___zyyyyyyyyyyz___",17:"___zyyyyyyyyyyz___",18:"__zyyyyyyyyyyyyz__",19:"__zyyzyyyyyyzyyz__"},{13:"_zyyy_____________",14:"zyyyy_____________",15:"zyyyyy____________",16:"zyyyyy____________",17:"zyyyyy____________",18:"zyyyyyy___________",19:"zyzyyzy___________"})
+def merge(a,b):
+    a=dict(a or {})
+    for y,r in (b or {}).items(): a[y]="".join(q if q!="_" else o for o,q in zip(a.get(y,"_"*18),r))
+    return a
+for an,(ov,tr) in AR.items():
+    for tide in(0,1):
+        for cape in(0,1):
+            p=P(KH,CLOTH[an],KS,boot=("185860","2c9ca0","90ecdc") if tide else ("4c2c24","804c30","b87848"))
+            if tr: p["y"],p["z"]=hexc(tr[0]),hexc(tr[1])
+            o=[dict(v or {}) for v in ov]
+            if cape:
+                c1,c2=hexc("50b098"),hexc("b0f0d8")
+                # Umhang nutzt eigene Zeichen, damit er die Zierfarbe nicht überschreibt
+                p["Y"],p["Z"]=c1,c2;cp=[{y:r.replace("y","Y").replace("z","Z") for y,r in q.items()} for q in CAPE]
+                o=[merge(q,c) for q,c in zip(o,cp)]
+            fig("kael"+("_"+an if an else "")+("_tide" if tide else "")+("_cape" if cape else ""),p,*o)
+# getragener Schild: vorn am Arm, hinten auf dem Rücken, seitlich am Arm
+W=[]
+for r,e in((("5c3418","946034","cc9c60"),"e0c890"),(("505c74","8494ac","d0dce8"),"f0c850")):
+    r=ramp(*r);fr=[]
+    for k in range(3):
+        a=new(22,28);x,y,w,h=((14,15,5,7),(6,14,9,9),(9,15,6,7))[k]
+        for j in range(h):
+            q=0 if j<h-3 else j-(h-4);rect(a,x+q//2+(q>0 and w<7)*0,y+j,max(1,w-2*(q//2)),1,r[1]);a[y+j,x+q//2]=r[2];a[y+j,x+w-1-q//2]=r[0]
+        rect(a,x+w//2,y+1,1,h-2,hexc(e));rect(a,x+1,y+2,w-2,1,hexc(e));fr.append(outline(a))
+    W.append(np.concatenate(fr,1))
+save(np.concatenate(W,0),S+"worn.png")
 BD={9:"___b__________b___",10:"__233cc22cc332____"[:18],11:"___2333443332_____",12:"____23344332______",13:"_____233332_______",14:"_______22_________"}
 BS={9:"________3cc_______",10:"_______23322______",11:"_______234432_____",12:"_______23432______",13:"________232_______"}
 fig("rurik",P(("605c70","9490a4","c8c8d4","f8f8fc"),("384454","607488","98b0bc"),("2c5434","50904c","90c470")),BD,None,BS)

@@ -269,9 +269,10 @@ func _light_color() -> void:
 
 func _cam_target() -> Vector2:
 	var b := Vector2(size) * 16
-	var c := player.position + Vector2(-160, -100)
-	c.x = clampf(c.x, 0, b.x - 320) if b.x > 320 else (b.x - 320) / 2
-	c.y = clampf(c.y, 0, b.y - 180) if b.y > 180 else (b.y - 180) / 2
+	var c := player.position - (Game.view / 2).floor() + Vector2(0, -10)
+	var v := Game.view
+	c.x = clampf(c.x, 0, b.x - v.x) if b.x > v.x else (b.x - v.x) / 2
+	c.y = clampf(c.y, 0, b.y - v.y) if b.y > v.y else (b.y - v.y) / 2
 	return c
 
 func _apply_cam() -> void:

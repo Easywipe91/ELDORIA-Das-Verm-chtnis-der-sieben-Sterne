@@ -301,7 +301,9 @@ import json;json.dump({k:i for i,k in enumerate(ORDER)},open("data/icons.json","
 # ---------- Effekte / Kampf ----------
 def blade(c):  # zeigt nach rechts, Griff links
     a=new(22,7);rect(a,5,2,14,3,c[1]);rect(a,5,2,14,1,c[2]);rect(a,5,4,13,1,c[0]);rect(a,19,3,2,1,c[2]);rect(a,4,0,2,7,GD[1]);rect(a,1,2,3,3,WD[1]);return outline(a)
-save(np.concatenate([blade(WD[1:]),blade(ramp("7080a0","b8c8dc","ffffff"))],0),S+"blade.png")
+def blade2(c,g,L):
+    a=new(26,7);rect(a,5,2,L-7,3,c[1]);rect(a,5,2,L-7,1,c[2]);rect(a,5,4,L-8,1,c[0]);rect(a,L-3,3,2,1,c[2]);rect(a,4,0,2,7,g[1]);a[0,4]=g[2];rect(a,1,2,3,3,WD[1]);return outline(a)
+save(np.concatenate([blade2(WD[1:],WD,20),blade2(ramp("707480","a8b0bc","e8ecf0"),GD,22),blade2(ramp("3c78b0","84c4ec","f4feff"),ramp("384878","5878b8","a8c8f8"),24),blade2(ramp("a050d0","f0c0ff","ffffff"),ramp("a87010","ffd850","fffcd0"),25)],0),S+"blade.png")
 def heartui(n):
     a=new(9,8);R=[".hh.hh.","hhhhhhh","hhhhhhh",".hhhhh.","..hhh..","...h..."]
     for y,r in enumerate(R):

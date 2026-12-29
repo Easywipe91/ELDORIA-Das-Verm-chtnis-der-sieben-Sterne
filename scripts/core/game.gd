@@ -13,10 +13,11 @@ var maps := {}
 var npcs := {}
 var shops := {}
 var icons := {}
+var view := Vector2(320, 180)    # sichtbarer Ausschnitt in Spielpixeln, im Breitbild größer
 var s := {}                      # aktueller Spielstand
 var slot := 1
 var save_dir := "user://"
-var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "binds": {}}
+var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "wide": true, "binds": {}}
 var _tex := {}
 
 func _ready() -> void:
@@ -25,6 +26,11 @@ func _ready() -> void:
 	if not OS.get_locale_language() == "de": set_.lang = 1
 	load_settings()
 	new_state()
+
+func apply_view() -> void:
+	var w := get_window()
+	w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if set_.wide else Window.CONTENT_SCALE_ASPECT_KEEP
+	view = w.get_visible_rect().size.floor().clamp(Vector2(320, 180), Vector2(720, 360))
 
 func t(k: String) -> String:
 	if not lang.has(k): return k
@@ -52,6 +58,11 @@ func bag(id: String) -> Dictionary:
 	if not s.dung.has(area()): s.dung[area()] = {}
 	return s.dung[area()]
 func count(id: String) -> int: return int(bag(id).get(id, 0))
+
+## Name des Kael-Bildes zur getragenen Ausrüstung.
+func kael() -> String:
+	var n := "kael" + ("_" + str(s.armor) if s.armor != "" else "") + ("_tide" if s.inv.has("tide_boots") else "") + ("_cape" if s.inv.has("wind_cloak") else "")
+	return n if ResourceLoader.exists("res://assets/sprites/%s.png" % n) else "kael"
 
 # --- Ausrüstungswerte
 func gear(k: String) -> float:

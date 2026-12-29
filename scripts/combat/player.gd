@@ -22,6 +22,8 @@ var push_t := 0.0
 var blade: Sprite2D
 var shield_spr: Sprite2D
 var trail: Node2D
+const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword"]
+var worn: Sprite2D
 var got_icon := ""
 var safe := Vector2.ZERO           # letzter fester Boden
 var soak := 0.0                    # gesammelte Schutzwirkung
@@ -32,7 +34,7 @@ func _init() -> void:
 	make_sprite("kael", 4, 3)
 	blade = Sprite2D.new()
 	blade.texture = Game.tex("sprites/blade")
-	blade.vframes = 2
+	blade.vframes = BLADES.size()
 	blade.centered = false
 	blade.offset = Vector2(-3, -4)
 	blade.visible = false
@@ -43,6 +45,10 @@ func _init() -> void:
 	shield_spr.scale = Vector2(0.75, 0.75)
 	shield_spr.visible = false
 	add_child(shield_spr)
+	worn = Sprite2D.new()       # Schild, sichtbar getragen
+	worn.texture = Game.tex("sprites/worn"); worn.hframes = 3; worn.vframes = 2; worn.centered = false
+	worn.offset = Vector2(-11, -27)
+	add_child(worn)
 	trail = Node2D.new()
 	trail.draw.connect(_draw_trail)
 	add_child(trail)
@@ -243,7 +249,13 @@ func _visual() -> void:
 	var f := walk_frame(walk) if vel.length() > 8 and state in [S.MOVE, S.BLOCK] else 0
 	if state == S.ATTACK: f = 7 if smooth else 1
 	if state == S.DODGE: f = walk_frame(t * 170) if smooth else int(t * 16) % 2 * 2 + 1
+	var look := Game.tex("sprites/" + Game.kael())
+	if spr.texture != look: spr.texture = look; if is_instance_valid(cast_): cast_.texture = look
 	spr.frame_coords = Vector2i(f, dir_row())
+	worn.visible = Game.s.shield != "" and not state in [S.BLOCK, S.DODGE, S.DEAD, S.GET]
+	worn.frame_coords = Vector2i(dir_row(), 0 if Game.s.shield == "shield" else 1)
+	worn.scale.x = -1 if face.x < 0 else 1
+	worn.position.y = -1 if f in [2, 3, 6, 7] else 0
 	spr.scale.x = -1 if face.x < 0 else 1
 	spr.scale.y = 0.8 if state == S.DODGE else 1.0
 	spr.rotation = (PI / 2 if state == S.DEAD else 0.0)
@@ -253,7 +265,7 @@ func _visual() -> void:
 	# Klinge
 	blade.visible = state == S.ATTACK or charge > 0.12
 	if blade.visible:
-		blade.frame = 1 if Game.s.weapon != "sword" else 0
+		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
 		var a := face.angle()
 		if state == S.ATTACK: a += TAU * swing_k() - 0.6 if mode == "spin" else lerpf(-1.35, 1.25, swing_k()) * (-1.0 if face.x < 0 else 1.0)
 		blade.rotation = a

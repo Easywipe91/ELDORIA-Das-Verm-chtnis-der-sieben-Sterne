@@ -52,8 +52,10 @@ func _physics_process(dt: float) -> void: if auto_step: step(dt)
 
 func step(dt: float) -> void:
 	Controls.poll(dt)
+	Game.apply_view()
+	_layout()
 	tt += dt
-	if not playing: world.position = Vector2(-128 + sin(tt * 0.07) * 110, -105 + cos(tt * 0.05) * 90).round()
+	if not playing: world.position = Vector2((Game.view.x - 576) / 2 + sin(tt * 0.07) * maxf(0, (576 - Game.view.x) / 2 - 8), (Game.view.y - 400) / 2 + cos(tt * 0.05) * maxf(0, (400 - Game.view.y) / 2 - 8)).round()
 	if fade_dir != 0:
 		fade_t += dt * fade_dir / 0.16
 		fade.color.a = clampf(fade_t, 0, 1)
@@ -73,6 +75,13 @@ func step(dt: float) -> void:
 		if Controls.just("inventory"): menu.push("inv"); return
 		if Controls.just("map"): menu.push("map"); return
 	world.tick(dt)
+
+func _layout() -> void:
+	var o := ((Game.view - Vector2(320, 180)) / 2).floor()
+	menu.position = o
+	fishing.position = o
+	dialog.position = Vector2(o.x, Game.view.y - 180)
+	fade.size = Game.view
 
 func do_fade(cb: Callable) -> void:
 	if fade_dir > 0: return

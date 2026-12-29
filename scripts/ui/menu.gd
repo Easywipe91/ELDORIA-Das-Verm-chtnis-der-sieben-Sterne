@@ -45,7 +45,7 @@ func rows() -> Array:
 		"settings":
 			var s := Game.set_
 			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])] if in_game else ["fullscreen", "set:full", onoff(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)],
-				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["light", "set:light", onoff(s.light)]]
+				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["wide", "set:wide", onoff(s.wide)], ["light", "set:light", onoff(s.light)]]
 		"controls":
 			var r := []
 			for a in Controls.REBIND: r.append(["act_" + a, "bind:" + a])
@@ -174,7 +174,7 @@ func _draw() -> void:
 	if not open(): return
 	var tp := top()
 	var r := rows()
-	if not tp.s in ["title", "intro"]: draw_rect(Rect2(0, 0, 320, 180), Color(0.03, 0.02, 0.08, 0.62))
+	if not tp.s in ["title", "intro"]: draw_rect(full(), Color(0.03, 0.02, 0.08, 0.62))
 	match tp.s:
 		"title": _title(); _list(122, 98, 76, r, 7, 11)
 		"intro": _intro()
@@ -198,7 +198,7 @@ func _draw() -> void:
 	if not tp.s in ["title", "intro", "over"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]])
 
 func _title() -> void:
-	draw_rect(Rect2(0, 0, 320, 180), Color(0.04, 0.03, 0.14, 0.3))
+	draw_rect(full(), Color(0.04, 0.03, 0.14, 0.3))
 	for i in 7:
 		var a := i * TAU / 7 + t * 0.12
 		icon(Vector2(160, 48) + Vector2(cos(a) * 118, sin(a) * 34) - Vector2(6, 6), "seal_light" if i == 0 and Game.flag("boss_dorngar") else "star_shard", 0.75, Color(1, 1, 1, 0.45 + 0.4 * sin(t * 2 + i)))
@@ -211,15 +211,15 @@ func _title() -> void:
 	text(Vector2(284, 175), "v" + str(ProjectSettings.get_setting("application/config/version")), DIM)
 
 func _intro() -> void:
-	draw_rect(Rect2(0, 0, 320, 180), Color("070514"))
-	for i in 70: draw_rect(Rect2(fmod(i * 97.3, 320), fmod(i * 53.7, 118), 1, 1), Color(1, 1, 1, 0.35 + 0.5 * absf(sin(t + i))))
-	for i in 40: draw_rect(Rect2(i * 8, 128 - 7 * sin(i * 0.35) - 5 * sin(i * 0.8), 8, 60), Color("0e0c22"))
+	draw_rect(full(), Color("070514"))
+	for i in 150: draw_rect(Rect2(full().position + Vector2(fmod(i * 97.3, Game.view.x), fmod(i * 53.7, 118 - full().position.y)), Vector2(1, 1)), Color(1, 1, 1, 0.35 + 0.5 * absf(sin(t + i))))
+	for i in range(-28, 68): draw_rect(Rect2(i * 8, 128 - 7 * sin(i * 0.35) - 5 * sin(i * 0.8), 8, 160), Color("0e0c22"))
 	if intro_i == 0:
 		var k := minf(1, t / 2.2)
 		var p := Vector2(270, 6).lerp(Vector2(120, 112), k)
 		for i in 14: draw_circle(p + Vector2(150, -106).normalized() * i * 4, 3 - i * 0.2, Color(0.7, 0.9, 1, 0.7 - i * 0.05))
 		icon(p - Vector2(8, 8), "star_shard")
-		if k >= 1 and t < 2.5 and Game.set_.flash: draw_rect(Rect2(0, 0, 320, 180), Color(1, 1, 1, 0.6 - (t - 2.2) * 2))
+		if k >= 1 and t < 2.5 and Game.set_.flash: draw_rect(full(), Color(1, 1, 1, 0.6 - (t - 2.2) * 2))
 	elif intro_i == 1: icon(Vector2(136, 40 + sin(t * 2) * 3), "amulet", 3)
 	else:
 		for i in 9: draw_circle(Vector2(i * 40 + sin(t + i) * 12, 118 - fmod(t * 9 + i * 13, 40)), 22, Color(0.16, 0.05, 0.22, 0.5))
@@ -248,7 +248,7 @@ func _inv(r: Array) -> void:
 		if i == tp.i and r.size() > 0: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
 	panel(Rect2(204, 30, 96, 68))
 	var st := [["damage", str(int(Game.weapons[Game.s.weapon].damage)) if Game.s.weapon != "" else "-"], ["time", Game.time_text(Game.s.time)]]
-	draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 9) % 8) * 22, 0, 22, 28))
+	draw_texture_rect_region(Game.tex("sprites/" + Game.kael()), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 9) % 8) * 22, 0, 22, 28))
 	text(Vector2(248, 46), "HP %d/%d" % [Game.s.hp, Game.s.max_hp], Color("ff9098")); text(Vector2(248, 57), "MP %d" % Game.s.max_mp, Color("90c0ff"))
 	icon(Vector2(246, 60), "coin", 0.75); text(Vector2(259, 70), str(int(Game.s.coins)))
 	icon(Vector2(209, 82), "sword", 0.75); text(Vector2(223, 92), str(int(st[0][1]) + int(Game.gear("atk"))), INK); icon(Vector2(246, 82), "shield", 0.75); text(Vector2(260, 92), "%d%%" % roundi(Game.gear("def") * 100), INK)

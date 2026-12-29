@@ -171,6 +171,7 @@ func systems() -> void:
 		p = arena_("t_entry", Vector2(110, 110)); Game.s.max_hp = 9999; Game.s.hp = 9999
 		e = W.spawn(id, Vector2(180, 100)); var sts := {}; var inwall := false
 		for i in 1500:
+			p.position = p.position.clamp(Vector2(24, 34), Vector2(296, 152))   # nicht durch die Tür schieben lassen
 			step(); sts[e.st] = 1
 			if not e.st in ["gone", "under"] and not W.free_at(e.position, e.hw, e.bh, e.kind): inwall = true
 		ok(Game.s.hp < 9999 and sts.size() >= 2 and not inwall, "%s greift an, bleibt aus Wänden (%s)" % [id, ",".join(sts.keys())])
@@ -601,10 +602,12 @@ func snap(name_: String) -> void:
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	var im := get_viewport().get_texture().get_image()
-	im.resize(960, 540, Image.INTERPOLATE_NEAREST)
+	im.resize(960, int(960.0 * im.get_height() / im.get_width()), Image.INTERPOLATE_NEAREST)
 	im.save_png(OS.get_environment("SHOTS") + "/" + name_ + ".png")
 
 func shots() -> void:
+	if OS.get_environment("BREIT") != "":
+		get_window().mode = Window.MODE_WINDOWED; get_window().size = Vector2i(1280, 360); await get_tree().process_frame; await get_tree().process_frame
 	step(90); await snap("01_title")
 	M._cmd("new", 11); step(150); await snap("02_intro")
 	for i in 3: step(60); tap("interact")

@@ -443,6 +443,10 @@
   "Der Moosritter versperrt den Weg!",
   "The Moss Knight bars the way!"
  ],
+ "wide": [
+  "Breitbild",
+  "Widescreen"
+ ],
  "light": [
   "Lichteffekte",
   "Light effects"
