@@ -15,7 +15,7 @@ var icons := {}
 var s := {}                      # aktueller Spielstand
 var slot := 1
 var save_dir := "user://"
-var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "binds": {}}
+var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "binds": {}}
 var _tex := {}
 
 func _ready() -> void:
@@ -28,6 +28,9 @@ func _ready() -> void:
 func t(k: String) -> String:
 	if not lang.has(k): return k
 	return lang[k][int(set_.lang)]
+
+## Figuren haben 9 Spalten: Stand und 8 Laufbilder, je 22x28.
+func is_figure(n: String) -> bool: return tex("sprites/" + n).get_size() == Vector2(198, 84)
 
 func tex(n: String) -> Texture2D:
 	if not _tex.has(n): _tex[n] = load("res://assets/%s.png" % n)

@@ -1,4 +1,4 @@
-"""Muster: neue Figuren (22x28), kompakter, mehr Farbstufen, farbige Konturen."""
+"""Alle Figuren (22x28), kompakter, mehr Farbstufen, farbige Konturen."""
 from pix import *
 S="assets/sprites/"
 D=["......2..22.......","....22332332.2....","..2.23443333222...","..22344333333322..","..23443333333332..",".1234333233323321.",".12332c32cc3c2321.",".1231cccccccc1321.","..12bcweccewcb21..","..a1bcweccewcb1a..","..abbccccccccbba..","...aabccccccbaa...",
@@ -13,14 +13,6 @@ def P(hair,cloth,scarf,skin=("a85c48","dc9468","fcc898"),pants=("40385c","645c88
     p={str(i+1):h(v) for i,v in enumerate(hair)};p.update({str(i+5):h(v) for i,v in enumerate(cloth)})
     p.update(r=h(scarf[0]),R=h(scarf[1]),q=h(scarf[2]),a=h(skin[0]),b=h(skin[1]),c=h(skin[2]),P=h(pants[0]),p=h(pants[1]),K=h(boot[0]),k=h(boot[1]),j=h(boot[2]),e=h(eye),w=h("fffaf0"),L=h(belt[1]),l=h(belt[0]),g=h("ffdc60"))
     p.update(M=h("ff4848"),n=h("14101f"));return p
-def softline(a):  # Kontur in dunkler Eigenfarbe statt Schwarz
-    m=a[...,3]>0;H,W=m.shape;o=a.copy()
-    for y in range(H):
-        for x in range(W):
-            if m[y,x]: continue
-            q=[a[j,i,:3].astype(int) for i,j in((x+1,y),(x-1,y),(x,y+1),(x,y-1)) if 0<=i<W and 0<=j<H and m[j,i]]
-            if q: c=np.min(q,0)*.3+np.array([10,6,20]);o[y,x]=(*c.astype(int),255)
-    return o
 def fig(name,p,d=None,u=None,s=None):
     out=[]
     for T,L,ov in((D,LF,d),(U,LF,u),(R,LS,s)):
@@ -52,9 +44,9 @@ def fig(name,p,d=None,u=None,s=None):
             if bob:
                 for x in range(22):
                     if c[23,x,3]==0 and c[24,x,3]: c[23,x]=c[24,x]
-            fr.append(softline(c))
+            fr.append(outline(c))
         out.append(np.concatenate(fr,1))
-    save(np.concatenate(out,0),S+name+"_neu.png")
+    save(np.concatenate(out,0),S+name+".png")
 fig("kael",P(("1c1c40","343868","5460a0","98acdc"),("1c3c74","2c68ac","5ca4dc"),("801c34","d03444","ff7c68")))
 BD={9:"___b__________b___",10:"__233cc22cc332____"[:18],11:"___2333443332_____",12:"____23344332______",13:"_____233332_______",14:"_______22_________"}
 BS={9:"________3cc_______",10:"_______23322______",11:"_______234432_____",12:"_______23432______",13:"________232_______"}
@@ -77,8 +69,17 @@ for y in range(5): SD[y]=["....22222222......","...2334433332.....","..233443333
 SS=dict(SD);SS.update({7:".1233333333nnn31..",8:".1233333333nMn31..",9:"..123333333nnn1...",10:"...1223333333n1...",11:"......12n3n3n1....",13:"......333333......",14:".....13n33n33.....",15:".....133nn33333...",16:"......1333331.....",17:".......1331.......",18:"......133331......",19:"......1.33.1......"})
 SU=dict(SD);SU.update({7:".1233333333333321.",8:".1233333333333321.",9:"..12233333333221..",11:".....12222221....."})
 fig("skeleton",P(("8c7c70","bcb09c","ece4cc","ffffff"),("8c7c70","bcb09c","ece4cc"),("8c7c70","bcb09c","ece4cc"),pants=("8c7c70","d8ccb4"),boot=("8c7c70","d8ccb4","fffcec")),SD,SU,SS)
-# glattes Licht
-y,x=np.mgrid[0:256,0:256];d=np.hypot(x-127.5,y-127.5)/128;v=np.clip(1-d,0,1)**2;l=np.zeros((256,256,4),np.uint8);l[...,:3]=255;l[...,3]=v*255;save(l,S+"light_neu.png")
+AP={14:"____ggwwwwww_____".ljust(18,"_"),15:"_____wwwwwwww_____",16:"_____wwwwwwww_____",18:"____wwwwwwwwww____",19:"____wwwwwwwwww____"}
+AP[14]="______wwwwww______"
+fig("torben",P(("54280c","8c5020","c07c38","f0b468"),("70440c","b07c24","e4b84c"),("4c2468","804ca4","b484d4")),AP)
+fig("greta",P(("746c88","a89cb8","d8d0e0","ffffff"),("50285c","885498","c088cc"),("285c54","4c9484","90d0b8"),eye="302040"),LD,LU,LS_)
+fig("elira",P(("a87c30","dcb450","f8e08c","fffce0"),("8c94c0","c8d0ec","ffffff"),("3c64a8","6ca4e8","b8e0ff"),pants=("8c94c0","c8d0ec"),boot=("80602c","c09848","f0d890"),eye="2858a0"),LD,LU,LS_)
+MD={5:".1234444433333321.",6:".1233nnnnnnnn3321.",7:".123nnnnnnnnnn321.",8:".123nnMMnnMMnn321.",9:"..12nnMMnnMMnn21..",10:"..123nnnnnnnn321..",11:"...122222222221..."}
+MU={y:".1233333333333321." for y in(5,6,7,8)};MU.update({9:"..12333333333321..",10:"..12222333322221..",11:"...112222222211..."})
+MS={6:".12333333nnnnn3...",7:"..1233333nnnnnn...",8:"..123333nnnnMMn...",9:"..123333nnnnMMn...",10:"...12333nnnnnn....",11:"....112222222....."}
+def mage(n,h,c,s,e):
+    p=P(h,c,s,skin=("4c4070","786ca0","a8a0c8"),pants=(c[0],c[1]),boot=(c[0],c[1],c[2]));p["M"]=hexc(e);fig(n,p,MD,MU,MS)
+mage("mage",("28104c","5028a0","8450d8","c49cff"),("28104c","5830a4","9464dc"),("987020","e0b840","fff098"),"60f8ff")
 C=new(22*9,28*9);rect(C,0,0,22*9,28*9,(92,150,88,255))
-for i,n in enumerate(("kael","lina","skeleton")): paste(C,np.array(Image.open(S+n+"_neu.png")),0,i*84)
+for i,n in enumerate(("kael","lina","skeleton")): paste(C,np.array(Image.open(S+n+".png")),0,i*84)
 Image.fromarray(C).resize((C.shape[1]*6,C.shape[0]*6),0).save("/tmp/fig.png")

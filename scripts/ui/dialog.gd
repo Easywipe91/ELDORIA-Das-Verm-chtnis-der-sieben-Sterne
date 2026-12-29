@@ -35,7 +35,7 @@ func _draw() -> void:
 		var dog := npc.begins_with("dog")
 		panel(Rect2(12, 128, 42, 42))
 		var tx := Game.tex("sprites/" + ("dog" if dog else Game.npcs[npc].look))
-		draw_texture_rect_region(tx, Rect2(16, 134, 32, 22) if dog else Rect2(17, 131, 32, 36), Rect2(0, 0, 16, 11) if dog else Rect2(0, 1, 16, 18))
+		draw_texture_rect_region(tx, Rect2(16, 134, 32, 22) if dog else Rect2(14, 131, 38, 36), Rect2(0, 0, 16, 11) if dog else Rect2(1, 1, 20, 19))
 		x = 60
 		text(Vector2(x, 136), Game.t("n_" + npc), GOLD)
 	var left := int(shown)

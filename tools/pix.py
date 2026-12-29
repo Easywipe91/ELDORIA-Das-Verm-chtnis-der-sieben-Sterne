@@ -17,10 +17,14 @@ def paste(dst,src,x,y):
     x0,y0=max(0,x),max(0,y);x1,y1=min(W,x+w),min(H,y+h)
     if x1<=x0 or y1<=y0: return dst
     s=src[y0-y:y1-y,x0-x:x1-x];m=s[...,3]>0;dst[y0:y1,x0:x1][m]=s[m];return dst
-def outline(a,c=OUT,diag=False):
-    m=a[...,3]>0;p=np.pad(m,1)
-    n=p[:-2,1:-1]|p[2:,1:-1]|p[1:-1,:-2]|p[1:-1,2:]
-    a=a.copy();a[n&~m]=c;return a
+def outline(a,c=None):
+    """Kontur in dunkler Eigenfarbe; mit c in fester Farbe."""
+    m=a[...,3]>0;p=np.pad(m,1);n=(p[:-2,1:-1]|p[2:,1:-1]|p[1:-1,:-2]|p[1:-1,2:])&~m;o=a.copy();H,W=m.shape
+    for y,x in zip(*np.where(n)):
+        if c is not None: o[y,x]=c;continue
+        q=[a[j,i,:3].astype(int) for i,j in((x+1,y),(x-1,y),(x,y+1),(x,y-1)) if 0<=i<W and 0<=j<H and m[j,i]]
+        o[y,x]=(*(np.min(q,0)*.3+np.array([10,6,20])).astype(int),255)
+    return o
 def blob(a,cx,cy,rx,ry,r,noise=0,rng=None,flat=1.0,bias=0.0):
     H,W=a.shape[:2];yy,xx=np.mgrid[0:H,0:W]
     dx=(xx+.5-cx)/rx;dy=(yy+.5-cy)/ry;d=dx*dx+dy*dy;m=d<=1

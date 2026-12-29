@@ -389,7 +389,7 @@ func shots() -> void:
 
 func muster() -> void:
 	for v in ["alt", "neu"]:
-		World.fancy = v == "neu"
+		Game.set_.light = v == "neu"
 		seed(5); M.playing = false; M._cmd("new", 11); M.menu.close(); step(30); M.menu.close()
 		Game.give("sword"); Game.give("shield"); Game.set_flag("muster")
 		for sc in [["dorf", "hainfurt", Vector2(292, 196), 10.0, Vector2.UP], ["abend", "hainfurt", Vector2(232, 205), 22.5, Vector2.DOWN], ["wald", "forest", Vector2(555, 140), 10.0, Vector2.LEFT], ["tempel", "t_mid", Vector2(150, 112), 10.0, Vector2.LEFT]]:

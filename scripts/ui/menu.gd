@@ -40,7 +40,7 @@ func rows() -> Array:
 		"settings":
 			var s := Game.set_
 			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])] if in_game else ["fullscreen", "set:full", onoff(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)],
-				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)]]
+				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["light", "set:light", onoff(s.light)]]
 		"controls":
 			var r := []
 			for a in Controls.REBIND: r.append(["act_" + a, "bind:" + a])
@@ -242,7 +242,7 @@ func _inv(r: Array) -> void:
 		if i == tp.i and r.size() > 0: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
 	panel(Rect2(204, 30, 96, 68))
 	var st := [["damage", str(int(Game.weapons[Game.s.weapon].damage)) if Game.s.weapon != "" else "-"], ["time", Game.time_text(Game.s.time)]]
-	draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(212, 36, 32, 48), Rect2(int(t * 5) % 4 * 16, 0, 16, 24))
+	draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 9) % 8) * 22, 0, 22, 28))
 	text(Vector2(248, 46), "HP %d/%d" % [Game.s.hp, Game.s.max_hp], Color("ff9098")); text(Vector2(248, 57), "MP %d" % Game.s.max_mp, Color("90c0ff"))
 	icon(Vector2(246, 60), "coin", 0.75); text(Vector2(259, 70), str(int(Game.s.coins)))
 	for i in 2: text(Vector2(212, 0) + Vector2(0, 92) if i == 0 else Vector2(258, 92), "%s %s" % [Game.t(st[i][0]), st[i][1]] if i == 0 else st[i][1], DIM)
@@ -311,7 +311,7 @@ func _map() -> void:
 			var q := Rect2(60 + m.cell[0] * 42, 32 + m.cell[1] * 24, 36, 19)
 			for d in m.doors: if d in ["n", "e"]: draw_rect(Rect2(q.get_center() + Vector2(-2, -13), Vector2(4, 5)) if d == "n" else Rect2(q.end.x, q.get_center().y - 2, 6, 4), Color("8070b0"))
 			draw_rect(q, Color("0c0a18")); draw_rect(q.grow(-1), Color("5868a0") if seen else Color("38344c"))
-			if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(1, 1, 14, 13))
+			if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(2, 2, 18, 16))
 			if Game.count("compass") > 0:
 				var c := 0
 				for e in m.ent: if e[0] == "chest" and not Game.flag("chest_" + e[1]): c += 1

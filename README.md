@@ -1,6 +1,6 @@
 # ELDORIA – Das Vermächtnis der sieben Sterne
 
-2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.1.0: Kapitel 1** (Hainfurt, Flüsterpfad, Waldtempel).
+2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.2.0: Kapitel 1, neue Grafik** (Hainfurt, Flüsterpfad, Waldtempel).
 Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 
 ## Steuerung

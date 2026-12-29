@@ -31,14 +31,11 @@ var mod: CanvasModulate
 var night_lights: Array[PointLight2D] = []
 var weather: Weather
 var wt := 0.0
-static var fancy := false     # Grafikmuster
+static var fancy := true      # Lichteffekte (Einstellung)
 var dark := 0.0
 var shad: CanvasGroup
 var fxl: LightFx
 var torches: Array[PointLight2D] = []
-
-static func neu(n: String) -> String:
-	return n + "_neu" if fancy and ResourceLoader.exists("res://assets/sprites/%s_neu.png" % n) else n
 
 ## Geworfener Schatten: gekippte schwarze Kopie des Sprites. Die Gruppe verhindert doppelte Dunkelheit.
 func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
@@ -53,6 +50,7 @@ func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
 func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
 	props.clear(); solids.clear(); gates.clear(); night_lights.clear(); order.clear()
+	fancy = Game.set_.light
 	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles
 	size = Vector2i(tiles[0].length(), tiles.size())
 	age = 0; solved = Game.flag("solved_" + id); arena = false; boss = null; push_t = 0
@@ -127,10 +125,10 @@ func spawn(i: String, p: Vector2) -> Enemy:
 
 func light(p: Vector2, c: Color, en: float, parent: Node2D, night := false) -> PointLight2D:
 	var l := PointLight2D.new()
-	l.texture = Game.tex("sprites/light"); l.color = c; l.energy = en
+	l.texture = Game.tex("sprites/light"); l.texture_scale = 0.5; l.color = c; l.energy = en
 	l.position = p - parent.position
 	if fancy:
-		l.texture = Game.tex("sprites/light_neu"); l.texture_scale = 0.72
+		l.texture = Game.tex("sprites/light"); l.texture_scale = 0.72
 		if parent is Prop and parent.type == "torch": l.texture_scale = 1.5; l.color = Color(1, 0.58, 0.24); l.energy = 1.5; l.shadow_enabled = true; torches.append(l)
 		if parent is Prop and parent.type == "lamp": l.texture_scale = 0.95; l.color = Color(1, 0.66, 0.32)
 		if parent is Player: l.texture_scale = 0.8; l.color = Color(0.7, 0.8, 1); l.energy = 0.34

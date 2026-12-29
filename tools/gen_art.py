@@ -1,77 +1,6 @@
 """Erzeugt alle Sprites in assets/sprites. Alles eigenständig, keine Fremdgrafik."""
 from pix import *
 S="assets/sprites/"; rng=np.random.default_rng(7)
-# ---------- Figuren ----------
-DOWN=["....hhhhhh....","..hhhiihhhhh..",".hhiiihhhhhhh.",".hhihhhhhhhhH.",".hhhhshhhshhH.",".hhsssssssshH.",".hsswessewssH.",".SsskessekssS.","..SsssssssssS.","...SSssssSS...",
-"...cicccccc...","..tCccccccCt..",".tittttttttTt.",".ttTttttttTTt.",".ss.llgglL.ss.","...tittttTT...","...tttTtttT...","...ppp..ppP...","...bbb..bbB...","...bbb..bbB..."]
-UP=["....hhhhhh....","..hhhiihhhhh..",".hhiiihhhhhhh.",".hhihhhhhhhhH.",".hhhhhhhhhhhH.",".hhhhhhhhhhhH.",".hhhhhhhhhhHH.",".ShhhhhhhhHHS.","..hHhhHhhHHh..","...HHhHHhHH...",
-"...ccicccccC..","..tccccccccCt.",".ttttcCttttTt.",".ttTtcCtttTTt.",".ss.lcClll.ss.","...titCttTT...","...tttttttT...","...ppp..ppP...","...bbb..bbB...","...bbb..bbB..."]
-SIDE=["....hhhhhh....","..hhiiihhhhh..",".hhiihhhhhhhh.",".hhihhhhhhhhh.",".Hhhhhhhhhshh.",".Hhhhhhsssss..",".Hhhhssssesw..","..HhhsSssess..","..HHhSssssss..","...HHSSsssS...",
-"..cccicccc....","ccCccccccC....","cC..tittttT...","....ttssttT...","....llsslg....","....tittttT...","....tttttTT...","....ppppP.....","....bbbbbb....","....bbbbbb...."]
-LEG={ # Beinreihen je Schritt
-"f":[["...ppp..ppP...","...bbb..bbB...","...bbb..bbB..."],["...ppp..ppP...","...bbb..bbB...","...bbb........"],["...ppp..ppP...","...bbb..bbB...","........bbB..."]],
-"s":[["....ppppP.....","....bbbbbb....","....bbbbbb...."],["...ppp.ppP....","..bbb...bbbb..","..bb....bbbb.."],["....ppPP......","....bbbBB.....",".....bbbb....."]]}
-def pal(hair,cloth,scarf,skin="e8b088",pants=("4a4068","342c50"),boots=("7a4a30","543020"),belt=("8a5a34","5e3a24"),eye="2a2440"):
-    p=dict(h=hexc(hair[1]),H=hexc(hair[0]),i=hexc(hair[2]),t=hexc(cloth[1]),T=hexc(cloth[0]),c=hexc(scarf[1]),C=hexc(scarf[0]),p=hexc(pants[0]),P=hexc(pants[1]),b=hexc(boots[0]),B=hexc(boots[1]),l=hexc(belt[0]),L=hexc(belt[1]),g=hexc("f4d060"),s=hexc(skin),w=hexc("fff4e8"),e=hexc(eye),k=hexc("e8987c"))
-    r=hexc(skin);p['S']=(int(r[0]*.8),int(r[1]*.7),int(r[2]*.72),255);return p
-HL={}
-def body(tpl,legs,p,over=None,bob=0):
-    rows=list(tpl[:17])+legs
-    if over:
-        for y,r in over.items(): rows[y]="".join(o if o!='_' else c for o,c in zip(r,rows[y]))
-    a=asc(rows,p,14)
-    # Glanzfarbe 'i' im Stoff/Schal passend zur Umgebung einfärben
-    for y in range(10,17):
-        for x in range(14):
-            if rows[y][x]=='i':
-                b=p['c'] if y<12 else p['t'];a[y,x]=tuple(min(255,int(v*1.25)+14) for v in b[:3])+(255,)
-    c=new(16,24);paste(c,a,1,3+bob);return outline(c)
-def char(name,p,od=None,ou=None,os=None,post=None):
-    R=[]
-    for tpl,k,o,d in((DOWN,"f",od,"d"),(UP,"f",ou,"u"),(SIDE,"s",os,"s")):
-        fr=[body(tpl,LEG[k][i],p,o,b) for i,b in((0,0),(1,-1),(0,0),(2,-1))]
-        if post: fr=[post(f,d) for f in fr]
-        R.append(np.concatenate(fr,1))
-    a=np.concatenate(R,0);save(a,S+name+".png");return a
-kael=pal(("2c2a4c","4a4a78","7c84b4"),("24487c","3870a8"),("8c2438","d04048"))
-sheets=[char("kael",kael)]
-LONG_D={7:"H_"+"_"*10+"_H",8:"hH__________Hh".replace(" ","_"),9:"hH__________Hh",10:"hH__________Hh",11:"hH__________HH",12:"_H__________H_"}
-LONG_U={9:"..hhHhhHhhHH..",10:"..hhhhhhhhHH..",11:"..hhHhhhHhHH..",12:"_thhhhhHhhHHt_",13:"_t_hHhhhhHH_t_",14:"____hHhhHH____"}
-LONG_S={7:".HHhhs________",8:".HHhh_________",9:".HHhhH________",10:".Hhhh_________",11:".HHhh_________",12:"..HH__________"}
-BEARD_D={7:"_hskessekshH__",8:"_hhhssssshhH__",9:"..hhhhhhhHH...",10:"...hhihhhH....",11:"_____hhhh_____"}
-BEARD_S={7:"_____hh_______",8:"_____hhhhsh___",9:"____HhhhhhH___",10:"______hhhh____"}
-APRON={12:"____wwww______",13:"____wwwww_____",15:"____wwwwww____",16:"____wwwwww____"}
-LONG_D[7]="H____________H"
-def npc(n,h,c,s,o=(None,None,None),**k): sheets.append(char(n,pal(h,c,s,**k),*o))
-npc("rurik",("70707c","a8a8b4","dcdce4"),("4c5460","76828c"),("3c5c38","5c8c4c"),(BEARD_D,None,BEARD_S))
-npc("torben",("5c3418","8c5428","c08040"),("7c5420","b88434"),("54306c","80489c"),(APRON,None,None))
-npc("fynn",("a04818","d87028","f8a850"),("386030","589048"),("b88830","e8c058"),pants=("7c5c40","5c4030"))
-npc("greta",("8c8494","c4bccc","f0ecf4"),("643c70","905c98"),("3c7068","58a090"),(LONG_D,LONG_U,LONG_S))
-npc("brom",("1c1820","3c343c","645858"),("5c3428","884c38"),("4c4c54","74747c"),(BEARD_D|{13:"____LLLLL_____",15:"____LLLLLL____",16:"____LLLLLL____"},None,BEARD_S),skin="c88860")
-npc("oskar",("4c4030","78684c","a89870"),("486c74","6c98a0"),("a87838","d8a854"))
-npc("lina",("6c2028","a83438","e06050"),("a04c70","d87898"),("e0d0a8","f8ecd0"),(LONG_D,LONG_U,LONG_S))
-npc("elira",("c0a058","f0d888","fff8d0"),("b0b4d8","e8ecfc"),("5c80c8","8cb8f0"),(LONG_D,LONG_U,LONG_S),pants=("d0d4ec","a0a8cc"),boots=("c8a050","947034"),eye="3868b0")
-# Gegner-Humanoide
-BONE=("a09880","e0dcc4","fffcec")
-SK_D={0:"....hhhhhh....",1:"..hhhiihhhhh..",2:".hhiiihhhhhhh.",3:".hhihhhhhhhhH.",4:".hhhhhhhhhhhH.",5:".hheeehheeehH.",6:".hheReHheReHH.",7:"..hheehhehhH..",8:"...hhheehhH...",9:"...hehehehH...",10:"....hHhHhH....",11:"..hh_hhhh_Hh..",12:".hh.HeHeHH.hh.",13:".h..hhhhhH..h.",14:".hh..HeHe..hh.",15:"....hhhhhh....",16:"....h.HH.h...."}
-SK_S={4:".Hhhhhhhhhhhh.",5:".Hhhhhhheeehh.",6:".HhhhhhheRehh.",7:"..Hhhhhhheehh.",8:"..HHhhHhhhhh..",9:"....HHhehehe..",10:".....hHhH.....",11:"....hhhhhH....",12:"....HeHehH....",13:"....hhhhhhh...",14:".....HeHehh...",15:"....hhhhhh....",16:"....h..HH....."}
-SK_U={k:"."*14 for k in ()}|{9:"...HhhhhhhH...",10:"....hHhHhH....",11:"..hh_hhhh_Hh..",12:".hh.HeHeHH.hh.",13:".h..hhhhhH..h.",14:".hh..HeHe..hh.",15:"....hhhhhh....",16:"....h.HH.h....",7:".hhhhhhhhhhHH."}
-def skp(cl=None):
-    p=pal(BONE,cl or BONE[:2],BONE[:2],pants=("c8c0a4","8c8468"),boots=("e0dcc4","a09880"));p['R']=hexc("ff5040");return p
-sheets.append(char("skeleton",skp(),SK_D,SK_U,SK_S))
-q=skp();q['h']=hexc("5c7848");q['H']=hexc("3c5434");q['i']=hexc("88a860")
-HOOD_D={4:".hhHeeeeeeHhH.",5:".hHeeeeeeeeHH.",6:".hHeeReeReeHH.",7:".hHeeReeReeHH.",8:"..hHeeeeeeHH..",9:"...hHHHHHHH..."}
-HOOD_S={4:".Hhhhhhheeeh..",5:".HhhhhHeeeeH..",6:".HhhhhHeeReH..",7:"..HhhhHeeReH..",8:"..HHhhHeeee...",9:"...HHHHHHH...."}
-HOOD_U={7:".hhhhhhhhhhHH.",8:"..hhhhhhhhHH.."}
-def hood(n,h,c,s,eye,**k):
-    p=pal(h,c,s,**k);p['R']=hexc(eye);p['e']=hexc("181020");sheets.append(char(n,p,HOOD_D,HOOD_U,HOOD_S))
-hood("archer",("34502c","547c40","88ac5c"),("5c4428","80643c"),("34502c","547c40"),"ffd040",skin="b09c84")
-hood("mage",("3c2068","6438a0","a070dc"),("3c2068","6438a0"),("a88430","e8c458"),"60f0ff",skin="9088b0",pants=("50308c","341c60"),boots=("3c2068","281448"))
-HELM_D={0:"....hhRRhh....",1:"..hhhiRihhhh..",4:".hhhhhhhhhhhH.",5:".hHHHHHHHHHHH.",6:".hHeRReeRReHH.",7:".hHHHHeeHHHHH.",8:"..hhhheehhhH..",9:"...hhheehhH..."}
-HELM_S={0:"..RRhhhhhh....",1:".RRhiihhhhhh..",4:".Hhhhhhhhhhhh.",5:".HhhhhhHHHHHH.",6:".HhhhhhHeRReH.",7:"..HhhhhHHHHHe.",8:"..HHhhhhhehe..",9:"...HHhhhhheh.."}
-HELM_U={0:"....hhRRhh....",1:"..hhhRRihhhh..",2:".hhiiRRhhhhhh.",3:".hhihRRhhhhhH.",7:".hhhhhhhhhhHH."}
-p=pal(("48485c","84889c","c8d0dc"),("48485c","6c7088"),("5c2430","8c3440"),pants=("5c6074","404458"),boots=("6c7088","484c60"));p['R']=hexc("d83c44")
-sheets.append(char("guard",p,HELM_D,HELM_U,HELM_S))
 # ---------- Tiere / Schleim ----------
 G=ramp("185048","208060","38b068","80dc70","d8f8a8")
 def slime(w,h,z=0):
@@ -390,13 +319,11 @@ def thorn(i):
     return outline(a)
 save(sheet([thorn(i) for i in range(3)]),S+"thorn.png")
 # Weiches Licht
-y,x=np.mgrid[0:128,0:128];d=np.hypot(x-63.5,y-63.5)/64;v=np.clip(1-d,0,1)**1.4;v=np.floor(v*10+((x+y)%2)*.5)/10
-l=np.zeros((128,128,4),np.uint8);l[...,:3]=255;l[...,3]=np.clip(v*255,0,255);save(l,S+"light.png")
+y,x=np.mgrid[0:256,0:256];d=np.hypot(x-127.5,y-127.5)/128;v=np.clip(1-d,0,1)**2;l=np.zeros((256,256,4),np.uint8);l[...,:3]=255;l[...,3]=v*255;save(l,S+"light.png")
 # Kontaktbogen zur Sichtprüfung
 import sys
 if len(sys.argv)>1:
     C=new(400,520);rect(C,0,0,400,520,(84,140,84,255));Y=0
-    for i,s in enumerate(sheets[:12]): paste(C,s,(i%6)*66,(i//6)*74)
     x=0
     for n in("slime","wolf","bat","dog","mini","mini_shield"): im=np.array(Image.open(S+n+".png"));paste(C,im,x,150);x+=im.shape[1]+4
     paste(C,np.array(Image.open(S+"dorngar.png")),0,194);x=0

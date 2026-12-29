@@ -19,9 +19,9 @@ func _init(t: String, tl: Vector2i, k := "", a := []) -> void:
 	position = Vector2(tl) * 16 + Vector2(8, 16)
 
 func make(tex: String, hf := 1, vf := 1, off := Vector2.ZERO) -> void:
-	if World.neu(tex) != tex: hf = 9
+	if Game.is_figure(tex): hf = 9
 	spr = Sprite2D.new()
-	spr.texture = Game.tex("sprites/" + World.neu(tex))
+	spr.texture = Game.tex("sprites/" + tex)
 	spr.hframes = hf; spr.vframes = vf
 	spr.centered = false
 	spr.offset = Vector2(-spr.texture.get_width() / hf / 2, -spr.texture.get_height() / vf + 1) + off

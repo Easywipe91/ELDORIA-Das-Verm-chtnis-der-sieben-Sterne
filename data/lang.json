@@ -431,6 +431,10 @@
   "Der Moosritter versperrt den Weg!",
   "The Moss Knight bars the way!"
  ],
+ "light": [
+  "Lichteffekte",
+  "Light effects"
+ ],
  "ambience": [
   "Umgebung",
   "Ambience"
