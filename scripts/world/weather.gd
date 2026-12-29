@@ -35,6 +35,20 @@ func _draw() -> void:
 			var q := Vector2(fposmod(p.x + sin(t + i) * 9 - t * (14 + p.z * 22) - c.x, vw), fposmod(p.y + t * (26 + p.z * 34) - c.y, vh))
 			draw_rect(Rect2(q.round(), Vector2.ONE * (1 + int(p.z > 0.6))), Color(1, 1, 1, 0.55 + p.z * 0.4))
 		return
+	# Asche, Sand, Wolkenfetzen und sichtbarer Wind
+	if world.theme in ["ash", "desert"] and not world.indoor:
+		var col := Color(1, 0.6, 0.3, 0.8) if world.theme == "ash" else Color(0.95, 0.85, 0.6, 0.55)
+		for i in n:
+			var p: Vector3 = pts[i]
+			var q := Vector2(fposmod(p.x + t * (10 if world.theme == "ash" else 70 + p.z * 60) + sin(t + i) * 6 - c.x, vw), fposmod(p.y - t * (14 + p.z * 16 if world.theme == "ash" else -6.0) - c.y, vh))
+			draw_rect(Rect2(q.round(), Vector2(1 if world.theme == "ash" else 3, 1)), col if i % 3 else Color(0.35, 0.3, 0.35, 0.6))
+		return
+	for z in world.m.get("wind", []) + ([[0, 0, world.size.x, world.size.y, world.gale.x, world.gale.y]] if world.gale != Vector2.ZERO else []):
+		var d := Vector2(z[4], z[5])
+		for i in int(z[2] * z[3] / 5.0) + 3:
+			var p: Vector3 = pts[i % pts.size()]
+			var o := Vector2(fposmod(p.x * 3.7 + d.x * t * 2.2, z[2] * 16), fposmod(p.y * 5.3 + d.y * t * 2.2, z[3] * 16)) + Vector2(z[0], z[1]) * 16 - c.round()
+			draw_line(o, o + d.normalized() * (7 + p.z * 6), Color(1, 1, 1, 0.4), 1)
 	for i in n / 3:
 		var p: Vector3 = pts[i]
 		var q := Vector2(fposmod(p.x + sin(t * 0.7 + i) * 14 + t * (4 if world.theme != "forest" else 11) - c.x, vw), fposmod(p.y + cos(t * 0.5 + i * 2) * 9 + (t * 9 if world.theme == "forest" and not Game.is_night() else 0.0) - c.y, vh))

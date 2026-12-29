@@ -1,7 +1,7 @@
 # Architektur
 
 - `scripts/core`: `game` (Daten, Spielstand, Quests, Handel, Speichern), `controls` (Eingabe), `sfx` (Audio). Autoloads.
-- `scripts/combat`: `actor` (Basis), `player`, `enemy`, `boss` (Basis) mit `dorngar`, `aion`, `neryx`, `shot`.
+- `scripts/combat`: `actor` (Basis), `player`, `enemy`, `boss` (Basis) mit `dorngar`, `aion`, `neryx`, `ignar`, `kharum`, `zephar`, `shot`.
 - `scripts/world`: `world` (Karte, Türen, Rätsel, Kollision), `prop`, `fx`, `weather`, `light_fx`.
 - `scripts/ui`: `ui_base`, `hud`, `dialog`, `menu`, `fishing`.
 - `scripts/main.gd`: Ablauf. Alles läuft über `step(dt)`, dadurch sind Tests ohne Bild möglich.
@@ -14,3 +14,7 @@
 - Kartenböden werden vorab gebacken, Kollision kommt aus dem Kachelraster.
 - Spielstand: Version, Prüfsumme, Temp-Datei, `.bak`. Neue Felder erhalten beim Laden Standardwerte.
 - Magie regeneriert langsam, damit der Bosskampf nie unlösbar wird.
+
+## Kacheln in den Karten
+`.` Boden, `:` Weg, `#` Mauer, `T` Baum/Rand, `~` Wasser, `l` Lava, `g` Abgrund, `i` Eis, `s` Treibsand, `I` Eisblock, `X` Riss, `P` Pflock, `o` Hakenpfosten, `c` Kaktus, `,` Gras.
+Zusätzliche Kartenfelder: `wind` (Schubzonen), `waves` (Arena), `race` (Rennen), `portals`, `spike` (Aussehen der Bodenangriffe), `dark`, `beam`, `torch` (Licht).

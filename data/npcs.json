@@ -446,7 +446,20 @@
     ],
     "do": [
      "quest:main3:done",
+     "quest:main4:0",
      "ending:end_3"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=done",
+     "quest:main4=none"
+    ],
+    "say": [
+     "seren5"
+    ],
+    "do": [
+     "quest:main4:0"
     ]
    },
    {
@@ -501,6 +514,494 @@
     ],
     "do": [
      "shop:nym"
+    ]
+   }
+  ]
+ },
+ "varek": {
+  "look": "varek",
+  "rules": [
+   {
+    "if": [
+     "quest:main4=0"
+    ],
+    "say": [
+     "varek1",
+     "varek2",
+     "varek3"
+    ],
+    "do": [
+     "quest:main4:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=1"
+    ],
+    "say": [
+     "varek_wait"
+    ],
+    "do": [
+     "shop:varek"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=2"
+    ],
+    "say": [
+     "varek4",
+     "varek5"
+    ],
+    "do": [
+     "quest:main4:done",
+     "quest:main5:0",
+     "ending:end_4"
+    ]
+   },
+   {
+    "say": [
+     "varek6"
+    ],
+    "do": [
+     "shop:varek"
+    ]
+   }
+  ]
+ },
+ "rashid": {
+  "look": "rashid",
+  "rules": [
+   {
+    "if": [
+     "quest:main5=0"
+    ],
+    "say": [
+     "rashid1",
+     "rashid2",
+     "rashid3"
+    ],
+    "do": [
+     "quest:main5:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=1"
+    ],
+    "say": [
+     "rashid_wait"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=2"
+    ],
+    "say": [
+     "rashid4",
+     "rashid5"
+    ],
+    "do": [
+     "quest:main5:done",
+     "quest:main6:0",
+     "ending:end_5"
+    ]
+   },
+   {
+    "say": [
+     "rashid6"
+    ]
+   }
+  ]
+ },
+ "aeris": {
+  "look": "aeris",
+  "rules": [
+   {
+    "if": [
+     "quest:main6=0"
+    ],
+    "say": [
+     "aeris1",
+     "aeris2",
+     "aeris3"
+    ],
+    "do": [
+     "quest:main6:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=1"
+    ],
+    "say": [
+     "aeris_wait"
+    ],
+    "do": [
+     "shop:aeris"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=2"
+    ],
+    "say": [
+     "aeris4",
+     "aeris5"
+    ],
+    "do": [
+     "quest:main6:done",
+     "ending:end_6"
+    ]
+   },
+   {
+    "say": [
+     "aeris6"
+    ],
+    "do": [
+     "shop:aeris"
+    ]
+   }
+  ]
+ },
+ "korb": {
+  "look": "korb",
+  "rules": [
+   {
+    "say": [
+     "korb1"
+    ],
+    "do": [
+     "goto:arena:9:7"
+    ]
+   }
+  ]
+ },
+ "samira": {
+  "look": "samira",
+  "rules": [
+   {
+    "say": [
+     "samira1"
+    ],
+    "do": [
+     "heal",
+     "shop:samira"
+    ]
+   }
+  ]
+ },
+ "keno": {
+  "look": "keno",
+  "rules": [
+   {
+    "say": [
+     "keno1"
+    ],
+    "do": [
+     "race"
+    ]
+   }
+  ]
+ },
+ "boreas": {
+  "look": "boreas",
+  "rules": [
+   {
+    "if": [
+     "has:wind_cloak:1"
+    ],
+    "say": [
+     "boreas1"
+    ],
+    "do": [
+     "race"
+    ]
+   },
+   {
+    "say": [
+     "boreas0"
+    ]
+   }
+  ]
+ },
+ "cirrus": {
+  "look": "cirrus",
+  "rules": [
+   {
+    "say": [
+     "cirrus1"
+    ],
+    "do": [
+     "shop:cirrus"
+    ]
+   }
+  ]
+ },
+ "malik": {
+  "look": "malik",
+  "rules": [
+   {
+    "if": [
+     "quest:sandpest=none"
+    ],
+    "say": [
+     "malik1"
+    ],
+    "do": [
+     "mark:sand_kills",
+     "quest:sandpest:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:sandpest=0",
+     "kills:sand_kills:10"
+    ],
+    "say": [
+     "malik_done"
+    ],
+    "do": [
+     "coins:100",
+     "quest:sandpest:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:sandpest=0"
+    ],
+    "say": [
+     "malik_wait"
+    ]
+   },
+   {
+    "say": [
+     "malik_after"
+    ]
+   }
+  ]
+ },
+ "asha": {
+  "look": "asha",
+  "rules": [
+   {
+    "if": [
+     "quest:ember=none"
+    ],
+    "say": [
+     "asha1"
+    ],
+    "do": [
+     "quest:ember:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:ember=0",
+     "has:ember_ore:3"
+    ],
+    "say": [
+     "asha_done"
+    ],
+    "do": [
+     "take:ember_ore:3",
+     "give:potion_l:1",
+     "coins:70",
+     "quest:ember:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:ember=0"
+    ],
+    "say": [
+     "asha_wait"
+    ]
+   },
+   {
+    "say": [
+     "asha_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "pyra": {
+  "look": "pyra",
+  "rules": [
+   {
+    "if": [
+     "quest:tools=none"
+    ],
+    "say": [
+     "pyra1"
+    ],
+    "do": [
+     "quest:tools:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:tools=0",
+     "has:tools:1"
+    ],
+    "say": [
+     "pyra_done"
+    ],
+    "do": [
+     "take:tools:1",
+     "give:heart_piece:1",
+     "quest:tools:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:tools=0"
+    ],
+    "say": [
+     "pyra_wait"
+    ]
+   },
+   {
+    "say": [
+     "pyra_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "jafar": {
+  "look": "jafar",
+  "rules": [
+   {
+    "if": [
+     "quest:scrolls=none"
+    ],
+    "say": [
+     "jafar1"
+    ],
+    "do": [
+     "quest:scrolls:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:scrolls=0",
+     "has:scroll:2"
+    ],
+    "say": [
+     "jafar_done"
+    ],
+    "do": [
+     "take:scroll:2",
+     "coins:120",
+     "quest:scrolls:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:scrolls=0"
+    ],
+    "say": [
+     "jafar_wait"
+    ]
+   },
+   {
+    "say": [
+     "jafar_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "zahra": {
+  "look": "zahra",
+  "rules": [
+   {
+    "if": [
+     "quest:spice=none"
+    ],
+    "say": [
+     "zahra1"
+    ],
+    "do": [
+     "quest:spice:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:spice=0",
+     "has:spice:3"
+    ],
+    "say": [
+     "zahra_done"
+    ],
+    "do": [
+     "take:spice:3",
+     "give:ring_luck:1",
+     "coins:30",
+     "quest:spice:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:spice=0"
+    ],
+    "say": [
+     "zahra_wait"
+    ]
+   },
+   {
+    "say": [
+     "zahra_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "talia": {
+  "look": "talia",
+  "rules": [
+   {
+    "if": [
+     "quest:feathers=none"
+    ],
+    "say": [
+     "talia1"
+    ],
+    "do": [
+     "quest:feathers:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:feathers=0",
+     "has:feather:4"
+    ],
+    "say": [
+     "talia_done"
+    ],
+    "do": [
+     "take:feather:4",
+     "give:ring_mage:1",
+     "coins:50",
+     "quest:feathers:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:feathers=0"
+    ],
+    "say": [
+     "talia_wait"
+    ]
+   },
+   {
+    "say": [
+     "talia_after"
+    ],
+    "do": [
+     "shop:talia"
     ]
    }
   ]

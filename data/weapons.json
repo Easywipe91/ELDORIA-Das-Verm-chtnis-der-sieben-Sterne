@@ -47,6 +47,33 @@
   "charge_reach": 8,
   "spin_mult": 2.0
  },
+ "star_sword": {
+  "damage": 6,
+  "reach": 18,
+  "width": 16,
+  "time": 0.19,
+  "active": [
+   0.03,
+   0.14
+  ],
+  "recover": 0.04,
+  "knock": 150,
+  "charge": 0.55,
+  "charge_mult": 2.0,
+  "charge_reach": 9,
+  "spin_mult": 2.0
+ },
+ "hook": {
+  "damage": 1
+ },
+ "hammer": {
+  "damage": 4
+ },
+ "gust": {
+  "damage": 1,
+  "mana": 2,
+  "speed": 190
+ },
  "fire": {
   "damage": 4,
   "mana": 3,

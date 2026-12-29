@@ -66,7 +66,7 @@ L={
 "timo1":["Mein Schlitten ist auf dem gefrorenen See liegen geblieben!","My sled got left on the frozen lake!"],"timo_wait":["Der See ist im Südosten der Frostgipfel. Rutsch nicht aus!","The lake is in the south-east of the Frost Peaks. Don't slip!"],"timo_done":["Mein Schlitten! Hier, den Herzsplitter hab ich gefunden.","My sled! Here, I found this heart piece."],"timo_after":["Hui! Noch eine Runde!","Whee! One more round!"],
 "sella1":["Der Wind hat mir 3 Notenblätter einer alten Melodie gestohlen.","The wind stole 3 sheets of an old melody from me."],"sella_wait":["Eines sah ich hier im Dorf, die anderen flogen in die Berge.","I saw one here in the village, the others flew into the mountains."],"sella_done":["Die Melodie ist vollständig! Nimm den Ring der Stärke.","The melody is complete! Take this ring of strength."],"sella_after":["Es ist das Lied, das deine Mutter sang.","It is the song your mother used to sing."],
 "seren1":["Du trägst Sternenlicht. Ich bin Seren. Neryx schützte uns, bis der Schatten kam.","You carry starlight. I am Seren. Neryx protected us until the shadow came."],"seren2":["Ihr Tempel liegt auf der Insel. Ich öffne den Steg. Bitte töte nur den Schatten in ihr.","Her temple is on the island. I will open the causeway. Please slay only the shadow within her."],"seren_wait":["Der Steg zur Insel beginnt am Südufer.","The causeway to the island starts at the south shore."],
-"seren3":["Das Wasser ist wieder klar! Doch hör zu: Ich sah Morvath ohne Helm.","The water is clear again! But listen: I saw Morvath without his helmet."],"seren4":["Es ist König Arvand. Er will seine tote Frau zurückholen, und jemand flüstert ihm zu …","It is King Arvand. He wants his dead wife back, and someone whispers to him …"],"seren5":["Mira wurde zu den Aschenlanden gebracht. Dieser Weg öffnet sich in Kapitel 4.","Mira was taken to the Ashlands. That road opens in chapter 4."],"seren6":["Möge das Wasser dich tragen.","May the water carry you."],
+"seren3":["Das Wasser ist wieder klar! Doch hör zu: Ich sah Morvath ohne Helm.","The water is clear again! But listen: I saw Morvath without his helmet."],"seren4":["Es ist König Arvand. Er will seine tote Frau zurückholen, und jemand flüstert ihm zu …","It is King Arvand. He wants his dead wife back, and someone whispers to him …"],"seren6":["Möge das Wasser dich tragen.","May the water carry you."],
 "liora1":["Psst. Liora, Diebin. Ich klaue nur von Leuten, die es verdienen.","Psst. Liora, thief. I only steal from those who deserve it."],"liora2":["Auf den kleinen Inseln liegen Truhen. Mit den richtigen Stiefeln kämst du hin.","There are chests on the small islands. With the right boots you could get there."],"liora3":["Schicke Stiefel! Die Inseln gehören dir. Fast alle.","Nice boots! The islands are yours. Most of them."],
 "nym1":["Krabben und Quallen überall! Besiege 8 Gegner, ja?","Crabs and jellyfish everywhere! Defeat 8 enemies, will you?"],"nym_wait":["Noch nicht genug. Achtung: Leuchtende Quallen nicht schlagen!","Not enough yet. Careful: don't strike glowing jellyfish!"],"nym_done":["Endlich Ruhe! Hier, 80 Münzen.","Peace at last! Here, 80 coins."],"nym_after":["Ware gefällig?","Care for some goods?"],
 "orlan1":["Angeln beruhigt. Fang 3 Fische an den Blasen im Wasser und zeig sie mir.","Fishing calms the soul. Catch 3 fish where the water bubbles and show me."],"orlan_wait":["Geduld. Erst drücken, wenn es zuckt.","Patience. Only press when it twitches."],"orlan_done":["Petri Heil! 60 Münzen, und ab jetzt brate ich dir deine Fische.","Well caught! 60 coins, and from now on I'll fry your fish."],"orlan_after":["Gebratener Fisch gibt Kraft.","Fried fish gives strength."],
@@ -76,7 +76,39 @@ L={
 "q_main3":["Klage der Tiefe","Lament of the Deep"],"q_main3_0":["Reise westlich von Hainfurt nach Aqualis und sprich mit Seren.","Travel west of Hainfurt to Aqualis and talk to Seren."],"q_main3_1":["Rette Neryx im Versunkenen Tempel auf der Insel.","Save Neryx in the Sunken Temple on the island."],"q_main3_2":["Kehre zu Seren zurück.","Return to Seren."],
 "q_ice":["Eisforschung","Ice Research"],"q_ice_0":["Bring Edda 3 Eiskristalle.","Bring Edda 3 ice crystals."],"q_sled":["Timos Schlitten","Timo's Sled"],"q_sled_0":["Finde den Schlitten auf dem gefrorenen See.","Find the sled on the frozen lake."],"q_melody":["Alte Melodie","Old Melody"],"q_melody_0":["Finde 3 Notenblätter für Sella.","Find 3 sheets of music for Sella."],
 "q_shells":["Muschelsuche","Shell Hunt"],"q_shells_0":["Finde 4 Muscheln am Ufer.","Find 4 shells along the shore."],"q_fish":["Petri Heil","Gone Fishing"],"q_fish_0":["Fange 3 Fische und zeig sie Orlan.","Catch 3 fish and show them to Orlan."],"q_pest":["Plage am See","Lake Pests"],"q_pest_0":["Besiege 8 Gegner und sprich mit Nym.","Defeat 8 enemies and talk to Nym."],
-"b_dorngar":["Dorngar","Dorngar"],"b_mini":["Moosritter","Moss Knight"],"b_warden":["Uhrwächter","Clock Warden"],"b_aion":["Aion, Wächter der Zeit","Aion, Keeper of Time"],"b_crabking":["Panzerkrabbe","Shellback"],"b_neryx":["Neryx, die Tiefenschlange","Neryx, the Deep Serpent"],
+"seren5":["Mira wurde zu den Aschenlanden gebracht, östlich vom Flüsterpfad. Der Weg ist jetzt frei.","Mira was taken to the Ashlands, east of the Whisper Path. The way is open now."],
+"barrier_e":["Heiße Asche versperrt den Weg nach Osten.","Hot ash blocks the road east."],"barrier_s":["Der Weg nach Süden ist noch gesperrt.","The road south is still closed."],"barrier_forge":["Das Tor zur Schmiede ist verriegelt. Varek in Glutheim hat den Schlüssel.","The forge gate is barred. Varek in Glutheim has the key."],"barrier_pyr":["Sandverwehungen. Rashid in der Oase weiß Rat.","Sand drifts. Rashid in the oasis can help."],"barrier_storm":["Eine Windwand. Sprich mit Aeris in Aerion.","A wall of wind. Talk to Aeris in Aerion."],
+"r_asche":["Aschenlande","Ashlands"],"r_glutheim":["Glutheim","Glutheim"],"r_forge":["Schmiede des Feuers","Forge of Fire"],"r_arena":["Arena von Glutheim","Arena of Glutheim"],"r_sahran":["Sahran","Sahran"],"r_oase":["Oase Sahran","Sahran Oasis"],"r_pyramid":["Wüstenpyramide","Desert Pyramid"],"r_himmel":["Himmelsinseln","Sky Islands"],"r_aerion":["Aerion","Aerion"],"r_storm":["Tempel des Sturms","Temple of Storms"],
+"b_forger":["Schmiedegolem","Forge Golem"],"b_ignar":["Ignar, Herr der Glut","Ignar, Lord of Embers"],"b_scorpking":["Riesenskorpion","Giant Scorpion"],"b_kharum":["Kharum, der steinerne Pharao","Kharum, the Stone Pharaoh"],"b_thunderbird":["Donnervogel","Thunderbird"],"b_zephar":["Zephar, der Sturmfürst","Zephar, Lord of Storms"],
+"intro_forger":["Der Schmiedegolem schürt seine Glut. Nach drei Schlägen überhitzt er!","The Forge Golem stokes its fire. After three blows it overheats!"],"intro_ignar":["Ignar: „Ich schmiede Morvaths Krone!“ Steckt sein Hammer fest, reiß ihm mit dem Greifhaken den Panzer auf.","Ignar: 'I forge Morvath's crown!' When his hammer is stuck, tear his armor open with the grappling hook."],
+"intro_scorpking":["Ein Riesenskorpion! Beim dritten Stich bleibt sein Stachel stecken.","A Giant Scorpion! On the third strike its sting gets stuck."],"intro_kharum":["Kharum: „Niemand stört den Schlaf der Könige.“ Zerschlage seine Hände mit dem Erdhammer!","Kharum: 'None disturb the sleep of kings.' Shatter his hands with the earth hammer!"],
+"intro_thunderbird":["Der Donnervogel stürzt quer durch den Raum. An der Wand wird er benommen.","The Thunderbird dives across the room. Hitting the wall stuns it."],"intro_zephar":["Zephar: „Der Himmel gehört dem Sturm!“ Landet er auf einem Podest, gleite hinüber und schlag zu.","Zephar: 'The sky belongs to the storm!' When he lands on a platform, glide across and strike."],
+"ignar_done":["Ignar: „Die Krone … ist schon fort. Nimm meine Robe, Feuerherz.“","Ignar: 'The crown … is already gone. Take my robe, fire-heart.'"],"kharum_done":["Kharum: „Vaelkor … er flüstert aus den Schatten. Das Siegel der Erde ist dein.“","Kharum: 'Vaelkor … he whispers from the shadows. The seal of earth is yours.'"],"zephar_done":["Der Sturm legt sich. Zephar neigt den Kopf und schenkt dir seine Stiefel.","The storm calms. Zephar bows his head and gives you his boots."],
+"learn_hook":["Greifhaken: zieht dich zu Pfosten und Truhen, betäubt Gegner.","Grappling hook: pulls you to posts and chests, stuns foes."],"learn_hammer":["Erdhammer: treibt Pflöcke ein, drückt Knöpfe, zerschlägt Risse.","Earth hammer: drives pegs, presses buttons, smashes cracks."],"learn_wind_cloak":["Windmantel: Ausweichen gedrückt halten, um über Abgründe zu gleiten.","Wind cloak: hold dodge to glide across chasms."],
+"n_varek":["Varek","Varek"],"n_asha":["Asha","Asha"],"n_korb":["Korb","Korb"],"n_pyra":["Pyra","Pyra"],"n_rashid":["Rashid","Rashid"],"n_samira":["Samira","Samira"],"n_jafar":["Jafar","Jafar"],"n_malik":["Malik","Malik"],"n_zahra":["Zahra","Zahra"],"n_keno":["Keno","Keno"],"n_aeris":["Aeris","Aeris"],"n_cirrus":["Cirrus","Cirrus"],"n_talia":["Talia","Talia"],"n_boreas":["Boreas","Boreas"],
+"varek1":["Du riechst nach Seewasser, Junge. Varek, Schmiedemeister.","You smell of lake water, boy. Varek, master smith."],"varek2":["Morvath hat unseren Ignar geblendet. Er schmiedet ihm eine Krone aus Siegelkraft.","Morvath has blinded our Ignar. He is forging him a crown of seal power."],"varek3":["Ich entriegle das Tor im Norden der Aschenlande. Deine Tante war hier, sie hat mir das für dich gegeben: Mut.","I'll unbar the gate in the north of the Ashlands. Your aunt was here. She left something for you: courage."],"varek_wait":["Das Tor liegt im Norden der Aschenlande.","The gate is in the north of the Ashlands."],
+"varek4":["Die Esse brennt wieder für uns! Aber die Krone wurde nach Süden geschafft.","The forge burns for us again! But the crown was taken south."],"varek5":["Zur Pyramide von Sahran, südlich von Aqualis. Such dort Rashid.","To the pyramid of Sahran, south of Aqualis. Find Rashid there."],"varek6":["Guter Stahl, gutes Herz.","Good steel, good heart."],
+"asha1":["Bring mir 3 Glutsteine. Feuerwesen tragen sie in sich.","Bring me 3 ember stones. Fire creatures carry them."],"asha_wait":["Noch nicht genug Glut.","Not enough ember yet."],"asha_done":["Heiß! Hier: ein großer Trank und 70 Münzen.","Hot! Here: a large potion and 70 coins."],"asha_after":["Die Glut singt, hörst du?","The embers sing, can you hear?"],
+"korb1":["Drei Wellen, ein Sieger! Ich bringe dich in die Arena. Wer verliert, wacht am letzten Speicherpunkt auf.","Three waves, one winner! I'll take you to the arena. Lose and you wake at your last save."],"arena_won":["Die Menge jubelt! Du hast die Arena gewonnen.","The crowd cheers! You won the arena."],"wave":["Welle","Wave"],
+"pyra1":["Mein Werkzeug liegt irgendwo draußen in der Asche.","My tools are somewhere out in the ash."],"pyra_wait":["Schau in den Süden der Aschenlande.","Look in the south of the Ashlands."],"pyra_done":["Mein Werkzeug! Dieser Herzsplitter ist für dich.","My tools! This heart piece is for you."],"pyra_after":["Endlich wieder schmieden!","Forging again at last!"],
+"rashid1":["Fremder mit dem Stern! Rashid grüßt dich.","Stranger with the star! Rashid greets you."],"rashid2":["In der Pyramide erwachte Kharum. Männer brachten eine Krone hinein, und eine Frau.","Kharum awoke in the pyramid. Men brought a crown inside, and a woman."],"rashid3":["Ich lasse die Sandverwehung räumen. Der Eingang liegt im Süden der Wüste.","I'll have the sand drift cleared. The entrance is in the south of the desert."],"rashid_wait":["Die Pyramide liegt im Süden der Wüste.","The pyramid is in the south of the desert."],
+"rashid4":["Kharum schläft wieder. Mira ließ diese Nachricht zurück: „Kael, folge dem Sturm.“","Kharum sleeps again. Mira left this message: 'Kael, follow the storm.'"],"rashid5":["In Winterfels öffnete sich ein Himmelstor, sagen die Händler. Finde Aeris in Aerion.","A sky gate opened in Winterfels, the traders say. Find Aeris in Aerion."],"rashid6":["Mögen deine Schritte leicht sein.","May your steps be light."],
+"samira1":["Gewürze, Tränke, Neuigkeiten! Was darf es sein?","Spices, potions, news! What will it be?"],
+"jafar1":["Zwei alte Schriftrollen liegen in der Wüste. Ich zahle gut.","Two old scrolls lie in the desert. I pay well."],"jafar_wait":["Halte an den Ruinen Ausschau.","Keep an eye out near the ruins."],"jafar_done":["Sie erzählen von Vaelkor! 120 Münzen, wie versprochen.","They speak of Vaelkor! 120 coins, as promised."],"jafar_after":["Vaelkor wollte alle sieben Kräfte vereinen …","Vaelkor wanted to unite all seven powers …"],
+"malik1":["Skorpione, Würmer, Banditen. Besiege 10 davon!","Scorpions, worms, bandits. Defeat 10 of them!"],"malik_wait":["Noch nicht genug.","Not enough yet."],"malik_done":["Stark! 100 Münzen für dich.","Strong! 100 coins for you."],"malik_after":["Die Wachen schlafen wieder ruhig.","The guards sleep soundly again."],
+"zahra1":["Der Wind hat 3 Gewürzbeutel in die Wüste geweht.","The wind blew 3 spice pouches into the desert."],"zahra_wait":["Folge deiner Nase!","Follow your nose!"],"zahra_done":["Mmh, dieser Duft! Der Ring des Glücks gehört dir.","Mmm, that smell! The ring of luck is yours."],"zahra_after":["Mein Curry gibt Kraft und wärmt.","My curry gives strength."],
+"keno1":["Wettrennen! Lauf zu allen Sternen, bevor die Zeit abläuft. Los!","Race! Reach all the stars before time runs out. Go!"],"race_won":["Geschafft! Du hast die Strecke gemeistert.","You did it! You mastered the course."],"race_lost":["Zeit abgelaufen. Versuch es noch einmal!","Time's up. Try again!"],
+"aeris1":["Ein Kind der Erde, hier oben! Ich bin Aeris.","A child of the earth, up here! I am Aeris."],"aeris2":["Zephar tobt, seit Morvath die Krone durch die Wolken trug. Sein Sturm zerreißt unsere Inseln.","Zephar has raged since Morvath carried the crown through the clouds. His storm is tearing our islands apart."],"aeris3":["Ich öffne die Windwand. Der Tempel liegt im Norden der Inseln.","I will open the wall of wind. The temple is in the north of the islands."],"aeris_wait":["Der Tempel des Sturms liegt im Norden.","The Temple of Storms is in the north."],
+"aeris4":["Der Himmel atmet auf! Sieh hinab: das Schattenreich, und mittendrin Morvaths Festung.","The sky breathes again! Look down: the shadow realm, and in its midst Morvath's fortress."],"aeris5":["Nur noch das Siegel des Schattens fehlt. Es ruht im Flüsterwald, bei den verlorenen Seelen. (Weiter in Kapitel 7)","Only the seal of shadow is missing. It rests in the Whisperwood, with the lost souls. (Continues in chapter 7)"],"aeris6":["Der Wind kennt deinen Namen, Kael.","The wind knows your name, Kael."],
+"cirrus1":["Vier Sternensplitter, und ich schmiede dir das Sternenschwert.","Four star shards and I'll forge you the star sword."],
+"talia1":["Zephars Sturm hat 4 goldene Federn verstreut. Hilfst du mir?","Zephar's storm scattered 4 golden feathers. Will you help me?"],"talia_wait":["Manche liegen auf kleinen Inseln. Dafür brauchst du Flügel, oder einen Mantel.","Some lie on small islands. You'd need wings for that, or a cloak."],"talia_done":["Wunderschön! Der Ring der Magie ist für dich.","Beautiful! The ring of magic is for you."],"talia_after":["Mit ihnen webe ich Wolken.","I weave clouds with them."],
+"boreas1":["Die Sprungprüfung! Gleite über alle Sterne. Bereit? Los!","The leap trial! Glide across all the stars. Ready? Go!"],"boreas0":["Komm wieder, wenn du gleiten kannst.","Come back when you can glide."],
+"sign_ash":["Norden: Schmiede des Feuers. Osten: Glutheim.","North: Forge of Fire. East: Glutheim."],"sign_glut":["Glutheim. Vorsicht, heiß!","Glutheim. Caution, hot!"],"sign_desert":["Süden: Pyramide. Osten: Oase.","South: pyramid. East: oasis."],"sign_sky":["Norden: Tempel des Sturms. Nicht hinunterschauen!","North: Temple of Storms. Don't look down!"],"sign_forge":["Sonne schmilzt, Mond kühlt, Stern vollendet.","Sun melts, moon cools, star completes."],"sign_dark":["Vier Lichter wecken die Könige.","Four lights wake the kings."],"sign_storm":["Der Mond ruft, der Stern antwortet, die Sonne schweigt zuletzt.","The moon calls, the star answers, the sun falls silent last."],"sign_buttons":["Drei Knöpfe, drei kräftige Schläge.","Three buttons, three mighty blows."],
+"q_main4":["Die Krone aus Glut","The Crown of Embers"],"q_main4_0":["Reise östlich des Flüsterpfads in die Aschenlande und sprich in Glutheim mit Varek.","Travel east of the Whisper Path to the Ashlands and talk to Varek in Glutheim."],"q_main4_1":["Besiege Ignar in der Schmiede des Feuers.","Defeat Ignar in the Forge of Fire."],"q_main4_2":["Kehre zu Varek zurück.","Return to Varek."],
+"q_main5":["Schlaf der Könige","Sleep of Kings"],"q_main5_0":["Reise südlich von Aqualis nach Sahran und sprich in der Oase mit Rashid.","Travel south of Aqualis to Sahran and talk to Rashid in the oasis."],"q_main5_1":["Besiege Kharum in der Wüstenpyramide.","Defeat Kharum in the Desert Pyramid."],"q_main5_2":["Kehre zu Rashid zurück.","Return to Rashid."],
+"q_main6":["Folge dem Sturm","Follow the Storm"],"q_main6_0":["Nimm das Himmelstor in Winterfels und sprich in Aerion mit Aeris.","Take the sky gate in Winterfels and talk to Aeris in Aerion."],"q_main6_1":["Besiege Zephar im Tempel des Sturms.","Defeat Zephar in the Temple of Storms."],"q_main6_2":["Kehre zu Aeris zurück.","Return to Aeris."],
+"q_ember":["Glutsteine","Ember Stones"],"q_ember_0":["Bring Asha 3 Glutsteine.","Bring Asha 3 ember stones."],"q_tools":["Verlorenes Werkzeug","Lost Tools"],"q_tools_0":["Finde Pyras Werkzeug in den Aschenlanden.","Find Pyra's tools in the Ashlands."],"q_scrolls":["Verlorene Schriftrollen","Lost Scrolls"],"q_scrolls_0":["Finde 2 Schriftrollen in der Wüste.","Find 2 scrolls in the desert."],"q_spice":["Duft der Wüste","Scent of the Desert"],"q_spice_0":["Finde 3 Gewürzbeutel.","Find 3 spice pouches."],"q_sandpest":["Wüstenplage","Desert Plague"],"q_sandpest_0":["Besiege 10 Gegner und sprich mit Malik.","Defeat 10 enemies and talk to Malik."],"q_feathers":["Goldene Federn","Golden Feathers"],"q_feathers_0":["Finde 4 goldene Federn auf den Himmelsinseln.","Find 4 golden feathers on the Sky Islands."],
+"end_4":["Ende von Kapitel 4","End of Chapter 4"],"end_5":["Ende von Kapitel 5","End of Chapter 5"],"end_6":["Ende von Kapitel 6","End of Chapter 6"],"b_dorngar":["Dorngar","Dorngar"],"b_mini":["Moosritter","Moss Knight"],"b_warden":["Uhrwächter","Clock Warden"],"b_aion":["Aion, Wächter der Zeit","Aion, Keeper of Time"],"b_crabking":["Panzerkrabbe","Shellback"],"b_neryx":["Neryx, die Tiefenschlange","Neryx, the Deep Serpent"],
 "buy":["Kaufen","Buy"],"sell":["Verkaufen","Sell"],"upgrade":["Eisenschwert schmieden","Forge iron sword"],"maxed":["Schon voll verbessert.","Fully upgraded."],
 "q_main":["Das erste Siegel","The First Seal"],"q_main_0":["Sprich mit Rurik in Hainfurt.","Talk to Rurik in Hainfurt."],"q_main_1":["Erreiche den Waldtempel und besiege Dorngar.","Reach the Forest Temple and defeat Dorngar."],"q_main_2":["Kehre nach Hainfurt zurück und suche Elira.","Return to Hainfurt and find Elira."],
 "q_herbs":["Gretas Rezept","Greta's Recipe"],"q_herbs_0":["Sammle 3 Schleimessenzen für Greta.","Collect 3 slime essences for Greta."],
@@ -115,6 +147,27 @@ I={
 "shell":["Muschel","Shell","Taria sucht sie.","Taria is looking for them.","quest",9,0,0],
 "sled":["Schlitten","Sled","Gehört Timo.","Belongs to Timo.","quest",1,0,0],
 "note":["Notenblatt","Sheet Music","Teil einer alten Melodie.","Part of an old melody.","quest",3,0,0],
+"hook":["Greifhaken","Grappling Hook","Zieht dich zu Pfosten und Truhen.","Pulls you to posts and chests.","tool",1,0,0],
+"hammer":["Erdhammer","Earth Hammer","Pflöcke, Knöpfe, rissige Wände.","Pegs, buttons, cracked walls.","tool",1,0,0],
+"gust":["Windstoß","Gust","Bläst Gegner und Geschosse weg (2 Magie).","Blows away foes and projectiles (2 magic).","spell",1,0,0],
+"wind_cloak":["Windmantel","Wind Cloak","Ausweichen halten: über Abgründe gleiten.","Hold dodge: glide over chasms.","boots",1,0,0],
+"storm_boots":["Sturmstiefel","Storm Boots","Du läufst schneller.","You run faster.","boots",1,0,0],
+"firerobe":["Feuerrobe","Fire Robe","Fängt 40 % ab. Warm.","Absorbs 40 %. Warm.","armor",1,0,0],
+"skyplate":["Himmelsrüstung","Sky Armor","Fängt die Hälfte der Treffer ab.","Absorbs half of all damage.","armor",1,0,0],
+"ring_life":["Ring der Lebensenergie","Ring of Life","Heilt langsam.","Heals slowly.","ring",1,0,0],
+"ring_luck":["Ring des Glücks","Ring of Luck","Gegner lassen mehr fallen.","Foes drop more.","ring",1,0,0],
+"ring_mage":["Ring der Magie","Ring of Magic","Magie kehrt schneller zurück.","Magic returns faster.","ring",1,0,0],
+"star_sword":["Sternenschwert","Star Sword","Geschmiedet aus Sternensplittern.","Forged from star shards.","weapon",1,0,0],
+"ember_ore":["Glutstein","Ember Stone","Noch warm.","Still warm.","material",99,0,7],
+"spice":["Gewürzbeutel","Spice Pouch","Gehört Zahra.","Belongs to Zahra.","quest",3,0,0],
+"feather":["Goldene Feder","Golden Feather","Federleicht.","Light as itself.","quest",4,0,0],
+"scroll":["Schriftrolle","Scroll","Von Vaelkor ist die Rede.","It speaks of Vaelkor.","quest",2,0,0],
+"tools":["Werkzeug","Tools","Gehört Pyra.","Belongs to Pyra.","quest",1,0,0],
+"curry":["Scharfes Wüstenessen","Spicy Desert Dish","3 Herzen, 60 s mehr Kraft.","3 hearts, 60 s more power.","consumable",3,25,8],
+"cloudcake":["Wolkenkuchen","Cloud Cake","3 Herzen, 60 s schneller.","3 hearts, 60 s faster.","consumable",3,25,8],
+"seal_fire":["Siegel des Feuers","Seal of Fire","Eines von sieben.","One of seven.","quest",1,0,0],
+"seal_earth":["Siegel der Erde","Seal of Earth","Eines von sieben.","One of seven.","quest",1,0,0],
+"seal_wind":["Siegel des Windes","Seal of Wind","Eines von sieben.","One of seven.","quest",1,0,0],
 "seal_time":["Siegel der Zeit","Seal of Time","Eines von sieben.","One of seven.","quest",1,0,0],
 "seal_water":["Siegel des Wassers","Seal of Water","Eines von sieben.","One of seven.","quest",1,0,0],
 "spin_scroll":["Wirbel-Schriftrolle","Spin Scroll","Voll aufladen, dann Ausweichen: Schwertwirbel.","Charge fully, then dodge: spin attack.","quest",1,0,0],
@@ -127,18 +180,20 @@ I={
 "compass":["Kompass","Compass","Zeigt Truhen und Boss.","Shows chests and boss.","quest",1,0,0],
 "amulet":["Sternenamulett","Star Amulet","Warm wie eine Hand.","Warm as a hand.","quest",1,0,0],
 }
-STATS={"shield":{},"iron_shield":{"magic":1},"leather":{"def":0.2},"frostcoat":{"def":0.33,"warm":1},"ring_str":{"atk":1},"ring_def":{"def":0.15},"ring_spd":{"spd":0.12}}
-SRC={"steel_sword":"borin","leather":"borin","frostcoat":"borin","ring_str":"sella","ring_def":"edda","ring_spd":"c_clock","fire":"c_mini","frost":"w_mini","chrono":"aion","tide_boots":"neryx","soup":"hilda","berries":"hilda","fish":"fishing","fish_fried":"orlan","pearl":"fishing, aqualis","ice_crystal":"ice enemies","shell":"aqualis","sled":"frostpfad","note":"frostpfad, winterfels","seal_time":"aion","seal_water":"neryx","sword":"rurik","shield":"rurik","iron_sword":"brom","iron_shield":"brom","lightbow":"t_mini","bomb":"torben","potion_s":"torben, greta","potion_l":"greta, torben","mana_s":"torben, drops","slime":"slime","iron":"chests, drops, torben","heart_piece":"oskar, t_order, dorngar","star_shard":"forest, t_order","key":"t_east, t_e2","big_key":"t_mini","dmap":"t_west","compass":"t_nw","spin_scroll":"t_e2","seal_light":"dorngar","amulet":"start"}
+STATS={"shield":{},"iron_shield":{"magic":1},"leather":{"def":0.2},"frostcoat":{"def":0.33,"warm":1},"ring_str":{"atk":1},"ring_def":{"def":0.15},"ring_spd":{"spd":0.12},"firerobe":{"def":0.4,"warm":1},"skyplate":{"def":0.5,"warm":1},"ring_life":{"regen":0.08},"ring_luck":{"luck":1},"ring_mage":{"mp":0.8}}
+SRC={"hook":"f_mini","hammer":"p_mini","gust":"aeris","wind_cloak":"s_mini","storm_boots":"zephar","firerobe":"ignar","skyplate":"talia","ring_life":"arena","ring_luck":"zahra","ring_mage":"talia","star_sword":"cirrus","ember_ore":"fire enemies","spice":"sahran","feather":"himmel","scroll":"sahran","tools":"asche","curry":"samira","cloudcake":"aeris","seal_fire":"ignar","seal_earth":"kharum","seal_wind":"zephar","steel_sword":"borin","leather":"borin","frostcoat":"borin","ring_str":"sella","ring_def":"edda","ring_spd":"c_clock","fire":"c_mini","frost":"w_mini","chrono":"aion","tide_boots":"neryx","soup":"hilda","berries":"hilda","fish":"fishing","fish_fried":"orlan","pearl":"fishing, aqualis","ice_crystal":"ice enemies","shell":"aqualis","sled":"frostpfad","note":"frostpfad, winterfels","seal_time":"aion","seal_water":"neryx","sword":"rurik","shield":"rurik","iron_sword":"brom","iron_shield":"brom","lightbow":"t_mini","bomb":"torben","potion_s":"torben, greta","potion_l":"greta, torben","mana_s":"torben, drops","slime":"slime","iron":"chests, drops, torben","heart_piece":"oskar, t_order, dorngar","star_shard":"forest, t_order","key":"t_east, t_e2","big_key":"t_mini","dmap":"t_west","compass":"t_nw","spin_scroll":"t_e2","seal_light":"dorngar","amulet":"start"}
 items={}
 for k,v in I.items():
     L["i_"+k]=v[:2]; L["id_"+k]=v[2:4]
-    items[k]={"category":v[4],"stack":v[5],"buy":v[6],"sell":v[7],"stats":STATS.get(k,{}),"rarity":2 if k in("seal_light","seal_time","seal_water","amulet","chrono","tide_boots") else 1 if k in("steel_sword","frostcoat","ring_str","ring_def","ring_spd","fire","frost","pearl","iron_sword","iron_shield","lightbow","spin_scroll","star_shard","heart_piece","potion_l","big_key") else 0,"use":{"lightbow":"bow","bomb":"bomb","potion_s":"heal:4","potion_l":"heal:99","mana_s":"mana:10","fire":"cast","frost":"cast","chrono":"cast","soup":"food:def:0.25:60:4","berries":"food:spd:0.18:45:2","fish_fried":"food:atk:1:60:4"}.get(k,""),"source":SRC.get(k,"")}
+    items[k]={"category":v[4],"stack":v[5],"buy":v[6],"sell":v[7],"stats":STATS.get(k,{}),"rarity":2 if k in("star_sword","skyplate","wind_cloak","seal_fire","seal_earth","seal_wind","seal_light","seal_time","seal_water","amulet","chrono","tide_boots") else 1 if k in("hook","hammer","gust","storm_boots","firerobe","ring_life","ring_luck","ring_mage","steel_sword","frostcoat","ring_str","ring_def","ring_spd","fire","frost","pearl","iron_sword","iron_shield","lightbow","spin_scroll","star_shard","heart_piece","potion_l","big_key") else 0,"use":{"lightbow":"bow","bomb":"bomb","potion_s":"heal:4","potion_l":"heal:99","mana_s":"mana:10","fire":"cast","frost":"cast","chrono":"cast","soup":"food:def:0.25:60:4","berries":"food:spd:0.18:45:2","fish_fried":"food:atk:1:60:4","curry":"food:atk:2:60:6","cloudcake":"food:spd:0.2:60:6","hook":"hook","hammer":"hammer","gust":"cast"}.get(k,""),"source":SRC.get(k,"")}
 def dump(n,d): json.dump(d,open("data/%s.json"%n,"w"),ensure_ascii=False,indent=1)
 dump("lang",L); dump("items",items)
 dump("weapons",{
  "sword":{"damage":2,"reach":13,"width":14,"time":0.24,"active":[0.04,0.16],"recover":0.06,"knock":110,"charge":0.7,"charge_mult":2.0,"charge_reach":6,"spin_mult":2.0},
  "iron_sword":{"damage":3,"reach":15,"width":15,"time":0.22,"active":[0.03,0.15],"recover":0.05,"knock":130,"charge":0.65,"charge_mult":2.0,"charge_reach":7,"spin_mult":2.0},
  "steel_sword":{"damage":4,"reach":16,"width":15,"time":0.2,"active":[0.03,0.14],"recover":0.04,"knock":140,"charge":0.6,"charge_mult":2.0,"charge_reach":8,"spin_mult":2.0},
+ "star_sword":{"damage":6,"reach":18,"width":16,"time":0.19,"active":[0.03,0.14],"recover":0.04,"knock":150,"charge":0.55,"charge_mult":2.0,"charge_reach":9,"spin_mult":2.0},
+ "hook":{"damage":1},"hammer":{"damage":4},"gust":{"damage":1,"mana":2,"speed":190},
  "fire":{"damage":4,"mana":3,"speed":150},"frost":{"damage":2,"mana":3,"speed":165},"chrono":{"damage":0,"mana":6,"time":4.5},
  "lightbow":{"damage":3,"mana":2,"speed":190}})
 dump("enemies",{
@@ -162,9 +217,28 @@ dump("enemies",{
  "naga":{"hp":10,"speed":0,"damage":1,"ai":"naga","sight":130,"drop":"mana_s","chance":0.5,"flying":True,"sheet":["naga",3,6,0,18]},
  "raider":{"hp":12,"speed":32,"damage":2,"ai":"sword","sight":110,"drop":"iron","chance":0.4},
  "crabking":{"hp":60,"speed":34,"damage":2,"ai":"crabking","sight":400,"mini":True,"sheet":["crabking",3,16,20,28]},
+ "emberslime":{"hp":12,"speed":82,"damage":1,"ai":"hop","sight":90,"drop":"ember_ore","chance":0.5,"like":"iceslime","sheet":["emberslime",3,5,6,11],"weak":"frost","immune":"fire"},
+ "firebat":{"hp":7,"speed":54,"damage":1,"ai":"flutter","sight":110,"drop":"ember_ore","chance":0.3,"like":"bat","sheet":["firebat",2,5,6,9],"flying":True,"weak":"frost","immune":"fire"},
+ "lavagolem":{"hp":30,"speed":20,"damage":2,"ai":"golem","sight":105,"drop":"ember_ore","chance":1.0,"like":"golem","sheet":["lavagolem",3,8,12,28],"weak":"frost","immune":"fire"},
+ "salamander":{"hp":14,"speed":0,"damage":1,"ai":"naga","sight":130,"drop":"ember_ore","chance":0.5,"like":"naga","sheet":["salamander",3,6,0,18],"flying":True,"shot":"ember","weak":"frost","immune":"fire"},
+ "firemage":{"hp":14,"speed":20,"damage":2,"ai":"mage","sight":140,"drop":"mana_s","chance":0.6,"human":True,"shot":"ember","weak":"frost","immune":"fire"},
+ "forger":{"hp":80,"speed":26,"damage":2,"ai":"forger","sight":400,"mini":True,"sheet":["forger",3,13,18,40]},
+ "scorpion":{"hp":16,"speed":46,"damage":1,"ai":"scorpion","sight":115,"drop":"iron","chance":0.4,"sheet":["scorpion",3,8,10,16],"shot":"seed","weak":"hammer"},
+ "scarab":{"hp":8,"speed":56,"damage":1,"ai":"lunge","sight":100,"drop":"iron","chance":0.3,"like":"crab","sheet":["scarab",3,6,6,10],"weak":"hammer"},
+ "worm":{"hp":18,"speed":0,"damage":2,"ai":"worm","sight":130,"drop":"potion_s","chance":0.4,"sheet":["worm",3,7,9,24]},
+ "mummy":{"hp":20,"speed":20,"damage":2,"ai":"sword","sight":105,"drop":"mana_s","chance":0.4,"human":True,"weak":"fire"},
+ "bandit":{"hp":16,"speed":38,"damage":2,"ai":"sword","sight":120,"drop":"iron","chance":0.5,"human":True},
+ "scorpking":{"hp":100,"speed":40,"damage":2,"ai":"scorpking","sight":400,"mini":True,"sheet":["scorpking",3,16,20,34]},
+ "cloudslime":{"hp":15,"speed":88,"damage":1,"ai":"hop","sight":95,"drop":"mana_s","chance":0.4,"like":"iceslime","sheet":["cloudslime",3,5,6,11]},
+ "harpy":{"hp":15,"speed":46,"damage":2,"ai":"harpy","sight":130,"drop":"mana_s","chance":0.4,"sheet":["harpy",3,8,9,18],"flying":True},
+ "spirit":{"hp":16,"speed":30,"damage":1,"ai":"jelly","sight":120,"drop":"mana_s","chance":0.5,"like":"jelly","sheet":["spirit",3,7,8,20],"flying":True},
+ "windmage":{"hp":16,"speed":20,"damage":2,"ai":"mage","sight":140,"drop":"mana_s","chance":0.6,"human":True,"shot":"bolt"},
+ "skyguard":{"hp":24,"speed":30,"damage":2,"ai":"guard","sight":115,"drop":"iron","chance":0.7,"human":True,"guard":True},
+ "thunderbird":{"hp":110,"speed":60,"damage":2,"ai":"thunderbird","sight":400,"mini":True,"flying":True,"sheet":["thunderbird",3,14,18,36]},
+ "ignar":{"hp":140,"speed":0,"damage":2,"ai":"boss","sight":400},"kharum":{"hp":170,"speed":0,"damage":2,"ai":"boss","sight":400},"zephar":{"hp":170,"speed":0,"damage":2,"ai":"boss","sight":400},
  "aion":{"hp":80,"speed":0,"damage":2,"ai":"boss","sight":400},"neryx":{"hp":96,"speed":0,"damage":2,"ai":"boss","sight":400},
  "dorngar":{"hp":48,"speed":22,"damage":2,"ai":"boss","sight":400}})
-dump("quests",{"main":{"stages":3},"main2":{"stages":3},"main3":{"stages":3},"ice":{"stages":1,"need":{"ice_crystal":3}},"sled":{"stages":1,"need":{"sled":1}},"melody":{"stages":1,"need":{"note":3}},"shells":{"stages":1,"need":{"shell":4}},"fish":{"stages":1,"need":{"fish":3}},"pest":{"stages":1},"herbs":{"stages":1,"need":{"slime":3}},"dog":{"stages":2},"wager":{"stages":1}})
+dump("quests",{"main":{"stages":3},"main2":{"stages":3},"main3":{"stages":3},"main4":{"stages":3},"main5":{"stages":3},"main6":{"stages":3},"ember":{"stages":1,"need":{"ember_ore":3}},"tools":{"stages":1,"need":{"tools":1}},"scrolls":{"stages":1,"need":{"scroll":2}},"spice":{"stages":1,"need":{"spice":3}},"sandpest":{"stages":1},"feathers":{"stages":1,"need":{"feather":4}},"ice":{"stages":1,"need":{"ice_crystal":3}},"sled":{"stages":1,"need":{"sled":1}},"melody":{"stages":1,"need":{"note":3}},"shells":{"stages":1,"need":{"shell":4}},"fish":{"stages":1,"need":{"fish":3}},"pest":{"stages":1},"herbs":{"stages":1,"need":{"slime":3}},"dog":{"stages":2},"wager":{"stages":1}})
 
 # Dialogregeln: erste passende Regel gilt. if = Bedingungen, do = Folgen
 N={
@@ -196,13 +270,30 @@ N={
 "borin":{"look":"borin","rules":[{"say":["borin1"],"do":["shop:borin"]}]},
 "liora":{"look":"liora","rules":[{"if":["has:tide_boots:1"],"say":["liora3"]},{"say":["liora1","liora2"]}]},
 "seren":{"look":"seren","rules":[{"if":["quest:main3=0"],"say":["seren1","seren2"],"do":["quest:main3:1"]},{"if":["quest:main3=1"],"say":["seren_wait"]},
- {"if":["quest:main3=2"],"say":["seren3","seren4","seren5"],"do":["quest:main3:done","ending:end_3"]},{"say":["seren6"]}]},
+ {"if":["quest:main3=2"],"say":["seren3","seren4","seren5"],"do":["quest:main3:done","quest:main4:0","ending:end_3"]},{"if":["quest:main3=done","quest:main4=none"],"say":["seren5"],"do":["quest:main4:0"]},{"say":["seren6"]}]},
 "nym":{"look":"nym","rules":[{"if":["quest:pest=none"],"say":["nym1"],"do":["mark:pest_kills","quest:pest:0"]},{"if":["quest:pest=0","kills:pest_kills:8"],"say":["nym_done"],"do":["coins:80","quest:pest:done"]},
  {"if":["quest:pest=0"],"say":["nym_wait"],"do":["shop:nym"]},{"say":["nym_after"],"do":["shop:nym"]}]}}
 def fetch(npc,q,item,n,rew,after=()):
     N[npc]={"look":npc,"rules":[{"if":["quest:%s=none"%q],"say":[npc+"1"],"do":["quest:%s:0"%q]},
      {"if":["quest:%s=0"%q,"has:%s:%d"%(item,n)],"say":[npc+"_done"],"do":["take:%s:%d"%(item,n),*rew,"quest:%s:done"%q]},
      {"if":["quest:%s=0"%q],"say":[npc+"_wait"]},{"say":[npc+"_after"],"do":list(after)}]}
+def chief(npc,q,nxt,end):
+    N[npc]={"look":npc,"rules":[{"if":["quest:%s=0"%q],"say":[npc+"1",npc+"2",npc+"3"],"do":["quest:%s:1"%q]},{"if":["quest:%s=1"%q],"say":[npc+"_wait"]},
+     {"if":["quest:%s=2"%q],"say":[npc+"4",npc+"5"],"do":["quest:%s:done"%q]+(["quest:%s:0"%nxt] if nxt else [])+["ending:"+end]},{"say":[npc+"6"]}]}
+chief("varek","main4","main5","end_4");chief("rashid","main5","main6","end_5");chief("aeris","main6",None,"end_6")
+N["varek"]["rules"][1]["do"]=["shop:varek"];N["varek"]["rules"][3]["do"]=["shop:varek"]
+for q in(1,3): N["aeris"]["rules"][q]["do"]=["shop:aeris"]
+N["korb"]={"look":"korb","rules":[{"say":["korb1"],"do":["goto:arena:9:7"]}]}
+N["samira"]={"look":"samira","rules":[{"say":["samira1"],"do":["heal","shop:samira"]}]}
+N["keno"]={"look":"keno","rules":[{"say":["keno1"],"do":["race"]}]}
+N["boreas"]={"look":"boreas","rules":[{"if":["has:wind_cloak:1"],"say":["boreas1"],"do":["race"]},{"say":["boreas0"]}]}
+N["cirrus"]={"look":"cirrus","rules":[{"say":["cirrus1"],"do":["shop:cirrus"]}]}
+N["malik"]={"look":"malik","rules":[{"if":["quest:sandpest=none"],"say":["malik1"],"do":["mark:sand_kills","quest:sandpest:0"]},{"if":["quest:sandpest=0","kills:sand_kills:10"],"say":["malik_done"],"do":["coins:100","quest:sandpest:done"]},{"if":["quest:sandpest=0"],"say":["malik_wait"]},{"say":["malik_after"]}]}
+fetch("asha","ember","ember_ore",3,["give:potion_l:1","coins:70"])
+fetch("pyra","tools","tools",1,["give:heart_piece:1"])
+fetch("jafar","scrolls","scroll",2,["coins:120"])
+fetch("zahra","spice","spice",3,["give:ring_luck:1","coins:30"])
+fetch("talia","feathers","feather",4,["give:ring_mage:1","coins:50"],["shop:talia"])
 fetch("edda","ice","ice_crystal",3,["give:ring_def:1","coins:30"])
 fetch("timo","sled","sled",1,["give:heart_piece:1"])
 fetch("sella","melody","note",3,["give:ring_str:1","coins:40"])
@@ -210,7 +301,12 @@ fetch("taria","shells","shell",4,["give:heart_piece:1"])
 fetch("orlan","fish","fish",3,["coins:60"],["shop:orlan"])
 dump("npcs",N)
 def b(i,n,c,once=False,**need): return {"item":i,"n":n,"coins":c,"need":need,"once":once}
-dump("shops",{"hilda":{"title":"inn","sell":True,"rows":[b("soup",1,15),b("berries",1,12),b("potion_s",1,20),b("potion_l",1,60)]},
+dump("shops",{"varek":{"title":"smithy","sell":True,"rows":[b("bomb",1,8),b("potion_l",1,60),b("mana_s",1,25),b("iron",1,28)]},
+"samira":{"title":"shop","sell":True,"rows":[b("curry",1,25),b("potion_l",1,60),b("mana_s",1,25),b("bomb",1,8)]},
+"aeris":{"title":"shop","sell":True,"rows":[b("cloudcake",1,25),b("potion_l",1,60),b("mana_s",1,25),b("gust",1,120,True)]},
+"cirrus":{"title":"smithy","sell":False,"rows":[b("star_sword",1,150,True,star_shard=4)]},
+"talia":{"title":"smithy","sell":False,"rows":[b("skyplate",1,220,True,iron=6)]},
+"hilda":{"title":"inn","sell":True,"rows":[b("soup",1,15),b("berries",1,12),b("potion_s",1,20),b("potion_l",1,60)]},
 "borin":{"title":"smithy","sell":False,"rows":[b("leather",1,60,True),b("steel_sword",1,90,True,iron=4,ice_crystal=2),b("frostcoat",1,110,True,ice_crystal=5)]},
 "nym":{"title":"shop","sell":True,"rows":[b("bomb",1,8),b("mana_s",1,25),b("potion_l",1,60),b("iron",1,30)]},
 "orlan":{"title":"grill","sell":False,"rows":[b("fish_fried",1,3,fish=1)]},
@@ -245,7 +341,7 @@ for x,y in [(14,8),(21,9),(13,16),(31,11),(8,11)]: g[y][x]="L"
 for x,y in [(25,10),(19,8),(25,20),(3,14)]: g[y][x]="b"
 ent+=[["npc","rurik",17,10],["npc","torben",10,19],["npc","brom",13,8],["npc","greta",30,9],["npc","oskar",9,10],["npc","dog_home",10,10],["npc","fynn",21,14],["npc","lina",24,12],["npc","elira",18,14],
  ["barrier","!quest:main2=none",16,1,"barrier_n"],["barrier","!quest:main2=none",17,1,"barrier_n"],["barrier","!quest:main3=none",1,12,"barrier_w"],["barrier","!quest:main3=none",1,13,"barrier_w"],["sign","sign_village",33,11],["fish","",20,16],["shrine","",15,14],["chest","c_v1",33,3,"potion_s",1]]
-M["hainfurt"]={"area":"r_hainfurt","theme":"village","tiles":rows(g),"exits":{"e":["forest",1,13],"n":["frostpfad",22,27],"w":["aqualis",47,14]},"wpos":[116,92],"music":"village","start":[6,8],"ent":ent}
+M["hainfurt"]={"area":"r_hainfurt","theme":"village","tiles":rows(g),"exits":{"e":["forest",1,13],"n":["frostpfad",22,27],"w":["aqualis",47,14]},"wpos":[88,78],"music":"village","start":[6,8],"ent":ent}
 # Wald: alles Bäume, Lichtungen werden freigeschnitten
 g=grid(46,30,"T")
 def oval(cx,cy,rx,ry,c="."):
@@ -256,16 +352,16 @@ for o in [(6,13,6,4.2),(15,7,5.5,4),(14,21,7,4.5),(27,13,6,5),(37,22,6,4.5),(37,
 for x,y,w,h in [(0,12,8,3),(9,9,4,4),(18,7,7,3),(20,8,3,5),(31,8,4,3),(9,15,3,4),(20,21,6,2),(28,22,5,2),(29,17,3,5),(6,20,2,4)]: rect(g,x,y,w,h,".")
 rect(g,41,24,3,3,".");rect(g,20,3,2,4,".");rect(g,19,2,4,2,".")
 for x,y,w,h in [(0,12,9,2),(8,9,2,5),(9,8,12,2),(20,8,2,5),(21,11,8,2),(28,8,2,5),(29,8,9,2),(36,4,2,5)]: rect(g,x,y,w,h,":")
-oval(14,22,3.4,1.9,"~")
+oval(14,22,3.4,1.9,"~");rect(g,42,20,4,2,".");rect(g,39,20,7,2,":")
 for x,y in [(12,6),(13,6),(13,5),(17,5),(16,11),(25,16),(26,16),(27,16),(24,15),(35,24),(36,24),(37,24),(38,20),(39,20),(4,23),(5,23),(25,24),(26,25),(41,8),(41,7),(33,6),(9,20),(10,19),(18,19),(19,20)]:
     if g[y][x]==".": g[y][x]=","
 for x,y in [(4,10),(12,9),(31,14),(33,10),(23,15),(40,10),(40,23),(18,23),(4,15)]:
     if g[y][x]==".": g[y][x]="b"
 g[6][20]="X";g[6][21]="X"
 rect(g,33,0,8,3,"#");g[2][36]="O";g[2][37]="O"
-M["forest"]={"area":"r_forest","theme":"forest","tiles":rows(g),"exits":{"w":["hainfurt",34,12]},"wpos":[186,88],"music":"forest","trees":["tree0","tree1","tree2","tree3"],"warp":{"36,2":["t_entry",9,8],"37,2":["t_entry",10,8]},"start":[2,13],"ent":[
+M["forest"]={"area":"r_forest","theme":"forest","tiles":rows(g),"exits":{"w":["hainfurt",34,12],"e":["aschenlande",1,14]},"wpos":[134,75],"music":"forest","trees":["tree0","tree1","tree2","tree3"],"warp":{"36,2":["t_entry",9,8],"37,2":["t_entry",10,8]},"start":[2,13],"ent":[
  ["enemy","slime",10,12],["enemy","slime",15,6],["enemy","slime",13,18],["enemy","slime",10,22],["enemy","bat",17,9],["enemy","wolf",26,14],["enemy","wolf",38,23],["enemy","slime",25,11],["enemy","slime",27,24],["enemy","archer",29,16],["enemy","guard",35,8],["enemy","bat",40,6],
- ["npc","dog",42,25],["chest","c_f1",5,25,"iron",2],["chest","c_f2",21,2,"star_shard",1],["sign","sign_temple",35,5],["shrine","",33,8]]}
+ ["barrier","!quest:main4=none",44,20,"barrier_e"],["barrier","!quest:main4=none",44,21,"barrier_e"],["npc","dog",42,25],["chest","c_f1",5,25,"iron",2],["chest","c_f2",21,2,"star_shard",1],["sign","sign_temple",35,5],["shrine","",33,8]]}
 DUN={"area":"r_temple","theme":"temple","pal":"forest","music":"temple"}
 def room(rid,cell,walls,ent,doors,water=(),crack=(),tiles=(),**kw):
     g=grid(20,11,"."); rect(g,0,0,20,1,"#");rect(g,0,10,20,1,"#");rect(g,0,0,1,11,"#");rect(g,19,0,1,11,"#")
@@ -301,7 +397,7 @@ for x,y in [(18,25),(27,24),(9,16),(16,17),(6,7),(14,5),(27,12),(20,16),(32,18),
     if g[y][x]==".": g[y][x]="B" if (x+y)%3==0 else "b"
 rect(g,33,0,8,3,"#");g[2][36]="O";g[2][37]="O"
 SNOW={"theme":"snow","amb":"amb_wind","trees":["snowtree0","snowtree0","snowtree1"],"music":"mountain"}
-M["frostpfad"]={"area":"r_frostpfad",**SNOW,"tiles":rows(g),"wpos":[60,34],"exits":{"s":["hainfurt",16,2],"n":["winterfels",16,21]},"warp":{"36,2":["c_entry",9,8],"37,2":["c_entry",10,8]},"start":[23,26],"ent":[
+M["frostpfad"]={"area":"r_frostpfad",**SNOW,"tiles":rows(g),"wpos":[84,33],"exits":{"s":["hainfurt",16,2],"n":["winterfels",16,21]},"warp":{"36,2":["c_entry",9,8],"37,2":["c_entry",10,8]},"start":[23,26],"ent":[
  ["enemy","iceslime",12,17],["enemy","iceslime",18,21],["enemy","snowwolf",25,13],["enemy","snowwolf",9,6],["enemy","iceslime",33,19],["enemy","golem",39,8],["enemy","frostmage",35,6],["enemy","snowwolf",41,20],
  ["barrier","!quest:main2=0",36,4,"barrier_snow","drift"],["barrier","!quest:main2=0",37,4,"barrier_snow","drift"],["barrier","!quest:main2=0",35,4,"barrier_snow","drift"],["barrier","!quest:main2=0",38,4,"barrier_snow","drift"],
  ["sign","sign_frost",20,12],["shrine","",26,22],["pick","sled",38,21,"sled",1],["pick","note1",7,10,"note",1],["pick","note2",27,15,"note",1],["chest","c2_f1",32,24,"star_shard",1],["chest","c2_f2",15,16,"iron",3]]}
@@ -319,8 +415,8 @@ for x,y in [(2,4),(8,3),(16,3),(25,3),(31,5),(31,12),(2,12),(12,18),(13,21),(20,
 for x,y in [(9,10),(15,10),(24,11),(11,18)]: g[y][x]="B"
 for x,y in [(14,9),(21,9),(12,15),(30,12),(22,16),(4,12)]: g[y][x]="L"
 for x,y in [(3,11),(4,11),(29,11),(30,11)]: g[y][x]="F"
-ent+=[["npc","eldrin",18,10],["npc","hilda",8,11],["npc","borin",13,9],["npc","nils",22,12],["npc","edda",27,11],["npc","sella",10,15],["npc","timo",20,15],["sign","sign_winter",15,20],["shrine","",14,15],["fish","",25,18],["pick","note3",31,8,"note",1],["chest","c2_v1",30,17,"mana_s",1]]
-M["winterfels"]={"area":"r_winterfels",**SNOW,"music":"snowtown","tiles":rows(g),"wpos":[160,40],"exits":{"s":["frostpfad",10,2]},"start":[16,21],"ent":ent}
+ent+=[["npc","eldrin",18,10],["npc","hilda",8,11],["npc","borin",13,9],["npc","nils",22,12],["npc","edda",27,11],["npc","sella",10,15],["npc","timo",20,15],["portal","up",3,15,"!quest:main6=none"],["sign","sign_winter",15,20],["shrine","",14,15],["fish","",25,18],["pick","note3",31,8,"note",1],["chest","c2_v1",30,17,"mana_s",1]]
+M["winterfels"]={"area":"r_winterfels",**SNOW,"music":"snowtown","tiles":rows(g),"wpos":[141,37],"exits":{"s":["frostpfad",10,2]},"portals":{"up":["aerion",16,20]},"start":[16,21],"ent":ent}
 DUN={"area":"r_chrono","theme":"temple","pal":"chrono","music":"chrono","spike":"icespike","dark":"8494b4","beam":"a0e8ff"}
 room("c_entry",[2,4],P,[["shrine","",16,5],["enemy","iceslime",6,4]],{"n":["c_hall","open"],"s":["frostpfad","open",36,3]})
 room("c_hall",[2,3],P,[["enemy","iceslime",7,5],["enemy","clockman",13,4],["enemy","iceslime",12,7]],{"s":["c_entry","open"],"w":["c_ice","open"],"e":["c_gear","open"],"n":["c_mid","key"]})
@@ -338,7 +434,7 @@ road(43,14,7,2);road(41,8,2,18);road(8,26,35,2);road(8,6,2,21);road(8,6,34,2);ro
 for x,y,rx,ry in [(14.4,15,2.2,1.6),(32,11,1.7,1.6),(32,20,1.7,1.6)]: oval(x,y,rx,ry,".")
 ent=[]
 for n,x,y in [("house2",12,2),("house3",20,2),("house4",29,2),("house1",3,20)]: rect(g,x,y,5,3,"H");ent.append(["house",n,x,y]);rect(g,x+2,y+3,1,1,":")
-rect(g,5,23,4,1,":")
+rect(g,5,23,4,1,":");rect(g,24,28,2,4,":")
 rect(g,21,12,8,2,"#");g[13][24]="O";g[13][25]="O"
 for x,y in [(2,3),(9,3),(18,3),(26,3),(36,3),(45,3),(46,9),(45,20),(46,27),(36,29),(28,29),(17,29),(4,29),(3,14),(4,9),(39,29),(47,22),(3,17),(44,11),(38,10),(11,29)]: g[y][x]="T"
 for x,y in [(38,3),(39,3),(44,18),(45,18),(5,11),(5,12),(12,29),(13,29),(33,29),(6,17),(44,24)]: g[y][x]=","
@@ -346,10 +442,10 @@ for x,y in [(10,5),(27,5),(37,4),(43,17),(10,17),(23,28)]: g[y][x]="L"
 for x,y in [(18,5),(35,5),(9,20)]: g[y][x]="B"
 ent+=[["npc","seren",25,5],["npc","taria",17,5],["npc","nym",34,5],["npc","orlan",10,23],["npc","liora",27,28],["sign","sign_aqua",43,12],["shrine","",38,8],["fish","",11,20],["fish","",31,24],
  ["barrier","!quest:main3=0",24,25,"barrier_lake"],["barrier","!quest:main3=0",25,25,"barrier_lake"],
- ["pick","shell1",6,14,"shell",1],["pick","shell2",15,25,"shell",1],["pick","shell3",40,20,"shell",1],["pick","shell4",44,28,"shell",1],
+ ["barrier","!quest:main5=none",24,30,"barrier_s"],["barrier","!quest:main5=none",25,30,"barrier_s"],["pick","shell1",6,14,"shell",1],["pick","shell2",15,25,"shell",1],["pick","shell3",40,20,"shell",1],["pick","shell4",44,28,"shell",1],
  ["chest","c3_i1",14,15,"pearl",1],["chest","c3_i2",32,11,"star_shard",1],["chest","c3_i3",32,20,"star_shard",1],["chest","c3_f1",46,5,"mana_s",2],
  ["enemy","crab",12,24],["enemy","crab",36,27],["enemy","crab",6,9],["enemy","raider",42,22],["enemy","raider",20,27],["enemy","naga",19,20],["enemy","naga",31,16],["enemy","jelly",28,21],["enemy","jelly",17,11],["enemy","slime",45,24]]
-M["aqualis"]={"area":"r_aqualis","theme":"lake","music":"lake","amb":"amb_out","trees":["tree0","tree1","tree2"],"tiles":rows(g),"wpos":[18,96],"exits":{"e":["hainfurt",2,12]},"warp":{"24,13":["w_entry",9,8],"25,13":["w_entry",10,8]},"start":[46,14],"boots":True,"ent":ent}
+M["aqualis"]={"area":"r_aqualis","theme":"lake","music":"lake","amb":"amb_out","trees":["tree0","tree1","tree2"],"tiles":rows(g),"wpos":[26,73],"exits":{"e":["hainfurt",2,12],"s":["sahran",24,2]},"warp":{"24,13":["w_entry",9,8],"25,13":["w_entry",10,8]},"start":[46,14],"boots":True,"ent":ent}
 DUN={"area":"r_water","theme":"temple","pal":"water","music":"deep","spike":"geyser","dark":"7898a8","beam":"90ffe8","amb":"amb_cave"}
 room("w_entry",[2,4],P,[["shrine","",16,5],["enemy","crab",6,4]],{"n":["w_hall","open"],"s":["aqualis","open",24,15]},water=[(2,8),(3,8),(2,7)])
 room("w_hall",[2,3],[(5,2),(14,2),(5,8),(14,8)],[["enemy","crab",4,5],["enemy","jelly",9,5],["enemy","naga",10,5]],{"s":["w_entry","open"],"w":["w_plate","open"],"e":["w_shell","open"],"n":["w_mid","key"]},water=[(x,y) for x in range(8,12) for y in(4,5,6)])
@@ -361,12 +457,135 @@ room("w_frost",[1,2],[(4,3),(4,7)],[["enemy","naga",13,7],["enemy","crab",7,7],[
 room("w_order",[1,1],[],[["crystal","moon",5,3],["crystal","sun",10,3],["crystal","star",15,3],["sign","sign_deep",12,8],["chest","c3_hp",10,7,"heart_piece",2,"order"],["chest","c3_iron",3,8,"iron",3]],{"s":["w_frost","open"]},water=[(x,y) for x in range(1,19) for y in range(1,6) if (x,y) not in((5,3),(10,3),(15,3))],order=["sun","star","moon"])
 room("w_bridge",[2,1],[(3,2),(16,2),(3,8),(16,8)],[["enemy","naga",5,5],["enemy","naga",14,5],["enemy","jelly",10,3],["chest","c3_pot",17,2,"potion_l",1]],{"s":["w_mid","open"],"n":["w_boss","boss"]},water=[(x,y) for x in range(1,19) for y in(4,5,6)])
 room("w_boss",[2,0],[],[["boss","neryx",10,2]],{"s":["w_bridge","open"]},water=[(x,y) for x in(3,4,5,14,15,16) for y in(2,3,4,7,8)]+[(x,y) for x in(8,9,10,11) for y in(4,5)],boss_music="boss2",victory=["give:seal_water:1","give:tide_boots:1","give:heart_piece:1","coins:80","quest:main3:2","victory:tide_boots"],victory_say=["neryx_done"])
-for k in M: M[k].setdefault("start",[9,6] if k in("c_shell",) else [7,7] if k=="w_order" else [6,6] if k in("w_hall","w_boss") else [9,3] if k=="w_plate" else [10,7] if k in("w_bridge","c_ice") else [6,5] if k=="w_mini" or k=="c_fire" else [10,4])
+# ===== Kapitel 4: Aschenlande =====
+def carve(w,h,ovals,rects,roads):
+    global g
+    g=grid(w,h,"T")
+    for cx,cy,rx,ry in ovals:
+        for j in range(1,h-1):
+            for i in range(1,w-1):
+                if ((i-cx)/rx)**2+((j-cy)/ry)**2<=1: g[j][i]="."
+    for x,y,a,b in rects: rect(g,x,y,a,b,".")
+    for x,y,a,b in roads: rect(g,x,y,a,b,":")
+def blob_(cx,cy,rx,ry,c):
+    for j in range(1,len(g)-1):
+        for i in range(1,len(g[0])-1):
+            if ((i-cx)/rx)**2+((j-cy)/ry)**2<=1 and g[j][i] in ".T": g[j][i]=c
+def temple_front(x,y,wall="#"):
+    rect(g,x-3,0,8,y+1,wall);g[y][x]="O";g[y][x+1]="O"
+def bar(q,xs,y,t,sp): return [["barrier","!quest:%s=0"%q,x,y,t,sp] for x in xs]
+carve(48,30,[(6,14,5,4),(17,10,7,5),(16,22,8,5),(30,15,8,5.5),(28,6,7,4),(39,22,7,5),(41,12,5,4)],[(0,13,6,3),(10,12,4,3),(14,14,4,5),(22,11,4,4),(27,8,4,6),(33,17,5,4),(38,14,4,6),(43,11,5,3)],[(0,14,12,2),(11,10,2,6),(11,10,14,2),(24,10,2,5),(24,14,14,2),(28,4,2,11),(36,12,2,4),(36,12,12,2)])
+blob_(17,6.5,3.4,1.6,"l");blob_(20,23,3.6,1.8,"l");blob_(34,20,2.6,1.6,"l");blob_(42,25,2.6,1.4,"l");blob_(33,11,1.8,1.2,"l")
+temple_front(28,2)
+for x,y in [(8,17),(13,8),(22,8),(12,20),(27,18),(44,20),(31,4),(24,5)]:
+    if g[y][x]==".": g[y][x]="B" if x%3==0 else "b"
+ASH={"theme":"ash","amb":"amb_wind","trees":["deadtree0","deadtree1"],"heat":True}
+M["aschenlande"]={"area":"r_asche",**ASH,"music":"ash","tiles":rows(g),"wpos":[192,77],"exits":{"w":["forest",44,20],"e":["glutheim",1,12]},"warp":{"28,2":["f_entry",9,8],"29,2":["f_entry",10,8]},"start":[3,14],"ent":[
+ *bar("main4",(27,28,29,30),4,"barrier_forge","barrier"),["sign","sign_ash",26,12],["shrine","",34,16],["pick","tools",11,24,"tools",1],["chest","c4_a1",42,20,"star_shard",1],["chest","c4_a2",22,6,"iron",3],
+ ["enemy","emberslime",17,12],["enemy","emberslime",13,21],["enemy","firebat",20,9],["enemy","firebat",30,17],["enemy","lavagolem",38,20],["enemy","firemage",27,7],["enemy","emberslime",40,14],["enemy","salamander",20,23]]}
+for x in (25,26,31,32):
+    for y in (3,4):
+        if g[y][x]!="#": g[y][x]="T"
+M["aschenlande"]["tiles"]=rows(g)
+def village(hs,roads,deco,theme_ent,exits,name,**kw):
+    global g
+    g=grid(34,24);border(g,34,24);en=[]
+    for x,y,w,h in roads: rect(g,x,y,w,h,":")
+    for n,x,y,yr in hs: rect(g,x,y,5,3,"H");en.append(["house",n,x,y]);rect(g,x+2,y+3,1,max(1,yr-y-3),":")
+    for ch,pts in deco:
+        for x,y in pts: g[y][x]=ch
+    M[name]={"tiles":rows(g),"exits":exits,"ent":en+theme_ent,**kw}
+village([("ash0",5,5,12),("ash1",12,4,12),("ash3",20,4,12),("ash4",26,6,12),("ash2",6,17,20)],[(0,12,30,2),(14,10,7,7),(16,14,2,6),(8,20,10,1)],[("l",[(x,y) for x in range(22,28) for y in range(17,20)]),("T",[(2,3),(10,3),(25,3),(31,4),(2,20),(13,21),(21,21),(30,21),(31,10)]),("L",[(11,11),(19,9),(13,16),(25,15)]),("B",[(10,8),(18,8),(4,10),(29,15)]),("F",[(22,15),(23,15)])],
+ [["npc","varek",17,9],["npc","asha",9,10],["npc","korb",23,11],["npc","pyra",12,18],["sign","sign_glut",3,11],["shrine","",15,15],["chest","c4_v1",31,17,"mana_s",2]],{"w":["aschenlande",46,12]},"glutheim",area="r_glutheim",**ASH,music="glut",wpos=[251,80],start=[2,12])
+DUN={"area":"r_forge","theme":"temple","pal":"forge","music":"forge","spike":"flame_spike","dark":"a08478","beam":"ffb070","heat":True}
+room("f_entry",[2,4],P,[["shrine","",16,5],["enemy","emberslime",6,4]],{"n":["f_hall","open"],"s":["aschenlande","open",28,3]},tiles=[("l",[(2,8),(3,8),(16,8),(17,8)])])
+room("f_hall",[2,3],P,[["enemy","firebat",7,5],["enemy","emberslime",13,4],["enemy","firemage",12,7]],{"s":["f_entry","open"],"w":["f_belt","open"],"e":["f_cool","open"],"n":["f_mid","key"]})
+room("f_belt",[1,3],[(6,4),(13,6)],[["enemy","gear",9,3],["enemy","gear",12,7],["enemy","emberslime",5,7],["chest","c4_map",2,8,"dmap",1],["chest","c4_k1",2,2,"key",1]],{"e":["f_hall","open"]},tiles=[("l",[(8,5),(9,5),(10,5),(11,5)])],wind=[[3,1,14,3,46,0],[3,7,14,3,46,0]])
+room("f_cool",[3,3],P,[["enemy","lavagolem",10,4],["enemy","firebat",14,7],["enemy","emberslime",7,7],["chest","c4_compass",17,8,"compass",1],["chest","c4_k2",17,2,"key",1,"clear"]],{"w":["f_hall","open"]})
+room("f_mid",[2,2],P,[["enemy","emberslime",7,4],["enemy","firemage",13,7]],{"s":["f_hall","open"],"e":["f_mini","open"],"w":["f_gap","open"],"n":["f_lock","key"]})
+room("f_mini",[3,2],[],[["mini","forger",11,4],["chest","c4_hook",10,6,"hook",1,"mini"]],{"w":["f_mid","open"]},tiles=[("l",[(1,1),(2,1),(1,9),(2,9),(17,1),(18,1),(17,9),(18,9)])])
+room("f_gap",[1,2],[],[["enemy","firebat",7,4],["chest","c4_big",3,7,"big_key",1]],{"e":["f_mid","open"],"n":["f_order","open"]},tiles=[("l",[(x,y) for x in(12,13,14,15) for y in range(1,10)]),("o",[(10,5),(17,3)])])
+room("f_order",[1,1],[],[["crystal","moon",5,3],["crystal","sun",10,3],["crystal","star",15,3],["sign","sign_forge",12,8],["chest","c4_hp",10,7,"heart_piece",2,"order"],["chest","c4_shard",3,8,"star_shard",1]],{"s":["f_gap","open"]},tiles=[("l",[(x,y) for x in range(1,19) for y in range(1,6) if (x,y) not in((5,3),(10,3),(15,3))])],order=["sun","moon","star"])
+room("f_lock",[2,1],[],[["enemy","lavagolem",5,2],["enemy","salamander",10,5],["chest","c4_pot",17,2,"potion_l",1]],{"s":["f_mid","open"],"n":["f_boss","boss"]},tiles=[("l",[(x,y) for x in range(1,19) for y in(4,5,6)]),("o",[(8,3),(12,7)])])
+room("f_boss",[2,0],[],[["boss","ignar",10,2]],{"s":["f_lock","open"]},tiles=[("l",[(1,1),(2,1),(1,2),(17,1),(18,1),(18,2),(1,9),(2,9),(1,8),(17,9),(18,9),(18,8)])],boss_music="boss2",victory=["give:seal_fire:1","give:firerobe:1","give:heart_piece:1","coins:100","quest:main4:2","victory:firerobe"],victory_say=["ignar_done"])
+DUN={"area":"r_arena","theme":"temple","pal":"forge","music":"boss","spike":"flame_spike","dark":"b09888","beam":"ffd090"}
+room("arena",None,C,[],{"s":["glutheim","open",22,12]},waves=[["emberslime","emberslime","firebat","firebat"],["raider","raider","clockman"],["lavagolem","firemage","firebat","firebat"]],prize="ring_life")
+del M["arena"]["cell"]
+# ===== Kapitel 5: Sahran =====
+carve(48,32,[(24,6,8,5),(12,11,9,6),(36,12,9,6),(22,18,11,5),(10,23,7,5),(37,24,8,5),(24,26,7,4)],[(22,0,5,4),(17,8,6,4),(28,8,6,4),(8,15,5,5),(40,14,8,4),(30,20,6,4),(16,21,4,4)],[(24,0,2,16),(24,14,24,2),(24,14,2,12),(12,12,14,2)])
+blob_(12,9,3,1.8,"s");blob_(33,11,3,1.8,"s");blob_(19,20,3.4,1.6,"s");blob_(39,26,3,1.6,"s")
+rect(g,20,26,10,5,"#");g[26][24]="O";g[26][25]="O"
+for x,y in [(18,5),(30,5),(7,9),(16,14),(41,10),(33,16),(7,22),(13,25),(41,22),(33,26),(18,17),(28,18),(43,12)]:
+    if g[y][x]==".": g[y][x]="c"
+for x,y in [(8,13),(38,9),(12,22)]:
+    if g[y][x]==".": g[y][x]="B"
+DES={"theme":"desert","amb":"amb_wind","trees":["dune0","dune1"],"heat":True}
+M["sahran"]={"area":"r_sahran",**DES,"music":"desert","tiles":rows(g),"wpos":[62,117],"exits":{"n":["aqualis",24,28],"e":["oase",1,12]},"warp":{"24,26":["p_entry",9,8],"25,26":["p_entry",10,8]},"start":[24,3],"race":{"time":34,"points":[[36,12],[25,8],[12,12],[10,22],[24,20],[40,15]],"prize":"heart_piece"},"ent":[
+ *bar("main5",(23,24,25,26),24,"barrier_pyr","sanddrift"),["sign","sign_desert",22,14],["shrine","",22,12],["npc","keno",38,16],["pick","scroll1",5,11,"scroll",1],["pick","scroll2",42,25,"scroll",1],["pick","spice1",17,4,"spice",1],["pick","spice2",36,7,"spice",1],["pick","spice3",8,26,"spice",1],["chest","c5_a1",30,16,"iron",4],["chest","c5_a2",35,28,"star_shard",1],
+ ["enemy","scorpion",12,13],["enemy","scorpion",35,14],["enemy","worm",20,18],["enemy","worm",38,23],["enemy","bandit",28,7],["enemy","scarab",9,22],["enemy","scarab",13,23],["enemy","bandit",34,22]]}
+for x in (21,22,27,28):
+    for y in (24,25):
+        if g[y][x]!="#": g[y][x]="T"
+M["sahran"]["tiles"]=rows(g)
+village([("sand0",5,5,12),("sand1",12,4,12),("sand3",20,4,12),("sand4",26,6,12),("sand2",25,17,20)],[(0,12,30,2),(14,10,7,7),(16,14,2,6),(17,20,11,1)],[("~",[(x,y) for x in range(5,11) for y in range(17,20)]+[(6,20),(7,20),(8,20),(9,16),(8,16)]),("T",[(2,3),(10,3),(25,3),(31,4),(2,21),(13,21),(31,21),(31,10),(3,16),(3,13),(4,20),(11,20)]),("L",[(11,11),(19,9),(13,16),(22,15)]),("B",[(10,8),(18,8),(4,10),(23,19)]),("c",[(28,15),(20,22),(30,13)])],
+ [["npc","rashid",17,9],["npc","samira",9,10],["npc","jafar",23,10],["npc","malik",28,12],["npc","zahra",12,15],["shrine","",15,15],["fish","",8,17],["chest","c5_v1",31,17,"mana_s",2]],{"w":["sahran",46,14]},"oase",area="r_oase",theme="desert",amb="amb_out",trees=["palm0","palm1"],music="oasis",wpos=[121,121],start=[2,12])
+DUN={"area":"r_pyramid","theme":"temple","pal":"pyramid","music":"tomb","spike":"sandspike","dark":"948c80","beam":"b8a070","torch":0.75}
+room("p_entry",[2,4],P,[["shrine","",16,5],["enemy","scarab",6,4]],{"n":["p_hall","open"],"s":["sahran","open",24,24]})
+room("p_hall",[2,3],P,[["enemy","mummy",7,5],["enemy","scarab",13,4],["enemy","scarab",12,7]],{"s":["p_entry","open"],"w":["p_sand","open"],"e":["p_snake","open"],"n":["p_mid","key"]})
+room("p_sand",[1,3],[(5,5),(14,5)],[["sign","sign_block",17,8],["block","",7,6],["block","",12,6],["plate","",7,3],["plate","",12,3],["enemy","worm",10,5],["chest","c5_map",2,2,"dmap",1],["chest","c5_k1",10,2,"key",1,"switch"]],{"e":["p_hall","open"]},tiles=[("s",[(x,y) for x in(8,9,10,11) for y in range(3,9)])])
+room("p_snake",[3,3],P,[["enemy","scorpion",9,4],["enemy","mummy",13,7],["enemy","scorpion",14,4],["chest","c5_compass",17,8,"compass",1],["chest","c5_k2",17,2,"key",1,"clear"]],{"w":["p_hall","open"]})
+room("p_mid",[2,2],P,[["enemy","mummy",7,4],["enemy","scarab",13,7]],{"s":["p_hall","open"],"e":["p_mini","open"],"w":["p_pegs","open"],"n":["p_wall","key"]},tiles=[("P",[(1,5)])])
+room("p_mini",[3,2],C,[["mini","scorpking",11,4],["chest","c5_hammer",10,6,"hammer",1,"mini"]],{"w":["p_mid","open"]})
+room("p_pegs",[1,2],[(8,2),(8,8)],[["button","",4,3],["button","",4,7],["button","",13,2],["sign","sign_buttons",16,3],["enemy","mummy",12,7],["chest","c5_big",10,5,"big_key",1,"switch"]],{"e":["p_mid","open"],"n":["p_dark","open"]},tiles=[("P",[(8,3),(8,4),(8,5),(8,6),(8,7),(8,1),(8,9)])])
+room("p_dark",[1,1],[(6,4),(13,4),(6,6),(13,6)],[["brazier","",3,2],["brazier","",16,2],["brazier","",3,8],["brazier","",16,8],["sign","sign_dark",12,8],["enemy","mummy",9,4],["chest","c5_hp",10,5,"heart_piece",2,"switch"],["chest","c5_shard",18,5,"star_shard",1]],{"s":["p_pegs","open"]},dark="3c3428",fire_time=14)
+room("p_wall",[2,1],[(x,5) for x in range(1,19) if x not in(9,10)],[["enemy","mummy",6,8],["enemy","scorpion",14,2],["chest","c5_pot",3,2,"potion_l",1]],{"s":["p_mid","open"],"n":["p_boss","boss"]},tiles=[("P",[(9,5),(10,5)])])
+room("p_boss",[2,0],[],[["boss","kharum",10,2]],{"s":["p_wall","open"]},boss_music="boss2",victory=["give:seal_earth:1","give:heart_piece:1","coins:120","quest:main5:2","victory:seal_earth"],victory_say=["kharum_done"])
+# ===== Kapitel 6: Himmelsinseln =====
+g=grid(48,30,"g")
+def isl(cx,cy,rx,ry):
+    for j in range(1,29):
+        for i in range(1,47):
+            if ((i-cx)/rx)**2+((j-cy)/ry)**2<=1: g[j][i]="."
+for o in [(24,25,7,3.6),(12,20,5.5,3.6),(9,11,5,4),(20,12,4.6,3.4),(36,20,6,4),(40,10,5,4),(29,11,3.4,2.6),(29,3.4,6,3)]: isl(*o)
+for x,y,w,h in [(23,26,2,4),(15,22,4,2),(9,14,2,4),(13,11,4,2),(29,22,3,2),(38,13,2,4),(32,10,4,2),(28,5,2,5)]: rect(g,x,y,w,h,":")
+for x,y,w,h in [(22,24,4,2),(23,24,2,6)]: rect(g,x,y,w,h,":")
+for o in [(3.5,4,1.9,1.6),(18,5,1.8,1.6),(45,24,1.6,1.8),(20,18,1.6,1.4)]: isl(*o)
+rect(g,3,7,2,2,".")
+for x,y in [(8,9),(12,9),(39,8),(43,11),(22,10),(33,22),(40,21),(9,21),(27,27)]:
+    if g[y][x]==".": g[y][x]="T"
+for x,y in [(14,18),(7,13),(38,18),(41,13),(19,14)]:
+    if g[y][x]==".": g[y][x]=","
+rect(g,25,0,8,2,"#");g[1][28]="O";g[1][29]="O"
+SKY={"theme":"sky","amb":"amb_wind","trees":["tree0","blossom"]}
+M["himmel"]={"area":"r_himmel",**SKY,"music":"sky","tiles":rows(g),"wpos":[242,33],"exits":{"s":["aerion",16,2]},"warp":{"28,1":["s_entry",9,8],"29,1":["s_entry",10,8]},"start":[23,26],"boots":True,"ent":[
+ *bar("main6",(28,29),7,"barrier_storm","drift"),["sign","sign_sky",21,25],["shrine","",27,24],["pick","feather1",10,21,"feather",1],["pick","feather2",41,9,"feather",1],["pick","feather3",18,5,"feather",1],["pick","feather4",20,18,"feather",1],["chest","c6_a1",3,4,"star_shard",1],["chest","c6_a2",45,24,"pearl",2],["chest","c6_a3",36,22,"iron",4],
+ ["enemy","cloudslime",13,20],["enemy","cloudslime",36,19],["enemy","harpy",10,11],["enemy","harpy",40,11],["enemy","spirit",20,12],["enemy","skyguard",30,11],["enemy","windmage",37,21]]}
+village([("house1",5,5,12),("house2",12,4,12),("house4",20,4,12),("house1",26,6,12),("house2",24,17,20)],[(3,12,27,2),(14,10,7,7),(16,0,2,21),(17,20,10,1)],[("g",[(x,y) for x in range(4,10) for y in range(16,21)]),("T",[(10,3),(25,3),(31,4),(13,21),(31,21),(31,10),(12,18)]),("L",[(11,11),(19,9),(13,16),(22,15)]),("B",[(10,8),(4,10),(29,15)]),(",",[(27,14),(28,14),(21,21),(22,21)])],
+ [["npc","aeris",18,8],["npc","cirrus",9,10],["npc","talia",23,10],["npc","boreas",11,15],["shrine","",15,15],["portal","down",16,19,"!quest:main6=none"],["chest","c6_v1",31,17,"mana_s",2]],{"n":["himmel",23,27]},"aerion",area="r_aerion",**SKY,music="aerion",wpos=[199,34],portals={"down":["winterfels",3,16]},start=[16,21],race={"time":26,"points":[[6,14],[2,18],[7,21],[11,18],[24,14],[16,4]],"prize":"heart_piece"})
+for y in range(24): 
+    t=list(M["aerion"]["tiles"][y])
+    for x in (0,33): t[x]="g"
+    if y==23 or (y==0): t=["g"]*34
+    if y==0: t[16]=t[17]=":"
+    M["aerion"]["tiles"][y]="".join(t)
+DUN={"area":"r_storm","theme":"temple","pal":"storm","music":"storm","spike":"bolt_spike","dark":"8490b4","beam":"7890b0","torch":0.7,"amb":"amb_wind"}
+room("s_entry",[2,4],P,[["shrine","",16,5],["enemy","cloudslime",6,4]],{"n":["s_hall","open"],"s":["himmel","open",28,2]})
+room("s_hall",[2,3],P,[["enemy","spirit",7,5],["enemy","skyguard",13,5],["enemy","cloudslime",10,3]],{"s":["s_entry","open"],"w":["s_wind","open"],"e":["s_nest","open"],"n":["s_mid","key"]})
+room("s_wind",[1,3],[(4,4),(15,4)],[["sign","sign_block",17,8],["block","",7,7],["block","",12,7],["plate","",7,3],["plate","",12,3],["enemy","spirit",10,2],["chest","c6_map",2,2,"dmap",1],["chest","c6_k1",10,8,"key",1,"switch"]],{"e":["s_hall","open"]},wind=[[8,1,4,9,0,38]])
+room("s_nest",[3,3],P,[["enemy","harpy",9,4],["enemy","harpy",14,7],["enemy","windmage",13,4],["chest","c6_compass",17,8,"compass",1],["chest","c6_k2",17,2,"key",1,"clear"]],{"w":["s_hall","open"]})
+room("s_mid",[2,2],P,[["enemy","skyguard",7,4],["enemy","spirit",13,7]],{"s":["s_hall","open"],"e":["s_mini","open"],"w":["s_leap","open"],"n":["s_bridge","key"]})
+room("s_mini",[3,2],[],[["mini","thunderbird",11,4],["chest","c6_cloak",10,6,"wind_cloak",1,"mini"]],{"w":["s_mid","open"]})
+room("s_leap",[1,2],[],[["enemy","harpy",5,5],["chest","c6_big",3,8,"big_key",1]],{"e":["s_mid","open"],"n":["s_crys","open"]},tiles=[("g",[(x,y) for x in(14,15,16) for y in range(1,10)]+[(x,y) for x in(6,7) for y in range(1,10)])])
+room("s_crys",[1,1],[],[["crystal","moon",5,3],["crystal","sun",10,3],["crystal","star",15,3],["sign","sign_storm",12,8],["chest","c6_hp",10,7,"heart_piece",2,"order"],["chest","c6_shard",3,8,"star_shard",1]],{"s":["s_leap","open"]},tiles=[("g",[(x,y) for x in range(1,19) for y in range(1,6) if (x,y) not in((5,3),(10,3),(15,3))])],order=["moon","star","sun"])
+room("s_bridge",[2,1],[],[["enemy","harpy",5,5],["enemy","windmage",14,8],["chest","c6_pot",17,2,"potion_l",1]],{"s":["s_mid","open"],"n":["s_boss","boss"]},tiles=[("g",[(x,y) for x in range(1,19) for y in(3,6) ]+[(x,y) for x in range(1,19) for y in(4,5) if x<7 or x>12])],wind=[[1,3,18,4,-22,0]])
+room("s_boss",[2,0],[],[["boss","zephar",10,5]],{"s":["s_bridge","open"]},tiles=[("g",[(x,y) for x in range(1,19) for y in range(1,10) if not(7<=x<=12 and 3<=y<=9) and not(x in(2,3,4,15,16,17) and y in(2,3,7,8))])],boss_music="boss2",victory=["give:seal_wind:1","give:storm_boots:1","give:heart_piece:1","coins:150","quest:main6:2","victory:storm_boots"],victory_say=["zephar_done"])
+for k in M: M[k].setdefault("start",[9,7] if k in("c_shell","p_wall","f_lock","s_bridge") else [7,7] if k=="w_order" else [6,6] if k in("w_hall","w_boss") else [9,3] if k=="w_plate" else [10,7] if k in("w_bridge","c_ice") else [6,8] if k in("f_order","s_crys") else [6,5] if k in("w_mini","c_fire","f_mini","f_belt","p_sand","p_pegs","p_dark","s_mini","s_wind") else [10,4])
 dump("maps",M)
 # Texte zuletzt: alle Schlüssel vorhanden
 dump("lang",L)
 # --- Prüfung: jedes Objekt ist von der Karte aus erreichbar
-SOL="THFBL~#XbI"
+ERR=[]
+SOL="THFBL~#XbIlgPoc"
 for k,m in M.items():
     t=m["tiles"];W,H=len(t[0]),len(t);seen={tuple(m["start"])};st=list(seen)
     sol={(e[2],e[3]) for e in m["ent"] if e[0] in("sign","chest","npc","shrine","crystal","brazier")}
@@ -374,11 +593,14 @@ for k,m in M.items():
         x,y=st.pop()
         for d in((1,0),(-1,0),(0,1),(0,-1)):
             p=(x+d[0],y+d[1])
-            if 0<=p[0]<W and 0<=p[1]<H and p not in seen and p not in sol and t[p[1]][p[0]] not in SOL.replace("X","").replace("I","").replace("~","" if k[:2]=="w_" or m.get("boots") else "~"): seen.add(p);st.append(p)
+            if 0<=p[0]<W and 0<=p[1]<H and p not in seen and p not in sol and t[p[1]][p[0]] not in SOL.replace("X","").replace("I","").translate({ord(c):None for c in "lgPo"+("~" if k[:2]=="w_" or m.get("boots") else "")}): seen.add(p);st.append(p)
     assert tuple(m["start"]) not in sol and t[m["start"][1]][m["start"][0]] not in SOL,k
     for e in m["ent"]:
         if e[0]=="house": continue
-        if e[0] in("fish","boss") or e[1] in("naga","jelly"): continue
-        x,y=e[2],e[3];assert t[y][x] not in SOL,(k,e,t[y][x])
-        assert any((x+a,y+b) in seen for a,b in((0,1),(1,0),(-1,0),(0,-1))),(k,e)
+        if e[0] in("fish","boss") or e[1] in("naga","jelly","salamander","harpy","spirit","firebat"): continue
+        x,y=e[2],e[3]
+        if t[y][x] in SOL: ERR.append((k,e[:4],t[y][x]))
+        elif not any((x+a,y+b) in seen for a,b in((0,1),(1,0),(-1,0),(0,-1))): ERR.append((k,e[:4],"unerreichbar"))
+for e in ERR: print("FEHLER",e)
+assert not ERR
 print("Karten ok:",len(M))

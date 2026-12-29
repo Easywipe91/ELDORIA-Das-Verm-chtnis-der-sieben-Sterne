@@ -1,6 +1,6 @@
 class_name Player extends Actor
 ## Kael. Zustandsautomat: MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD.
-enum S { MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD }
+enum S { MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD, HOOK, HAMMER }
 const SPEED := 86.0
 const ACCEL := 1100.0
 const DODGE_TIME := 0.27
@@ -26,8 +26,15 @@ const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword"]
 var worn: Sprite2D
 var got_icon := ""
 var safe := Vector2.ZERO           # letzter fester Boden
+const GLIDE := 0.24                # Zusatzzeit des Windmantels
+var gl := 0.0
 var soak := 0.0                    # gesammelte Schutzwirkung
 var chill := 0.0
+var hook := Vector2.ZERO           # Hakenspitze
+var hook_st := ""                  # out, back, pull
+var hook_len := 0.0
+var land := Vector2.ZERO
+var heal_t := 0.0
 
 func _init() -> void:
 	kind = 0
@@ -66,6 +73,12 @@ func tick(dt: float) -> void:
 	Game.tick_buffs(dt)
 	chill = maxf(0, chill - dt)
 	_ground()
+	if Game.gear("regen") > 0:
+		heal_t += dt * Game.gear("regen")
+		if heal_t >= 1: heal_t = 0; Game.heal(1)
+	if state in [S.MOVE, S.BLOCK, S.ATTACK]:       # Wind und Laufbänder schieben
+		var wv: Vector2 = world.wind_at(position)
+		if wv != Vector2.ZERO: move(wv * dt)
 	if Controls.just("attack"): buffer = 0.14
 	if Controls.just("cycle"): Game.cycle_item(); Sfx.play("ui")
 	match state:
@@ -73,6 +86,8 @@ func tick(dt: float) -> void:
 		S.ATTACK: _attack(dt)
 		S.BLOCK: _block(dt)
 		S.DODGE: _dodge(dt)
+		S.HOOK: _hook(dt)
+		S.HAMMER: _hammer()
 		S.HURT: if t > 0.2: set_state(S.MOVE)
 		S.GET: if t > 1.1: got_icon = ""; set_state(S.MOVE)
 	base_tick(dt)
@@ -80,7 +95,7 @@ func tick(dt: float) -> void:
 
 func _steer(dt: float, speed: float) -> Vector2:
 	var v := Controls.vec()
-	speed *= (1 + Game.gear("spd")) * (0.6 if chill > 0 else 1.0)
+	speed *= (1 + Game.gear("spd")) * (0.6 if chill > 0 else 1.0) * (0.55 if world.tile_at(Vector2i(floori(position.x / 16), floori((position.y - 3) / 16))) == "s" else 1.0)
 	vel = vel.move_toward(v * speed, ACCEL * (0.2 if world.on_ice(position) else 1.0) * dt)
 	if vel != Vector2.ZERO:
 		var blocked := move(vel * dt)
@@ -165,14 +180,18 @@ func _block(dt: float) -> void:
 func _start_dodge(v: Vector2) -> void:
 	dodge_dir = v.normalized() if v != Vector2.ZERO else face
 	charge = 0
+	gl = GLIDE
 	set_state(S.DODGE)
 	Sfx.play("dodge")
 
 func _dodge(dt: float) -> void:
-	move(dodge_dir * lerpf(230, 110, t / DODGE_TIME) * dt)
+	var glide: bool = Game.count("wind_cloak") > 0 and Controls.held("dodge") and t > 0.05
+	if glide and t < 0.5: t = minf(t, DODGE_TIME * 0.99) if gl > 0 else t; gl -= dt
+	z = sin(clampf(1 - gl / GLIDE, 0, 1) * PI) * 9 if gl < GLIDE else 0.0
+	move(dodge_dir * lerpf(230, 150 if glide else 110, t / DODGE_TIME) * dt)
 	vel = dodge_dir * SPEED * 0.6
 	if int(t * 60) % 4 == 0: world.ghost(self)
-	if t >= DODGE_TIME: dodge_cd = 0.12; set_state(S.MOVE)
+	if t >= DODGE_TIME: z = 0; dodge_cd = 0.12; set_state(S.MOVE)
 
 func _use_item() -> void:
 	var id: String = Game.s.item
@@ -192,14 +211,47 @@ func _use_item() -> void:
 			item_cd = 0.4
 			if id == "chrono": world.slow_t = sp.time; Sfx.play("charge", 0); world.fx("ring", position)
 			else: Sfx.play("magic"); world.shoot(id, position + Vector2(0, -7) + face * 8, face * sp.speed, int(sp.damage), true)
+		"hook":
+			vel = Vector2.ZERO; hook = position + Vector2(0, -7) + face * 6; hook_st = "out"; hook_len = 0
+			set_state(S.HOOK); Sfx.play("arrow"); world.fx("spark", hook)
+		"hammer": vel = Vector2.ZERO; struck = []; set_state(S.HAMMER)
 		"bomb":
 			if Game.take("bomb"): item_cd = 0.4; world.drop_bomb(position + face * 12)
 		_:
 			if Game.use_item(id): Sfx.play("heal"); item_cd = 0.3; world.fx("spark", position + Vector2(0, -12))
 			else: Sfx.play("no")
 
+## Greifhaken: zieht Kael zu Pfosten und Truhen, Gegner werden betäubt, Funde geholt.
+func _hook(dt: float) -> void:
+	match hook_st:
+		"out":
+			for i in 3:
+				hook += face * 330 * dt / 3; hook_len += 330 * dt / 3
+				var r: String = world.hook_hit(hook)
+				if r == "pull":
+					hook_st = "pull"; Sfx.play("block")
+					land = hook - face * 15 + Vector2(0, 7)
+					break
+				if r == "stop" or hook_len > 125: hook_st = "back"; if r == "stop": Sfx.play("ui")
+				if hook_st == "back": break
+		"back":
+			var h := position + Vector2(0, -7)
+			hook = hook.move_toward(h, 420 * dt)
+			if hook.distance_to(h) < 8: set_state(S.MOVE)
+		"pull":
+			position = position.move_toward(land, 250 * dt)
+			if position.distance_to(land) < 1 or t > 1.6: position = world.near_free(land); set_state(S.MOVE); vel = Vector2.ZERO
+
+func _hammer() -> void:
+	if t >= 0.26 and struck.is_empty():
+		struck = [1]
+		world.quake(position + face * 16)
+	if t >= 0.5: item_cd = 0.15; set_state(S.MOVE)
+
+func airborne() -> bool: return state == S.HOOK and hook_st == "pull" or state == S.DODGE and Game.count("wind_cloak") > 0
+
 func invulnerable() -> bool:
-	return inv > 0 or state in [S.DEAD, S.GET] or (state == S.DODGE and t >= DODGE_INV[0] and t <= DODGE_INV[1])
+	return inv > 0 or state in [S.DEAD, S.GET] or (state == S.HOOK and hook_st == "pull") or (state == S.DODGE and t >= DODGE_INV[0] and t <= DODGE_INV[1])
 
 ## opts: block (Schild hilft), magic (nur Eisenschild hilft). Rückgabe "", "hit" oder "block".
 func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
@@ -235,8 +287,11 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 ## Merkt festen Boden. Taut Eis unter Kael, geht es dorthin zurück.
 func _ground() -> void:
 	var tl := Vector2i(floori(position.x / 16), floori((position.y - 3) / 16))
-	if world.tile_at(tl) != "~": safe = position
-	elif not world.ice.has(tl) and Game.count("tide_boots") == 0 and state != S.DEAD:
+	if airborne(): return
+	if state == S.MOVE and not world.free_at(position, hw, bh, 0): position = world.unstick(position)
+	var c: String = world.tile_at(tl)
+	if not c in ["~", "l", "g"]: safe = position
+	elif (c != "~" or not world.ice.has(tl) and Game.count("tide_boots") == 0) and state != S.DEAD:
 		world.fx("ring", position)
 		Sfx.play("dodge")
 		position = safe
@@ -247,7 +302,7 @@ func hold_up(id: String) -> void: got_icon = id; face = Vector2.DOWN; vel = Vect
 
 func _visual() -> void:
 	var f := walk_frame(walk) if vel.length() > 8 and state in [S.MOVE, S.BLOCK] else 0
-	if state == S.ATTACK: f = 7 if smooth else 1
+	if state == S.ATTACK or state == S.HAMMER or state == S.HOOK: f = 7 if smooth else 1
 	if state == S.DODGE: f = walk_frame(t * 170) if smooth else int(t * 16) % 2 * 2 + 1
 	var look := Game.tex("sprites/" + Game.kael())
 	if spr.texture != look: spr.texture = look; if is_instance_valid(cast_): cast_.texture = look
@@ -281,6 +336,18 @@ func _visual() -> void:
 	if got_icon != "" or state == S.GET: queue_redraw()
 
 func _draw_trail() -> void:
+	if state == S.HOOK:
+		var o := Vector2(0, -8) + face * 5
+		var e := hook - position
+		for i in int(o.distance_to(e) / 4): trail.draw_rect(Rect2((o + (e - o).normalized() * i * 4).round() - Vector2(1, 1), Vector2(2, 2)), Color("b0b8c8") if i % 2 else Color("60687c"))
+		trail.draw_circle(e, 3, Color("303848")); trail.draw_circle(e, 2, Color("d8e0ec"))
+	if state == S.HAMMER:
+		var a := face.angle() + lerpf(-1.9, 0.25, clampf(t / 0.26, 0, 1)) * (-1.0 if face.x < 0 else 1.0)
+		var h := Vector2(0, -9)
+		var tip := h + Vector2.from_angle(a) * 17
+		trail.draw_line(h, tip, Color("2c1c18"), 4); trail.draw_line(h, tip, Color("a87040"), 2)
+		var n := Vector2.from_angle(a + PI / 2)
+		trail.draw_line(tip - n * 7, tip + n * 7, Color("20202c"), 9); trail.draw_line(tip - n * 6, tip + n * 6, Color("8c94a8"), 7); trail.draw_line(tip - n * 6 - Vector2.from_angle(a) * 2, tip + n * 6 - Vector2.from_angle(a) * 2, Color("d0d8e4"), 2)
 	if got_icon != "": trail.draw_texture_rect_region(Game.tex("sprites/icons"), Rect2(-8, -42, 16, 16), Rect2(Game.icons[got_icon] * 16, 0, 16, 16))
 	if not is_active(): return
 	var k := swing_k()

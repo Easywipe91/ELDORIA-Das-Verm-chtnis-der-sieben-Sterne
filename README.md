@@ -1,6 +1,6 @@
 # ELDORIA – Das Vermächtnis der sieben Sterne
 
-2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.4.0: Kapitel 1 bis 3** (Waldtempel, Chronostempel, Versunkener Tempel).
+2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.7.0: Kapitel 1 bis 6** (Waldtempel, Chronostempel, Versunkener Tempel, Schmiede des Feuers, Wüstenpyramide, Tempel des Sturms).
 Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 
 ## Steuerung
@@ -15,6 +15,7 @@ Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 | Blickrichtung halten | Strg | LT / L2 |
 | Inventar, Karte, Pause | I, M, Esc | RS, Back, Start |
 
+Windmantel (ab Kapitel 6): Ausweichen gedrückt halten, um zu gleiten.
 Schwertwirbel (nach Fund der Schriftrolle): voll aufladen, dann Ausweichen. Alles ist im Spiel änderbar.
 
 ## Bauen
@@ -24,8 +25,8 @@ Schwertwirbel (nach Fund der Schriftrolle): voll aufladen, dann Ausweichen. Alle
 
 ## Tests
 - `godot --headless --path . -- --test` prüft die Systeme.
-- `godot --headless --path . -- --bot` spielt Kapitel 1 bis 3 komplett durch (rund 5 bis 10 Minuten), `--k2` und `--k3` nur ein Kapitel.
-- `SHOTS=ordner godot --path . -- --shots` (oder `--shots2`) macht Bilder.
+- `godot --headless --path . -- --bot` spielt Kapitel 1 bis 6 komplett durch (rund 20 Minuten), `--k2` bis `--k6` nur ein Kapitel.
+- `SHOTS=ordner godot --path . -- --shots` (oder `--shots2`, `--shots3`) macht Bilder.
 
 ## Inhalte ändern
 Texte, Items, Gegner, Dialoge, Läden und Karten stehen in `tools/gen_data.py`.

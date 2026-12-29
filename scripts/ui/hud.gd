@@ -35,6 +35,14 @@ func _draw() -> void:
 		text(Vector2(bx, 21), "%s %d" % [Game.t("buff_" + k), ceilf(s.buff[k][1])], Color("90e8a0")); bx += 50
 	draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if world.fire_t > 0 and not world.solved: center(40, "%d" % ceilf(world.fire_t), Color("ff9850"), 19)
+	if not world.race.is_empty():
+		center(38, "%.1f" % world.race.t, GOLD, 19)
+		center(50, "%d/%d" % [world.race.i, world.m.race.points.size()])
+		var g: Array = world.m.race.points[world.race.i]
+		draw_set_transform(Vector2.ZERO)
+		var q := (Vector2(g[0] * 16 + 8, g[1] * 16 + 4) + world.position).clamp(Vector2(14, 14), Game.view - Vector2(14, 14))
+		draw_circle(q, 7 + sin(world.age * 8), Color(GOLD, 0.35)); icon(q - Vector2(8, 8 + 2 * sin(world.age * 6)), "seal_light")
+		draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if world.slow_t > 0: draw_rect(Rect2(120, 6, 80, 4), Color("0c0a18")); draw_rect(Rect2(121, 7, 78 * world.slow_t / Game.weapons.chrono.time, 2), Color("90d8ff"))
 	# Itemfeld
 	draw_set_transform(Vector2(ox - pad, 0))

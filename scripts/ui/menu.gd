@@ -335,7 +335,7 @@ func _world_map(cur: String) -> void:
 	for k in Game.maps:
 		var m: Dictionary = Game.maps[k]
 		if not m.has("wpos"): continue
-		var sc := 1.7   # Pixel je Kachel
+		var sc := 1.1   # Pixel je Kachel
 		var h: int = m.tiles.size()
 		var r := Rect2(Vector2(m.wpos[0], m.wpos[1]), (Vector2(m.tiles[0].length(), h) * sc).round())
 		draw_rect(r.grow(2), Color("6a5030")); draw_rect(r.grow(1), Color("0c0a18"))
@@ -343,10 +343,10 @@ func _world_map(cur: String) -> void:
 			draw_rect(r, Color("201a38")); text(r.position + Vector2(0, r.size.y / 2 + 6), "?", DIM, 19, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 			continue
 		draw_texture_rect(Game.tex("maps/" + k), r, false)
-		for yy in h: for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2((r.position + Vector2(xx, yy) * sc).floor(), Vector2(2, 2)), Color("245c3c") if m.theme != "snow" else Color("6c98a8"))
+		for yy in h: for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2((r.position + Vector2(xx, yy) * sc).floor(), Vector2(2, 2)), Color({"snow": "6c98a8", "ash": "2c2028", "desert": "b88448", "sky": "3c8450"}.get(m.theme, "245c3c")))
 		for e in m.ent:
 			var p: Vector2 = r.position + Vector2(e[2], e[3]) * sc
-			if e[0] == "house": draw_rect(Rect2(p, Vector2(8, 5)), Color("b05840"))
+			if e[0] == "house": draw_rect(Rect2(p, Vector2(5, 3)), Color("b05840"))
 			if e[0] == "shrine": draw_circle(p + Vector2(1, 1), 1.5, Color("a0f0ff"))
 		for w in m.get("warp", {}): var p: PackedStringArray = w.split(","); icon(r.position + Vector2(int(p[0]), int(p[1])) * sc - Vector2(4, 5), "seal_light", 0.5)
 		if k == cur and fmod(t, 0.7) < 0.45: draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 3, Color("f04050")); draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 1.5, Color.WHITE)

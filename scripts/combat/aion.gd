@@ -68,7 +68,7 @@ func tick(dt: float) -> void:
 			if tm <= 0: tint.a = 0; ice = phase > 1; go("idle", 0.7)
 	if ice and st != "dying": tint = Color(0.4, 0.7, 0.95, 0.35)
 	spr.frame = 3 if st in ["stun", "dying"] else (2 if ice else int(anim * 2) % 2)
-	if light: light.enabled = st != "stun"; light.energy = 0.25 if ice else 0.6
+	if light: light.enabled = st != "stun"; light.energy = 0.2 if ice else 0.45
 	queue_redraw()
 
 func on_phase() -> void: ice = true

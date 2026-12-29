@@ -1,4 +1,136 @@
 {
+ "varek": {
+  "title": "smithy",
+  "sell": true,
+  "rows": [
+   {
+    "item": "bomb",
+    "n": 1,
+    "coins": 8,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_l",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "iron",
+    "n": 1,
+    "coins": 28,
+    "need": {},
+    "once": false
+   }
+  ]
+ },
+ "samira": {
+  "title": "shop",
+  "sell": true,
+  "rows": [
+   {
+    "item": "curry",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_l",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "bomb",
+    "n": 1,
+    "coins": 8,
+    "need": {},
+    "once": false
+   }
+  ]
+ },
+ "aeris": {
+  "title": "shop",
+  "sell": true,
+  "rows": [
+   {
+    "item": "cloudcake",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_l",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "gust",
+    "n": 1,
+    "coins": 120,
+    "need": {},
+    "once": true
+   }
+  ]
+ },
+ "cirrus": {
+  "title": "smithy",
+  "sell": false,
+  "rows": [
+   {
+    "item": "star_sword",
+    "n": 1,
+    "coins": 150,
+    "need": {
+     "star_shard": 4
+    },
+    "once": true
+   }
+  ]
+ },
+ "talia": {
+  "title": "smithy",
+  "sell": false,
+  "rows": [
+   {
+    "item": "skyplate",
+    "n": 1,
+    "coins": 220,
+    "need": {
+     "iron": 6
+    },
+    "once": true
+   }
+  ]
+ },
  "hilda": {
   "title": "inn",
   "sell": true,

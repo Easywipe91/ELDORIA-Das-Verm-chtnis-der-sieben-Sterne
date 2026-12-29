@@ -214,6 +214,7 @@ a=new(16,18);blob(a,8,10,6,8,WD);[rect(a,3,y,11,1,SN[1]) for y in(5,14)];blob(a,
 a=new(12,32);rect(a,5,10,2,21,SN[1]);rect(a,5,10,1,21,SN[2]);rect(a,3,29,6,2,SN[1]);rect(a,2,3,8,8,SN[0]);rect(a,3,4,6,6,hexc("ffe890"));rect(a,4,5,3,3,hexc("ffffff"));rect(a,3,1,6,2,SN[1]);save(outline(a),S+"lamp.png")
 # ---------- Icons 16x16 ----------
 IC={}
+LV=ramp("5c1008","b02810","f06018","ffb030","fff0a0");RK=ramp("201820","3c3038","5c4c54","80707a","a89ca4");SD=ramp("6c4820","a07430","d0a450","f0d080","fff4c0");BN2=ramp("5c2c10","94501c","c88030","f0b858");CL=ramp("6c88b0","a0bcdc","d4e8f8","ffffff");TQ=ramp("185060","2c8c94","60ccc0","b8fce4")
 flame0=lambda:flame(0)
 def ic(n,f): a=new(16,16);f(a);IC[n]=outline(a)
 def swd(bl,hi,gu,big=0):
@@ -295,7 +296,19 @@ ic("pearl",lambda a:blob(a,8,8,5.5,5.5,ramp("a898c0","e0d4f0","ffffff")));ic("sh
 ic("sled",lambda a:(rect(a,2,7,12,2,WD[2]),rect(a,2,7,12,1,WD[3]),line(a,1,12,14,12,hexc("d04048"),2),line(a,14,12,15,8,hexc("d04048"),1),rect(a,4,9,1,3,WD[1]),rect(a,11,9,1,3,WD[1])))
 ic("note",lambda a:(rect(a,9,2,2,10,hexc("302848")),rect(a,9,2,5,3,hexc("302848")),blob(a,7.5,12,3.4,2.8,ramp("302848","6858a0"))))
 ic("ice_crystal",lambda a:[blob(a,x,y,2.4,h,ramp("4888b8","a8e4f8","ffffff")) for x,y,h in((5,10,4),(11,10,4),(8,7.5,6.5))])
-ORDER=["sword","iron_sword","shield","iron_shield","lightbow","bomb","potion_s","potion_l","mana_s","slime","iron","heart_piece","star_shard","seal_light","key","big_key","dmap","compass","amulet","spin_scroll","coin","heart","steel_sword","leather","frostcoat","ring_str","ring_def","ring_spd","fire","frost","chrono","tide_boots","seal_time","seal_water","fish","fish_fried","soup","berries","pearl","shell","sled","note","ice_crystal"]
+ic("hook",lambda a:([rect(a,2+i,13-i,2,2,ramp("505c74","a8b4c4")[i%2]) for i in range(0,8,1)],line(a,9,6,13,2,hexc("d8e0ec"),2),line(a,13,2,14,7,hexc("d8e0ec"),2),line(a,9,6,8,2,hexc("d8e0ec"),2)))
+ic("hammer",lambda a:(line(a,3,14,9,7,WD[2],2),[line(a,6+i,2+i,12+i,8+i,ramp("505c74","8494ac","d0dce8")[2-min(2,abs(i-1))],2) for i in range(3)]))
+ic("wind_cloak",lambda a:([rect(a,int(8-(2+y*.42)),2+y,int(2*(2+y*.42)),1,ramp("2c7868","50b098","b0f0d8")[1 if y%4 else 2]) for y in range(12)],rect(a,6,1,4,2,GD[2])))
+ic("firerobe",coat(ramp("701c10","c0401c","f88c38"),hexc("ffd860")));ic("skyplate",coat(ramp("50587c","98a4c4","e8f0ff"),hexc("f0c850")))
+ic("ring_life",ring(ramp("a83060","f870a0","ffd0e0")));ic("ring_luck",ring(ramp("a07818","f0c838","fffcb0")));ic("ring_mage",ring(ramp("4c28a0","9060f0","dcc0ff")))
+ic("star_sword",swd(hexc("e0a0ff"),hexc("ffffff"),hexc("f8d040")));ic("gust",lambda a:[blob(a,8+np.cos(t)*(6.4-t*.75),8+np.sin(t)*(6.4-t*.75),1.5,1.5,ramp("68c8b0","ffffff")) for t in np.linspace(0,7,40)])
+ic("seal_fire",star(ramp("a83010","f87030","ffe0a0")));ic("seal_earth",star(ramp("785018","c89840","fff0b0")));ic("seal_wind",star(ramp("289078","60d8b0","e8fff4")))
+ic("storm_boots",lambda a:(rect(a,3,2,4,9,hexc("5058a8")),rect(a,3,9,8,4,hexc("5058a8")),rect(a,3,2,1,9,hexc("a8b0f8")),rect(a,3,13,10,1,hexc("f8e060")),line(a,9,3,13,1,hexc("ffffff"),2),line(a,9,6,14,5,hexc("ffffff"),2)))
+ic("ember_ore",lambda a:(blob(a,8,9,6,5,RK),line(a,5,7,8,11,LV[3]),line(a,8,11,12,8,LV[4])));ic("spice",lambda a:(blob(a,8,10,5.5,4.5,ramp("8c5c28","c89048","f0c880")),blob(a,8,6,4,2.4,ramp("b83018","f07030")),line(a,4,8,12,8,hexc("5c3418"))))
+ic("feather",lambda a:(line(a,3,14,12,3,hexc("f8d858"),3),line(a,4,13,12,3,hexc("fffce0"),1),line(a,7,11,11,9,hexc("d0a030"))));ic("scroll",lambda a:(rect(a,3,3,10,10,hexc("e8d8a8")),rect(a,2,2,12,2,hexc("b84838")),rect(a,2,12,12,2,hexc("b84838")),[line(a,5,y,10,y,WD[1]) for y in(6,8,10)]))
+ic("curry",lambda a:(blob(a,8,9,6.5,5,ramp("5c3418","946034","cc9c60")),blob(a,8,7,5.4,2.4,ramp("a02810","e85028","ffa060"))));ic("cloudcake",lambda a:([blob(a,x,y,3.6,3,CL) for x,y in((5,8),(11,8),(8,6))],rect(a,3,10,10,3,ramp("a87038","e0b070")[1])))
+ic("tools",lambda a:(line(a,3,13,12,4,hexc("a8b4c4"),2),line(a,3,4,12,13,WD[2],2),blob(a,12,4,2.4,2.4,ramp("707c90","c0ccd8")),rect(a,1,2,5,3,hexc("8494ac"))))
+ORDER=["sword","iron_sword","shield","iron_shield","lightbow","bomb","potion_s","potion_l","mana_s","slime","iron","heart_piece","star_shard","seal_light","key","big_key","dmap","compass","amulet","spin_scroll","coin","heart","steel_sword","leather","frostcoat","ring_str","ring_def","ring_spd","fire","frost","chrono","tide_boots","seal_time","seal_water","fish","fish_fried","soup","berries","pearl","shell","sled","note","ice_crystal","hook","hammer","wind_cloak","firerobe","skyplate","ring_life","ring_luck","ring_mage","star_sword","gust","seal_fire","seal_earth","seal_wind","storm_boots","ember_ore","spice","feather","scroll","curry","cloudcake","tools"]
 save(np.concatenate([IC[k] for k in ORDER],1),S+"icons.png")
 import json;json.dump({k:i for i,k in enumerate(ORDER)},open("data/icons.json","w"))
 # ---------- Effekte / Kampf ----------
@@ -514,15 +527,244 @@ for i in range(5):
                 if y<e: a[y,x]=SNW[int(np.clip(3-(x/88)*1.6-(y%5==4)*.8+R.random()*.4,0,3))]
                 elif y<e+1.5: a[y,x]=SNW[0]
     save(a,S+f"snow{i}.png")
+# ---------- Kapitel 4 bis 6: Gegner ----------
+save(sheet([slime(14,11,0,LV),slime(16,9,0,LV),slime(11,14,0,LV)]),S+"emberslime.png")
+save(sheet([slime(14,11,0,CL),slime(16,9,0,CL),slime(11,14,0,CL)]),S+"cloudslime.png")
+BA.update(a=hexc("701810"),b=hexc("c04018"),c=hexc("f8a030"),r=hexc("ffff90"))
+save(sheet([outline(np.pad(asc(b,BA,16),((1,1),(1,1),(0,0)))) for b in(B1,B2)]),S+"firebat.png")
+def lavagolem(m):
+    global IC_
+    o=IC_;IC_=RK;a=golem(m);IC_=o
+    y=2 if m==2 else 0
+    for p in((12,17,17,22),(17,22,16,26),(22,14,20,18),(14,8,15,8),(20,8,21,8),(10,24,13,27),(23,23,25,20)): line(a,p[0],p[1]+y,p[2],p[3]+y,LV[3],1)
+    return a
+save(sheet([lavagolem(i) for i in range(3)]),S+"lavagolem.png")
+def salam(m):
+    global DS
+    o=DS;DS=LV[:4];a=naga(m);DS=o;blob(a,11,24.5,9,2.2,ramp("f06018","ffb030"));return a
+save(sheet([salam(i) for i in range(3)]),S+"salamander.png")
+def scorp(m,k=1,R=None):
+    R=R or BN2;W_,H_=int(30*k),int(28*k);a=new(W_,H_)
+    for i in range(3):
+        for sx in(-1,1): line(a,(14+sx*4)*k,(19+i*1.5)*k,(14+sx*(10+(i+m)%2))*k,(21+i*2)*k,R[0],max(1,int(k*1.2)))
+    for i,(x,y,r) in enumerate(((9,18,4),(6,14,3.4),(5,10,3),(7,6 if m!=2 else 5,2.7),(11 if m!=2 else 16,4 if m!=2 else 7,2.4))): blob(a,x*k,y*k,r*k,r*k,R)
+    tx,ty=((14,5) if m!=2 else (20,9));blob(a,tx*k,ty*k,2*k,2*k,ramp("901830","e03850","ffa0a0"))
+    blob(a,15*k,19*k,7*k,5*k,R);blob(a,21*k,18*k,4*k,3.6*k,R)
+    for dy in(-1,1): blob(a,26*k,(18+dy*4)*k,2.8*k,2.2*k,R)
+    rect(a,int(22*k),int(16*k),max(1,int(k)),max(1,int(k*1.4)),hexc("ff5040"));return outline(a)
+save(sheet([scorp(i) for i in range(3)]),S+"scorpion.png");save(sheet([scorp(i,2.0,ramp("30141c","682c38","a85050","e09078","ffd8b0")) for i in range(3)]),S+"scorpking.png")
+def scarab(m):
+    a=new(18,16)
+    for i in range(3):
+        for sx in(-1,1): line(a,9+sx*4,7+i*2.5,9+sx*(7+(i+m)%2),6+i*4,hexc("182c38"))
+    blob(a,9,9,6,5.6,TQ);line(a,9,5,9,14,TQ[0]);blob(a,9,4,3.4,2.4,ramp("284050","486c7c"));rect(a,7,3,1,1,hexc("ffe060"));rect(a,10,3,1,1,hexc("ffe060"));return outline(a)
+save(sheet([scarab(i) for i in range(3)]),S+"scarab.png")
+def worm(m):
+    a=new(26,34);h=[20,22,26][m]
+    blob(a,13,31,11,3,SD[1:4])
+    for i in range(h): blob(a,13+np.sin(i*.35+m)*2,31-i,7-i*.05,3.6,SD if (i//4)%2 else SD[1:])
+    y=31-h;blob(a,13,y,7.6,5,SD);blob(a,13,y-1,5 if m<2 else 6,3 if m<2 else 4,ramp("501018","902030"))
+    for t in np.linspace(0,6.28,9)[:-1]: rect(a,int(13+np.cos(t)*(4.6 if m<2 else 5.6)),int(y-1+np.sin(t)*(2.6 if m<2 else 3.6)),1,2,hexc("fffce8"))
+    return outline(a)
+save(sheet([worm(i) for i in range(3)]),S+"worm.png")
+def harpy(m,k=1,A=None,B_=None):
+    A=A or ramp("2c5c78","4c94b0","90d4dc","e0fffc");B_=B_ or ramp("8c5c40","c89068","f4c8a0");W_,H_=int(38*k),int(28*k);a=new(W_,H_);cx=19*k
+    wy=[-1,1,0][m]
+    for sx in(-1,1):
+        for i in range(6):
+            t=i/5;x=cx+sx*(5+i*2.6)*k;yy=(11-wy*i*1.5 if m<2 else 9+i*1.7)*k;blob(a,x,yy,3*k,(4.6-i*.35)*k,A)
+            line(a,x,yy,x+sx*1.5*k,yy+(7-i*.6)*k,A[1+(i%2)],max(1,int(k)))
+    blob(a,cx,15*k,4.6*k,6.5*k,A);blob(a,cx,7*k,4.4*k,4.2*k,B_);blob(a,cx-1,4.6*k,4.6*k,2.8*k,A)
+    rect(a,int(cx+1*k),int(6*k),max(1,int(k)),max(1,int(1.6*k)),hexc("201028"));blob(a,cx+4*k,8*k,1.8*k,1.1*k,GD)
+    for sx in(-1,1): line(a,cx+sx*2*k,20*k,cx+sx*2.5*k,25*k,GD[1],max(1,int(k)))
+    return outline(a)
+save(sheet([harpy(i) for i in range(3)]),S+"harpy.png");save(sheet([harpy(i,1.8,ramp("30285c","5c50a8","a89cf0","fff490"),ramp("8c7020","d8b840","fff490")) for i in range(3)]),S+"thunderbird.png")
+def spirit(m):
+    a=new(24,28);R=ramp("48507c","7c88bc","bcc8ec","ffffff") if m<2 else ramp("908020","f0e050","ffffa0","ffffff")
+    for i in range(16): w=3+i*.42;blob(a,12+np.sin(i*.8+m*2)*2.4,26-i*1.2,w,2.2,R)
+    blob(a,12,8,7.5,6,R);rect(a,8,6,2,3,hexc("203060"));rect(a,14,6,2,3,hexc("203060"))
+    if m==2: line(a,3,4,7,12,hexc("ffffff"));line(a,20,3,17,11,hexc("ffffff"))
+    return outline(a)
+save(sheet([spirit(i) for i in range(3)]),S+"spirit.png")
+def forger(m):
+    a=new(50,50);R=RK
+    for x in(17,33): blob(a,x,45,6,4.5,R)
+    blob(a,25,31,15,13,R);blob(a,25,33,8,7,LV if m!=2 else LV[2:]);[line(a,x,27,x,40,R[1],1) for x in(20,25,30)]
+    blob(a,25,12,8,7.5,R);rect(a,18,11,14,4,hexc("180c10"));c=LV[3] if m!=2 else hexc("ffffff");rect(a,20,12,3,2,c);rect(a,27,12,3,2,c)
+    ay=12 if m==1 else 31;blob(a,6,ay,5,7,R);blob(a,44,31,5,7,R)
+    hy=ay-9 if m==1 else 40;rect(a,5,min(ay,hy),3,abs(hy-ay)+4,WD[1]);rect(a,0,hy-4,13,8,ramp("404858","707c90","b0bccc")[1]);rect(a,0,hy-4,13,2,hexc("c0ccd8"))
+    if m==2:
+        for x,y in((14,4),(36,6),(25,1)): blob(a,x,y,2.6,2.6,ramp("70707c","a8a8b4"))
+    return outline(a)
+save(sheet([forger(0),forger(1),forger(2)]),S+"forger.png")
+# ---------- Ignar ----------
+def ignar(m):
+    a=new(76,72);cx=38;u=m==2
+    for i,(x,y,r) in enumerate(((24,22,8),(30,12,8),(38,7,9),(46,12,8),(52,22,8))): blob(a,x,y+(i%2)*(m==1)*2,r*.8,r*1.15,LV)
+    for x in(27,49): blob(a,x,64,8,7,RK);line(a,x-4,62,x+4,66,LV[3])
+    blob(a,cx,46,21,17,RK)
+    for p in((24,40,32,48),(32,48,30,56),(50,38,46,48),(46,48,50,56),(36,54,40,58)): line(a,*p,LV[2],2);line(a,*p,LV[4],1)
+    if m!=3: # Panzer
+        blob(a,cx,42,14,10,ramp("402814","7c5020","b88430","f0c060"));line(a,cx,33,cx,51,hexc("402814"));blob(a,cx,42,4,4,ramp("901808","f04818","ffd060"))
+    else: blob(a,cx,43,9,8,LV[1:])
+    blob(a,cx,23,12,11,RK);blob(a,cx,30,8,5,RK)
+    for sx in(-1,1): line(a,cx+sx*9,16,cx+sx*17,8,BK[3],4);line(a,cx+sx*17,8,cx+sx*16,2,BK[4],3);blob(a,cx+sx*5,22,2.8,2,LV[3:] if m!=3 else ramp("80a0c0","ffffff"))
+    for x in range(-6,7,3): rect(a,cx+x,29,2,3,LV[3])
+    for sx in(-1,1):
+        ay=20 if u else 48;blob(a,cx+sx*25,36 if not u else 30,8,8,RK);blob(a,cx+sx*29,ay,6.5,8,RK);line(a,cx+sx*26,ay,cx+sx*32,ay+3,LV[3])
+    hy=6 if u else 60;rect(a,65,min(hy,40),4,abs(hy-40)+4,WD[1]);rect(a,58,hy-5,17,11,ramp("404858","707c90","b0bccc")[1]);rect(a,58,hy-5,17,3,hexc("c0ccd8"));rect(a,58,hy+3,17,2,hexc("404858"));return outline(a)
+save(sheet([ignar(i) for i in range(4)]),S+"ignar.png")
+# ---------- Kharum ----------
+def kharum(m):
+    a=new(80,66);cx=40;G2=ramp("7c5410","c89020","f8d050","fff8b0");B2=ramp("182868","3050a8","6088e0")
+    for y in range(4,62): # Kopftuch gestreift
+        w=16+min(20,(y-4)*.62) if y<44 else 36-(y-44)*.4
+        for x in range(int(cx-w),int(cx+w)):
+            if y>44 and abs(x-cx)<16: continue
+            a[y,x]=(G2[2 if x<cx else 1] if ((y+abs(x-cx)//3)//3)%2 else B2[1 if x<cx else 0])
+    blob(a,cx,34,17,24,SD if m!=2 else ramp("5c4a3c","8c7860","b8a488","dccdb4"))
+    for sx in(-1,1):
+        rect(a,int(cx+sx*8-5),27,10,2,hexc("4c3010"));c=ramp("8c2010","ff5030","ffe080") if m==1 else ramp("185060","30a0b0","c0fff8")
+        if m==2: line(a,cx+sx*8-3,32,cx+sx*8+3,32,hexc("3c2810"),2)
+        else: blob(a,cx+sx*8,32,4,2.8,c);rect(a,int(cx+sx*8),30,1,4,OUT)
+        line(a,cx+sx*12,34,cx+sx*15,40,hexc("4c3010"))
+    line(a,cx,32,cx-1,41,SD[0]);rect(a,cx-3,41,6,1,SD[0]);rect(a,cx-6,46,12,2,hexc("6c3018"));rect(a,cx-3,52,6,12,G2[1]);[rect(a,cx-3,y,6,1,G2[3]) for y in(54,58,62)]
+    blob(a,cx,8,5,5,G2);blob(a,cx,3.5,2.6,3.4,ramp("185060","30a0b0","c0fff8"));rect(a,cx-16,12,32,3,G2[2])
+    if m==2: line(a,30,18,38,30,hexc("3c2810"));line(a,38,30,35,40,hexc("3c2810"));line(a,50,16,46,26,hexc("3c2810"))
+    return outline(a)
+save(sheet([kharum(i) for i in range(3)]),S+"kharum.png")
+def khand(m):
+    a=new(40,36);R=SD if m!=2 else ramp("5c4a3c","8c7860","b8a488")
+    blob(a,20,22,14,10,R)
+    for i in range(4): x=9+i*7;blob(a,x,(27 if m==1 else 12),3.8,7,R);line(a,x-2,(30 if m==1 else 9),x+2,(30 if m==1 else 9),ramp("7c5410","f8d050")[1])
+    blob(a,33,21,4,6,R);rect(a,8,31,24,4,ramp("7c5410","c89020")[1])
+    if m==2: line(a,12,14,20,24,hexc("3c2810"));line(a,20,24,28,20,hexc("3c2810"));line(a,20,24,18,31,hexc("3c2810"))
+    return outline(a)
+save(sheet([khand(i) for i in range(3)]),S+"kharum_hand.png")
+# ---------- Zephar ----------
+def zephar(m):
+    a=new(92,72);cx=46;F1=ramp("1c3068","3458a8","6c9ce4","c0e4ff","ffffff");F2=ramp("8c7020","e0c040","fff4a0")
+    wy={0:-1.4,1:1.1,2:2.2,3:2.6}[m]
+    for sx in(-1,1):
+        for i in range(9):
+            x=cx+sx*(10+i*3.7);y=30+wy*i*(1.6 if m<2 else 1.3)-(3 if m<2 else 0);blob(a,x,y,4.6,7.4-i*.4,F1);line(a,x,y+3,x+sx*3,y+15-i*.8,F1[1+(i%3)],2);line(a,x+sx,y+4,x+sx*4,y+12-i*.6,F1[3] if i%2 else F2[1],1)
+    for i in range(7): line(a,cx-6+i*2,48,cx-10+i*3.4,66-abs(i-3)*1.5,F1[1+i%3],2)
+    blob(a,cx,40,11,15,F1);blob(a,cx,43,7,10,ramp("6c9ce4","c0e4ff","ffffff"))
+    blob(a,cx,20,9,9,F1);blob(a,cx,14,8,5,ramp("c0e4ff","ffffff"))
+    for i in range(5): line(a,cx-2+i,12,cx-8+i*4,1+abs(i-2)*2,F2[1+(i%2)],2)
+    for sx in(-1,1): blob(a,cx+sx*4,20,2,2,F2[1:] if m!=3 else ramp("606878","a0a8b8"));rect(a,int(cx+sx*4),19,1,2,OUT);line(a,cx+sx*2,16,cx+sx*7,17,F1[0])
+    blob(a,cx,26,3,4.4,F2);line(a,cx,24,cx,30,F2[0])
+    for sx in(-1,1): line(a,cx+sx*5,53,cx+sx*6,62,F2[1],2);[line(a,cx+sx*6,62,cx+sx*6+k,66,F2[0],1) for k in(-3,0,3)]
+    if m==2:
+        for p in((14,20,20,34),(20,34,14,44),(78,18,72,32),(72,32,79,46)): line(a,*p,hexc("fffca0"),1)
+    return outline(a)
+save(sheet([zephar(i) for i in range(4)]),S+"zephar.png")
+# ---------- Objekte ----------
+a=new(18,20);rect(a,4,5,10,14,WD[1]);rect(a,4,5,3,14,WD[2]);rect(a,11,5,3,14,WD[0]);blob(a,9,5,6,3.4,WD);blob(a,9,4.6,3.4,1.7,ramp("707c90","c0ccd8"));save(outline(a),S+"peg.png")
+a=new(18,28);rect(a,7,8,4,18,SN[1]);rect(a,7,8,1,18,SN[3]);rect(a,3,23,12,4,SN[1]);rect(a,3,23,12,1,SN[3]);[blob(a,9+np.cos(t)*5,6+np.sin(t)*4.4,1.6,1.6,GD) for t in np.linspace(0,6.28,22)];save(outline(a),S+"post.png")
+def cactus():
+    C_=ramp("1c5434","348048","68b058","b0e080");a=new(20,26);blob(a,10,15,4,10,C_);blob(a,4,12,2.4,4,C_);rect(a,4,14,6,3,C_[1]);blob(a,16,9,2.4,4,C_);rect(a,10,11,6,3,C_[1]);blob(a,10,4,2,1.6,ramp("c03060","ff90a8"))
+    for x,y in((9,9),(11,13),(9,18),(4,11),(16,8)): a[y,x]=hexc("f8ffd8")
+    return outline(a)
+save(cactus(),S+"cactus.png")
+def button(d):
+    a=new(18,16);rect(a,1,3,16,12,SN[1]);rect(a,1,3,16,1,SN[3]);blob(a,9,8+d,6,4.4,ramp("901830","e03850","ffa0a0") if not d else ramp("286038","48a858","a0f0a0"));return outline(a)
+save(sheet([button(0),button(2)]),S+"button.png")
+def portal(m):
+    a=new(28,38);blob(a,14,34,13,3.6,SN)
+    for t in np.linspace(0,6.28,60): blob(a,14+np.cos(t)*10,17+np.sin(t)*14,1.8,1.8,ramp("8c5c18","d09828","f8d858","fff8c0"))
+    for y in range(4,31):
+        w=8.6*np.sqrt(max(0,1-((y-17)/13)**2))
+        for x in range(int(14-w),int(14+w)+1): a[y,x]=ramp("3048a8","5888e0","a0d0ff","ffffff")[int(np.clip(1.4+1.5*np.sin(x*.5+y*.35+m*2.1),0,3))]
+    return outline(a)
+save(sheet([portal(i) for i in range(3)]),S+"portal.png")
+def flm(i):
+    a=new(24,32);blob(a,12,27,9,4,ramp("701808","c03810") if i==0 else LV[1:4])
+    if i:
+        h=[0,15,27][i]
+        for y in range(h):
+            w=6.5*np.sin(min(1,(1-y/h)*1.25)*1.57)*(1-.25*(y/h))+np.sin(y*.8)*.9
+            for x in range(int(12-w),int(12+w)+1): d=abs(x-12)/(w+.5);a[29-y,min(23,max(0,x))]=LV[int(np.clip(4.4-d*3.2-y/h*1.6,0,4))]
+    return a
+save(sheet([flm(i) for i in range(3)]),S+"flame_spike.png")
+def snd(i):
+    if i==0: a=new(24,32);blob(a,12,27,9,4,SD[:2]);return a
+    a=new(24,32);h=[0,16,27][i]
+    for sx,k in((-5,.65),(5,.7),(0,1)):
+        for y in range(int(h*k)): w=max(.6,3.8*(1-y/(h*k)));rect(a,int(12+sx-w),29-y,max(1,int(2*w)),1,SD[2]);a[29-y,int(12+sx-w)]=SD[4]
+    return outline(a)
+save(sheet([snd(i) for i in range(3)]),S+"sandspike.png")
+def blt(i):
+    a=new(24,32);blob(a,12,27,8 if i else 9,3.6,ramp("5060a0","8090d0") if i==0 else ramp("f0e050","ffffc0"))
+    if i:
+        x=12
+        for y in range(28,-1,-4): nx=12+(5 if (y//4)%2 else -5)*(1 if y>0 else 0)*(1 if i==2 else .6);line(a,x,y+4 if y<28 else 28,nx,y,hexc("fff890"),4 if i==2 else 2);line(a,x,y+4 if y<28 else 28,nx,y,hexc("ffffff"),2 if i==2 else 1);x=nx
+    return a
+save(sheet([blt(i) for i in range(3)]),S+"bolt_spike.png")
+P0=np.array(Image.open(S+"proj.png"))[:,:128];f=[P0]
+a=new(16,16);blob(a,8,8,4.6,4.6,LV);blob(a,7,7,2,2,LV[3:]);f.append(a)
+a=new(16,16);blob(a,8,8,4.2,4.2,SD);f.append(outline(a))
+a=new(16,16);[line(a,*p,hexc("fff890"),3) for p in((3,4,8,9),(8,9,7,7),(7,7,13,13))];line(a,3,4,8,9,hexc("ffffff"));line(a,7,7,13,13,hexc("ffffff"));f.append(outline(a))
+a=new(16,16);[blob(a,8+np.cos(t)*(6-t*.7),8+np.sin(t)*(6-t*.7),1.5,1.5,ramp("80d8c0","ffffff")) for t in np.linspace(0,7,40)];f.append(a)
+save(np.concatenate(f,1),S+"proj.png")
+# Bäume und Häuser für Asche, Wüste, Himmel
+def dead(seed,em):
+    a=new(34,46);R=np.random.default_rng(seed)
+    def br(x,y,an,l,w):
+        x2=x+np.cos(an)*l;y2=y+np.sin(an)*l;line(a,x,y,x2,y2,RK[1],int(w));line(a,x,y,x2,y2,RK[3 if w>2 else 2],max(1,int(w)-2))
+        if l>5:
+            for k in(-1,1): br(x2,y2,an+k*(.35+R.random()*.35),l*.68,max(1,w-1.4))
+    br(17,44,-1.57,15,6)
+    if em:
+        for _ in range(12):
+            x,y=R.integers(4,30),R.integers(4,30)
+            if a[y,x,3]: a[y,x]=LV[3]
+    return outline(a)
+save(dead(2,1),S+"deadtree0.png");save(dead(5,0),S+"deadtree1.png")
+def dune(k):
+    a=new(38,34);R=np.random.default_rng(k);blob(a,19,24,17,9,ramp("8c5c30","b88448","dcac68","f0cc90"),.05,R);blob(a,13+k*8,17,11,10,ramp("8c5c30","b88448","dcac68","f0cc90"),.05,R);blob(a,24-k*6,20,9,8,ramp("8c5c30","b88448","dcac68"),.05,R)
+    for y in(14,19,24,28): line(a,4,y+k,34,y+2-k,ramp("a87040","c89454")[y%2]) if False else None
+    z=a[...,3]>0
+    for y in range(34):
+        if y%5==0: a[y][z[y]]=(a[y][z[y]]*np.array([.86,.84,.82,1])).astype(np.uint8)
+    return outline(a)
+save(dune(0),S+"dune0.png");save(dune(1),S+"dune1.png")
+def palm(k):
+    a=new(40,48);x=20.
+    for y in range(46,16,-1): x+=(-.12 if k else .12);rect(a,int(x)-2,y,5,1,ramp("6c4424","946438","bc8c54")[2 if y%4==0 else 1]);a[y,int(x)+2]=hexc("5c381c")
+    for i in range(8):
+        an=i*np.pi/4+.2+k*.3
+        for t in np.linspace(0,1,24): px=x+np.cos(an)*t*17;py=16+np.sin(an)*t*8+t*t*8-3;blob(a,px,py,2.6*(1-t*.55),1.9*(1-t*.4),ramp("1c5c38","348c48","68bc50","b4e070"))
+    for dx in(-3,1,4): blob(a,x+dx,18,2,2,ramp("6c3c1c","a87038"))
+    return outline(a)
+save(palm(0),S+"palm0.png");save(palm(1),S+"palm1.png");save(tree(ramp("70386c","a85c98","dc90c4","f8c4e4","fff0fc"),36,46,13),S+"blossom.png");save(drift().copy() if False else dune(0)[8:],S+"sanddrift.png")
+def tint(src,dst,f):
+    a=np.array(Image.open(S+src+".png")).astype(float);m=a[...,3]>0;a[m,:3]=np.clip(f(a[m,:3]),0,255);save(a.astype(np.uint8),S+dst+".png")
+for i in range(5):
+    tint(f"house{i}",f"ash{i}",lambda c:c*np.array([.78,.66,.66])+np.array([14,2,6]))
+    # Lehmbauten: Flachdach mit Zinnen statt Schindeln
+    a=np.array(Image.open(S+f"house{i}.png"));b=a.copy();cl=[ramp("a8703c","d09c5c","ecc48c","fce4b8"),ramp("a87048","d8a070","f0c89c","ffe8cc")][i%2];ac=[RED,BLU,PUR,ORA,GRN][i]
+    b[:44]=0;rect(b,6,14,76,60,cl[1])
+    R=np.random.default_rng(i)
+    for y in range(14,72):
+        for x in range(6,82):
+            b[y,x]=cl[int(np.clip(2.2-(x/88)*1.4+(R.random()>.92)*-1,0,3))]
+    for x in range(6,82,10): rect(b,x,8,6,7,cl[2]);rect(b,x,8,6,1,cl[3])
+    rect(b,6,14,76,2,cl[3]);rect(b,6,40,76,2,cl[0]);rect(b,6,68,76,4,cl[0])
+    for x in(14,30,50,66): rect(b,x,34,5,3,WD[1]);rect(b,x,34,5,1,WD[2])
+    b[46:72,34:54]=a[46:72,34:54]
+    for x in(15,62): rect(b,x,48,11,11,WD[0]);rect(b,x+1,49,9,9,hexc("f8d878"));rect(b,x+5,49,1,9,WD[1]);rect(b,x+1,53,9,1,WD[1])
+    for k in range(5): rect(b,30+k*6,42,6,4+k%2,ac[2+(k%2)])
+    save(outline(b),S+f"sand{i}.png")
 # Weiches Licht
 y,x=np.mgrid[0:256,0:256];d=np.hypot(x-127.5,y-127.5)/128;v=np.clip(1-d,0,1)**2;l=np.zeros((256,256,4),np.uint8);l[...,:3]=255;l[...,3]=v*255;save(l,S+"light.png")
 # Kontaktbogen zur Sichtprüfung
 import sys
 if len(sys.argv)>1:
-    C=new(330,330);rect(C,0,0,330,330,(84,130,100,255));y=0
-    for row in(("aion",),("neryx",),("warden","crab"),("golem","crabking"),("gear","jelly","naga","iceslime","iceblock","brazier","barrier","drift"),("icespike","geyser","proj","snowtree0","snowtree1")):
+    C=new(380,392);rect(C,0,0,380,392,(100,120,116,255));y=0
+    for row in(("ignar",),("kharum","kharum_hand"),("zephar",),("forger","scorpking"),("thunderbird","scorpion"),("lavagolem","salamander","harpy"),("worm","spirit","scarab","emberslime","firebat"),("peg","post","cactus","button","portal","flame_spike","sandspike","bolt_spike")):
         x=0;H=0
         for n in row: im=np.array(Image.open(S+n+".png"));paste(C,im,x,y);x+=im.shape[1]+4;H=max(H,im.shape[0])
-        y+=H+2
-    ic_=np.array(Image.open(S+"icons.png"))[:,22*16:];paste(C,ic_,0,312);paste(C,np.array(Image.open(S+"snow1.png")),240,80)
-    Image.fromarray(C).resize((1320,1320),0).save(sys.argv[1])
+        y+=H+1
+    ic_=np.array(Image.open(S+"icons.png"))[:,42*16:];paste(C,ic_,0,374)
+    Image.fromarray(C).resize((1140,1176),0).save(sys.argv[1])

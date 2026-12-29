@@ -44,6 +44,9 @@ func _ready() -> void:
 		"crystal": make("crystal", 2, 3); spr.frame_coords = Vector2i(0, ["moon", "sun", "star"].find(key))
 		"crack": make("crack", 2); spr.frame = 1 if world.indoor else 0
 		"iceblock": make("iceblock")
+		"peg", "post", "cactus": make(type)
+		"button": make("button", 2); solid = false; z_index = -1
+		"portal": make("portal", 3); world.light(position + Vector2(0, -16), Color(0.7, 0.85, 1), 0.8, self)
 		"barrier": make(args[0])
 		"fish": make("fishspot", 2); z_index = -1
 		"pick": make("icons", Game.icons.size()); spr.frame = Game.icons[args[0]]; solid = false
@@ -70,12 +73,13 @@ func light_up(v: bool) -> void:
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
+func can_talk() -> bool: return type in ["portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	anim += dt
 	match type:
 		"shrine": spr.frame = int(anim * 2) % 2
+		"portal": spr.frame = int(anim * 6) % 3
 		"fish": spr.frame = int(anim * 2) % 2
 		"pick":
 			spr.position.y = -2 + sin(anim * 3) * 1.5

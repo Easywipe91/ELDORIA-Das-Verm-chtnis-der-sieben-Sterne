@@ -2,11 +2,11 @@ class_name LightFx extends Node2D
 ## Muster: Sonnenstrahlen, Mondlicht und Nachbearbeitung (Farbe, Glühen, Wolken, Vignette).
 const POST := """shader_type canvas_item;
 uniform sampler2D scr : hint_screen_texture, filter_linear, repeat_disable;
-uniform vec2 cam; uniform vec2 view = vec2(320.0,180.0); uniform float t; uniform float cloud; uniform float night; uniform float cave;
+uniform vec2 cam; uniform vec2 view = vec2(320.0,180.0); uniform float t; uniform float cloud; uniform float night; uniform float cave; uniform float heat;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5); }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 void fragment(){
-	vec2 uv=SCREEN_UV; vec3 c=texture(scr,uv).rgb; vec3 b=vec3(0.0); float w=0.0;
+	vec2 uv=SCREEN_UV; uv.x+=sin(uv.y*60.0+t*5.0)*heat; vec3 c=texture(scr,uv).rgb; vec3 b=vec3(0.0); float w=0.0;
 	for(int i=0;i<20;i++){ float a=float(i)*2.399; float r=1.5+float(i)*0.55; vec3 s=texture(scr,uv+vec2(cos(a),sin(a))*r/view).rgb;
 		float k=1.0-float(i)/24.0; b+=s*smoothstep(0.62,1.0,max(s.r,max(s.g,s.b)))*k; w+=k; }
 	c+=b/w*mix(0.14,0.3,max(night,cave));
@@ -54,6 +54,7 @@ func tick(dt: float) -> void:
 	m.set_shader_parameter("t", t)
 	m.set_shader_parameter("night", world.dark)
 	m.set_shader_parameter("cave", cave)
+	m.set_shader_parameter("heat", 0.0011 if world.m.get("heat", false) and Game.set_.flash else 0.0)
 	m.set_shader_parameter("cloud", (1.0 - cave) * (1.0 - world.dark))
 	rays.queue_redraw()
 

@@ -100,6 +100,24 @@ def go():
     c="Cm Cm Ab Bb Cm Eb Ab G Fm Cm Ab Eb Fm Ab G G"
     song("boss2",160,16,[("s",.7," ".join(f"{q}:0.5 {q}:0.5 -:0.5 {q}:0.5 {q}:0.5 -:0.5 {q}:0.5 -:0.5" for q in("+".join(CH[x].split()[1:]) for x in c.split()))),("b",.85,low(c,"r:0.5 r:0.5 f:0.5 r:0.5 r:0.5 f:0.5 r:0.5 f:0.5")),
      ("h",.72,"C4:1.5 D#4:0.5 G4:2 F4:1 D#4:1 D4:2 D#4:2 G#4:2 G4:1 F4:1 A#4:2 C5:3 A#4:1 G4:4 G#4:2 C5:2 B4:2 G4:2 G#4:1.5 A#4:0.5 C5:2 D#5:2 C5:2 C5:1 A#4:1 G#4:2 G4:4 F4:1 G#4:1 C5:2 D#5:2 C5:2 D5:2 B4:2 G4:4"),("f",.3,"-:32 C5:4 G5:4 D#5:4 A#4:4 C5:4 D#5:4 D5:4 B4:4")],("T.sTt.S.T.sTt.Ss",.85))
+    c="Dm Dm Bb A Dm Gm A A Dm F C Gm Bb Gm A A"
+    song("ash",92,16,[("s",.75,pad(c)),("b",.8,low(c,"r:1.5 r:0.5 f:1 r:1")),("h",.6,"D4:3 E4:1 F4:2 E4:1 D4:1 D4:2 F4:2 E4:4 F4:2 A4:2 A#4:2 G4:2 A4:4 C#5:4 D5:3 A4:1 C5:2 A4:2 G4:2 E4:2 A#4:3 G4:1 F4:2 A#4:2 D5:2 A#4:2 A4:4 -:4"),("p",.3,arp(c,"03330333"))],("T...t.h.T.t.h.h.",.75),wet=.8)
+    c="Gm Eb Bb F Gm Cm D D Eb Bb Cm Gm Eb F G G"
+    song("glut",108,16,[("p",.65,arp(c,"02321232")),("s",.45,pad(c)),("b",.7,low(c)),("h",.5,"G4:1.5 A#4:0.5 D5:2 D#5:1 D5:1 A#4:2 F4:1.5 A#4:0.5 D5:2 C5:3 -:1 D5:1.5 C5:0.5 A#4:1 G4:1 G4:2 D#5:2 D5:4 F#4:3 -:1 G4:2 A#4:2 D5:2 F5:2 D#5:1.5 D5:0.5 C5:2 A#4:2 G4:2 G4:1 A#4:1 D#5:2 C5:2 A4:2 B4:4 -:4")],("T.h.s.h.T.h.s.hh",.6))
+    c="Dm Bb Gm A Dm C Bb A"
+    song("forge",126,8,[("s",.65,pad(c)),("b",.9,low(c,"r:0.5 r:0.5 -:0.5 r:0.5 f:0.5 r:0.5 -:0.5 r:0.5")),("h",.5,"D4:2 A4:2 A#4:1.5 A4:0.5 F4:2 G4:2 A#4:1 G4:1 A4:4 D5:2 A4:2 G4:1.5 E4:0.5 C4:2 D4:2 F4:2 C#4:4")],("T..sT.s.T..sTsS.",.9),wet=.7)
+    c="E F E F Am G F E E Dm F E Am F E E"
+    song("desert",96,16,[("p",.6,arp(c,"01230212")),("s",.5,pad(c)),("b",.6,low(c,"r:1.5 r:1 f:1.5")),("f",.6,"E5:2 F5:0.5 E5:0.5 D5:1 C5:3 A4:1 B4:1 C5:0.5 B4:0.5 G#4:2 A4:4 E5:1.5 F5:0.5 E5:1 C5:1 D5:1.5 C5:0.5 B4:2 A4:1 C5:1 A4:1 F4:1 G#4:4 B4:2 E5:2 F5:1.5 E5:0.5 D5:2 C5:1 A4:1 C5:2 B4:4 C5:1 E5:1 A5:2 A5:1 G5:0.5 F5:0.5 C5:2 E5:4 -:4")],("T..hT.h.s..hT.h.",.6))
+    c="C Am F G C Em F G Am Em F C Dm F G C"
+    song("oasis",84,16,[("p",.75,arp(c,"03212321")),("s",.4,pad(c)),("b",.5,low(c,"r:3 f:1")),("f",.55,"G4:1 C5:1 E5:2 E5:1 D5:1 C5:2 A4:1 C5:1 F5:2 D5:3 -:1 E5:1 G5:1 C6:2 B5:1 G5:1 E5:2 F5:1 A5:1 F5:2 G5:3 -:1 E5:2 C5:2 G5:2 E5:2 A5:1.5 G5:0.5 F5:2 E5:4 F5:1 D5:1 A4:2 C5:2 F5:2 D5:2 B4:2 C5:3 -:1")],("h..hs..hh..hs.h.",.4),wet=.8)
+    c="Am F Dm E Am Dm E Am"
+    song("tomb",64,8,[("s",.75,pad(c)),("b",.75,low(c,"r:4")),("p",.35,arp(c,"03331333")),("f",.4,"-:2 E5:1 F5:1 E5:4 -:2 D5:1 E5:1 G#4:4 A4:2 C5:2 D5:2 F5:2 E5:4 -:4")],("t.......t.....t.",.5),wet=1.3)
+    c="G D Em C G D C D Em Bm C G Am C D D"
+    song("sky",120,16,[("p",.6,arp(c,"01232321")),("s",.65,pad(c)),("b",.6,low(c)),("h",.5,"G4:1 B4:1 D5:2 A4:1 D5:1 F#5:2 G5:3 F#5:1 E5:4 D5:1 G5:1 B5:2 A5:3 F#5:1 G5:2 E5:2 F#5:4 G5:2 E5:1 G5:1 F#5:2 D5:2 E5:2 G5:1 E5:1 D5:4 C5:1 E5:1 A5:2 G5:2 E5:2 F#5:2 A5:2 D5:4"),("f",.28,"-:32 B5:4 B5:4 C6:4 B5:4 A5:4 G5:4 F#5:4 A5:4")],("T.h.h.h.T.hhs.h.",.5),wet=.8)
+    c="C G Am F C G F F Dm Em F C Dm F G G"
+    song("aerion",76,16,[("p",.8,arp(c,"02313202")),("s",.55,pad(c)),("b",.45,low(c,"r:4")),("f",.5,"E5:3 G5:1 D5:4 C5:2 E5:2 A5:4 G5:2 E5:1 C5:1 D5:4 F5:2 E5:1 D5:1 C5:4 A5:2 F5:2 G5:2 B5:2 A5:2 F5:2 G5:4 F5:2 A5:2 C6:2 A5:2 G5:4 -:4")],None,wet=1.1)
+    c="Em D C B Em G Am B"
+    song("storm",132,8,[("s",.7,pad(c)),("b",.75,low(c,"r:1 r:0.5 r:0.5 f:1 r:1")),("p",.5,arp(c,"03232323")),("h",.45,"E4:1.5 G4:0.5 B4:2 A4:2 F#4:2 G4:1.5 E4:0.5 C5:2 B4:4 E5:2 B4:2 D5:1.5 B4:0.5 G4:2 C5:2 E5:2 D#5:4")],("T.hhs.hhT.hTs.hh",.7),wet=.9)
     def jing(n,b,tr):
         q=60/b;o=np.zeros(SR*6)
         for ins,v,tx in tr:

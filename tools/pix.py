@@ -40,7 +40,7 @@ def line(a,x0,y0,x1,y1,c,w=1):
             for xx in range(int(round(x-w/2+.5)),int(round(x-w/2+.5))+w):
                 if 0<=yy<a.shape[0] and 0<=xx<a.shape[1]: a[yy,xx]=c
     return a
-def rect(a,x,y,w,h,c): a[max(0,y):y+h,max(0,x):x+w]=c;return a
+def rect(a,x,y,w,h,c): a[max(0,y):max(0,y+h),max(0,x):max(0,x+w)]=c;return a
 def flip(a): return a[:,::-1].copy()
 def sheet(fr):
     h=max(f.shape[0] for f in fr);w=max(f.shape[1] for f in fr);s=new(w*len(fr),h)

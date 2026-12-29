@@ -15,6 +15,7 @@ var anim := 0.0
 var struck := false
 var bounces := 0
 var was_dizzy := false
+var bare := false
 var shield_spr: Sprite2D
 
 func setup(i: String) -> void:
@@ -23,14 +24,14 @@ func setup(i: String) -> void:
 	hp = int(ceilf(d.hp * [0.75, 1.0, 1.35][int(Game.s.diff)]))
 	tm = randf_range(0.4, 1.1)
 	if d.get("flying", false): kind = 2; z = 12
-	if id in HUMAN: make_sprite(id, 9, 3)
+	if id in HUMAN or d.has("human"): make_sprite(id, 9, 3)
 	elif id == "mini": make_sprite("mini", 3); hw = 9; bh = 9; shadow = 13
 	elif d.has("sheet"):
 		make_sprite(d.sheet[0], int(d.sheet[1])); hw = d.sheet[2]; shadow = d.sheet[3]
 	elif id == "bat": make_sprite("bat", 2)
 	elif id == "wolf": make_sprite("wolf", 3); shadow = 9; hw = 7
 	else: make_sprite("slime", 3)
-	if id in ["guard", "mini", "clockman"]:
+	if id in ["guard", "mini", "clockman"] or d.has("guard"):
 		shield_spr = Sprite2D.new()
 		if id == "mini": shield_spr.texture = Game.tex("sprites/mini_shield")
 		else: shield_spr.texture = Game.tex("sprites/icons"); shield_spr.hframes = Game.icons.size(); shield_spr.frame = Game.icons.iron_shield; shield_spr.scale = Vector2(0.8, 0.8)
@@ -60,7 +61,7 @@ func tick(dt: float) -> void:
 	_visual()
 
 func _touch() -> void:
-	if st in ["stun", "gone", "under", "frozen", "dizzy"]: return
+	if st in ["stun", "gone", "under", "bubble", "frozen", "dizzy"]: return
 	if hurt_rect().grow(-2).intersects(world.player.hurt_rect()):
 		var r: String = world.player.take_hit(int(d.damage), position, {"block": not st in ["charge", "spin"] and not hazard(), "cold": d.get("cold", false)})
 		if r == "block": knock = -to_p().normalized() * 130
@@ -326,6 +327,109 @@ func _ai_naga(_dt: float) -> void:
 				go("rest", 1.0)
 		"rest": if tm <= 0: go("under", randf_range(1.0, 1.8)); world.fx("ring", position)
 
+# Skorpion: kreist, sticht aus der Entfernung
+func _ai_scorpion(dt: float) -> void:
+	match st:
+		"idle":
+			if sees(): go("side", randf_range(0.7, 1.3))
+			else: _roam(dt)
+		"side":
+			var v := to_p().normalized()
+			move((v.rotated(1.2) if to_p().length() < 60 else v) * d.speed * dt)
+			if tm <= 0: aim = to_p().normalized(); go("wind", 0.5)
+		"wind":
+			telegraph(true)
+			if tm <= 0:
+				tint.a = 0; Sfx.play("arrow")
+				world.shoot(d.get("shot", "seed"), position + Vector2(0, -8), aim * 120, int(d.damage), false)
+				go("rest", 0.7)
+		"rest": if tm <= 0: go("side", randf_range(0.7, 1.3))
+
+# Sandwurm: taucht unter Kael auf
+func _ai_worm(_dt: float) -> void:
+	match st:
+		"idle": visible = false; go("under", randf_range(0.8, 1.6))
+		"under":
+			visible = false
+			if tm <= 0 and sees():
+				var p: Vector2 = world.player.position + world.player.vel * 0.25
+				if world.free_at(p, 6, 7, 1): position = p; go("bubble", 0.7)
+		"bubble":
+			if fmod(anim, 0.1) < 0.02: world.fx("leaf", position + Vector2(randf_range(-8, 8), -2)).vel = Vector2(randf_range(-30, 30), -50)
+			if tm <= 0: visible = true; world.shake(2); Sfx.play("grass"); go("bite", 0.25)
+		"bite": if tm <= 0: go("rest", 1.5)
+		"rest": if tm <= 0: go("under", randf_range(1.0, 2.0))
+
+# Harpyie: hält Höhe, stößt im Sturzflug herab
+func _ai_harpy(dt: float) -> void:
+	match st:
+		"idle":
+			z = 16 + sin(anim * 5) * 2
+			if sees(): go("side", randf_range(0.8, 1.6))
+			else: _roam(dt, 0.6)
+		"side":
+			z = move_toward(z, 18, dt * 40)
+			move(to_p().normalized().rotated(1.3 if int(home.x) % 32 < 16 else -1.3) * d.speed * dt)
+			if to_p().length() > 80: move(to_p().normalized() * d.speed * dt)
+			if tm <= 0: aim = to_p().normalized(); go("wind", 0.45)
+		"wind":
+			telegraph(true)
+			if tm <= 0: tint.a = 0; aim = to_p().normalized(); go("dash", 0.5); Sfx.play("swing")
+		"dash":
+			z = move_toward(z, 3, dt * 60)
+			move(aim * 190 * dt)
+			if tm <= 0: go("rest", 0.7)
+		"rest": if tm <= 0: go("side", randf_range(0.8, 1.6))
+
+# Schmiedegolem: drei Hammerwellen, danach überhitzt
+func _ai_forger(dt: float) -> void:
+	match st:
+		"idle", "chase":
+			move(to_p().normalized() * d.speed * dt)
+			if tm <= 0: bounces = 0; go("wind", 0.7)
+		"wind":
+			telegraph(true)
+			if tm <= 0:
+				tint.a = 0; bounces += 1
+				world.shake(5); Sfx.play("boom"); world.wave(position + Vector2(0, -2), 96)
+				for i in 3: world.shoot("ember", position + Vector2(0, -16), Vector2.from_angle(to_p().angle() + (i - 1) * 0.4) * 95, 1, false)
+				if bounces >= 3: go("dizzy", 2.8)
+				else: go("wind", 0.85)
+		"dizzy": if tm <= 0: go("chase", randf_range(1.0, 1.6))
+
+# Riesenskorpion: drei Stachelstöße, der letzte bleibt stecken
+func _ai_scorpking(dt: float) -> void:
+	match st:
+		"idle", "chase":
+			move((to_p().normalized().rotated(0.9) if to_p().length() < 50 else to_p().normalized()) * d.speed * dt)
+			if tm <= 0: bounces = 0; go("wind", 0.55); aim = world.player.position
+		"wind":
+			telegraph(true)
+			if tm <= 0:
+				tint.a = 0; bounces += 1
+				world.shake(3); Sfx.play("boom"); world.fx("ring", aim); world.thorn(aim, 0.05)
+				if world.player.position.distance_to(aim) < 16: world.player.take_hit(int(d.damage), aim, {"block": false})
+				if bounces >= 3: go("dizzy", 2.5)
+				else: aim = world.player.position + world.player.vel * 0.2; go("wind", 0.5)
+		"dizzy": if tm <= 0: go("chase", randf_range(0.9, 1.6))
+
+# Donnervogel: Sturzflug quer durch den Raum, prallt an die Wand
+func _ai_thunderbird(dt: float) -> void:
+	match st:
+		"idle", "chase":
+			z = move_toward(z, 20, dt * 50)
+			var side := Vector2(40 if world.player.position.x > 160 else 280, world.player.position.y)
+			position = position.move_toward(side, d.speed * 1.6 * dt)
+			if tm <= 0: aim = Vector2(signf(world.player.position.x - position.x), 0); go("wind", 0.75); Sfx.play("roar")
+		"wind":
+			telegraph(true)
+			z = move_toward(z, 4, dt * 30)
+			if tm <= 0: tint.a = 0; go("spin", 2.0); Sfx.play("spin")
+		"spin":
+			if fmod(anim, 0.22) < dt: world.thorn(position + Vector2(0, randf_range(-30, 30)), 0.6)
+			if move(aim * 230 * dt): world.shake(5); Sfx.play("boom"); z = 0; go("dizzy", 2.2)
+		"dizzy": if tm <= 0: go("chase", randf_range(0.8, 1.4))
+
 # Uhrwächter: Kreisel prallt viermal ab, danach schwindlig
 func _ai_warden(dt: float) -> void:
 	match st:
@@ -368,8 +472,9 @@ func _ai_crabking(dt: float) -> void:
 		"dizzy": if tm <= 0: go("chase", randf_range(1.0, 1.8))
 
 func guards(from: Vector2) -> bool:
-	if d.ai in ["warden", "crabking"]: return st != "dizzy"
-	if not id in ["guard", "mini", "clockman"] or st in ["stun", "rest", "swing"]: return false
+	if bare: return false
+	if d.ai in ["warden", "crabking", "forger", "scorpking", "thunderbird"]: return st != "dizzy"
+	if not (id in ["guard", "mini", "clockman"] or d.has("guard")) or st in ["stun", "rest", "swing"]: return false
 	return face.dot((from - position).normalized()) > 0.5
 
 func take(dmg: int, from: Vector2, kb: float, how: String) -> String:
@@ -379,8 +484,10 @@ func take(dmg: int, from: Vector2, kb: float, how: String) -> String:
 	if how == "frost" and not is_mini() and not d.get("cold", false): dmg = 1
 	if how == d.get("weak", "-"): dmg *= 2
 	elif how == d.get("immune", "-"): inv = 0.2; Sfx.play("block"); return "block"
+	if how == "hook" and shield_spr and not is_mini():     # Haken reißt den Schild weg
+		shield_spr.queue_free(); shield_spr = null; bare = true; go("stun", 1.4); Sfx.play("block"); return "block"
 	if guards(from) and how != "bomb":
-		if id in ["guard", "clockman"] and how in ["charged", "spin"]:   # starker Hieb bricht die Deckung
+		if (id in ["guard", "clockman"] or d.has("guard")) and how in ["charged", "spin"]:   # starker Hieb bricht die Deckung
 			go("stun", 1.3); Sfx.play("block"); world.fx("spark", position + face * 8 + Vector2(0, -9)); inv = 0.2
 			return "block"
 		inv = 0.15
@@ -391,8 +498,9 @@ func take(dmg: int, from: Vector2, kb: float, how: String) -> String:
 	inv = 0.17
 	flash = 0.09
 	tint.a = 0
+	if how in ["hook", "hammer"] and not is_mini() and hp > 0 and kind != 2: go("stun", 1.6 if how == "hook" else 1.0)
 	if how == "frost" and not is_mini() and hp > 0: go("frozen", 3.0); visible = true
-	elif not is_mini() and d.ai != "naga":
+	elif not is_mini() and not d.ai in ["naga", "worm"]:
 		knock = (position - from).normalized() * kb
 		if st in ["wind", "crouch", "cast", "dash", "hop"]: z = 0 if kind != 2 else z; go("idle", 0.35)
 	Sfx.play("hit")
@@ -411,7 +519,7 @@ func die() -> void:
 	queue_free()
 
 func _visual() -> void:
-	match id:
+	match d.get("like", id):
 		"slime": spr.frame = 1 if st == "crouch" else (2 if st == "hop" else (0 if fmod(anim, 0.8) < 0.5 else 1))
 		"bat": spr.frame = int(anim * 9) % 2
 		"wolf":
@@ -422,6 +530,7 @@ func _visual() -> void:
 		"golem": spr.frame = 2 if st in ["wind", "rest"] else int(anim * 4) % 2; spr.scale.x = signf(to_p().x + 0.01)
 		"warden": spr.frame = int(anim * 18) % 2 + 2 if st == "spin" else (1 if st == "wind" else 0); spr.rotation = sin(anim * 12) * 0.08 if st == "dizzy" else 0.0
 		"crab", "crabking": spr.frame = 2 if st in ["wind", "dizzy", "bubbles"] else int(anim * 8) % 2
+		"scorpion", "worm", "harpy", "scorpking", "thunderbird", "forger": spr.frame = 2 if st in ["wind", "rest", "dizzy", "bite", "dash", "spin"] else int(anim * 7) % 2; if not d.ai in ["worm", "forger"]: spr.scale.x = signf(to_p().x + 0.01) if not st in ["dash", "spin"] else (signf(aim.x) if aim.x != 0 else 1.0)
 		"jelly", "naga": spr.frame = 2 if st in ["wind", "shock"] else int(anim * 4) % 2
 		"iceslime": spr.frame = 1 if st == "crouch" else (2 if st == "hop" else (0 if fmod(anim, 0.8) < 0.5 else 1))
 		"snowwolf":
@@ -438,12 +547,12 @@ func _visual() -> void:
 		var o := 13.0 if id == "mini" else 7.0
 		shield_spr.position = Vector2(0, -15 if id == "mini" else -8) + face * Vector2(o, o * 0.4)
 		shield_spr.show_behind_parent = face.y < 0
-	if id in ["skeleton", "guard", "clockman", "raider"] or st in ["stun", "dizzy"] or was_dizzy: queue_redraw()
+	if d.ai in ["sword", "guard"] or st in ["stun", "dizzy"] or was_dizzy: queue_redraw()
 
 func _draw() -> void:
 	super()
 	draw_set_transform(Vector2.ZERO)
-	if id in ["skeleton", "guard", "clockman", "raider"] and st in ["wind", "swing"]:
+	if d.ai in ["sword", "guard"] and st in ["wind", "swing"]:
 		var a := face.angle() + (-1.4 if st == "wind" else lerpf(1.2, -1.4, clampf(tm / 0.16, 0, 1)))
 		var c := Vector2(0, -8)
 		draw_line(c + Vector2.from_angle(a) * 5, c + Vector2.from_angle(a) * 19, Color(0.1, 0.07, 0.15), 4)

@@ -31,8 +31,12 @@ func run() -> void:
 		M.enter("hainfurt", Vector2(270, 200))
 		if a.has("--k2"): chapter2()
 		else: chapter3()
+	for q in ["4", "5", "6"]: if a.has("--k" + q):
+		start_at(int(q)); call("chapter" + q)
+		if a.has("--weiter"): for z in range(int(q) + 1, 7): call("chapter%d" % z)
 	if a.has("--shots"): await shots()
 	if a.has("--shots2"): await shots2()
+	if a.has("--shots3"): await shots3()
 	if a.has("--muster"): await muster()
 	Game.set_ = keep
 	Game.save_settings()
@@ -167,13 +171,13 @@ func systems() -> void:
 	ok(p.take_hit(1, p.position + Vector2(12, 0), {"magic": true}) == "block", "Eisenschild hält Magie")
 	step(20, ["shield"]); ok(p.take_hit(1, p.position + Vector2(12, 0), {"block": false}) == "hit", "Schweres durchbricht Schild")
 	print("Gegner")
-	for id in ["slime", "wolf", "bat", "skeleton", "archer", "guard", "mage", "iceslime", "snowwolf", "golem", "frostmage", "clockman", "crab", "jelly", "naga", "raider"]:
+	for id in ["slime", "wolf", "bat", "skeleton", "archer", "guard", "mage", "iceslime", "snowwolf", "golem", "frostmage", "clockman", "crab", "jelly", "naga", "raider", "emberslime", "firebat", "lavagolem", "salamander", "firemage", "scorpion", "scarab", "worm", "mummy", "bandit", "cloudslime", "harpy", "spirit", "windmage", "skyguard"]:
 		p = arena_("t_entry", Vector2(110, 110)); Game.s.max_hp = 9999; Game.s.hp = 9999
 		e = W.spawn(id, Vector2(180, 100)); var sts := {}; var inwall := false
 		for i in 1500:
 			p.position = p.position.clamp(Vector2(24, 34), Vector2(296, 152))   # nicht durch die Tür schieben lassen
 			step(); sts[e.st] = 1
-			if not e.st in ["gone", "under"] and not W.free_at(e.position, e.hw, e.bh, e.kind): inwall = true
+			if not e.st in ["gone", "under", "bubble"] and not W.free_at(e.position, e.hw, e.bh, e.kind): inwall = true
 		ok(Game.s.hp < 9999 and sts.size() >= 2 and not inwall, "%s greift an, bleibt aus Wänden (%s)" % [id, ",".join(sts.keys())])
 		e.st = "rest"; e.inv = 0; e.face = Vector2.RIGHT if p.position.x < e.position.x else Vector2.LEFT; e.take(99, p.position, 0, "slash"); ok(not e.alive, id + " besiegbar")
 	p = arena_(); e = W.spawn("guard", Vector2(200, 100)); e.face = Vector2.LEFT
@@ -218,13 +222,13 @@ func care() -> void:
 	if Game.s.hp <= 2: Game.s.hp = Game.s.max_hp; topups += 1
 	if M.dialog.open or (M.menu.open() and M.menu.top().s in ["credits", "save", "shop"]): tap("dodge")
 
-func path_step(to: Vector2i) -> void:
+func path_step(to: Vector2i, extra := []) -> void:
 	grid()
 	if astar.is_point_solid(to): astar.set_point_solid(to, false)
 	var pa := astar.get_id_path(ptile(), to)
 	var tg := Vector2(to) * 16 + Vector2(8, 12)
 	if pa.size() > 1: tg = Vector2(pa[1]) * 16 + Vector2(8, 12)
-	step(1, keys_to(tg - W.player.position))
+	step(1, keys_to(tg - W.player.position) + extra)
 
 func walk(to: Vector2i, limit := 3600) -> bool:
 	var id := W.id
@@ -240,14 +244,15 @@ func walk(to: Vector2i, limit := 3600) -> bool:
 func nearest():
 	var b = null
 	for e in W.foes():
-		if e.id == "naga" or (W.tile_at(Vector2i(floori(e.position.x / 16), floori((e.position.y - 3) / 16))) == "~"): continue
+		if e.d.ai in ["naga", "worm"] or (W.tile_at(Vector2i(floori(e.position.x / 16), floori((e.position.y - 3) / 16))) in ["~", "g", "l"]): continue
 		if b == null or e.position.distance_to(W.player.position) < b.position.distance_to(W.player.position): b = e
 	return b
 
 func fight_step(e) -> void:
 	var p := W.player
 	var d: Vector2 = e.position - p.position
-	if e is Enemy and e.guards(p.position) and e.id in ["guard", "clockman"]:
+	if e is Enemy and e.guards(p.position) and e.d.ai == "guard":
+		if d.length() > 25: path_step(Vector2i(floori(e.position.x / 16), floori((e.position.y - 4) / 16)), ["attack"]); return   # aufgeladen herangehen
 		if p.charge < p.w().charge: step(1, ["attack"] + (keys_to(-d, 4) if d.length() < 26 and W.bounds().grow(-34).has_point(p.position) else [])); return
 	if d.length() > 25: path_step(Vector2i(floori(e.position.x / 16), floori((e.position.y - 4) / 16))); return
 	if Actor.four(d) != p.face: step(1, keys_to(Actor.four(d) * 9)); return
@@ -280,11 +285,34 @@ func ent(a: String, b: String) -> Vector2i:
 	for e in W.m.ent: if e[0] == a and e[1] == b: return Vector2i(int(e[2]), int(e[3]))
 	return Vector2i(-1, -1)
 
-const OUT := {"hainfurt": {"e": Vector2i(35, 12), "n": Vector2i(16, 0), "w": Vector2i(0, 12)}, "forest": {"w": Vector2i(0, 13)}, "frostpfad": {"s": Vector2i(22, 29), "n": Vector2i(10, 0)}, "winterfels": {"s": Vector2i(16, 23)}, "aqualis": {"e": Vector2i(49, 14)}}
+const OUT := {"hainfurt": {"e": Vector2i(35, 12), "n": Vector2i(16, 0), "w": Vector2i(0, 12)}, "forest": {"w": Vector2i(0, 13), "e": Vector2i(45, 20)}, "frostpfad": {"s": Vector2i(22, 29), "n": Vector2i(10, 0)}, "winterfels": {"s": Vector2i(16, 23)}, "aqualis": {"e": Vector2i(49, 14), "s": Vector2i(24, 31)}, "aschenlande": {"w": Vector2i(0, 14), "e": Vector2i(47, 12)}, "glutheim": {"w": Vector2i(0, 12)}, "sahran": {"n": Vector2i(24, 0), "e": Vector2i(47, 14)}, "oase": {"w": Vector2i(0, 12)}, "aerion": {"n": Vector2i(16, 0)}, "himmel": {"s": Vector2i(23, 29)}}
+
+## Türen und Ausgänge einer Karte: Richtung -> Zielkarte
+func ways(k: String) -> Dictionary:
+	var o := {}
+	var m: Dictionary = Game.maps[k]
+	for d in m.get("doors", {}): o[d] = m.doors[d][0]
+	for d in m.get("exits", {}): o[d] = m.exits[d][0]
+	return o
 
 func leave(dr: String, want: String) -> void:
+	for i in 12:
+		if W.id == want: return
+		if ways(W.id).get(dr, "") == want: go_out(dr, want); return
+		# Im Kampf woanders gelandet: kürzesten Weg über die Karten suchen
+		var from := {W.id: ["", ""]}
+		var q := [W.id]
+		while not q.is_empty() and not from.has(want):
+			var c: String = q.pop_front()
+			for d in ways(c): if not from.has(ways(c)[d]): from[ways(c)[d]] = [c, d]; q.append(ways(c)[d])
+		if not from.has(want): ok(false, "kein Weg von %s nach %s" % [W.id, want]); return
+		var c := want
+		while from[c][0] != W.id: c = from[c][0]
+		go_out(from[c][1], c)
+	ok(false, "%s nicht erreicht" % want)
+
+func go_out(dr: String, want: String) -> void:
 	var id := W.id
-	if id == want: return   # im Kampf durch die Tür geraten
 	var g: Dictionary = W.gates.get(dr, {})
 	if g.is_empty() and not OUT.get(id, {}).has(dr): ok(false, "%s hat keinen Ausgang %s" % [id, dr]); return
 	for tries in 6:
@@ -313,6 +341,15 @@ func route(final: String) -> void:
 		leave("s" if W.m.has("doors") else {"forest": "w"}.get(id, "s"), to)
 	ok(W.id == final, "Rückweg nach " + final)
 
+## Blockrätsel mit Neuversuch: Raum verlassen setzt die Blöcke zurück.
+func blocks(list: Array, dr: String, back: String, room: String) -> void:
+	for i in 6:
+		for b in list: push(b[0], b[1])
+		if W.solved: return
+		leave(dr, room); clear_room();
+		var here: String = {"t_hall": "t_west", "w_hall": "w_plate", "p_hall": "p_sand", "s_hall": "s_wind"}[room]
+		leave(back, here); clear_room()
+
 func push(from: Vector2i, times: int) -> void:
 	for i in times:
 		walk(from + Vector2i(0, 1) - Vector2i(0, i)); step(4); step(28, ["up"]); step(30)
@@ -329,7 +366,8 @@ func playthrough() -> void:
 	leave("e", "forest")
 	use(ent("chest", "c_f1")); ok(Game.flag("chest_c_f1"), "Waldtruhe")
 	use(ent("npc", "dog")); ok(Game.quest("dog") == "1", "Flocke gefunden")
-	ok(clear_room(), "Wald leer gekämpft (%d Siege)" % Game.s.kills)
+	var leer := clear_room(); if not leer: print("    übrig: ", W.foes().map(func(q): return [q.id, q.position, q.st, W.player.position]))
+	ok(leer, "Wald leer gekämpft (%d Siege)" % Game.s.kills)
 	step(60)
 	var tries := 0
 	while Game.count("slime") < 3 and tries < 8:
@@ -363,8 +401,11 @@ func playthrough() -> void:
 	use(ent("npc", "elira")); ok(Game.quest("main") == "done", "Kapitel 1 abgeschlossen")
 	chapter2()
 	chapter3()
+	chapter4()
+	chapter5()
+	chapter6()
 	var st := Game.s.duplicate(true)
-	ok(Game.load_game(Game.slot) and Game.quest("main3") == "done" and st.inv.keys().all(func(k): return Game.count(k) == int(st.inv[k])), "Endstand gespeichert und gleich geladen")
+	ok(Game.load_game(Game.slot) and Game.quest("main6") == "done" and st.inv.keys().all(func(k): return Game.count(k) == int(st.inv[k])), "Endstand gespeichert und gleich geladen")
 	print("Spielzeit des Bots: %s h, Notheilungen: %d, Tode: 0 (Notheilung verhindert)" % [Game.time_text(frames / 60.0), topups])
 
 func mini_fight() -> void:
@@ -453,6 +494,7 @@ func chapters() -> void:
 		p = arena_(mi[1], Vector2(60, 90)); W.load_map(mi[1], Vector2(60, 90)); p = W.player; Game.s.max_hp = 9999; Game.s.hp = 9999; var seen := {}
 		for i in 2400: step(); seen[W.boss.st] = 1
 		ok(seen.has("dizzy") and seen.has("wind"), "%s hat verwundbares Fenster (%s)" % [mi[0], ",".join(seen.keys())])
+	later()
 	# Angeln
 	p = arena_("aqualis", Vector2(170, 380)); Game.s.max_hp = 8; Game.s.hp = 8
 	ok(fish_once(), "Angeln gelingt")
@@ -521,7 +563,7 @@ func chapter3() -> void:
 	for i in 12: if Game.count("fish") < 3: fish_once()
 	talk_to("orlan"); ok(Game.quest("fish") == "done", "Angelquest erledigt")
 	walk(Vector2i(24, 13)); step(25); ok(W.id == "w_entry", "Wassertempel betreten")
-	clear_room(); leave("n", "w_hall"); clear_room(); leave("w", "w_plate"); clear_room(); push(Vector2i(7, 6), 3); push(Vector2i(12, 6), 3); ok(W.solved, "Blöcke am Wasser"); use(ent("chest", "c3_k1")); use(ent("chest", "c3_map"))
+	clear_room(); leave("n", "w_hall"); clear_room(); leave("w", "w_plate"); clear_room(); blocks([[Vector2i(7, 6), 3], [Vector2i(12, 6), 3]], "e", "w", "w_hall"); ok(W.solved, "Blöcke am Wasser"); use(ent("chest", "c3_k1")); use(ent("chest", "c3_map"))
 	leave("e", "w_hall"); leave("e", "w_shell"); clear_room(); step(30); use(ent("chest", "c3_k2")); use(ent("chest", "c3_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
 	leave("w", "w_hall"); leave("n", "w_mid"); clear_room(); leave("e", "w_mini"); mini_fight(); step(60); use(ent("chest", "c3_frost")); ok(Game.count("frost") == 1, "Panzerkrabbe besiegt, Eisgeschoss")
 	leave("w", "w_mid"); clear_room(); leave("w", "w_frost"); Game.s.mp = 20.0; cast("frost", Vector2i(16, 5), Vector2.LEFT); walk(Vector2i(10, 5)); ok(ptile().x < 12, "Eisweg überquert")
@@ -539,6 +581,222 @@ func chapter3() -> void:
 	ok(Game.flag("chest_c3_i1") and Game.flag("chest_c3_i2") and Game.flag("chest_c3_i3"), "Inseltruhen mit Gezeitenstiefeln erreicht")
 	talk_to("nym"); talk_to("seren"); ok(Game.quest("main3") == "done", "Kapitel 3 abgeschlossen")
 	print("    Quests offen: %s, Herzen: %d, Münzen: %d" % [Game.s.quests.keys().filter(func(q): return Game.quest(q) != "done"), Game.s.max_hp / 2, Game.s.coins])
+
+# ------------------------------------------------------------------ Kapitel 4 bis 6
+func start_at(k: int) -> void:
+	M._cmd("new", 11); M.menu.close(); M.enter("hainfurt", Vector2(270, 200))
+	for i in ["sword", "shield", "steel_sword", "iron_shield", "lightbow", "spin_scroll", "fire", "chrono", "frost", "frostcoat", "tide_boots", "ring_str"]: Game.give(i)
+	Game.s.quests = {"main": -1, "main2": -1, "main3": -1, "main4": 0}
+	for b in ["dorngar", "aion", "neryx"]: Game.set_flag("boss_" + b)
+	Game.s.max_hp = 14; Game.s.hp = 14; Game.s.coins = 150
+	for m in ["frostpfad", "aqualis", "forest"]: Game.s.visited["shrine_" + m] = true
+	if k > 4: Game.give("hook"); Game.give("firerobe"); Game.s.quests["main4"] = -1; Game.s.quests["main5"] = 0; Game.set_flag("boss_ignar")
+	if k > 5: Game.give("hammer"); Game.s.quests["main5"] = -1; Game.s.quests["main6"] = 0; Game.set_flag("boss_kharum"); Game.s.visited["shrine_winterfels"] = true
+	M.enter("hainfurt", Vector2(270, 200))
+
+func later() -> void:
+	print("Kapitel 4 bis 6")
+	arena_("hainfurt", Vector2(270, 200)); Game.slot = 3; M.dialog.start("oskar", ["oskar1"], ["quest:dog:0", "give:iron:2"])
+	for i in 5: tap("interact"); step(3)
+	ok(Game.load_game(3) and Game.quest("dog") == "0" and Game.count("iron") == 2, "Questgespräch wird sofort gespeichert"); Game.slot = 1
+	var p := arena_("f_gap", Vector2(280, 92)); Game.give("hook"); Game.s.item = "hook"; p.face = Vector2.LEFT; tap("item"); step(90)
+	ok(p.position.x < 190 and p.state == Player.S.MOVE, "Greifhaken zieht über Lava (x=%d)" % p.position.x)
+	p.face = Vector2.RIGHT; p.position = Vector2(180, 60); tap("item"); step(90); ok(p.position.x > 250, "und wieder zurück")
+	p = arena_(); Game.give("hook"); Game.s.item = "hook"; step(5); var e := W.spawn("guard", p.position + Vector2(60, 0)); e.face = Vector2.LEFT; W.age = -99; p.face = Vector2.RIGHT; tap("item"); step(30)
+	ok(e.bare and e.take(1, p.position, 0, "slash") == "hit", "Haken reißt Schildwache den Schild weg")
+	p = arena_("p_pegs", Vector2(150, 92)); Game.give("hammer"); Game.s.item = "hammer"; p.face = Vector2.LEFT; step(20, ["left"]); step(50, ["left"]); tap("item"); step(40)
+	ok(Game.flag("crack_p_pegs_8_5"), "Hammer treibt Pflock ein")
+	for q in W.props: if q.type == "button": W.quake(Vector2(q.tile) * 16 + Vector2(8, 12))
+	ok(W.solved, "drei Knöpfe lösen")
+	p = arena_("s_leap", Vector2(280, 92)); step(5); var x0 := p.position; step(1, ["left", "dodge"]); step(30, ["left", "dodge"]); step(10); ok(p.position.x > 260, "ohne Mantel kein Gleiten")
+	Game.give("wind_cloak"); p.position = x0; step(30); step(1, ["left"]); step(24, ["left", "dodge"]); step(10); ok(p.position.x < 222 and p.position.x > 130, "Windmantel gleitet über Abgrund (x=%d)" % p.position.x)
+	p.position = Vector2(240, 92); Game.s.hp = 8; step(3); ok(W.tile_at(ptile()) != "g" and Game.s.hp == 7, "Sturz kostet ein halbes Herz und setzt zurück")
+	p = arena_("s_wind", Vector2(160, 60)); step(60); ok(p.position.y > 75, "Wind schiebt")
+	p = arena_(); Game.s.hp = 4; Game.s.ring = ""; Game.give("ring_life"); step(1600); ok(Game.s.hp > 4, "Ring der Lebensenergie heilt")
+	ok(Game.kael() == "kael", "Aussehen ohne Rüstung"); Game.give("frostcoat"); Game.give("tide_boots"); ok(Game.kael() == "kael_frostcoat_tide", "Aussehen folgt Ausrüstung")
+	var miss := []
+	for a in ["", "leather", "frostcoat", "firerobe", "skyplate"]: for t in [0, 1]: for c in [0, 1]: if not ResourceLoader.exists("res://assets/sprites/kael%s%s%s.png" % ["_" + a if a else "", "_tide" if t else "", "_cape" if c else ""]): miss.append([a, t, c])
+	ok(miss.is_empty(), "alle Rüstungsbilder vorhanden")
+	for bi in [["ignar", "f_boss"], ["kharum", "p_boss"], ["zephar", "s_boss"]]:
+		p = arena_(bi[1], Vector2(160, 140)); W.load_map(bi[1], Vector2(160, 140)); p = W.player; Game.s.max_hp = 9999; Game.s.hp = 9999
+		var b: Boss = W.boss; var seen := {}
+		for ph in 3:
+			for i in 2000: step(); seen[b.st] = 1
+			b.inv = 0; b.st = "idle"; b.tm = 9
+			if ph == 0: ok(b.take(3, p.position, 0, "slash") == "block", bi[0] + " geschützt"); b.inv = 0
+			match bi[0]:
+				"ignar": b.st = "stuck"; b.take(1, p.position, 0, "hook")
+				"kharum":
+					for h in 2: b.hi = h; b.st = "down"; b.tm = 2; b.hammered(b.hpos[h])
+				"zephar": b.st = "perched"; b.take(1, p.position, 0, "slash")
+			if ph == 0: ok(b.st == "stun", bi[0] + " wird mit der richtigen Mechanik betäubt")
+			b.inv = 0
+			if ph < 2: b.take(int(b.max_hp / 3.0) + 1, p.position, 0, "slash"); ok(b.phase == ph + 2, "%s Phase %d" % [bi[0], ph + 2])
+		ok(seen.size() >= 6 and Game.s.hp < 9999, "%s nutzt alle Angriffe (%s)" % [bi[0], ",".join(seen.keys())])
+	for mi in [["forger", "f_mini"], ["scorpking", "p_mini"], ["thunderbird", "s_mini"]]:
+		p = arena_(mi[1], Vector2(60, 90)); W.load_map(mi[1], Vector2(60, 90)); p = W.player; Game.s.max_hp = 9999; Game.s.hp = 9999; var seen := {}
+		for i in 2400: step(); seen[W.boss.st] = 1
+		ok(seen.has("dizzy") and seen.has("wind"), "%s hat verwundbares Fenster" % mi[0])
+	p = arena_("arena", Vector2(160, 100)); W.load_map("arena", Vector2(160, 100)); Game.s.hp = 8
+	for i in 3000:
+		if not W.arena: break
+		step(); for q in W.foes(): q.inv = 0; q.st = "rest"; q.bare = true; q.take(999, W.player.position, 0, "slash")
+		Game.s.hp = 8
+	step(20); while M.dialog.open: tap("interact")
+	ok(not W.arena and Game.count("ring_life") == 1, "Arena: drei Wellen, Preis")
+	for ra in ["sahran", "aerion"]:
+		p = arena_(ra, Vector2(300, 200)); W.start_race(); var h0: int = Game.count("heart_piece")
+		for g in W.m.race.points: p.position = Vector2(g[0] * 16 + 8, g[1] * 16 + 12); step(2)
+		step(5); while M.dialog.open: tap("interact")
+		ok(Game.count("heart_piece") == h0 + 1 and W.race.is_empty(), "Rennen " + ra + " mit Preis")
+	W.start_race(); W.race.t = 0.01; step(3); ok(W.race.is_empty(), "Zeitablauf beendet Rennen"); while M.dialog.open: tap("interact")
+
+func leap(at: Vector2i, dr: String, hold := 18) -> void:
+	walk(at)
+	var v: Vector2 = {"left": Vector2.LEFT, "right": Vector2.RIGHT, "up": Vector2.UP, "down": Vector2.DOWN}[dr]
+	W.player.face = v; step(6, [dr]); step(hold, [dr, "dodge"]); step(20)
+func hookshot(at: Vector2i, dr: Vector2) -> void: cast("hook", at, dr); step(70)
+
+func chapter4() -> void:
+	leave("e", "forest"); clear_room(); leave("e", "aschenlande"); clear_room(); use(ent("shrine", "")); pick("tools")
+	leave("e", "glutheim")
+	for x in ["varek", "asha", "pyra"]: talk_to(x)
+	talk_to("pyra"); ok(Game.quest("main4") == "1" and Game.quest("tools") == "done", "Varek gibt Auftrag, Werkzeug abgegeben")
+	collect()
+	for i in 8:
+		if Game.count("ember_ore") >= 3: break
+		leave("w", "aschenlande"); clear_room(); collect(); leave("e", "glutheim")
+	talk_to("asha"); ok(Game.quest("ember") == "done", "Glutsteine abgegeben")
+	leave("w", "aschenlande"); clear_room(); walk(Vector2i(28, 2)); step(25); ok(W.id == "f_entry", "Schmiede betreten")
+	clear_room(); leave("n", "f_hall"); clear_room(); leave("w", "f_belt"); clear_room(); use(ent("chest", "c4_k1")); use(ent("chest", "c4_map"))
+	leave("e", "f_hall"); clear_room(); leave("e", "f_cool"); clear_room(); step(30); use(ent("chest", "c4_k2")); use(ent("chest", "c4_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
+	leave("w", "f_hall"); clear_room(); leave("n", "f_mid"); clear_room(); leave("e", "f_mini"); mini_fight(); step(60); use(ent("chest", "c4_hook")); ok(Game.count("hook") == 1, "Schmiedegolem besiegt, Greifhaken")
+	leave("w", "f_mid"); clear_room(); leave("w", "f_gap"); hookshot(Vector2i(17, 5), Vector2.LEFT); ok(ptile().x < 12, "über die Lava gezogen"); clear_room(); use(ent("chest", "c4_big"))
+	leave("n", "f_order")
+	for q in [["sun", 10], ["moon", 5], ["star", 15]]: Game.s.mp = 20.0; cast("lightbow", Vector2i(q[1], 6), Vector2.UP); step(30)
+	ok(W.solved, "Schmiederätsel"); use(ent("chest", "c4_hp")); use(ent("chest", "c4_shard")); leave("s", "f_gap"); hookshot(Vector2i(10, 3), Vector2.RIGHT); leave("e", "f_mid"); clear_room()
+	leave("n", "f_lock"); hookshot(Vector2i(8, 7), Vector2.UP); ok(ptile().y < 4, "zweite Lavakluft"); clear_room(); leave("n", "f_boss"); boss_loop(ignar_step); ok(Game.flag("boss_ignar") and Game.count("firerobe") == 1, "Ignar besiegt, Feuerrobe")
+	step(90); leave("s", "f_lock"); hookshot(Vector2i(12, 3), Vector2.DOWN); route("aschenlande"); clear_room(); leave("e", "glutheim"); talk_to("varek"); ok(Game.quest("main4") == "done" and Game.quest("main5") == "0", "Kapitel 4 abgeschlossen")
+	talk_to("korb"); step(60); ok(W.id == "arena", "Arena betreten")
+	for i in 20000:
+		if not W.arena: break
+		care()
+		var e = nearest()
+		if e: fight_step(e)
+		else: step()
+	step(60); while M.dialog.open: tap("interact")
+	ok(Game.count("ring_life") == 1, "Arena gewonnen"); leave("s", "glutheim")
+
+func chapter5() -> void:
+	M._cmd("travel:aqualis", 0); step(40); clear_room(); leave("s", "sahran"); clear_room(); use(ent("shrine", ""))
+	for x in ["scroll1", "scroll2", "spice1", "spice2", "spice3"]: pick(x)
+	leave("e", "oase")
+	for x in ["rashid", "samira", "jafar", "malik", "zahra"]: talk_to(x)
+	for x in ["jafar", "zahra"]: talk_to(x)
+	ok(Game.quest("main5") == "1" and Game.quest("scrolls") == "done" and Game.quest("spice") == "done", "Rashids Auftrag, Rollen und Gewürze abgegeben")
+	leave("w", "sahran"); clear_room(); talk_to("keno"); for g in W.m.race.points: walk(Vector2i(g[0], g[1]), 1500)
+	step(20); while M.dialog.open: tap("interact")
+	print("    Rennen geschafft: ", Game.flag("race_sahran"), " Rest ", W.race)
+	walk(Vector2i(24, 26)); step(25); ok(W.id == "p_entry", "Pyramide betreten")
+	clear_room(); leave("n", "p_hall"); clear_room(); leave("w", "p_sand"); clear_room(); blocks([[Vector2i(7, 6), 3], [Vector2i(12, 6), 3]], "e", "w", "p_hall"); ok(W.solved, "Blöcke im Treibsand"); use(ent("chest", "c5_k1")); use(ent("chest", "c5_map"))
+	leave("e", "p_hall"); clear_room(); leave("e", "p_snake"); clear_room(); step(30); use(ent("chest", "c5_k2")); use(ent("chest", "c5_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
+	leave("w", "p_hall"); clear_room(); leave("n", "p_mid"); clear_room(); leave("e", "p_mini"); mini_fight(); step(60); use(ent("chest", "c5_hammer")); ok(Game.count("hammer") == 1, "Riesenskorpion besiegt, Erdhammer")
+	leave("w", "p_mid"); clear_room(); cast("hammer", Vector2i(2, 5), Vector2.LEFT); step(30); leave("w", "p_pegs"); clear_room()
+	cast("hammer", Vector2i(12, 2), Vector2.RIGHT); step(30); cast("hammer", Vector2i(9, 5), Vector2.LEFT); step(30); cast("hammer", Vector2i(5, 3), Vector2.LEFT); step(30); cast("hammer", Vector2i(5, 7), Vector2.LEFT); step(40)
+	ok(W.solved, "Knopfrätsel"); use(ent("chest", "c5_big")); leave("n", "p_dark"); clear_room()
+	for i in 6:
+		if W.solved: break
+		Game.s.mp = 20.0
+		for q in [[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(15, 8), Vector2.RIGHT], [Vector2i(15, 2), Vector2.RIGHT]]: cast("fire", q[0], q[1])
+	ok(W.solved, "vier Lichter im Dunkeln"); use(ent("chest", "c5_hp")); use(ent("chest", "c5_shard"))
+	leave("s", "p_pegs"); leave("e", "p_mid"); clear_room(); leave("n", "p_wall"); clear_room(); cast("hammer", Vector2i(9, 6), Vector2.UP); step(30); cast("hammer", Vector2i(10, 6), Vector2.UP); step(30)
+	clear_room(); leave("n", "p_boss"); boss_loop(kharum_step); ok(Game.flag("boss_kharum") and Game.count("seal_earth") == 1, "Kharum besiegt")
+	step(90); route("sahran"); clear_room(); leave("e", "oase"); talk_to("rashid"); talk_to("malik"); ok(Game.quest("main5") == "done" and Game.quest("main6") == "0", "Kapitel 5 abgeschlossen")
+
+func chapter6() -> void:
+	M._cmd("travel:winterfels", 0); step(40); use(ent("portal", "up")); step(60); ok(W.id == "aerion", "Himmelstor")
+	for x in ["aeris", "cirrus", "talia", "boreas"]: talk_to(x)
+	ok(Game.quest("main6") == "1", "Aeris gibt Auftrag"); use(ent("shrine", ""))
+	leave("n", "himmel"); clear_room(); use(ent("shrine", "")); pick("feather1"); pick("feather2"); walk(Vector2i(28, 1)); step(25); ok(W.id == "s_entry", "Sturmtempel betreten")
+	clear_room(); leave("n", "s_hall"); clear_room(); leave("w", "s_wind"); clear_room(); blocks([[Vector2i(7, 7), 4], [Vector2i(12, 7), 4]], "e", "w", "s_hall"); ok(W.solved, "Blöcke im Wind"); use(ent("chest", "c6_k1")); use(ent("chest", "c6_map"))
+	leave("e", "s_hall"); clear_room(); leave("e", "s_nest"); clear_room(); step(30); use(ent("chest", "c6_k2")); use(ent("chest", "c6_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
+	leave("w", "s_hall"); clear_room(); leave("n", "s_mid"); clear_room(); leave("e", "s_mini"); mini_fight(); step(60); use(ent("chest", "c6_cloak")); ok(Game.count("wind_cloak") == 1, "Donnervogel besiegt, Windmantel")
+	leave("w", "s_mid"); clear_room(); leave("w", "s_leap")
+	for i in 5: if ptile().x > 13: leap(Vector2i(17, 5), "left", 22)
+	for i in 5: if ptile().x > 5: leap(Vector2i(8, 7), "left")
+	use(ent("chest", "c6_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel nach zwei Sprüngen")
+	for i in 5: if ptile().x < 8: leap(Vector2i(5, 7), "right")
+	leave("n", "s_crys")
+	for q in [["moon", 5], ["star", 15], ["sun", 10]]: Game.s.mp = 20.0; cast("lightbow", Vector2i(q[1], 6), Vector2.UP); step(30)
+	ok(W.solved, "Sturmkristalle"); use(ent("chest", "c6_hp")); use(ent("chest", "c6_shard")); leave("s", "s_leap")
+	for i in 5: if W.id == "s_leap" and ptile().x < 16: leap(Vector2i(13, 5), "right", 22)
+	leave("e", "s_mid"); clear_room(); leave("n", "s_bridge")
+	for i in 8: if ptile().y > 5: leap(Vector2i(10, 7), "up", 1)
+	for i in 8:
+		if ptile().y > 5: leap(Vector2i(10, 7), "up", 1)
+		if ptile().y > 2: leap(Vector2i(10, 4), "up", 1)
+	ok(ptile().y < 3, "Wolkenbrücke überquert"); leave("n", "s_boss"); boss_loop(zephar_step); ok(Game.flag("boss_zephar") and Game.count("storm_boots") == 1, "Zephar besiegt, Sturmstiefel")
+	step(90); if ptile().x < 6 or ptile().x > 13: leap(ptile(), "right" if ptile().x < 6 else "left")
+	leave("s", "s_bridge")
+	for i in 8:
+		if ptile().y < 3: leap(Vector2i(10, 2), "down", 1)
+		if ptile().y < 6: leap(Vector2i(10, 5), "down", 1)
+	route("himmel"); clear_room()
+	for i in 4: if Game.count("feather") < 3: leap(Vector2i(19, 9), "up"); pick("feather3"); leap(Vector2i(18, 6), "down")
+	for i in 4: if Game.count("feather") < 4: leap(Vector2i(21, 22), "up"); pick("feather4"); leap(Vector2i(21, 19), "down")
+	print("    Federn: ", Game.count("feather"))
+	route("aerion"); talk_to("aeris"); talk_to("talia"); ok(Game.quest("main6") == "done" and Game.quest("feathers") == "done", "Kapitel 6 abgeschlossen, Federn abgegeben")
+
+func boss_loop(f: Callable) -> void:
+	for i in 90000:
+		if not W.arena and not M.dialog.open and not M.fade_dir: return
+		if M.dialog.open: tap("interact"); continue
+		care()
+		var b = W.boss
+		if b == null or not b.alive: step(); continue
+		f.call(b, W.player)
+
+func strike_at(b, p: Player) -> void:
+	var d: Vector2 = b.position + Vector2(0, -6) - p.position
+	if d.length() > 25: step(1, keys_to(d, 4))
+	elif Actor.four(d) != p.face: step(1, keys_to(Actor.four(d) * 9))
+	else: tap("attack")
+
+func ignar_step(b, p: Player) -> void:
+	var d: Vector2 = b.position - p.position
+	if b.st == "stun": strike_at(b, p)
+	elif b.st == "stuck":
+		if absf(d.x) > 9 and absf(d.y) > 14: step(1, keys_to(Vector2(d.x, 0) if absf(d.x) < absf(d.y) else Vector2(0, d.y), 5))
+		elif p.face != Actor.four(d): step(1, keys_to(Actor.four(d) * 9))
+		else: Game.s.item = "hook"; tap("item"); step(30)
+	elif d.length() < 62: step(1, keys_to(-d, 6))
+	else: step()
+
+func kharum_step(b, p: Player) -> void:
+	if b.st == "stun": strike_at(b, p); return
+	if b.st == "down" and not b.cracked[b.hi]:
+		var d: Vector2 = b.hpos[b.hi] - p.position
+		if d.length() > 26: step(1, keys_to(d, 5))
+		else: p.face = Actor.four(d) if d.length() > 4 else Vector2.UP; Game.s.item = "hammer"; tap("item"); step(32)
+	elif b.st == "hand" and b.tm < 0.32: step(1, ["left"] if p.position.x > 160 else ["right"])
+	else: step(1, keys_to(Vector2(160, 126) - p.position, 8))
+
+func zephar_step(b, p: Player) -> void:
+	var c := ptile()
+	var home := c.x >= 7 and c.x <= 12
+	if b.st in ["perched", "stun"]:
+		var left: bool = b.position.x < 160
+		if home:
+			var to := Vector2(120 if left else 200, b.position.y)
+			if p.position.distance_to(to) > 6: step(1, keys_to(to - p.position, 3)); return
+			var k := "left" if left else "right"
+			p.face = Vector2.LEFT if left else Vector2.RIGHT; step(18, [k, "dodge"]); step(4)
+		else:
+			var d: Vector2 = b.position - p.position
+			if absf(d.x) > 30: step(18, ["left" if d.x < 0 else "right", "dodge"]); step(4); return
+			p.face = Actor.four(d) if d.length() > 6 else p.face; tap("attack")
+	elif not home and W.tile_at(c) != "g": p.face = Vector2.RIGHT if c.x < 7 else Vector2.LEFT; step(18, ["right" if c.x < 7 else "left", "dodge"]); step(4)
+	else: step(1, keys_to(Vector2(160, 110) - p.position, 8))
 
 func pick(k: String) -> void:
 	for e in W.m.ent: if e[0] == "pick" and e[1] == k: walk(Vector2i(int(e[2]), int(e[3]))); step(80)
@@ -711,3 +969,36 @@ func shots2() -> void:
 	Game.s.map = "aqualis"; M.enter("aqualis", Vector2(178, 372), Vector2.UP); step(10); M.fishing.start(); M.fishing.st = "reel"; step(20, ["interact"]); await snap("b6_angeln"); M.fishing.open = false; M.fishing.visible = false
 	for k in ["hainfurt", "forest", "frostpfad", "winterfels"]: Game.s.visited[k] = true
 	M.menu.push("map"); step(3); await snap("b7_karte"); M.menu.close(); M.menu.push("shop", {"id": "borin"}); step(3); await snap("b8_schmied")
+
+func boss_shot(n_: String, map: String, pos: Vector2, cond: Callable, extra := 0) -> void:
+	M.enter(map, pos, Vector2.UP); M.dialog.open = false; M.dialog.visible = false
+	for i in 4000:
+		Game.s.hp = Game.s.max_hp; W.player.position = pos; step()
+		if cond.call(W.boss): break
+	step(extra); M.hud.area_t = 0; M.hud.toasts.clear(); step(); await snap(n_)
+
+func shots3() -> void:
+	get_window().mode = Window.MODE_WINDOWED; get_window().size = Vector2i(1280, 720); await get_tree().process_frame; await get_tree().process_frame
+	start_at(6)
+	for q in ["ignar", "kharum"]: Game.s.flags.erase("boss_" + q)
+	for i in ["firerobe", "wind_cloak", "gust", "hook", "hammer", "star_sword", "ring_life", "curry", "spice", "feather", "seal_fire", "seal_earth"]: Game.give(i)
+	Game.s.armor = "firerobe"; Game.s.clock = 10.0
+	await scene("d1_asche", "aschenlande", Vector2(330, 150), Vector2.LEFT)
+	await scene("d2_glutheim", "glutheim", Vector2(280, 190), Vector2.UP)
+	M.enter("f_gap", Vector2(280, 92), Vector2.LEFT); step(20); Game.s.item = "hook"; tap("item"); step(17); M.hud.area_t = 0; step(); await snap("d3_haken")
+	await boss_shot("d4_golem", "f_mini", Vector2(80, 130), func(b): return b.st == "wind" and b.bounces == 1, 12)
+	await boss_shot("d5_ignar", "f_boss", Vector2(110, 140), func(b): return b.st == "stuck", 14)
+	await scene("e1_sahran", "sahran", Vector2(330, 200), Vector2.RIGHT, 100)
+	await scene("e2_oase", "oase", Vector2(200, 250), Vector2.LEFT)
+	await scene("e3_dunkel", "p_dark", Vector2(100, 90), Vector2.LEFT)
+	await boss_shot("e4_skorpion", "p_mini", Vector2(120, 120), func(b): return b.st == "wind" and b.bounces == 2, 10)
+	await boss_shot("e5_kharum", "p_boss", Vector2(180, 130), func(b): return b.st == "down", 8)
+	Game.s.armor = "frostcoat"; Game.set_flag("x")
+	await scene("f1_aerion", "aerion", Vector2(280, 190), Vector2.UP)
+	await scene("f2_himmel", "himmel", Vector2(330, 190), Vector2.LEFT)
+	M.enter("s_leap", Vector2(280, 92), Vector2.LEFT); step(30); step(1, ["left"]); step(13, ["left", "dodge"]); M.hud.area_t = 0; await snap("f3_gleiten")
+	await boss_shot("f4_vogel", "s_mini", Vector2(220, 100), func(b): return b.st == "spin", 12)
+	await boss_shot("f5_zephar", "s_boss", Vector2(160, 110), func(b): return b.st == "perched", 20)
+	M.menu.push("map"); Game.s.map = "himmel"
+	for k in Game.maps: if Game.maps[k].has("wpos"): Game.s.visited[k] = true
+	step(3); await snap("f6_karte")

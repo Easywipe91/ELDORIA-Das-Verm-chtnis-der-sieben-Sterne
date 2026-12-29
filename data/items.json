@@ -312,6 +312,228 @@
   "use": "",
   "source": "frostpfad, winterfels"
  },
+ "hook": {
+  "category": "tool",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 1,
+  "use": "hook",
+  "source": "f_mini"
+ },
+ "hammer": {
+  "category": "tool",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 1,
+  "use": "hammer",
+  "source": "p_mini"
+ },
+ "gust": {
+  "category": "spell",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 1,
+  "use": "cast",
+  "source": "aeris"
+ },
+ "wind_cloak": {
+  "category": "boots",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "s_mini"
+ },
+ "storm_boots": {
+  "category": "boots",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 1,
+  "use": "",
+  "source": "zephar"
+ },
+ "firerobe": {
+  "category": "armor",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "def": 0.4,
+   "warm": 1
+  },
+  "rarity": 1,
+  "use": "",
+  "source": "ignar"
+ },
+ "skyplate": {
+  "category": "armor",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "def": 0.5,
+   "warm": 1
+  },
+  "rarity": 2,
+  "use": "",
+  "source": "talia"
+ },
+ "ring_life": {
+  "category": "ring",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "regen": 0.08
+  },
+  "rarity": 1,
+  "use": "",
+  "source": "arena"
+ },
+ "ring_luck": {
+  "category": "ring",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "luck": 1
+  },
+  "rarity": 1,
+  "use": "",
+  "source": "zahra"
+ },
+ "ring_mage": {
+  "category": "ring",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "mp": 0.8
+  },
+  "rarity": 1,
+  "use": "",
+  "source": "talia"
+ },
+ "star_sword": {
+  "category": "weapon",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "cirrus"
+ },
+ "ember_ore": {
+  "category": "material",
+  "stack": 99,
+  "buy": 0,
+  "sell": 7,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "fire enemies"
+ },
+ "spice": {
+  "category": "quest",
+  "stack": 3,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "sahran"
+ },
+ "feather": {
+  "category": "quest",
+  "stack": 4,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "himmel"
+ },
+ "scroll": {
+  "category": "quest",
+  "stack": 2,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "sahran"
+ },
+ "tools": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "asche"
+ },
+ "curry": {
+  "category": "consumable",
+  "stack": 3,
+  "buy": 25,
+  "sell": 8,
+  "stats": {},
+  "rarity": 0,
+  "use": "food:atk:2:60:6",
+  "source": "samira"
+ },
+ "cloudcake": {
+  "category": "consumable",
+  "stack": 3,
+  "buy": 25,
+  "sell": 8,
+  "stats": {},
+  "rarity": 0,
+  "use": "food:spd:0.2:60:6",
+  "source": "aeris"
+ },
+ "seal_fire": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "ignar"
+ },
+ "seal_earth": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "kharum"
+ },
+ "seal_wind": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "zephar"
+ },
  "seal_time": {
   "category": "quest",
   "stack": 1,

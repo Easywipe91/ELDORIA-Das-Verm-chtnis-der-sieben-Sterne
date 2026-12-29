@@ -3,14 +3,16 @@ from pix import *
 import json,sys
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
 M=json.load(open("data/maps.json"));T=16
-GR={"village":ramp("3c7c44","4c944c","5ca854","74bc60"),"forest":ramp("28604c","347450","428858","5ca064"),"lake":ramp("2c7464","3c8c70","54a47c","78c48c"),"snow":ramp("a8c4dc","c8dcec","e0eef8","ffffff")}
-PAS={"snow":ramp("6c80a0","8ca0bc","a8bcd0","c8d8e4"),"lake":ramp("a88c58","ccb078","e4cc94","f8e8bc")}
+GR={"village":ramp("3c7c44","4c944c","5ca854","74bc60"),"forest":ramp("28604c","347450","428858","5ca064"),"lake":ramp("2c7464","3c8c70","54a47c","78c48c"),"snow":ramp("a8c4dc","c8dcec","e0eef8","ffffff"),"ash":ramp("3c3038","4c3c44","5c4a50","74606a"),"desert":ramp("bc9050","cca462","d8b478","e8cc94"),"sky":ramp("48905c","60ac68","7cc47c","a8e098")}
+PAS={"ash":ramp("5c4844","786058","90786c","ac9484"),"desert":ramp("a87840","dcbc80","e8cc98","f4e0b4"),"sky":ramp("848ca4","a4acc4","b8c0d4","d4dcec"),"snow":ramp("6c80a0","8ca0bc","a8bcd0","c8d8e4"),"lake":ramp("a88c58","ccb078","e4cc94","f8e8bc")}
 PA0=ramp("946840","b48854","cca468","e0c088")
-DUNP={"forest":(ramp("181828","2a2c44","40465f","5c6680","7c889c","a4b0b8"),ramp("343850","444a62","525a72","626c82"),ramp("24483c","356848","508850")),
+DUNP={"forge":(ramp("180c10","301c20","503030","784840","a06c54","d0a07c"),ramp("34282c","44343a","524046","645054"),ramp("2c1c1c","3c2624","4c302c")),"pyramid":(ramp("38240c","5c4020","8c6838","b89054","d8b878","f8e4ac"),ramp("8c6c44","9c7c50","ac8c5c","c4a474"),ramp("a87c3c","c89c54","e4c080")),"storm":(ramp("202848","384468","5c6c98","8c9cc4","b8c8e4","ecf4ff"),ramp("50608c","60719c","7084ac","88a0c4"),ramp("4c9c94","74c4b4","b4ecdc")),
+"forest":(ramp("181828","2a2c44","40465f","5c6680","7c889c","a4b0b8"),ramp("343850","444a62","525a72","626c82"),ramp("24483c","356848","508850")),
 "chrono":(ramp("1c1828","342c44","5c4c50","8c7458","b89c68","e4cc90"),ramp("2c3c5c","3c5070","4c6484","5c7898"),ramp("3c6488","5488ac","84b4cc")),
 "water":(ramp("10202c","183848","285868","3c7c84","60a4a0","a0d4c0"),ramp("1c404c","28545c","34686c","447c7c"),ramp("1c5848","2c7858","4ca070"))}
 ICE=ramp("5c9cc4","84c0dc","a4d8ec","ccf0fc","ffffff")
-PA=ramp("946840","b48854","cca468","e0c088");WA=ramp("1c4484","2860a4","3c80c0","68acdc","c8ecf8")
+PA=ramp("946840","b48854","cca468","e0c088");LAV=ramp("901808","d84010","f87820","ffb838","fff4a8");SKYB=ramp("5c9cdc","78b4ec","98ccf8","c4e4ff","ffffff")
+WA=ramp("1c4484","2860a4","3c80c0","68acdc","c8ecf8")
 SW=ramp("181828","2a2c44","40465f","5c6680","7c889c","a4b0b8");FLR=ramp("343850","444a62","525a72","626c82");MOS=ramp("24483c","356848","508850")
 def stone_face(a,x0,y0,rng,moss=.35):
     for y in range(16):
@@ -24,8 +26,12 @@ def stone_face(a,x0,y0,rng,moss=.35):
         for i in range(rng.integers(4,9)): 
             h=rng.integers(2,9);x=min(15,cx+i);a[y0:y0+h,x0+x]=MOS[1];a[y0+h-1,x0+x]=MOS[2]
 def bake(k,m):
-    global SW,FLR,MOS,PA
+    global SW,FLR,MOS,PA,WA
+    WA=ramp("1c4484","2860a4","3c80c0","68acdc","c8ecf8")
     SW,FLR,MOS=DUNP[m.get("pal","chrono" if m["theme"]=="snow" else "forest")];PA=PAS.get(m["theme"],PA0)
+    if m["theme"]=="ash": SW,_,MOS=DUNP["forge"]
+    if m["theme"]=="desert": SW,_,MOS=DUNP["pyramid"]
+    if m["theme"]=="sky": SW,_,MOS=DUNP["storm"]
     if m["theme"]=="snow": SW=DUNP["forest"][0];MOS=DUNP["chrono"][2]
     rng=np.random.default_rng(sum(map(ord,k)));t=m["tiles"];H,W=len(t),len(t[0]);g=np.array([list(r) for r in t]);h,w=H*T,W*T
     a=new(w,h);up=lambda c:np.kron(np.isin(g,list(c)),np.ones((T,T),bool));wat=None
@@ -48,7 +54,7 @@ def bake(k,m):
             else: a[y,x]=PA[0]
         # Blumen
         ys,xs=np.where(~pm&up(".")) 
-        for _ in range(W*H//(7 if k=="hainfurt" else 60 if m["theme"]=="snow" else 12)):
+        for _ in range(W*H//(7 if k=="hainfurt" else 60 if m["theme"] in("snow","ash","desert") else 9 if m["theme"]=="sky" else 12)):
             q=rng.integers(len(ys));x,y=xs[q],ys[q]
             if not(3<x<w-4 and 3<y<h-4): continue
             c=[hexc(v) for v in("f8f0f8","f8d850","f07890","90b0f8")][rng.integers(4)]
@@ -57,11 +63,13 @@ def bake(k,m):
                 for dx,dy in((0,-1),(1,0),(-1,0),(0,1)): a[fy+dy,fx+dx]=c
                 a[fy,fx]=hexc("fff4a0")
         # Wasser
-        wm=gf(up("~").astype(float),3.5)+wob*.25>.5
-        if wm.any():
-            wat=new(w,h);d=edt(wm);o=edt(~wm);a[(~wm)&(o<=2.5)]=PA[0];a[(~wm)&(o>2.5)&(o<=4)]=PA[2]
+        for LQ,WA_ in(("~",WA),("l",LAV)):
+            wm=gf(up(LQ).astype(float),3.5)+wob*.25>.5
+            if not wm.any(): continue
+            if wat is None: wat=new(w,h)
+            WA=WA_;d=edt(wm);o=edt(~wm);a[(~wm)&(o<=2.5)]=PA[0];a[(~wm)&(o>2.5)&(o<=4)]=PA[2]
             for f in(0,1):
-                A=a if f==0 else wat;n=vnoise(h,w,7,np.random.default_rng(3+f))
+                A=a if f==0 else wat;keep=A.copy();n=vnoise(h,w,7,np.random.default_rng(3+f))
                 l=np.clip(1+(n>.62)*1-(d>12)*(n<.35),0,2).astype(int);A[wm]=np.array(WA,np.uint8)[l][wm]
                 A[wm&(d<=2+f)]=WA[3];A[wm&(d<=1)]=WA[4]
                 top=wm&~np.roll(wm,5,0);A[top]=WA[0];A[wm&~np.roll(wm,2,0)]=PA[0]
@@ -69,7 +77,22 @@ def bake(k,m):
                     ys,xs=np.where(wm&(d>5));
                     if len(ys)==0: break
                     q=rng.integers(len(ys));A[ys[q],xs[q]:xs[q]+rng.integers(2,6)]=WA[3]
-                A[~wm]=A[~wm] if f==0 else 0
+                if f: A[~wm]=keep[~wm]
+        qs=gf(up("s").astype(float),3.0)+wob*.3>.5   # Treibsand
+        if qs.any():
+            yy,xx=np.mgrid[0:h,0:w];rip=np.sin(np.hypot((xx%112-56),(yy%80-40)*1.5)*.55+wob*5)
+            Q=np.array(ramp("a87838","c08c48","d4a45c"),np.uint8);a[qs]=Q[np.clip(((rip+1)*1.5).astype(int),0,2)][qs]
+        gm=gf(up("g").astype(float),2.6)+wob*.2>.5   # Himmel unter den Inseln
+        if gm.any():
+            yy,xx=np.mgrid[0:h,0:w];n=vnoise(h,w,46,rng)*.6+vnoise(h,w,17,rng)*.4;a[gm]=np.array(SKYB,np.uint8)[np.clip((n*7-1.6).astype(int),0,4)][gm]
+            for q in range(18):  # Felsunterseite
+                e=gm&np.roll(~gm,q+1,0)&(yy>q)
+                lim=11+(vnoise(h,w,7,np.random.default_rng(4))*9).astype(int)
+                e&=q<lim;fresh=e&(np.roll(~gm,q,0)==False) if q else e
+                a[fresh]=ramp("7c5c40","64483c","503838","40303a")[min(3,q//4)]
+                if q%3==1: a[fresh&((xx+q)%7==0)]=hexc("9c7850")
+            ed=gm&np.roll(~gm,1,0);a[ed]=GR[m["theme"]][0]
+            top=(~gm)&np.roll(gm,1,0);a[top]=GR[m["theme"]][3]
         im=gf(up("i").astype(float),3.0)+wob*.2>.5   # Eis
         if im.any():
             d=edt(im);n=vnoise(h,w,16,rng);I=np.array(ICE,np.uint8);yy,xx=np.mgrid[0:h,0:w]
@@ -81,7 +104,7 @@ def bake(k,m):
         # Schatten unter Bäumen
         for y in range(H):
             for x in range(W):
-                if g[y,x]=="T" or g[y,x] in "bBLF":
+                if g[y,x]=="T" or g[y,x] in "bBLFc":
                     r=9 if g[y,x]=="T" else 6;yy,xx=np.mgrid[y*T:y*T+T,max(0,x*T-4):min(w,x*T+T+4)];mm=((xx-x*T-8)/(r+3))**2+((yy-y*T-12)/5.)**2<1;s=a[yy[mm],xx[mm]];s[:,:3]=(s[:,:3]*.68).astype(np.uint8);a[yy[mm],xx[mm]]=s
                 if g[y,x]=="H":
                     if y+1<H and g[y+1,x]!="H": z=a[y*T+T:y*T+T+4,x*T:x*T+T,:3];z[:]=(z*.7).astype(np.uint8)
@@ -94,11 +117,12 @@ def bake(k,m):
         cx,cy=w//2,h//2 # Bodenmosaik
         yy,xx=np.mgrid[0:h,0:w];dd=np.hypot(xx-cx+.5,(yy-cy+.5));an=np.arctan2(yy-cy+.5,xx-cx+.5)
         R=46 if k[2:] in("boss","mini") else 27
-        ring=(abs(dd-R)<1.6);a[ring]=SW[5];a[abs(dd-R-3)<1]=FLR[0];st=(dd<R*.8)&(dd<R*.34+R*.46*abs(((an*7/(2*np.pi))%1)-.5)*2);a[st]=hexc({"chrono":"b08c4c","water":"4ca8a0"}.get(m.get("pal"),"6a7ca4") if k!="t_boss" else "7c5470");a[st&(dd<R*.2)]=hexc({"chrono":"f0dc9c","water":"b0f0dc"}.get(m.get("pal"),"a8bcd8") if k!="t_boss" else "c08890")
+        ring=(abs(dd-R)<1.6);a[ring]=SW[5];a[abs(dd-R-3)<1]=FLR[0];st=(dd<R*.8)&(dd<R*.34+R*.46*abs(((an*7/(2*np.pi))%1)-.5)*2);a[st]=hexc({"chrono":"b08c4c","water":"4ca8a0","forge":"b85028","pyramid":"5888a8","storm":"90a4cc"}.get(m.get("pal"),"6a7ca4") if k!="t_boss" else "7c5470");a[st&(dd<R*.2)]=hexc({"chrono":"f0dc9c","water":"b0f0dc","forge":"ffc060","pyramid":"f8d868","storm":"d8e4f8"}.get(m.get("pal"),"a8bcd8") if k!="t_boss" else "c08890")
         mo=(vnoise(h,w,24,rng)*.7+vnoise(h,w,5,rng)*.3+(rng.random((h,w))-.5)*.12)>.68;a[mo]=MOS[1];mo2=mo&(rng.random((h,w))<.2);a[mo2]=MOS[2]
-        wm=up("~")
-        if wm.any():
-            wat=new(w,h);d=edt(wm)
+        for LQ,WA_ in(("~",WA),("l",LAV)):
+            wm=up(LQ)
+            if not wm.any(): continue
+            wat=new(w,h);WA=WA_;d=edt(wm)
             for f in(0,1):
                 A=a if f==0 else wat;n=vnoise(h,w,6,np.random.default_rng(f));A[wm]=np.array(WA,np.uint8)[(n>.6)*1][wm];A[wm&(d<=1.5)]=WA[3]
                 A[wm&~np.roll(wm,4,0)]=SW[2]
@@ -107,6 +131,23 @@ def bake(k,m):
         if im.any():
             n=vnoise(h,w,14,rng);yy,xx=np.mgrid[0:h,0:w];a[im]=(np.array(ICE,np.uint8)*np.array([.72,.76,.82,1])).astype(np.uint8)[np.clip((n>.45)*1+0+(((xx+yy*2)%53)<4)*1,0,4)][im];d=edt(im);a[im&(d<=1)]=ICE[4]
             g2=(im)&((xx%16==0)|(yy%16==0));a[g2]=ICE[0]
+    if m["theme"]=="temple":
+        yy,xx=np.mgrid[0:h,0:w];qs=up("s")
+        if qs.any():
+            rip=np.sin((xx+np.sin(yy*.2)*6)*.35+yy*.5);a[qs]=np.array(ramp("a87838","c08c48","d4a45c"),np.uint8)[np.clip(((rip+1)*1.5).astype(int),0,2)][qs]
+        gm=up("g")
+        if gm.any():
+            n=vnoise(h,w,30,rng);a[gm]=np.array(ramp("28345c","344878","486498","6c8cc0"),np.uint8)[np.clip((n*5-.8).astype(int),0,3)][gm]
+            for q in range(9): e=gm&np.roll(~gm,q+1,0)&(yy>q);f2=e&~(np.roll(~gm,q,0)) if q else e;a[f2]=SW[max(0,4-q//2)]
+            a[(~gm)&np.roll(gm,-1,0)&(yy<h-1)]=SW[5]
+        for z in m.get("wind",[]):   # Laufband / Windgitter
+            if m["pal"]!="forge": continue
+            x0,y0,b_,h_=(int(v)*T for v in z[:4])
+            for y in range(y0,y0+h_):
+                for x in range(x0,x0+b_):
+                    if up("#")[y,x]: continue
+                    k_=(x+abs((y%16)-8)*1)%16;a[y,x]=SW[2] if k_>2 else SW[4]
+                    if y%16 in(0,15): a[y,x]=SW[1]
     isw=np.isin(g,list("#"));
     face=lambda x,y:y+1<H and not isw[y+1,x]
     for y in range(H):

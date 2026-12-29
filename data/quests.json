@@ -8,6 +8,48 @@
  "main3": {
   "stages": 3
  },
+ "main4": {
+  "stages": 3
+ },
+ "main5": {
+  "stages": 3
+ },
+ "main6": {
+  "stages": 3
+ },
+ "ember": {
+  "stages": 1,
+  "need": {
+   "ember_ore": 3
+  }
+ },
+ "tools": {
+  "stages": 1,
+  "need": {
+   "tools": 1
+  }
+ },
+ "scrolls": {
+  "stages": 1,
+  "need": {
+   "scroll": 2
+  }
+ },
+ "spice": {
+  "stages": 1,
+  "need": {
+   "spice": 3
+  }
+ },
+ "sandpest": {
+  "stages": 1
+ },
+ "feathers": {
+  "stages": 1,
+  "need": {
+   "feather": 4
+  }
+ },
  "ice": {
   "stages": 1,
   "need": {

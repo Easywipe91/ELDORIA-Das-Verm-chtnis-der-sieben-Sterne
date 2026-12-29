@@ -31,7 +31,7 @@ func _ready() -> void:
 	menu.command.connect(_cmd)
 	title()
 	var a := OS.get_cmdline_user_args()
-	if a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--k2") or a.has("--k3") or a.has("--muster") or a.has("--bot"):
+	if a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--muster") or a.has("--bot"):
 		auto_step = false
 		add_child(load("res://tests/runner.gd").new())
 
@@ -88,7 +88,11 @@ func do_fade(cb: Callable) -> void:
 	fade_dir = 1; fade_t = 0; fade_cb = cb
 
 func _leave(m: String, pos: Vector2, dir: Vector2) -> void:
-	do_fade(func(): enter(m, pos, dir); Game.save_game())
+	do_fade(_arrive.bind(m, pos, dir))
+
+func _arrive(m: String, pos: Vector2, dir: Vector2) -> void:
+	enter(m, pos, dir)
+	if not Game.maps[m].has("waves"): Game.save_game()   # in der Arena nie speichern, sonst säße man fest
 
 func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
 	playing = true
@@ -100,7 +104,7 @@ func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
 	world.load_map(m, pos)
 	world.player.face = dir
 	hud.show_area(Game.maps[m].area)
-	if world.arena:
+	if world.arena and world.boss:
 		hud.ghost_hp = world.boss.hp
 		dialog.start("", ["intro_" + world.boss.id], [])
 		Sfx.play("roar")
@@ -139,10 +143,15 @@ func _after_talk(acts: Array) -> void:
 			"shop": menu.push("shop", {"id": p[1]})
 			"shrine": menu.push("shrine")
 			"fish": fishing.start()
+			"race": world.start_race()
+			"goto": _leave(p[1], Vector2(int(p[2]) * 16 + 8, int(p[3]) * 16 + 12), Vector2.UP)
+			"portal": var d: Array = Game.maps[world.id].portals[p[1]]; Sfx.play("magic"); _leave(d[0], Vector2(d[1] * 16 + 8, d[2] * 16 + 12), Vector2.DOWN)
 			"hide": world.remove_npc(p[1])
 			"victory": world.player.hold_up(p[1]); Sfx.music(world.m.music); Game.save_game()
 			"ending": Game.toast.emit(Game.t(p[1])); Game.save_game()
 	world.refresh()
+	# Nach Quest- und Geschenkgesprächen sofort sichern (nicht in der Arena)
+	if acts.any(func(a): return a.begins_with("quest:") or a.begins_with("give:")) and not world.m.has("waves"): Game.save_game()
 	if acts.has("give:sword:1"): Sfx.jingle("j_item")
 
 func _fished(success: bool) -> void:

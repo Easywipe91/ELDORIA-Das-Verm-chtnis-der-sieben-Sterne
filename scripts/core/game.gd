@@ -68,6 +68,7 @@ func kael() -> String:
 func gear(k: String) -> float:
 	var v := 0.0
 	for g in [s.armor, s.ring]: if g != "": v += float(items[g].stats.get(k, 0))
+	if k == "spd" and s.inv.has("storm_boots"): v += 0.1
 	if s.buff.has(k): v += float(s.buff[k][0])
 	return v
 func tick_buffs(dt: float) -> void:

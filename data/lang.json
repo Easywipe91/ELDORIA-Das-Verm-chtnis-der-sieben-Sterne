@@ -899,10 +899,6 @@
   "Es ist König Arvand. Er will seine tote Frau zurückholen, und jemand flüstert ihm zu …",
   "It is King Arvand. He wants his dead wife back, and someone whispers to him …"
  ],
- "seren5": [
-  "Mira wurde zu den Aschenlanden gebracht. Dieser Weg öffnet sich in Kapitel 4.",
-  "Mira was taken to the Ashlands. That road opens in chapter 4."
- ],
  "seren6": [
   "Möge das Wasser dich tragen.",
   "May the water carry you."
@@ -1078,6 +1074,558 @@
  "q_pest_0": [
   "Besiege 8 Gegner und sprich mit Nym.",
   "Defeat 8 enemies and talk to Nym."
+ ],
+ "seren5": [
+  "Mira wurde zu den Aschenlanden gebracht, östlich vom Flüsterpfad. Der Weg ist jetzt frei.",
+  "Mira was taken to the Ashlands, east of the Whisper Path. The way is open now."
+ ],
+ "barrier_e": [
+  "Heiße Asche versperrt den Weg nach Osten.",
+  "Hot ash blocks the road east."
+ ],
+ "barrier_s": [
+  "Der Weg nach Süden ist noch gesperrt.",
+  "The road south is still closed."
+ ],
+ "barrier_forge": [
+  "Das Tor zur Schmiede ist verriegelt. Varek in Glutheim hat den Schlüssel.",
+  "The forge gate is barred. Varek in Glutheim has the key."
+ ],
+ "barrier_pyr": [
+  "Sandverwehungen. Rashid in der Oase weiß Rat.",
+  "Sand drifts. Rashid in the oasis can help."
+ ],
+ "barrier_storm": [
+  "Eine Windwand. Sprich mit Aeris in Aerion.",
+  "A wall of wind. Talk to Aeris in Aerion."
+ ],
+ "r_asche": [
+  "Aschenlande",
+  "Ashlands"
+ ],
+ "r_glutheim": [
+  "Glutheim",
+  "Glutheim"
+ ],
+ "r_forge": [
+  "Schmiede des Feuers",
+  "Forge of Fire"
+ ],
+ "r_arena": [
+  "Arena von Glutheim",
+  "Arena of Glutheim"
+ ],
+ "r_sahran": [
+  "Sahran",
+  "Sahran"
+ ],
+ "r_oase": [
+  "Oase Sahran",
+  "Sahran Oasis"
+ ],
+ "r_pyramid": [
+  "Wüstenpyramide",
+  "Desert Pyramid"
+ ],
+ "r_himmel": [
+  "Himmelsinseln",
+  "Sky Islands"
+ ],
+ "r_aerion": [
+  "Aerion",
+  "Aerion"
+ ],
+ "r_storm": [
+  "Tempel des Sturms",
+  "Temple of Storms"
+ ],
+ "b_forger": [
+  "Schmiedegolem",
+  "Forge Golem"
+ ],
+ "b_ignar": [
+  "Ignar, Herr der Glut",
+  "Ignar, Lord of Embers"
+ ],
+ "b_scorpking": [
+  "Riesenskorpion",
+  "Giant Scorpion"
+ ],
+ "b_kharum": [
+  "Kharum, der steinerne Pharao",
+  "Kharum, the Stone Pharaoh"
+ ],
+ "b_thunderbird": [
+  "Donnervogel",
+  "Thunderbird"
+ ],
+ "b_zephar": [
+  "Zephar, der Sturmfürst",
+  "Zephar, Lord of Storms"
+ ],
+ "intro_forger": [
+  "Der Schmiedegolem schürt seine Glut. Nach drei Schlägen überhitzt er!",
+  "The Forge Golem stokes its fire. After three blows it overheats!"
+ ],
+ "intro_ignar": [
+  "Ignar: „Ich schmiede Morvaths Krone!“ Steckt sein Hammer fest, reiß ihm mit dem Greifhaken den Panzer auf.",
+  "Ignar: 'I forge Morvath's crown!' When his hammer is stuck, tear his armor open with the grappling hook."
+ ],
+ "intro_scorpking": [
+  "Ein Riesenskorpion! Beim dritten Stich bleibt sein Stachel stecken.",
+  "A Giant Scorpion! On the third strike its sting gets stuck."
+ ],
+ "intro_kharum": [
+  "Kharum: „Niemand stört den Schlaf der Könige.“ Zerschlage seine Hände mit dem Erdhammer!",
+  "Kharum: 'None disturb the sleep of kings.' Shatter his hands with the earth hammer!"
+ ],
+ "intro_thunderbird": [
+  "Der Donnervogel stürzt quer durch den Raum. An der Wand wird er benommen.",
+  "The Thunderbird dives across the room. Hitting the wall stuns it."
+ ],
+ "intro_zephar": [
+  "Zephar: „Der Himmel gehört dem Sturm!“ Landet er auf einem Podest, gleite hinüber und schlag zu.",
+  "Zephar: 'The sky belongs to the storm!' When he lands on a platform, glide across and strike."
+ ],
+ "ignar_done": [
+  "Ignar: „Die Krone … ist schon fort. Nimm meine Robe, Feuerherz.“",
+  "Ignar: 'The crown … is already gone. Take my robe, fire-heart.'"
+ ],
+ "kharum_done": [
+  "Kharum: „Vaelkor … er flüstert aus den Schatten. Das Siegel der Erde ist dein.“",
+  "Kharum: 'Vaelkor … he whispers from the shadows. The seal of earth is yours.'"
+ ],
+ "zephar_done": [
+  "Der Sturm legt sich. Zephar neigt den Kopf und schenkt dir seine Stiefel.",
+  "The storm calms. Zephar bows his head and gives you his boots."
+ ],
+ "learn_hook": [
+  "Greifhaken: zieht dich zu Pfosten und Truhen, betäubt Gegner.",
+  "Grappling hook: pulls you to posts and chests, stuns foes."
+ ],
+ "learn_hammer": [
+  "Erdhammer: treibt Pflöcke ein, drückt Knöpfe, zerschlägt Risse.",
+  "Earth hammer: drives pegs, presses buttons, smashes cracks."
+ ],
+ "learn_wind_cloak": [
+  "Windmantel: Ausweichen gedrückt halten, um über Abgründe zu gleiten.",
+  "Wind cloak: hold dodge to glide across chasms."
+ ],
+ "n_varek": [
+  "Varek",
+  "Varek"
+ ],
+ "n_asha": [
+  "Asha",
+  "Asha"
+ ],
+ "n_korb": [
+  "Korb",
+  "Korb"
+ ],
+ "n_pyra": [
+  "Pyra",
+  "Pyra"
+ ],
+ "n_rashid": [
+  "Rashid",
+  "Rashid"
+ ],
+ "n_samira": [
+  "Samira",
+  "Samira"
+ ],
+ "n_jafar": [
+  "Jafar",
+  "Jafar"
+ ],
+ "n_malik": [
+  "Malik",
+  "Malik"
+ ],
+ "n_zahra": [
+  "Zahra",
+  "Zahra"
+ ],
+ "n_keno": [
+  "Keno",
+  "Keno"
+ ],
+ "n_aeris": [
+  "Aeris",
+  "Aeris"
+ ],
+ "n_cirrus": [
+  "Cirrus",
+  "Cirrus"
+ ],
+ "n_talia": [
+  "Talia",
+  "Talia"
+ ],
+ "n_boreas": [
+  "Boreas",
+  "Boreas"
+ ],
+ "varek1": [
+  "Du riechst nach Seewasser, Junge. Varek, Schmiedemeister.",
+  "You smell of lake water, boy. Varek, master smith."
+ ],
+ "varek2": [
+  "Morvath hat unseren Ignar geblendet. Er schmiedet ihm eine Krone aus Siegelkraft.",
+  "Morvath has blinded our Ignar. He is forging him a crown of seal power."
+ ],
+ "varek3": [
+  "Ich entriegle das Tor im Norden der Aschenlande. Deine Tante war hier, sie hat mir das für dich gegeben: Mut.",
+  "I'll unbar the gate in the north of the Ashlands. Your aunt was here. She left something for you: courage."
+ ],
+ "varek_wait": [
+  "Das Tor liegt im Norden der Aschenlande.",
+  "The gate is in the north of the Ashlands."
+ ],
+ "varek4": [
+  "Die Esse brennt wieder für uns! Aber die Krone wurde nach Süden geschafft.",
+  "The forge burns for us again! But the crown was taken south."
+ ],
+ "varek5": [
+  "Zur Pyramide von Sahran, südlich von Aqualis. Such dort Rashid.",
+  "To the pyramid of Sahran, south of Aqualis. Find Rashid there."
+ ],
+ "varek6": [
+  "Guter Stahl, gutes Herz.",
+  "Good steel, good heart."
+ ],
+ "asha1": [
+  "Bring mir 3 Glutsteine. Feuerwesen tragen sie in sich.",
+  "Bring me 3 ember stones. Fire creatures carry them."
+ ],
+ "asha_wait": [
+  "Noch nicht genug Glut.",
+  "Not enough ember yet."
+ ],
+ "asha_done": [
+  "Heiß! Hier: ein großer Trank und 70 Münzen.",
+  "Hot! Here: a large potion and 70 coins."
+ ],
+ "asha_after": [
+  "Die Glut singt, hörst du?",
+  "The embers sing, can you hear?"
+ ],
+ "korb1": [
+  "Drei Wellen, ein Sieger! Ich bringe dich in die Arena. Wer verliert, wacht am letzten Speicherpunkt auf.",
+  "Three waves, one winner! I'll take you to the arena. Lose and you wake at your last save."
+ ],
+ "arena_won": [
+  "Die Menge jubelt! Du hast die Arena gewonnen.",
+  "The crowd cheers! You won the arena."
+ ],
+ "wave": [
+  "Welle",
+  "Wave"
+ ],
+ "pyra1": [
+  "Mein Werkzeug liegt irgendwo draußen in der Asche.",
+  "My tools are somewhere out in the ash."
+ ],
+ "pyra_wait": [
+  "Schau in den Süden der Aschenlande.",
+  "Look in the south of the Ashlands."
+ ],
+ "pyra_done": [
+  "Mein Werkzeug! Dieser Herzsplitter ist für dich.",
+  "My tools! This heart piece is for you."
+ ],
+ "pyra_after": [
+  "Endlich wieder schmieden!",
+  "Forging again at last!"
+ ],
+ "rashid1": [
+  "Fremder mit dem Stern! Rashid grüßt dich.",
+  "Stranger with the star! Rashid greets you."
+ ],
+ "rashid2": [
+  "In der Pyramide erwachte Kharum. Männer brachten eine Krone hinein, und eine Frau.",
+  "Kharum awoke in the pyramid. Men brought a crown inside, and a woman."
+ ],
+ "rashid3": [
+  "Ich lasse die Sandverwehung räumen. Der Eingang liegt im Süden der Wüste.",
+  "I'll have the sand drift cleared. The entrance is in the south of the desert."
+ ],
+ "rashid_wait": [
+  "Die Pyramide liegt im Süden der Wüste.",
+  "The pyramid is in the south of the desert."
+ ],
+ "rashid4": [
+  "Kharum schläft wieder. Mira ließ diese Nachricht zurück: „Kael, folge dem Sturm.“",
+  "Kharum sleeps again. Mira left this message: 'Kael, follow the storm.'"
+ ],
+ "rashid5": [
+  "In Winterfels öffnete sich ein Himmelstor, sagen die Händler. Finde Aeris in Aerion.",
+  "A sky gate opened in Winterfels, the traders say. Find Aeris in Aerion."
+ ],
+ "rashid6": [
+  "Mögen deine Schritte leicht sein.",
+  "May your steps be light."
+ ],
+ "samira1": [
+  "Gewürze, Tränke, Neuigkeiten! Was darf es sein?",
+  "Spices, potions, news! What will it be?"
+ ],
+ "jafar1": [
+  "Zwei alte Schriftrollen liegen in der Wüste. Ich zahle gut.",
+  "Two old scrolls lie in the desert. I pay well."
+ ],
+ "jafar_wait": [
+  "Halte an den Ruinen Ausschau.",
+  "Keep an eye out near the ruins."
+ ],
+ "jafar_done": [
+  "Sie erzählen von Vaelkor! 120 Münzen, wie versprochen.",
+  "They speak of Vaelkor! 120 coins, as promised."
+ ],
+ "jafar_after": [
+  "Vaelkor wollte alle sieben Kräfte vereinen …",
+  "Vaelkor wanted to unite all seven powers …"
+ ],
+ "malik1": [
+  "Skorpione, Würmer, Banditen. Besiege 10 davon!",
+  "Scorpions, worms, bandits. Defeat 10 of them!"
+ ],
+ "malik_wait": [
+  "Noch nicht genug.",
+  "Not enough yet."
+ ],
+ "malik_done": [
+  "Stark! 100 Münzen für dich.",
+  "Strong! 100 coins for you."
+ ],
+ "malik_after": [
+  "Die Wachen schlafen wieder ruhig.",
+  "The guards sleep soundly again."
+ ],
+ "zahra1": [
+  "Der Wind hat 3 Gewürzbeutel in die Wüste geweht.",
+  "The wind blew 3 spice pouches into the desert."
+ ],
+ "zahra_wait": [
+  "Folge deiner Nase!",
+  "Follow your nose!"
+ ],
+ "zahra_done": [
+  "Mmh, dieser Duft! Der Ring des Glücks gehört dir.",
+  "Mmm, that smell! The ring of luck is yours."
+ ],
+ "zahra_after": [
+  "Mein Curry gibt Kraft und wärmt.",
+  "My curry gives strength."
+ ],
+ "keno1": [
+  "Wettrennen! Lauf zu allen Sternen, bevor die Zeit abläuft. Los!",
+  "Race! Reach all the stars before time runs out. Go!"
+ ],
+ "race_won": [
+  "Geschafft! Du hast die Strecke gemeistert.",
+  "You did it! You mastered the course."
+ ],
+ "race_lost": [
+  "Zeit abgelaufen. Versuch es noch einmal!",
+  "Time's up. Try again!"
+ ],
+ "aeris1": [
+  "Ein Kind der Erde, hier oben! Ich bin Aeris.",
+  "A child of the earth, up here! I am Aeris."
+ ],
+ "aeris2": [
+  "Zephar tobt, seit Morvath die Krone durch die Wolken trug. Sein Sturm zerreißt unsere Inseln.",
+  "Zephar has raged since Morvath carried the crown through the clouds. His storm is tearing our islands apart."
+ ],
+ "aeris3": [
+  "Ich öffne die Windwand. Der Tempel liegt im Norden der Inseln.",
+  "I will open the wall of wind. The temple is in the north of the islands."
+ ],
+ "aeris_wait": [
+  "Der Tempel des Sturms liegt im Norden.",
+  "The Temple of Storms is in the north."
+ ],
+ "aeris4": [
+  "Der Himmel atmet auf! Sieh hinab: das Schattenreich, und mittendrin Morvaths Festung.",
+  "The sky breathes again! Look down: the shadow realm, and in its midst Morvath's fortress."
+ ],
+ "aeris5": [
+  "Nur noch das Siegel des Schattens fehlt. Es ruht im Flüsterwald, bei den verlorenen Seelen. (Weiter in Kapitel 7)",
+  "Only the seal of shadow is missing. It rests in the Whisperwood, with the lost souls. (Continues in chapter 7)"
+ ],
+ "aeris6": [
+  "Der Wind kennt deinen Namen, Kael.",
+  "The wind knows your name, Kael."
+ ],
+ "cirrus1": [
+  "Vier Sternensplitter, und ich schmiede dir das Sternenschwert.",
+  "Four star shards and I'll forge you the star sword."
+ ],
+ "talia1": [
+  "Zephars Sturm hat 4 goldene Federn verstreut. Hilfst du mir?",
+  "Zephar's storm scattered 4 golden feathers. Will you help me?"
+ ],
+ "talia_wait": [
+  "Manche liegen auf kleinen Inseln. Dafür brauchst du Flügel, oder einen Mantel.",
+  "Some lie on small islands. You'd need wings for that, or a cloak."
+ ],
+ "talia_done": [
+  "Wunderschön! Der Ring der Magie ist für dich.",
+  "Beautiful! The ring of magic is for you."
+ ],
+ "talia_after": [
+  "Mit ihnen webe ich Wolken.",
+  "I weave clouds with them."
+ ],
+ "boreas1": [
+  "Die Sprungprüfung! Gleite über alle Sterne. Bereit? Los!",
+  "The leap trial! Glide across all the stars. Ready? Go!"
+ ],
+ "boreas0": [
+  "Komm wieder, wenn du gleiten kannst.",
+  "Come back when you can glide."
+ ],
+ "sign_ash": [
+  "Norden: Schmiede des Feuers. Osten: Glutheim.",
+  "North: Forge of Fire. East: Glutheim."
+ ],
+ "sign_glut": [
+  "Glutheim. Vorsicht, heiß!",
+  "Glutheim. Caution, hot!"
+ ],
+ "sign_desert": [
+  "Süden: Pyramide. Osten: Oase.",
+  "South: pyramid. East: oasis."
+ ],
+ "sign_sky": [
+  "Norden: Tempel des Sturms. Nicht hinunterschauen!",
+  "North: Temple of Storms. Don't look down!"
+ ],
+ "sign_forge": [
+  "Sonne schmilzt, Mond kühlt, Stern vollendet.",
+  "Sun melts, moon cools, star completes."
+ ],
+ "sign_dark": [
+  "Vier Lichter wecken die Könige.",
+  "Four lights wake the kings."
+ ],
+ "sign_storm": [
+  "Der Mond ruft, der Stern antwortet, die Sonne schweigt zuletzt.",
+  "The moon calls, the star answers, the sun falls silent last."
+ ],
+ "sign_buttons": [
+  "Drei Knöpfe, drei kräftige Schläge.",
+  "Three buttons, three mighty blows."
+ ],
+ "q_main4": [
+  "Die Krone aus Glut",
+  "The Crown of Embers"
+ ],
+ "q_main4_0": [
+  "Reise östlich des Flüsterpfads in die Aschenlande und sprich in Glutheim mit Varek.",
+  "Travel east of the Whisper Path to the Ashlands and talk to Varek in Glutheim."
+ ],
+ "q_main4_1": [
+  "Besiege Ignar in der Schmiede des Feuers.",
+  "Defeat Ignar in the Forge of Fire."
+ ],
+ "q_main4_2": [
+  "Kehre zu Varek zurück.",
+  "Return to Varek."
+ ],
+ "q_main5": [
+  "Schlaf der Könige",
+  "Sleep of Kings"
+ ],
+ "q_main5_0": [
+  "Reise südlich von Aqualis nach Sahran und sprich in der Oase mit Rashid.",
+  "Travel south of Aqualis to Sahran and talk to Rashid in the oasis."
+ ],
+ "q_main5_1": [
+  "Besiege Kharum in der Wüstenpyramide.",
+  "Defeat Kharum in the Desert Pyramid."
+ ],
+ "q_main5_2": [
+  "Kehre zu Rashid zurück.",
+  "Return to Rashid."
+ ],
+ "q_main6": [
+  "Folge dem Sturm",
+  "Follow the Storm"
+ ],
+ "q_main6_0": [
+  "Nimm das Himmelstor in Winterfels und sprich in Aerion mit Aeris.",
+  "Take the sky gate in Winterfels and talk to Aeris in Aerion."
+ ],
+ "q_main6_1": [
+  "Besiege Zephar im Tempel des Sturms.",
+  "Defeat Zephar in the Temple of Storms."
+ ],
+ "q_main6_2": [
+  "Kehre zu Aeris zurück.",
+  "Return to Aeris."
+ ],
+ "q_ember": [
+  "Glutsteine",
+  "Ember Stones"
+ ],
+ "q_ember_0": [
+  "Bring Asha 3 Glutsteine.",
+  "Bring Asha 3 ember stones."
+ ],
+ "q_tools": [
+  "Verlorenes Werkzeug",
+  "Lost Tools"
+ ],
+ "q_tools_0": [
+  "Finde Pyras Werkzeug in den Aschenlanden.",
+  "Find Pyra's tools in the Ashlands."
+ ],
+ "q_scrolls": [
+  "Verlorene Schriftrollen",
+  "Lost Scrolls"
+ ],
+ "q_scrolls_0": [
+  "Finde 2 Schriftrollen in der Wüste.",
+  "Find 2 scrolls in the desert."
+ ],
+ "q_spice": [
+  "Duft der Wüste",
+  "Scent of the Desert"
+ ],
+ "q_spice_0": [
+  "Finde 3 Gewürzbeutel.",
+  "Find 3 spice pouches."
+ ],
+ "q_sandpest": [
+  "Wüstenplage",
+  "Desert Plague"
+ ],
+ "q_sandpest_0": [
+  "Besiege 10 Gegner und sprich mit Malik.",
+  "Defeat 10 enemies and talk to Malik."
+ ],
+ "q_feathers": [
+  "Goldene Federn",
+  "Golden Feathers"
+ ],
+ "q_feathers_0": [
+  "Finde 4 goldene Federn auf den Himmelsinseln.",
+  "Find 4 golden feathers on the Sky Islands."
+ ],
+ "end_4": [
+  "Ende von Kapitel 4",
+  "End of Chapter 4"
+ ],
+ "end_5": [
+  "Ende von Kapitel 5",
+  "End of Chapter 5"
+ ],
+ "end_6": [
+  "Ende von Kapitel 6",
+  "End of Chapter 6"
  ],
  "b_dorngar": [
   "Dorngar",
@@ -1402,6 +1950,174 @@
  "id_note": [
   "Teil einer alten Melodie.",
   "Part of an old melody."
+ ],
+ "i_hook": [
+  "Greifhaken",
+  "Grappling Hook"
+ ],
+ "id_hook": [
+  "Zieht dich zu Pfosten und Truhen.",
+  "Pulls you to posts and chests."
+ ],
+ "i_hammer": [
+  "Erdhammer",
+  "Earth Hammer"
+ ],
+ "id_hammer": [
+  "Pflöcke, Knöpfe, rissige Wände.",
+  "Pegs, buttons, cracked walls."
+ ],
+ "i_gust": [
+  "Windstoß",
+  "Gust"
+ ],
+ "id_gust": [
+  "Bläst Gegner und Geschosse weg (2 Magie).",
+  "Blows away foes and projectiles (2 magic)."
+ ],
+ "i_wind_cloak": [
+  "Windmantel",
+  "Wind Cloak"
+ ],
+ "id_wind_cloak": [
+  "Ausweichen halten: über Abgründe gleiten.",
+  "Hold dodge: glide over chasms."
+ ],
+ "i_storm_boots": [
+  "Sturmstiefel",
+  "Storm Boots"
+ ],
+ "id_storm_boots": [
+  "Du läufst schneller.",
+  "You run faster."
+ ],
+ "i_firerobe": [
+  "Feuerrobe",
+  "Fire Robe"
+ ],
+ "id_firerobe": [
+  "Fängt 40 % ab. Warm.",
+  "Absorbs 40 %. Warm."
+ ],
+ "i_skyplate": [
+  "Himmelsrüstung",
+  "Sky Armor"
+ ],
+ "id_skyplate": [
+  "Fängt die Hälfte der Treffer ab.",
+  "Absorbs half of all damage."
+ ],
+ "i_ring_life": [
+  "Ring der Lebensenergie",
+  "Ring of Life"
+ ],
+ "id_ring_life": [
+  "Heilt langsam.",
+  "Heals slowly."
+ ],
+ "i_ring_luck": [
+  "Ring des Glücks",
+  "Ring of Luck"
+ ],
+ "id_ring_luck": [
+  "Gegner lassen mehr fallen.",
+  "Foes drop more."
+ ],
+ "i_ring_mage": [
+  "Ring der Magie",
+  "Ring of Magic"
+ ],
+ "id_ring_mage": [
+  "Magie kehrt schneller zurück.",
+  "Magic returns faster."
+ ],
+ "i_star_sword": [
+  "Sternenschwert",
+  "Star Sword"
+ ],
+ "id_star_sword": [
+  "Geschmiedet aus Sternensplittern.",
+  "Forged from star shards."
+ ],
+ "i_ember_ore": [
+  "Glutstein",
+  "Ember Stone"
+ ],
+ "id_ember_ore": [
+  "Noch warm.",
+  "Still warm."
+ ],
+ "i_spice": [
+  "Gewürzbeutel",
+  "Spice Pouch"
+ ],
+ "id_spice": [
+  "Gehört Zahra.",
+  "Belongs to Zahra."
+ ],
+ "i_feather": [
+  "Goldene Feder",
+  "Golden Feather"
+ ],
+ "id_feather": [
+  "Federleicht.",
+  "Light as itself."
+ ],
+ "i_scroll": [
+  "Schriftrolle",
+  "Scroll"
+ ],
+ "id_scroll": [
+  "Von Vaelkor ist die Rede.",
+  "It speaks of Vaelkor."
+ ],
+ "i_tools": [
+  "Werkzeug",
+  "Tools"
+ ],
+ "id_tools": [
+  "Gehört Pyra.",
+  "Belongs to Pyra."
+ ],
+ "i_curry": [
+  "Scharfes Wüstenessen",
+  "Spicy Desert Dish"
+ ],
+ "id_curry": [
+  "3 Herzen, 60 s mehr Kraft.",
+  "3 hearts, 60 s more power."
+ ],
+ "i_cloudcake": [
+  "Wolkenkuchen",
+  "Cloud Cake"
+ ],
+ "id_cloudcake": [
+  "3 Herzen, 60 s schneller.",
+  "3 hearts, 60 s faster."
+ ],
+ "i_seal_fire": [
+  "Siegel des Feuers",
+  "Seal of Fire"
+ ],
+ "id_seal_fire": [
+  "Eines von sieben.",
+  "One of seven."
+ ],
+ "i_seal_earth": [
+  "Siegel der Erde",
+  "Seal of Earth"
+ ],
+ "id_seal_earth": [
+  "Eines von sieben.",
+  "One of seven."
+ ],
+ "i_seal_wind": [
+  "Siegel des Windes",
+  "Seal of Wind"
+ ],
+ "id_seal_wind": [
+  "Eines von sieben.",
+  "One of seven."
  ],
  "i_seal_time": [
   "Siegel der Zeit",

@@ -8,6 +8,7 @@ var z := 0.0
 var vz := 0.0
 var spr: Sprite2D
 var hit := false
+static var dmg := 1
 var delay := 0.6
 static var skin := "thorn"      # Stacheln, Eiszapfen oder Wasserstrahl
 const ANIM := {"poof": [4, 0.35], "spark": [3, 0.18], "boom": [4, 0.4]}

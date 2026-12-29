@@ -1,6 +1,6 @@
 class_name Shot extends Actor
 ## Projektile: arrow, light, orb, seed.
-const FR := {"arrow": 0, "light": 1, "orb": 2, "seed": 3, "fire": 4, "frost": 5, "time": 6, "water": 7}
+const FR := {"arrow": 0, "light": 1, "orb": 2, "seed": 3, "fire": 4, "frost": 5, "time": 6, "water": 7, "ember": 8, "sand": 9, "bolt": 10, "gust": 11}
 const MAGIC := ["orb", "time"]
 var id := ""
 var v := Vector2.ZERO
@@ -13,7 +13,7 @@ func _init(i: String, p: Vector2, vel: Vector2, dm: int, own: bool) -> void:
 	kind = 3; hw = 2; bh = 4; shadow = 0
 	position = p + Vector2(0, 7)
 	z = 7
-	make_sprite("proj", 8)
+	make_sprite("proj", 12)
 	spr.centered = true
 	spr.offset = Vector2.ZERO
 	spr.frame = FR[i]
@@ -44,11 +44,13 @@ func tick(dt: float) -> void:
 		queue_free()
 		return
 	spr.position.y = -z
+	if id == "gust":      # Windstoß bläst feindliche Geschosse weg
+		for q in world.ents.get_children(): if q is Shot and not q.mine and q.rect().grow(6).intersects(rect()): world.fx("spark", q.position); q.queue_free()
 	if mine:
 		if world.light_hit(rect(), id): queue_free(); return
 		for e in world.foes():
 			if e.hurt_rect().grow(2).intersects(rect()):
-				if e.take(dmg, position, 90, id) != "": queue_free(); return
+				if e.take(dmg, position, 260 if id == "gust" else 90, id) != "": queue_free(); return
 	elif rect().intersects(world.player.hurt_rect()):
 		var r: String = world.player.take_hit(dmg, position, {"block": true, "magic": id in MAGIC})
 		if r != "": queue_free()
