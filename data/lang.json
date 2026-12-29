@@ -295,6 +295,10 @@
   "Elira",
   "Elira"
  ],
+ "intro4": [
+  "Am Morgen war ihr Haus leer. Kael nahm das Amulett und ging zu Rurik, der alten Wache.",
+  "By morning her house was empty. Kael took the amulet and went to Rurik, the old guard."
+ ],
  "intro1": [
   "In der Nacht fiel ein Stern über Hainfurt.",
   "One night a star fell over Hainfurt."
@@ -3531,6 +3535,62 @@
   "Vom Tor der Vergessenen Mine.",
   "From the gate of the Forgotten Mine."
  ],
+ "i_old_map": [
+  "Alte Karte",
+  "Old Map"
+ ],
+ "id_old_map": [
+  "Ein Kreuz, ein Fluss, ein Kaffeefleck.",
+  "A cross, a river, a coffee stain."
+ ],
+ "i_broken_amulet": [
+  "Zerbrochenes Amulett",
+  "Broken Amulet"
+ ],
+ "id_broken_amulet": [
+  "Ein grüner Stein an einem zerrissenen Band.",
+  "A green stone on a torn cord."
+ ],
+ "i_heirloom": [
+  "Familienerbstück",
+  "Family Heirloom"
+ ],
+ "id_heirloom": [
+  "Eine Spieluhr. Sie kennt nur ein Lied.",
+  "A music box. It knows only one song."
+ ],
+ "i_medallion": [
+  "Verlorenes Medaillon",
+  "Lost Medallion"
+ ],
+ "id_medallion": [
+  "Innen steht ein Name.",
+  "There is a name inside."
+ ],
+ "i_reply": [
+  "Dorans Antwort",
+  "Doran's Answer"
+ ],
+ "id_reply": [
+  "Dreimal durchgestrichen, einmal ehrlich.",
+  "Crossed out three times, honest once."
+ ],
+ "i_sealed_box": [
+  "Versiegelte Truhe",
+  "Sealed Box"
+ ],
+ "id_sealed_box": [
+  "Klein, schwer, und sie atmet.",
+  "Small, heavy, and it breathes."
+ ],
+ "i_star_fragment": [
+  "Sternenfragment",
+  "Star Fragment"
+ ],
+ "id_star_fragment": [
+  "Eines von sieben.",
+  "One of seven."
+ ],
  "i_star_seal": [
   "Sternensiegel",
   "Star Seal"
@@ -3966,5 +4026,585 @@
  "learn_broken_blade": [
   "Zerbrochene Klinge: jeder Treffer gibt Magie zurück.",
   "Broken Blade: every hit restores magic."
+ ],
+ "q_merchant": [
+  "Vermisster Händler",
+  "Missing Merchant"
+ ],
+ "q_merchant_0": [
+  "Such in den Aschenlanden nach einer Spur von Mordain und frag Varek.",
+  "Look for a trace of Mordain in the Ashlands and ask Varek."
+ ],
+ "q_merchant_1": [
+  "Banditen halten Mordain im Westen von Sahran fest.",
+  "Bandits hold Mordain in the west of Sahran."
+ ],
+ "q_merchant_2": [
+  "Erzähl Torben, dass Mordain frei ist.",
+  "Tell Torben that Mordain is free."
+ ],
+ "torben_m1": [
+  "Mordain, mein Partner, wollte in den Aschenlanden Erz kaufen. Das war vor zwei Wochen.",
+  "Mordain, my partner, went to the Ashlands to buy ore. That was two weeks ago."
+ ],
+ "torben_m2": [
+  "Er trägt ein Amulett mit einem grünen Stein. Halt bitte die Augen offen.",
+  "He wears an amulet with a green stone. Please keep your eyes open."
+ ],
+ "torben_m3": [
+  "Er lebt! Der alte Geizkragen baut schon seinen Stand auf. Nimm das hier, Kael.",
+  "He's alive! The old miser is already setting up his stall. Take this, Kael."
+ ],
+ "varek_m": [
+  "Zerrissen, nicht verloren. Solche Knoten machen die Banditen aus Sahran. Such im Westen der Wüste.",
+  "Torn, not lost. The bandits of Sahran tie knots like these. Search the west of the desert."
+ ],
+ "mordain_c1": [
+  "Du bist kein Bandit. Banditen klopfen nicht.",
+  "You're no bandit. Bandits don't knock."
+ ],
+ "mordain_c2": [
+  "Mordain, Raritäten aller Art. Ich finde allein heim. Sag Torben, er schuldet mir noch zwölf Münzen.",
+  "Mordain, rarities of all kinds. I'll find my own way home. Tell Torben he still owes me twelve coins."
+ ],
+ "mordain1": [
+  "Ich nehme keine Münzen. Bring mir Dinge mit Geschichte.",
+  "I don't take coins. Bring me things with a story."
+ ],
+ "trade": [
+  "Tausch",
+  "Trade"
+ ],
+ "q_ghost": [
+  "Geisterhaus",
+  "Haunted House"
+ ],
+ "q_ghost_0": [
+  "Sieh in Linas altem Haus im Südosten von Hainfurt nach.",
+  "Check Lina's old house in the south-east of Hainfurt."
+ ],
+ "q_ghost_1": [
+  "Bring Alma die Spieluhr zurück ins alte Haus.",
+  "Take the music box back to Alma in the old house."
+ ],
+ "q_ghost_2": [
+  "Erzähl Lina von Alma.",
+  "Tell Lina about Alma."
+ ],
+ "lina_g1": [
+  "In meinem alten Haus klimpert nachts etwas. Ich hab mich seit Omas Tod nicht hineingetraut.",
+  "Something jingles in my old house at night. I haven't dared go in since Grandma died."
+ ],
+ "lina_g2": [
+  "Hier ist der Schlüssel. Sieh du nach, ja? Es ist das Haus im Südosten.",
+  "Here's the key. Would you look? It's the house in the south-east."
+ ],
+ "lina_gw": [
+  "Warst du schon drin? Hast du es auch gehört?",
+  "Have you been inside? Did you hear it too?"
+ ],
+ "lina_g3": [
+  "Das ist Omas Spieluhr! Sie hat sie mir jeden Abend aufgezogen.",
+  "That's Grandma's music box! She wound it up for me every evening."
+ ],
+ "lina_g4": [
+  "Vielleicht sucht sie danach. Bitte bring sie ihr zurück.",
+  "Maybe she's looking for it. Please take it back to her."
+ ],
+ "lina_g5": [
+  "Sie hat gelächelt? Dann schlafe ich heute dort. Danke, Kael.",
+  "She smiled? Then I'll sleep there tonight. Thank you, Kael."
+ ],
+ "lina_g6": [
+  "Abends spielt die Uhr noch einmal. Dann ist es still.",
+  "The box still plays once each evening. Then it's quiet."
+ ],
+ "alma1": [
+  "Oh. Du hast sie gefunden. Ich dachte, ich hätte Linas Lied vergessen.",
+  "Oh. You found it. I thought I had forgotten Lina's song."
+ ],
+ "alma2": [
+  "Sag ihr, die Suppe war immer versalzen. Und dass ich stolz bin.",
+  "Tell her the soup was always too salty. And that I'm proud."
+ ],
+ "q_goldrod": [
+  "Goldene Angel",
+  "Golden Rod"
+ ],
+ "q_goldrod_0": [
+  "Fange insgesamt 8-mal etwas und sprich mit Orlan.",
+  "Make 8 catches in total and talk to Orlan."
+ ],
+ "orlan_g1": [
+  "Du hast ruhige Hände. Fang insgesamt acht Stück, dann zeig ich dir was Besonderes.",
+  "You have steady hands. Make eight catches in all and I'll show you something special."
+ ],
+ "orlan_gw": [
+  "Bei Regen beißen sie besser. Wusste schon mein Vater.",
+  "They bite better in the rain. My father knew that."
+ ],
+ "orlan_g2": [
+  "Meine goldene Angel. Ich bin zu alt, um noch zu warten. Du nicht.",
+  "My golden rod. I'm too old for waiting. You aren't."
+ ],
+ "q_love": [
+  "Verlorene Liebe",
+  "Lost Love"
+ ],
+ "q_love_0": [
+  "Finde Hildas Medaillon auf dem gefrorenen See.",
+  "Find Hilda's medallion on the frozen lake."
+ ],
+ "q_love_1": [
+  "Bring das Medaillon zu Kapitän Doran nach Silberhafen.",
+  "Take the medallion to Captain Doran in Silver Harbor."
+ ],
+ "q_love_2": [
+  "Bring Hilda Dorans Antwort.",
+  "Take Doran's answer to Hilda."
+ ],
+ "hilda_l1": [
+  "Beim Räumen fiel mir ein altes Bild in die Hände. Ein Seemann. Lange her.",
+  "I was tidying up and an old picture fell into my hands. A sailor. Long ago."
+ ],
+ "hilda_l2": [
+  "Ich habe sein Medaillon damals wütend auf den See geworfen. Ob es noch dort liegt?",
+  "I threw his medallion onto the lake in anger. I wonder if it's still there."
+ ],
+ "hilda_l3": [
+  "Da ist es. Innen steht sein Name: Doran. Er fuhr nach Silberhafen.",
+  "There it is. His name is inside: Doran. He sailed to Silver Harbor."
+ ],
+ "hilda_l4": [
+  "Bring es ihm. Sag nichts. Er soll nur wissen, dass ich es noch habe.",
+  "Take it to him. Say nothing. He should only know that I still have it."
+ ],
+ "hilda_l5": [
+  "„Ich habe jeden Winter nach Norden geschaut.“ Der alte Dummkopf.",
+  "'Every winter I looked north.' That old fool."
+ ],
+ "hilda_l6": [
+  "Er kommt mit dem ersten Tauwetter. Ich sollte das gute Geschirr spülen.",
+  "He's coming with the first thaw. I should wash the good dishes."
+ ],
+ "hilda_l7": [
+  "Kett trägt jetzt mein Medaillon im Schaufenster. Setz dich, die Suppe ist trotzdem warm.",
+  "Kett has my medallion in the shop window now. Sit down, the soup is warm all the same."
+ ],
+ "hilda_l8": [
+  "Doran schreibt jeden Tag. Seine Schrift ist furchtbar.",
+  "Doran writes every day. His handwriting is terrible."
+ ],
+ "doran_l1": [
+  "Wo hast du … Das habe ich ihr in Winterfels geschenkt. Vor dreißig Jahren.",
+  "Where did you … I gave her this in Winterfels. Thirty years ago."
+ ],
+ "doran_l2": [
+  "Warte. Ich schreibe ihr. Nein, das klingt dumm. Doch, so nimmst du es mit.",
+  "Wait. I'll write to her. No, that sounds silly. Yes, take it just like that."
+ ],
+ "kett_l1": [
+  "Hübsches Medaillon. 250 Münzen, wenn du mich noch einmal darauf ansprichst. Doran würde es wohl umsonst nehmen.",
+  "Pretty medallion. 250 coins if you ask me about it once more. Doran would take it for free, I suppose."
+ ],
+ "kett_l2": [
+  "Abgemacht. Hier sind 250. Ich frage nicht, wem es gehört hat.",
+  "Deal. Here's 250. I won't ask whose it was."
+ ],
+ "q_curse": [
+  "Verfluchter Ring",
+  "Cursed Ring"
+ ],
+ "q_curse_0": [
+  "Bring Maliks versiegelte Kiste nachts zu Orwin in Mondhain.",
+  "Take Malik's sealed box to Orwin in Moongrove at night."
+ ],
+ "q_curse_1": [
+  "Bitte Selene, den Fluch zu lösen.",
+  "Ask Selene to lift the curse."
+ ],
+ "q_curse_2": [
+  "Berichte Malik in der Oase Sahran.",
+  "Report to Malik in the Sahran oasis."
+ ],
+ "malik_c1": [
+  "Diese Kiste kam aus einem Grab. Seitdem träumt die ganze Wache denselben Traum.",
+  "This box came from a tomb. Since then the whole guard has been dreaming the same dream."
+ ],
+ "malik_c2": [
+  "Orwin in Mondhain versteht sich auf Schatten. Bring sie ihm. Mach sie nicht auf.",
+  "Orwin in Moongrove knows about shadows. Take it to him. Don't open it."
+ ],
+ "malik_c3": [
+  "Heute Nacht hat niemand geträumt. Behalt den Ring, bitte. Ganz weit weg.",
+  "Nobody dreamed tonight. Keep the ring, please. Far away."
+ ],
+ "orwin_cw": [
+  "Bei Tag schweigt so etwas. Komm nachts wieder.",
+  "Such things stay silent by day. Come back at night."
+ ],
+ "orwin_c1": [
+  "Hörst du? Die Kiste atmet. Halt sie ins Mondlicht, so … auf.",
+  "Hear that? The box is breathing. Hold it in the moonlight, like so … open."
+ ],
+ "orwin_c2": [
+  "Ein Schattenring. Er lügt seinen Träger an. Selene soll ihm das Sprechen verbieten.",
+  "A shadow ring. It lies to its wearer. Selene should forbid it to speak."
+ ],
+ "selene_c1": [
+  "Er flüstert deinen Namen, falsch betont. Still jetzt, kleiner Ring.",
+  "It whispers your name, stressed wrong. Hush now, little ring."
+ ],
+ "selene_c2": [
+  "Was bleibt, ist nur Schatten. Der gehört dir. Malik kann wieder schlafen.",
+  "What remains is only shadow. It is yours. Malik can sleep again."
+ ],
+ "q_kids": [
+  "Verschwundene Kinder",
+  "Missing Children"
+ ],
+ "q_kids_0": [
+  "Zwei Kinder aus Winterfels sind in der Höhle der Kristalle.",
+  "Two children from Winterfels are in the Crystal Cave."
+ ],
+ "nils_k1": [
+  "Lumi und Pip sind weg! Seit das Eis taut, reden sie nur noch von der Glitzerhöhle.",
+  "Lumi and Pip are gone! Since the ice began to thaw they talk of nothing but the glitter cave."
+ ],
+ "nils_k2": [
+  "Sie liegt östlich in den Frostgipfeln, beim Chronostempel. Bitte beeil dich.",
+  "It's east in the Frost Peaks, near the Temple of Time. Please hurry."
+ ],
+ "nils_kw": [
+  "Schon etwas gehört? Sie singen immer, wenn sie Angst haben.",
+  "Any news? They always sing when they're scared."
+ ],
+ "nils_k3": [
+  "Sie sind wieder da! Beide haben behauptet, du hättest Angst gehabt. Danke!",
+  "They're back! Both claimed you were the scared one. Thank you!"
+ ],
+ "nils_k4": [
+  "Hausarrest bis zum Frühling. Also bis übermorgen, wie ich mich kenne.",
+  "Grounded until spring. So until the day after tomorrow, knowing me."
+ ],
+ "kid1_1": [
+  "Ich hab mich nicht verlaufen! Ich hab nur … den Ausgang bewacht. Bis gleich!",
+  "I'm not lost! I was just … guarding the exit. See you!"
+ ],
+ "kid2_1": [
+  "Der Kristall hat zurückgesungen, ehrlich! Na gut, ich geh heim.",
+  "The crystal sang back, honest! All right, I'm going home."
+ ],
+ "q_smith": [
+  "Alter Schmied",
+  "Old Smith"
+ ],
+ "q_smith_0": [
+  "Bring Varek die zerbrochene Klinge aus dem Grabmal der Könige.",
+  "Bring Varek the broken blade from the Tomb of Kings."
+ ],
+ "q_smith_1": [
+  "Bring Varek 3 Sternenerz, 1 Elementarkristall und 1 Lichtessenz.",
+  "Bring Varek 3 star ore, 1 elemental crystal and 1 light essence."
+ ],
+ "varek_s1": [
+  "Mein Meister schmiedete eine Klinge aus Sonnenlicht. Sie zerbrach mit dem letzten König.",
+  "My master forged a blade of sunlight. It broke with the last king."
+ ],
+ "varek_s2": [
+  "Bring mir das Bruchstück aus seinem Grabmal in Sahran. Meine Hände sind alt, nicht tot.",
+  "Bring me the shard from his tomb in Sahran. My hands are old, not dead."
+ ],
+ "varek_s3": [
+  "Da ist sie. Schau, sie ist noch warm.",
+  "There she is. Look, she's still warm."
+ ],
+ "varek_s4": [
+  "Ich brauche 3 Sternenerz, einen Elementarkristall und eine Lichtessenz.",
+  "I need 3 star ore, an elemental crystal and a light essence."
+ ],
+ "varek_sw": [
+  "Sternenerz dreimal, Elementarkristall, Lichtessenz. Der Ofen ist heiß.",
+  "Star ore three times, elemental crystal, light essence. The furnace is hot."
+ ],
+ "varek_s5": [
+  "Halt sie hoch. So. Jetzt kann ich in Ruhe alt werden.",
+  "Hold her high. Like that. Now I can grow old in peace."
+ ],
+ "q_stars": [
+  "Sternenrätsel",
+  "Star Riddle"
+ ],
+ "q_stars_0": [
+  "Berühre nachts die sieben Sternaltäre der Welt und kehr zu Eldrin zurück.",
+  "Touch the world's seven star altars at night, then return to Eldrin."
+ ],
+ "eldrin_s1": [
+  "Sieben Altäre stehen in Eldoria. Die Sternenmagier maßen mit ihnen den Himmel.",
+  "Seven altars stand in Eldoria. The star mages used them to measure the sky."
+ ],
+ "eldrin_s2": [
+  "Je einer im Flüsterpfad, in den Frostgipfeln, Aqualis, Aschenlanden, Sahran, Himmelsinseln und im Flüsterwald. Sie antworten nur nachts.",
+  "One each on the Whisper Path, in the Frost Peaks, Aqualis, Ashlands, Sahran, Sky Islands and Whisperwood. They answer only at night."
+ ],
+ "eldrin_sw": [
+  "Sieben Altäre, bei Nacht. Der Himmel hat Geduld.",
+  "Seven altars, by night. The sky is patient."
+ ],
+ "eldrin_s3": [
+  "Alle sieben! Siehst du, wie sie zueinander finden? Das ist das Sternensiegel.",
+  "All seven! See how they find each other? This is the star seal."
+ ],
+ "eldrin_s4": [
+  "Es öffnet die Sternenschmiede hinter dem Herz der Schöpfung. Falls die Schmiede dich für bereit hält.",
+  "It opens the Star Forge behind the Heart of Creation. If the forge deems you ready."
+ ],
+ "altar_day": [
+  "Ein Altar mit einem kalten Stern. Vielleicht erwacht er bei Nacht.",
+  "An altar with a cold star. Perhaps it wakes at night."
+ ],
+ "altar_night": [
+  "Der Stern löst sich und schwebt in deine Hand.",
+  "The star comes loose and floats into your hand."
+ ],
+ "altar_done": [
+  "Der Altar leuchtet still.",
+  "The altar glows quietly."
+ ],
+ "q_treasure": [
+  "Schatzkarte",
+  "Treasure Map"
+ ],
+ "q_treasure_0": [
+  "Finde fünf alte Karten und grabe an den Stellen, die sie zeigen. Kreuze stehen auf der Weltkarte.",
+  "Find five old maps and dig where they point. Crosses appear on the world map."
+ ],
+ "liora_t1": [
+  "Fünf Karten, fünf Schätze. Eine habe ich. Die anderen sind mir, sagen wir, abhandengekommen.",
+  "Five maps, five treasures. I have one. The others have, let's say, gone missing."
+ ],
+ "liora_t2": [
+  "Glutheim, die Oase, Aerion, Silberhafen: da habe ich sie versteckt. Wir teilen. Fair, oder?",
+  "Glutheim, the oasis, Aerion, Silver Harbor: that's where I hid them. We share. Fair, right?"
+ ],
+ "liora_tw": [
+  "Noch nicht alle fünf? Schau auf deine Weltkarte, die Kreuze stimmen.",
+  "Not all five yet? Check your world map, the crosses are right."
+ ],
+ "liora_t3": [
+  "Alle fünf! Hier ist mein Teil … nein, dein Teil. Ich werde weich.",
+  "All five! Here's my share … no, your share. I'm going soft."
+ ],
+ "liora_c": [
+  "Mir ist langweilig. Ich komm mit. Sprich mich an, wenn ich verschwinden soll.",
+  "I'm bored. I'm coming along. Talk to me if you want me gone."
+ ],
+ "dig_empty": [
+  "Frisch umgegrabene Erde.",
+  "Freshly dug earth."
+ ],
+ "elira_c": [
+  "Lass mich ein Stück mitgehen. Ich heile dich, wenn es eng wird.",
+  "Let me walk with you for a while. I'll heal you when it gets tight."
+ ],
+ "dog_c": [
+  "Wuff! Flocke läuft dir hinterher und will offenbar mit.",
+  "Woof! Flocke runs after you and clearly wants to come."
+ ],
+ "bye_liora": [
+  "Na schön. Du findest mich in Aqualis.",
+  "Fine. You'll find me in Aqualis."
+ ],
+ "bye_elira": [
+  "Ich warte in Hainfurt auf dich.",
+  "I'll wait for you in Hainfurt."
+ ],
+ "bye_dog": [
+  "Flocke trottet heim zu Oskar.",
+  "Flocke trots home to Oskar."
+ ],
+ "comp_heal": [
+  "Elira heilt dich.",
+  "Elira heals you."
+ ],
+ "comp_sniff": [
+  "Flocke wittert etwas.",
+  "Flocke smells something."
+ ],
+ "pip1": [
+  "Ich hab vier Sachen im Dorf vergraben! 60 Sekunden. Heiß heißt nah, kalt heißt weit. Los!",
+  "I buried four things in town! 60 seconds. Hot means close, cold means far. Go!"
+ ],
+ "hunt_won": [
+  "Alle vier! Du hast geschummelt. Nochmal?",
+  "All four! You cheated. Again?"
+ ],
+ "hot_0": [
+  "Eiskalt",
+  "Freezing"
+ ],
+ "hot_1": [
+  "Kalt",
+  "Cold"
+ ],
+ "hot_2": [
+  "Warm",
+  "Warm"
+ ],
+ "hot_3": [
+  "Heiß!",
+  "Hot!"
+ ],
+ "hot_4": [
+  "Hier graben!",
+  "Dig here!"
+ ],
+ "mirror": [
+  "Spiegel der Erinnerung",
+  "Mirror of Memory"
+ ],
+ "mirror_none": [
+  "Der Spiegel ist noch leer. Er zeigt Kämpfe, die du gewonnen hast.",
+  "The mirror is still empty. It shows battles you have won."
+ ],
+ "replay_won": [
+  "Das Spiegelbild zerfällt.",
+  "The reflection shatters."
+ ],
+ "best": [
+  "Neue Bestzeit",
+  "New best time"
+ ],
+ "time_r": [
+  "Zeit",
+  "Time"
+ ],
+ "rurik_x": [
+  "Bei Regen riecht der Wald nach Eisen. Pass auf dich auf.",
+  "The woods smell of iron in the rain. Take care."
+ ],
+ "greta_x": [
+  "Regen! Meine Kräuter tanzen.",
+  "Rain! My herbs are dancing."
+ ],
+ "maren_x": [
+  "Regentage sind gute Angeltage.",
+  "Rainy days are good fishing days."
+ ],
+ "rashid_x": [
+  "Nachts gehört die Wüste den Sternen.",
+  "At night the desert belongs to the stars."
+ ],
+ "cirrus_x": [
+  "Hörst du den Wind atmen? Er schläft auch.",
+  "Can you hear the wind breathing? It sleeps too."
+ ],
+ "brom_x": [
+  "Noch wach? Die Esse auch.",
+  "Still awake? So is the forge."
+ ],
+ "magus1": [
+  "Wir waren Sterne. Jetzt sind wir wieder Lehrer. Welch ein Abstieg. Welch ein Glück.",
+  "We were stars. Now we are teachers again. What a comedown. What luck."
+ ],
+ "maga1": [
+  "Eldrin hat geweint. Er sagt, es war der Wind.",
+  "Eldrin wept. He says it was the wind."
+ ],
+ "forge1": [
+  "Ein Amboss aus Sternenlicht, seit tausend Jahren kalt. Das Siegel passt genau in seine Mitte.",
+  "An anvil of starlight, cold for a thousand years. The seal fits its center exactly."
+ ],
+ "forge2": [
+  "Alle Splitter, die du gesammelt hast, beginnen zu singen.",
+  "All the shards you gathered begin to sing."
+ ],
+ "forge_door": [
+  "Die Tür trägt sieben leere Sterne. Dahinter wartet die Sternenschmiede. Sie prüft, wie gut du Eldoria kennst.",
+  "The door bears seven empty stars. Behind it waits the Star Forge. It tests how well you know Eldoria."
+ ],
+ "need_seal": [
+  "Sternensiegel",
+  "Star seal"
+ ],
+ "need_opt": [
+  "Optionale Dungeons",
+  "Optional dungeons"
+ ],
+ "need_story": [
+  "Geschichten der Menschen",
+  "Stories of the people"
+ ],
+ "end_c_t": [
+  "Die Sternenschmiede",
+  "The Star Forge"
+ ],
+ "ec1": [
+  "Der Amboss erwacht. Jeder Splitter kehrt an seinen Platz zurück.",
+  "The anvil awakens. Every shard returns to its place."
+ ],
+ "ec2": [
+  "Aus dem Licht treten jene, die man für Sterne hielt: die alten Sternenmagier.",
+  "Out of the light step those once mistaken for stars: the old star mages."
+ ],
+ "ec3": [
+  "Eldrin war der Letzte von ihnen. Er ist es nicht mehr.",
+  "Eldrin was the last of them. He no longer is."
+ ],
+ "ec4": [
+  "Kaels Vater schützte diesen Ort mit seinem Leben. Nun kennt die Welt seinen Namen.",
+  "Kael's father guarded this place with his life. Now the world knows his name."
+ ],
+ "ec5": [
+  "In Hainfurt zählen die Kinder nachts die Sterne. Es werden jede Nacht mehr.",
+  "In Hainfurt the children count the stars at night. Every night there are more."
+ ],
+ "r_schmiede": [
+  "Sternenschmiede",
+  "Star Forge"
+ ],
+ "n_mordain": [
+  "Mordain",
+  "Mordain"
+ ],
+ "n_mordain_c": [
+  "Mordain",
+  "Mordain"
+ ],
+ "n_alma": [
+  "Alma",
+  "Alma"
+ ],
+ "n_kid1": [
+  "Pip",
+  "Pip"
+ ],
+ "n_kid2": [
+  "Lumi",
+  "Lumi"
+ ],
+ "n_pip": [
+  "Finn",
+  "Finn"
+ ],
+ "n_magus": [
+  "Altair",
+  "Altair"
+ ],
+ "n_maga": [
+  "Lyra",
+  "Lyra"
+ ],
+ "n_forge": [
+  "Schmiede",
+  "Schmiede"
+ ],
+ "r_haus": [
+  "Linas altes Haus",
+  "Lina's Old House"
+ ],
+ "sens": [
+  "Stick-Empfindlichkeit",
+  "Stick sensitivity"
  ]
 }

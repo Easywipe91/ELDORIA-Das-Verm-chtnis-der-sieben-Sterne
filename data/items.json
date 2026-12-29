@@ -1607,6 +1607,76 @@
   "stats": {},
   "source": "torben"
  },
+ "old_map": {
+  "category": "quest",
+  "stack": 5,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "stats": {},
+  "source": "liora, villages"
+ },
+ "broken_amulet": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "stats": {},
+  "source": "aschenlande"
+ },
+ "heirloom": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "stats": {},
+  "source": "linas haus"
+ },
+ "medallion": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "stats": {},
+  "source": "frostpfad"
+ },
+ "reply": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "stats": {},
+  "source": "doran"
+ },
+ "sealed_box": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 0,
+  "use": "",
+  "stats": {},
+  "source": "malik"
+ },
+ "star_fragment": {
+  "category": "quest",
+  "stack": 7,
+  "buy": 0,
+  "sell": 0,
+  "rarity": 1,
+  "use": "",
+  "stats": {},
+  "source": "star altars"
+ },
  "star_seal": {
   "category": "quest",
   "stack": 1,

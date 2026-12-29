@@ -10,6 +10,7 @@ var playing := false
 var fade_t := 0.0
 var fade_dir := 0            # 1 = abdunkeln, -1 = aufhellen
 var fade_cb := Callable()
+var fade_len := 0.16
 var auto_step := true
 var tt := 0.0
 var over_t := -1.0
@@ -32,12 +33,13 @@ func _ready() -> void:
 	menu.command.connect(_cmd)
 	title()
 	var a := OS.get_cmdline_user_args()
-	if Array(a).any(func(x): return x.begins_with("--o")) or a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
+	if Array(a).any(func(x): return x.begins_with("--o") or x in ["--q", "--s", "--atlas", "--trailer"]) or a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
 		auto_step = false
 		add_child(load("res://tests/runner.gd").new())
 
 func title() -> void:
 	playing = false
+	world.replay = ""
 	hud.visible = false
 	# Nächtliches Hainfurt als Kulisse
 	Game.new_state()
@@ -58,7 +60,7 @@ func step(dt: float) -> void:
 	tt += dt
 	if not playing: world.position = Vector2((Game.view.x - 576) / 2 + sin(tt * 0.07) * maxf(0, (576 - Game.view.x) / 2 - 8), (Game.view.y - 400) / 2 + cos(tt * 0.05) * maxf(0, (400 - Game.view.y) / 2 - 8)).round()
 	if fade_dir != 0:
-		fade_t += dt * fade_dir / 0.16
+		fade_t += dt * fade_dir / fade_len
 		fade.color.a = clampf(fade_t, 0, 1)
 		if fade_dir > 0 and fade_t >= 1: fade_dir = -1; fade_cb.call()
 		elif fade_dir < 0 and fade_t <= 0: fade_dir = 0
@@ -84,8 +86,9 @@ func _layout() -> void:
 	dialog.position = Vector2(o.x, Game.view.y - 180)
 	fade.size = Game.view
 
-func do_fade(cb: Callable) -> void:
+func do_fade(cb: Callable, len_ := 0.16) -> void:
 	if fade_dir > 0: return
+	fade_len = len_
 	fade_dir = 1; fade_t = 0; fade_cb = cb
 
 func _leave(m: String, pos: Vector2, dir: Vector2) -> void:
@@ -93,7 +96,7 @@ func _leave(m: String, pos: Vector2, dir: Vector2) -> void:
 
 func _arrive(m: String, pos: Vector2, dir: Vector2) -> void:
 	enter(m, pos, dir)
-	if not Game.maps[m].has("waves"): Game.save_game()   # in der Arena nie speichern, sonst säße man fest
+	if not Game.maps[m].has("waves") and world.replay == "": Game.save_game()   # in der Arena nie speichern, sonst säße man fest
 
 func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
 	playing = true
@@ -121,7 +124,15 @@ func _cmd(c: String, a: int) -> void:
 		Game.set_flag("end_" + e); Game.set_flag("seen_" + e)
 		Game.set_quest("main8", "done")
 		Game.s.clock = 9.0; Game.s.hp = Game.s.max_hp
-		do_fade(func(): enter("hainfurt", Vector2(7 * 16, 10 * 16)); Game.save_game(); Game.toast.emit(Game.t("after_end")))
+		do_fade(func(): enter("hainfurt", Vector2(7 * 16, 10 * 16)); Game.save_game(); Game.toast.emit(Game.t("after_end")), 1.1)
+		return
+	if c.begins_with("replay:"):      # Spiegel der Erinnerung
+		var b := c.substr(7)
+		menu.close()
+		Game.s.marks["mx"] = int(world.player.position.x / 16); Game.s.marks["my"] = int(world.player.position.y / 16); Game.save_game()
+		for k in Game.maps: for e in Game.maps[k].ent: if e[0] == "boss" and e[1] == b:
+			world.replay = b; Game.s.hp = Game.s.max_hp; Game.s.mp = float(Game.s.max_mp)
+			_leave(k, Vector2(Game.maps[k].start[0] * 16 + 8, Game.maps[k].start[1] * 16 + 12), Vector2.UP)
 		return
 	if c.begins_with("travel:"):
 		var k := c.substr(7)
@@ -137,7 +148,7 @@ func _cmd(c: String, a: int) -> void:
 			Game.s.diff = a % 10
 			Game.slot = a / 10
 			menu.close(); menu.intro_i = 0; menu.push("intro")
-		"intro_done": do_fade(func(): enter("hainfurt", Vector2(Game.s.pos[0], Game.s.pos[1])); Game.save_game(); Game.toast.emit(Game.t("hint_controls")))
+		"intro_done": do_fade(func(): enter("hainfurt", Vector2(Game.s.pos[0], Game.s.pos[1])); Game.save_game(); Game.toast.emit(Game.t("hint_controls")), 1.1)      # das letzte Bild bleibt stehen, bis es schwarz ist
 		"continue": _load(Game.last_slot())
 		"load": _load(a)
 		"retry": _load(Game.slot)
@@ -145,6 +156,7 @@ func _cmd(c: String, a: int) -> void:
 		"quit": get_tree().quit()
 
 func _load(i: int) -> void:
+	world.replay = ""
 	do_fade(func():
 		if not Game.load_game(i): title(); return
 		Game.s.hp = maxi(int(Game.s.hp), mini(8, int(Game.s.max_hp)))
@@ -160,13 +172,16 @@ func _after_talk(acts: Array) -> void:
 			"fish": fishing.start()
 			"archery": world.start_archery()
 			"choice": menu.push("choice")
+			"hunt": world.start_hunt()
+			"mirror": menu.push("mirror")
+			"end": _cmd(a, 0)
 			"race": world.start_race()
 			"goto": _leave(p[1], Vector2(int(p[2]) * 16 + 8, int(p[3]) * 16 + 12), Vector2.UP)
 			"portal": var d: Array = Game.maps[world.id].portals[p[1]]; Sfx.play("magic"); _leave(d[0], Vector2(d[1] * 16 + 8, d[2] * 16 + 12), Vector2.DOWN)
 			"hide": world.remove_npc(p[1])
 			"victory": world.player.hold_up(p[1]); Sfx.music(world.m.music); Game.save_game()
 			"ending": Game.toast.emit(Game.t(p[1])); Game.save_game()
-	world.refresh()
+	world.refresh(); world.sync_mate(); world.talking = null
 	# Nach Quest- und Geschenkgesprächen sofort sichern (nicht in der Arena)
 	if acts.any(func(a): return a.begins_with("quest:") or a.begins_with("give:")) and not world.m.has("waves"): Game.save_game()
 	if acts.has("give:sword:1"): Sfx.jingle("j_item")

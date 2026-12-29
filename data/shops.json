@@ -928,5 +928,66 @@
     "if": ""
    }
   ]
+ },
+ "mordain": {
+  "title": "trade",
+  "sell": false,
+  "rows": [
+   {
+    "item": "ring_treasure",
+    "n": 1,
+    "coins": 0,
+    "need": {
+     "crystal_shard": 3
+    },
+    "once": true
+   },
+   {
+    "item": "amu_life",
+    "n": 1,
+    "coins": 0,
+    "need": {
+     "rare_flower": 4
+    },
+    "once": true
+   },
+   {
+    "item": "amu_soul",
+    "n": 1,
+    "coins": 0,
+    "need": {
+     "fossil": 3,
+     "old_coin": 4
+    },
+    "once": true
+   },
+   {
+    "item": "mana_flask",
+    "n": 1,
+    "coins": 0,
+    "need": {
+     "lost_page": 5
+    },
+    "once": false
+   },
+   {
+    "item": "revive",
+    "n": 1,
+    "coins": 0,
+    "need": {
+     "old_coin": 3
+    },
+    "once": false
+   },
+   {
+    "item": "gem",
+    "n": 1,
+    "coins": 0,
+    "need": {
+     "crystal_shard": 2
+    },
+    "once": false
+   }
+  ]
  }
 }

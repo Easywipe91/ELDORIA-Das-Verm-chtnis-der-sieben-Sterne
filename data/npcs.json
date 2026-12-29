@@ -25,15 +25,52 @@
     ]
    },
    {
+    "if": [
+     "rain"
+    ],
+    "say": [
+     "rurik_x"
+    ],
+    "do": []
+   },
+   {
     "say": [
      "rurik3"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "torben": {
   "look": "torben",
   "rules": [
+   {
+    "if": [
+     "quest:main3=done",
+     "quest:merchant=none"
+    ],
+    "say": [
+     "torben_m1",
+     "torben_m2"
+    ],
+    "do": [
+     "quest:merchant:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:merchant=2"
+    ],
+    "say": [
+     "torben_m3"
+    ],
+    "do": [
+     "take:broken_amulet:1",
+     "coins:150",
+     "give:gem:1",
+     "quest:merchant:done"
+    ]
+   },
    {
     "if": [
      "quest:main4=done",
@@ -71,6 +108,17 @@
  "brom": {
   "look": "brom",
   "rules": [
+   {
+    "if": [
+     "night"
+    ],
+    "say": [
+     "brom_x"
+    ],
+    "do": [
+     "shop:brom"
+    ]
+   },
    {
     "say": [
      "brom1"
@@ -119,6 +167,18 @@
     ]
    },
    {
+    "if": [
+     "rain"
+    ],
+    "say": [
+     "greta_x"
+    ],
+    "do": [
+     "heal",
+     "shop:greta"
+    ]
+   },
+   {
     "say": [
      "greta_after"
     ],
@@ -127,7 +187,8 @@
      "shop:greta"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "oskar": {
   "look": "oskar",
@@ -168,7 +229,8 @@
      "oskar_after"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "fynn": {
   "look": "fynn",
@@ -211,11 +273,70 @@
      "fynn_after"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "lina": {
   "look": "lina",
   "rules": [
+   {
+    "if": [
+     "flag:boss_aion",
+     "quest:ghost=none"
+    ],
+    "say": [
+     "lina_g1",
+     "lina_g2"
+    ],
+    "do": [
+     "give:village_key:1",
+     "quest:ghost:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:ghost=0",
+     "has:heirloom:1"
+    ],
+    "say": [
+     "lina_g3",
+     "lina_g4"
+    ],
+    "do": [
+     "quest:ghost:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:ghost=0"
+    ],
+    "say": [
+     "lina_gw"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "quest:ghost=2"
+    ],
+    "say": [
+     "lina_g5"
+    ],
+    "do": [
+     "give:heart_piece:1",
+     "coins:60",
+     "quest:ghost:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:ghost=done"
+    ],
+    "say": [
+     "lina_g6"
+    ],
+    "do": []
+   },
    {
     "if": [
      "flag:boss_dorngar"
@@ -229,7 +350,8 @@
      "lina1"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "elira": {
   "look": "elira",
@@ -238,9 +360,22 @@
    "!quest:main8=0",
    "!quest:main8=1",
    "!quest:main8=2",
-   "!quest:main8=3"
+   "!quest:main8=3",
+   "!comp:elira"
   ],
   "rules": [
+   {
+    "if": [
+     "quest:main8=done"
+    ],
+    "say": [
+     "elira_c"
+    ],
+    "do": [
+     "comp:elira",
+     "hide:elira"
+    ]
+   },
    {
     "if": [
      "quest:main8=done"
@@ -318,9 +453,22 @@
  "dog_home": {
   "look": "dog",
   "show": [
-   "quest:dog=done"
+   "quest:dog=done",
+   "!comp:dog"
   ],
   "rules": [
+   {
+    "if": [
+     "stat:feed:3"
+    ],
+    "say": [
+     "dog_c"
+    ],
+    "do": [
+     "comp:dog",
+     "hide:dog_home"
+    ]
+   },
    {
     "say": [
      "dog_found2"
@@ -331,6 +479,43 @@
  "eldrin": {
   "look": "eldrin",
   "rules": [
+   {
+    "if": [
+     "quest:main6=done",
+     "quest:stars=none"
+    ],
+    "say": [
+     "eldrin_s1",
+     "eldrin_s2"
+    ],
+    "do": [
+     "quest:stars:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:stars=0",
+     "has:star_fragment:7"
+    ],
+    "say": [
+     "eldrin_s3",
+     "eldrin_s4"
+    ],
+    "do": [
+     "take:star_fragment:7",
+     "give:star_seal:1",
+     "quest:stars:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:stars=0"
+    ],
+    "say": [
+     "eldrin_sw"
+    ],
+    "do": []
+   },
    {
     "if": [
      "quest:main2=0"
@@ -377,6 +562,71 @@
   "look": "hilda",
   "rules": [
    {
+    "if": [
+     "flag:boss_neryx",
+     "quest:love=none"
+    ],
+    "say": [
+     "hilda_l1",
+     "hilda_l2"
+    ],
+    "do": [
+     "quest:love:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:love=0",
+     "has:medallion:1"
+    ],
+    "say": [
+     "hilda_l3",
+     "hilda_l4"
+    ],
+    "do": [
+     "quest:love:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:love=2"
+    ],
+    "say": [
+     "hilda_l5",
+     "hilda_l6"
+    ],
+    "do": [
+     "take:reply:1",
+     "give:heart_piece:1",
+     "give:star_meal:1",
+     "quest:love:done"
+    ]
+   },
+   {
+    "if": [
+     "flag:love_sold"
+    ],
+    "say": [
+     "hilda_l7"
+    ],
+    "do": [
+     "heal",
+     "shop:hilda"
+    ]
+   },
+   {
+    "if": [
+     "quest:love=done"
+    ],
+    "say": [
+     "hilda_l8"
+    ],
+    "do": [
+     "heal",
+     "shop:hilda"
+    ]
+   },
+   {
     "say": [
      "hilda1"
     ],
@@ -392,6 +642,53 @@
   "rules": [
    {
     "if": [
+     "flag:boss_aion",
+     "quest:kids=none"
+    ],
+    "say": [
+     "nils_k1",
+     "nils_k2"
+    ],
+    "do": [
+     "quest:kids:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:kids=0",
+     "flag:kid1",
+     "flag:kid2"
+    ],
+    "say": [
+     "nils_k3"
+    ],
+    "do": [
+     "give:heart_piece:1",
+     "give:frost_berries:2",
+     "coins:80",
+     "quest:kids:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:kids=0"
+    ],
+    "say": [
+     "nils_kw"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "quest:kids=done"
+    ],
+    "say": [
+     "nils_k4"
+    ],
+    "do": []
+   },
+   {
+    "if": [
      "flag:boss_aion"
     ],
     "say": [
@@ -403,7 +700,8 @@
      "nils1"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "borin": {
   "look": "borin",
@@ -423,6 +721,60 @@
   "rules": [
    {
     "if": [
+     "has:tide_boots:1",
+     "quest:treasure=none"
+    ],
+    "say": [
+     "liora_t1",
+     "liora_t2"
+    ],
+    "do": [
+     "give:old_map:1",
+     "flag:pick_map1",
+     "quest:treasure:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:treasure=0",
+     "flag:dig1",
+     "flag:dig2",
+     "flag:dig3",
+     "flag:dig4",
+     "flag:dig5"
+    ],
+    "say": [
+     "liora_t3"
+    ],
+    "do": [
+     "coins:300",
+     "give:revive:1",
+     "quest:treasure:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:treasure=0"
+    ],
+    "say": [
+     "liora_tw"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "quest:treasure=done"
+    ],
+    "say": [
+     "liora_c"
+    ],
+    "do": [
+     "comp:liora",
+     "hide:liora"
+    ]
+   },
+   {
+    "if": [
      "has:tide_boots:1"
     ],
     "say": [
@@ -435,6 +787,9 @@
      "liora2"
     ]
    }
+  ],
+  "show": [
+   "!comp:liora"
   ]
  },
  "seren": {
@@ -541,11 +896,70 @@
      "shop:nym"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "varek": {
   "look": "varek",
   "rules": [
+   {
+    "if": [
+     "quest:main4=done",
+     "quest:smith=none"
+    ],
+    "say": [
+     "varek_s1",
+     "varek_s2"
+    ],
+    "do": [
+     "quest:smith:0",
+     "shop:varek"
+    ]
+   },
+   {
+    "if": [
+     "quest:smith=0",
+     "has:broken_blade:1"
+    ],
+    "say": [
+     "varek_s3",
+     "varek_s4"
+    ],
+    "do": [
+     "take:broken_blade:1",
+     "quest:smith:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:smith=1",
+     "has:star_ore:3",
+     "has:elem_crystal:1",
+     "has:ess_light:1"
+    ],
+    "say": [
+     "varek_s5"
+    ],
+    "do": [
+     "take:star_ore:3",
+     "take:elem_crystal:1",
+     "take:ess_light:1",
+     "give:sun_blade:1",
+     "quest:smith:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:merchant=0",
+     "has:broken_amulet:1"
+    ],
+    "say": [
+     "varek_m"
+    ],
+    "do": [
+     "quest:merchant:1"
+    ]
+   },
    {
     "if": [
      "quest:main4=0"
@@ -582,6 +996,17 @@
      "quest:main4:done",
      "quest:main5:0",
      "ending:end_4"
+    ]
+   },
+   {
+    "if": [
+     "quest:smith=1"
+    ],
+    "say": [
+     "varek_sw"
+    ],
+    "do": [
+     "shop:varek"
     ]
    },
    {
@@ -631,6 +1056,15 @@
      "quest:main6:0",
      "ending:end_5"
     ]
+   },
+   {
+    "if": [
+     "night"
+    ],
+    "say": [
+     "rashid_x"
+    ],
+    "do": []
    },
    {
     "say": [
@@ -739,7 +1173,8 @@
      "race"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "boreas": {
   "look": "boreas",
@@ -760,11 +1195,23 @@
      "boreas0"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "cirrus": {
   "look": "cirrus",
   "rules": [
+   {
+    "if": [
+     "night"
+    ],
+    "say": [
+     "cirrus_x"
+    ],
+    "do": [
+     "shop:cirrus"
+    ]
+   },
    {
     "say": [
      "cirrus1"
@@ -778,6 +1225,34 @@
  "malik": {
   "look": "malik",
   "rules": [
+   {
+    "if": [
+     "quest:sandpest=done",
+     "quest:main6=done",
+     "quest:curse=none"
+    ],
+    "say": [
+     "malik_c1",
+     "malik_c2"
+    ],
+    "do": [
+     "give:sealed_box:1",
+     "quest:curse:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:curse=2"
+    ],
+    "say": [
+     "malik_c3"
+    ],
+    "do": [
+     "coins:160",
+     "give:gem:1",
+     "quest:curse:done"
+    ]
+   },
    {
     "if": [
      "quest:sandpest=none"
@@ -816,7 +1291,8 @@
      "malik_after"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "asha": {
   "look": "asha",
@@ -861,7 +1337,8 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "pyra": {
   "look": "pyra",
@@ -905,7 +1382,8 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "jafar": {
   "look": "jafar",
@@ -951,7 +1429,8 @@
      "shop:jafar"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "zahra": {
   "look": "zahra",
@@ -996,7 +1475,8 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "talia": {
   "look": "talia",
@@ -1043,7 +1523,8 @@
      "shop:talia"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "edda": {
   "look": "edda",
@@ -1088,7 +1569,8 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "timo": {
   "look": "timo",
@@ -1132,7 +1614,8 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "sella": {
   "look": "sella",
@@ -1177,7 +1660,8 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "taria": {
   "look": "taria",
@@ -1221,7 +1705,8 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "orlan": {
   "look": "orlan",
@@ -1260,6 +1745,42 @@
     ]
    },
    {
+    "if": [
+     "quest:goldrod=none"
+    ],
+    "say": [
+     "orlan_g1"
+    ],
+    "do": [
+     "quest:goldrod:0",
+     "shop:orlan"
+    ]
+   },
+   {
+    "if": [
+     "quest:goldrod=0",
+     "stat:fish:8"
+    ],
+    "say": [
+     "orlan_g2"
+    ],
+    "do": [
+     "give:gold_rod:1",
+     "quest:goldrod:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:goldrod=0"
+    ],
+    "say": [
+     "orlan_gw"
+    ],
+    "do": [
+     "shop:orlan"
+    ]
+   },
+   {
     "say": [
      "orlan_after"
     ],
@@ -1267,11 +1788,24 @@
      "shop:orlan"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "selene": {
   "look": "selene",
   "rules": [
+   {
+    "if": [
+     "quest:curse=1"
+    ],
+    "say": [
+     "selene_c1",
+     "selene_c2"
+    ],
+    "do": [
+     "quest:curse:2"
+    ]
+   },
    {
     "if": [
      "quest:main7=0"
@@ -1365,7 +1899,8 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "maren": {
   "look": "maren",
@@ -1404,6 +1939,17 @@
     ]
    },
    {
+    "if": [
+     "rain"
+    ],
+    "say": [
+     "maren_x"
+    ],
+    "do": [
+     "shop:maren"
+    ]
+   },
+   {
     "say": [
      "maren_after"
     ],
@@ -1411,7 +1957,8 @@
      "shop:maren"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "nara": {
   "look": "nara",
@@ -1457,7 +2004,8 @@
      "shop:nara"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "elun": {
   "look": "elun",
@@ -1501,11 +2049,27 @@
     ],
     "do": []
    }
-  ]
+  ],
+  "walk": 1
  },
  "doran": {
   "look": "doran",
   "rules": [
+   {
+    "if": [
+     "quest:love=1",
+     "has:medallion:1"
+    ],
+    "say": [
+     "doran_l1",
+     "doran_l2"
+    ],
+    "do": [
+     "take:medallion:1",
+     "give:reply:1",
+     "quest:love:2"
+    ]
+   },
    {
     "if": [
      "quest:sail=none"
@@ -1550,6 +2114,34 @@
  "orwin": {
   "look": "orwin",
   "rules": [
+   {
+    "if": [
+     "quest:curse=0",
+     "has:sealed_box:1",
+     "night"
+    ],
+    "say": [
+     "orwin_c1",
+     "orwin_c2"
+    ],
+    "do": [
+     "take:sealed_box:1",
+     "give:ring_shadow:1",
+     "quest:curse:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:curse=0",
+     "has:sealed_box:1"
+    ],
+    "say": [
+     "orwin_cw"
+    ],
+    "do": [
+     "shop:orwin"
+    ]
+   },
    {
     "if": [
      "quest:letter=0",
@@ -1613,7 +2205,8 @@
      "enna_after"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "yago": {
   "look": "yago",
@@ -1626,11 +2219,41 @@
      "archery"
     ]
    }
-  ]
+  ],
+  "walk": 1
  },
  "kett": {
   "look": "kett",
   "rules": [
+   {
+    "if": [
+     "quest:love=1",
+     "has:medallion:1",
+     "flag:kett_ask"
+    ],
+    "say": [
+     "kett_l2"
+    ],
+    "do": [
+     "take:medallion:1",
+     "coins:250",
+     "flag:love_sold",
+     "quest:love:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:love=1",
+     "has:medallion:1"
+    ],
+    "say": [
+     "kett_l1"
+    ],
+    "do": [
+     "flag:kett_ask",
+     "shop:kett"
+    ]
+   },
    {
     "say": [
      "kett1"
@@ -1785,6 +2408,159 @@
     "do": [
      "choice"
     ]
+   }
+  ]
+ },
+ "mordain_c": {
+  "look": "mordain",
+  "show": [
+   "quest:merchant=1"
+  ],
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "mordain_c1",
+     "mordain_c2"
+    ],
+    "do": [
+     "quest:merchant:2",
+     "hide:mordain_c"
+    ]
+   }
+  ]
+ },
+ "mordain": {
+  "look": "mordain",
+  "show": [
+   "quest:merchant=done"
+  ],
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "mordain1"
+    ],
+    "do": [
+     "shop:mordain"
+    ]
+   }
+  ]
+ },
+ "alma": {
+  "look": "alma",
+  "show": [
+   "quest:ghost=1"
+  ],
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "alma1",
+     "alma2"
+    ],
+    "do": [
+     "take:heirloom:1",
+     "quest:ghost:2",
+     "hide:alma"
+    ]
+   }
+  ]
+ },
+ "kid1": {
+  "look": "pip",
+  "show": [
+   "quest:kids=0",
+   "!flag:kid1"
+  ],
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "kid1_1"
+    ],
+    "do": [
+     "flag:kid1",
+     "hide:kid1"
+    ]
+   }
+  ]
+ },
+ "kid2": {
+  "look": "lumi",
+  "show": [
+   "quest:kids=0",
+   "!flag:kid2"
+  ],
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "kid2_1"
+    ],
+    "do": [
+     "flag:kid2",
+     "hide:kid2"
+    ]
+   }
+  ]
+ },
+ "pip": {
+  "look": "pip",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "pip1"
+    ],
+    "do": [
+     "hunt"
+    ]
+   }
+  ]
+ },
+ "forge": {
+  "look": "eldrin",
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "forge1",
+     "forge2"
+    ],
+    "do": [
+     "end:c"
+    ]
+   }
+  ]
+ },
+ "magus": {
+  "look": "magus",
+  "show": [
+   "flag:seen_c"
+  ],
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "magus1"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "maga": {
+  "look": "maga",
+  "show": [
+   "flag:seen_c"
+  ],
+  "rules": [
+   {
+    "if": [],
+    "say": [
+     "maga1"
+    ],
+    "do": []
    }
   ]
  }

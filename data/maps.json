@@ -207,18 +207,30 @@
     1
    ],
    [
+    "npc",
+    "mordain",
+    22,
+    10
+   ],
+   [
+    "npc",
+    "magus",
+    24,
+    10
+   ],
+   [
     "pick",
     "x_hainfurt_old_coin0",
-    4,
-    15,
+    3,
+    16,
     "old_coin",
     1
    ],
    [
     "pick",
     "x_hainfurt_herb0",
-    2,
-    21,
+    4,
+    10,
     "herb",
     1
    ]
@@ -439,26 +451,32 @@
     8
    ],
    [
+    "altar",
+    "altar1",
+    6,
+    15
+   ],
+   [
     "pick",
     "x_forest_old_wood0",
-    26,
-    9,
+    24,
+    21,
     "old_wood",
     1
    ],
    [
     "pick",
     "x_forest_old_wood1",
-    18,
-    5,
+    16,
+    19,
     "old_wood",
     1
    ],
    [
     "pick",
     "x_forest_rare_flower0",
-    18,
-    20,
+    24,
+    8,
     "rare_flower",
     1
    ],
@@ -466,15 +484,15 @@
     "pick",
     "x_forest_lost_page0",
     10,
-    16,
+    22,
     "lost_page",
     1
    ],
    [
     "pick",
     "x_forest_herb0",
-    39,
-    18,
+    30,
+    19,
     "herb",
     1
    ]
@@ -1345,34 +1363,56 @@
     ]
    ],
    [
+    "altar",
+    "altar2",
+    8,
+    6
+   ],
+   [
+    "dig",
+    "dig2",
+    15,
+    18,
+    "life_elixir",
+    1
+   ],
+   [
+    "pick",
+    "medal",
+    37,
+    19,
+    "medallion",
+    1
+   ],
+   [
     "pick",
     "x_frostpfad_fossil0",
-    14,
-    4,
+    15,
+    7,
     "fossil",
     1
    ],
    [
     "pick",
     "x_frostpfad_crystal_shard0",
-    35,
-    16,
+    41,
+    17,
     "crystal_shard",
     1
    ],
    [
     "pick",
     "x_frostpfad_old_coin0",
-    24,
-    18,
+    39,
+    8,
     "old_coin",
     1
    ],
    [
     "pick",
     "x_frostpfad_old_wood0",
-    30,
-    21,
+    35,
+    16,
     "old_wood",
     1
    ]
@@ -1551,10 +1591,16 @@
     1
    ],
    [
+    "npc",
+    "maga",
+    19,
+    18
+   ],
+   [
     "pick",
     "x_winterfels_old_coin0",
     13,
-    4,
+    18,
     "old_coin",
     1
    ]
@@ -2550,34 +2596,48 @@
     24
    ],
    [
+    "altar",
+    "altar3",
+    34,
+    9
+   ],
+   [
+    "dig",
+    "dig1",
+    12,
+    24,
+    "gem",
+    1
+   ],
+   [
     "pick",
     "x_aqualis_rare_flower0",
     2,
-    17,
+    10,
     "rare_flower",
     1
    ],
    [
     "pick",
     "x_aqualis_lost_page0",
-    37,
-    10,
+    36,
+    23,
     "lost_page",
     1
    ],
    [
     "pick",
     "x_aqualis_old_coin0",
-    47,
-    29,
+    44,
+    4,
     "old_coin",
     1
    ],
    [
     "pick",
     "x_aqualis_old_wood0",
-    45,
-    7,
+    37,
+    11,
     "old_wood",
     1
    ]
@@ -3465,34 +3525,48 @@
     ]
    ],
    [
+    "altar",
+    "altar4",
+    14,
+    18
+   ],
+   [
+    "pick",
+    "m_amulet",
+    19,
+    8,
+    "broken_amulet",
+    1
+   ],
+   [
     "pick",
     "x_aschenlande_fossil0",
-    20,
-    26,
+    44,
+    21,
     "fossil",
     1
    ],
    [
     "pick",
     "x_aschenlande_crystal_shard0",
-    39,
-    27,
+    18,
+    18,
     "crystal_shard",
     1
    ],
    [
     "pick",
     "x_aschenlande_lost_page0",
-    39,
-    9,
+    40,
+    17,
     "lost_page",
     1
    ],
    [
     "pick",
     "x_aschenlande_flint0",
-    12,
-    7,
+    31,
+    17,
     "flint",
     1
    ]
@@ -3609,9 +3683,23 @@
    ],
    [
     "pick",
+    "map2",
+    3,
+    20,
+    "old_map",
+    1
+   ],
+   [
+    "mirror",
+    "",
+    12,
+    16
+   ],
+   [
+    "pick",
     "x_glutheim_old_coin0",
     5,
-    15,
+    20,
     "old_coin",
     1
    ]
@@ -4676,26 +4764,58 @@
     1
    ],
    [
+    "altar",
+    "altar5",
+    27,
+    4
+   ],
+   [
+    "dig",
+    "dig3",
+    43,
+    21,
+    "star_ore",
+    3
+   ],
+   [
+    "npc",
+    "mordain_c",
+    8,
+    19
+   ],
+   [
+    "enemy",
+    "bandit",
+    4,
+    21
+   ],
+   [
+    "enemy",
+    "bandit",
+    12,
+    18
+   ],
+   [
     "pick",
     "x_sahran_fossil0",
-    41,
-    12,
+    13,
+    18,
     "fossil",
     1
    ],
    [
     "pick",
     "x_sahran_fossil1",
-    10,
-    22,
+    32,
+    21,
     "fossil",
     1
    ],
    [
     "pick",
     "x_sahran_old_coin0",
-    22,
-    3,
+    18,
+    7,
     "old_coin",
     1
    ],
@@ -4710,8 +4830,8 @@
    [
     "pick",
     "x_sahran_lost_page0",
-    14,
-    15,
+    27,
+    20,
     "lost_page",
     1
    ]
@@ -4838,6 +4958,14 @@
     2,
     8,
     "key_frag",
+    1
+   ],
+   [
+    "pick",
+    "map3",
+    29,
+    20,
+    "old_map",
     1
    ],
    [
@@ -5779,34 +5907,48 @@
     ]
    ],
    [
+    "altar",
+    "altar6",
+    7,
+    9
+   ],
+   [
+    "dig",
+    "dig4",
+    41,
+    12,
+    "gem",
+    2
+   ],
+   [
     "pick",
     "x_himmel_rare_flower0",
-    39,
-    22,
+    10,
+    8,
     "rare_flower",
     1
    ],
    [
     "pick",
     "x_himmel_lost_page0",
-    8,
-    12,
+    20,
+    10,
     "lost_page",
     1
    ],
    [
     "pick",
     "x_himmel_crystal_shard0",
+    15,
     20,
-    12,
     "crystal_shard",
     1
    ],
    [
     "pick",
     "x_himmel_star_ore0",
-    16,
-    19,
+    26,
+    12,
     "star_ore",
     1
    ]
@@ -5924,9 +6066,17 @@
    ],
    [
     "pick",
+    "map4",
+    29,
+    20,
+    "old_map",
+    1
+   ],
+   [
+    "pick",
     "x_aerion_old_coin0",
-    12,
-    7,
+    10,
+    18,
     "old_coin",
     1
    ]
@@ -6926,42 +7076,56 @@
     20
    ],
    [
+    "altar",
+    "altar7",
+    13,
+    7
+   ],
+   [
+    "dig",
+    "dig5",
+    41,
+    19,
+    "revive",
+    1
+   ],
+   [
     "pick",
     "x_wisperwald_rare_flower0",
     7,
-    18,
+    20,
     "rare_flower",
     1
    ],
    [
     "pick",
     "x_wisperwald_lost_page0",
-    23,
-    24,
+    22,
+    18,
     "lost_page",
     1
    ],
    [
     "pick",
     "x_wisperwald_crystal_shard0",
-    17,
-    19,
+    18,
+    24,
     "crystal_shard",
     1
    ],
    [
     "pick",
     "x_wisperwald_heart_fruit0",
-    6,
-    24,
+    11,
+    5,
     "heart_fruit",
     1
    ],
    [
     "pick",
     "x_wisperwald_heart_fruit1",
-    13,
-    13,
+    17,
+    16,
     "heart_fruit",
     1
    ]
@@ -7112,7 +7276,7 @@
     "pick",
     "x_mondhain_rare_flower0",
     2,
-    9,
+    6,
     "rare_flower",
     1
    ]
@@ -7422,37 +7586,56 @@
    ],
    [
     "pick",
+    "map5",
+    32,
+    24,
+    "old_map",
+    1
+   ],
+   [
+    "npc",
+    "pip",
+    15,
+    27
+   ],
+   [
+    "pick",
     "x_silberhafen_fossil0",
-    14,
-    12,
+    10,
+    11,
     "fossil",
     1
    ],
    [
     "pick",
     "x_silberhafen_old_coin0",
-    29,
-    23,
+    27,
+    21,
     "old_coin",
     1
    ],
    [
     "pick",
     "x_silberhafen_old_coin1",
-    29,
-    17,
+    24,
+    11,
     "old_coin",
     1
    ],
    [
     "pick",
     "x_silberhafen_crystal_shard0",
-    28,
-    8,
+    7,
+    3,
     "crystal_shard",
     1
    ]
-  ]
+  ],
+  "hunt": {
+   "time": 60,
+   "need": 4,
+   "prize": "gem"
+  }
  },
  "v_entry": {
   "area": "r_soul",
@@ -8178,7 +8361,7 @@
    "ggg.....ggggggggg::gggggggggg.....gg",
    "gggg...ggggggg...::...gggggggg...ggg",
    "ggggggggggggg....::...Tggggggggggggg",
-   "gggggggggggg.T...::.....gggggggggggg",
+   "gggg...ggggg.T...::.....gggggg...ggg",
    "gggggggggggg.....::.....gggggggggggg",
    "ggggggggg::::....::...::::gggggggggg",
    "gggggg...::::....::.L.::::....gggggg",
@@ -8393,24 +8576,24 @@
    [
     "pick",
     "x_schatten_lost_page0",
-    15,
-    16,
+    12,
+    7,
     "lost_page",
     1
    ],
    [
     "pick",
     "x_schatten_crystal_shard0",
-    28,
-    16,
+    19,
+    27,
     "crystal_shard",
     1
    ],
    [
     "pick",
     "x_schatten_star_ore0",
-    21,
-    13,
+    27,
+    16,
     "star_ore",
     1
    ]
@@ -9123,7 +9306,7 @@
   "torch": 0.8,
   "amb": "amb_cave",
   "tiles": [
-   "####################",
+   "#########..#########",
    "#..................#",
    "#.#..............#.#",
    "#..................#",
@@ -9139,6 +9322,10 @@
    "s": [
     "m_core",
     "open"
+   ],
+   "n": [
+    "schmiede",
+    "star"
    ]
   },
   "ent": [
@@ -9413,6 +9600,12 @@
     "vault_key",
     1,
     "switch"
+   ],
+   [
+    "npc",
+    "kid2",
+    6,
+    8
    ]
   ],
   "start": [
@@ -9442,8 +9635,8 @@
    "#....iiiiiiiii.....#",
    ".....iiiiiiiii.....#",
    "#....iiiiiiiii.....#",
-   "#....iiiiiiiii.....#",
-   "#....iiiiiiii#.....#",
+   "#....iiiiiiii......#",
+   "#....iiiiiiii......#",
    "#..................#",
    "####################"
   ],
@@ -9509,6 +9702,12 @@
     2,
     "star_shard",
     1
+   ],
+   [
+    "npc",
+    "kid1",
+    18,
+    4
    ]
   ],
   "start": [
@@ -11250,6 +11449,131 @@
   ],
   "victory_say": [
    "astraios_done"
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "haus": {
+  "area": "r_haus",
+  "theme": "temple",
+  "pal": "mine",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "58486c",
+  "beam": "a0a0d8",
+  "torch": 0.6,
+  "amb": "amb_cave",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#....#........#....#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#....#........#....#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "hainfurt",
+    "open",
+    27,
+    21
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "ghost",
+    5,
+    5
+   ],
+   [
+    "enemy",
+    "ghost",
+    14,
+    5
+   ],
+   [
+    "enemy",
+    "ghost",
+    10,
+    3
+   ],
+   [
+    "chest",
+    "haus1",
+    16,
+    2,
+    "heirloom",
+    1,
+    "clear"
+   ],
+   [
+    "npc",
+    "alma",
+    10,
+    5
+   ]
+  ],
+  "start": [
+   9,
+   8
+  ]
+ },
+ "schmiede": {
+  "area": "r_schmiede",
+  "theme": "temple",
+  "pal": "star",
+  "music": "ending",
+  "spike": "soulspike",
+  "dark": "d0c8e8",
+  "beam": "fff0b0",
+  "torch": 0.9,
+  "amb": "amb_cave",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#.#..............#.#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#.#..............#.#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "herz",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "core",
+    "forge",
+    10,
+    4
+   ],
+   [
+    "npc",
+    "magus",
+    5,
+    5
+   ],
+   [
+    "npc",
+    "maga",
+    15,
+    5
+   ]
   ],
   "start": [
    9,

@@ -1,6 +1,6 @@
 # ELDORIA – Das Vermächtnis der sieben Sterne
 
-2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.11.0: Hauptgeschichte und fünf optionale Dungeons**, von Hainfurt bis zu zwei Enden (sieben Tempel, Morvaths Festung).
+2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **1.0.0**: neun Regionen, dreizehn Dungeons, vierzehn Hauptbosse, 30 Nebenquests, drei Enden. Spielzeit und Schwierigkeit sind noch nicht mit echten Spielern erprobt.
 Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 
 ## Steuerung
@@ -19,6 +19,9 @@ Windmantel (ab Kapitel 6): Ausweichen gedrückt halten, um zu gleiten.
 Schattenmantel (ab Kapitel 7): als Item benutzen und durch Schleier gehen.
 Schwertwirbel (nach Fund der Schriftrolle): voll aufladen, dann Ausweichen. Alles ist im Spiel änderbar.
 
+Begleiter: Liora (nach ihrer Schatzsuche), Flocke (nach dreimal Streicheln) und Elira (nach dem Ende) kommen auf Wunsch mit. Ansprechen schickt sie wieder heim.
+Geheimes Ende: alle Sternensplitter, alle optionalen Dungeons, fünf besondere Geschichten und das Sternensiegel öffnen die Tür hinter dem Herz der Schöpfung.
+
 ## Bauen
 1. Godot 4.5.1 mit Export-Vorlagen installieren, Projekt öffnen.
 2. `godot --headless --path . --import`
@@ -26,10 +29,10 @@ Schwertwirbel (nach Fund der Schriftrolle): voll aufladen, dann Ausweichen. Alle
 
 ## Tests
 - `godot --headless --path . -- --test` prüft die Systeme.
-- `godot --headless --path . -- --bot` spielt Kapitel 1 bis 8 komplett durch, `--k2` bis `--k8` nur ein Kapitel, `--o1` bis `--o5` nur einen optionalen Dungeon.
+- `godot --headless --path . -- --bot` spielt Kapitel 1 bis 8 komplett durch, `--k2` bis `--k8` nur ein Kapitel, `--o1` bis `--o5` nur einen optionalen Dungeon, `--q` Nebenquests und geheimes Ende.
 - `SHOTS=ordner godot --path . -- --shots` (oder `--shots2`, `--shots3`) macht Bilder.
 
 ## Inhalte ändern
 Texte, Items, Gegner, Dialoge, Läden und Karten stehen in `tools/gen_data.py`.
 Danach im Projektordner: `python3 tools/gen_data.py && python3 tools/gen_maps.py`.
-Grafik, Schrift, Audio: `tools/gen_art.py`, `gen_font.py`, `gen_audio.py` (numpy, scipy, Pillow, ffmpeg).
+Items: `tools/inhalt_items.py`, Dungeons: `inhalt_dungeons.py`, Nebenquests: `inhalt_quests.py`. Grafik, Schrift, Audio: `tools/gen_art.py`, `gen_figuren.py`, `gen_dungeons.py`, `gen_font.py`, `gen_audio.py` (numpy, scipy, Pillow, ffmpeg).

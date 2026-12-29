@@ -45,6 +45,14 @@ var fire_t := 0.0             # Restzeit für das Feuerschalen-Rätsel
 var shad: CanvasGroup
 var full := true              # Mondphase im Raum: Kacheln M sind bei Vollmond fest, N bei Neumond
 var beam: Line2D              # Lichtstrahl des Prismenrätsels
+var watched: Array[Vector2] = []     # was Bäume und Anzeige nicht verdecken dürfen
+var hunt := {}                # Schatzsuche: {t, n, spot}
+var replay := ""              # Bosskampf im Spiegel der Erinnerung
+var replay_t := 0.0
+var mate: Companion
+var talking: Prop
+var dim := 1.0                # Sichtweite der Gegner bei Nebel und Sandsturm
+var npc_grid := AStarGrid2D.new()
 var touched := false          # wurde Kael in diesem Raum getroffen?
 var fxl: LightFx
 var torches: Array[PointLight2D] = []
@@ -63,7 +71,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
 	props.clear(); solids.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
-	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; archery = {}; wave_n = 0; slow_t = 0; fire_t = 0
+	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; archery = {}; hunt = {}; talking = null; mate = null; dim = 1.0; wave_n = 0; slow_t = 0; fire_t = 0
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
 	freeze = 0; shake_ = 0; touched = false; full = true; beam = null
@@ -88,6 +96,12 @@ func load_map(i: String, pos: Vector2) -> void:
 			var ty: String = {"T": "tree", "B": "barrel", "L": "lamp", "F": "fence", "b": "bush", ",": "grass", "X": "crack", "I": "iceblock", "P": "peg", "o": "post", "c": "cactus", "v": "veil", "M": "moonwall", "N": "moonwall"}.get(tiles[y][x], "")
 			if ty in ["crack", "iceblock", "peg"] and Game.flag("crack_%s_%d_%d" % [id, x, y]): continue
 			if ty != "": add_prop(Prop.new(ty, Vector2i(x, y), tiles[y][x] if ty == "moonwall" else ""))
+	if not indoor: light(player.position, Color(0.75, 0.82, 1), 0.4, player, true)
+	if indoor:      # Säulen ragen über ihr Feld hinaus: als eigenes Bild einsortieren, damit sie Figuren dahinter verdecken
+		for y in range(1, size.y - 1): for x in range(1, size.x - 1):
+			if tiles[y][x] == "#" and tiles[y][x - 1] != "#" and tiles[y][x + 1] != "#" and not tiles[y - 1][x] in ["#", "X", "P", "I"]:
+				var q := Sprite2D.new(); q.texture = g.texture; q.region_enabled = true; q.region_rect = Rect2(x * 16, y * 16 - 8, 16, 24)
+				q.centered = false; q.offset = Vector2(0, -24); q.position = Vector2(x * 16, y * 16 + 16); ents.add_child(q)
 	if indoor:
 		for x in [4, 14]: add_prop(Prop.new("torch", Vector2i(x, 0)))
 		light(player.position, Color(0.8, 0.85, 1), 0.45, player)
@@ -97,6 +111,7 @@ func load_map(i: String, pos: Vector2) -> void:
 					var o := LightOccluder2D.new(); o.occluder = OccluderPolygon2D.new()
 					o.occluder.polygon = PackedVector2Array([Vector2(2, 8), Vector2(14, 8), Vector2(14, 14), Vector2(2, 14)]); o.position = Vector2(x, y) * 16; add_child(o)
 	for e in m.ent: _spawn_ent(e)
+	sync_mate()
 	for dr in m.get("doors", {}): _make_gate(dr, m.doors[dr])
 	if solved: _apply_solved(true)
 	_moon_walls()
@@ -116,8 +131,8 @@ func _spawn_ent(e: Array) -> void:
 		"mini":
 			if not Game.flag("mini_" + id): arena = true; spawn(e[1], Vector2(tl) * 16 + Vector2(0, 14))
 		"boss":
-			if not Game.flag("boss_" + e[1]):
-				arena = true
+			if not Game.flag("boss_" + e[1]) or replay == e[1]:
+				arena = true; replay_t = 0
 				boss = Boss.make(e[1]); boss.world = self; boss.setup(); ents.add_child(boss)
 				boss.light = light(boss.eye(), Color(1, 0.85, 0.4), 0.6, boss)
 		"npc":
@@ -161,11 +176,45 @@ func light(p: Vector2, c: Color, en: float, parent: Node2D, night := false) -> P
 func _make_gate(dr: String, def: Array) -> void:
 	var tl: Array = {"n": [Vector2i(9, 0), Vector2i(10, 0)], "s": [Vector2i(9, 10), Vector2i(10, 10)], "w": [Vector2i(0, 5)], "e": [Vector2i(19, 5)]}[dr]
 	var n := Sprite2D.new()
-	n.texture = Game.tex("sprites/door"); n.centered = false; n.region_enabled = true
+	n.texture = Game.tex("sprites/door" if dr in ["n", "s"] else "sprites/door_side"); n.centered = false; n.region_enabled = true
 	n.position = Vector2(tl[0]) * 16
 	floor_.add_child(n)
 	gates[dr] = {"kind": def[1], "tiles": tl, "node": n, "wide": dr in ["n", "s"], "closed": false}
 	_update_gate(dr)
+
+func _watch() -> void:
+	watched.clear(); watched.append(player.position)
+	for e in ents.get_children():
+		if e is Enemy and e.visible and e.alive or e is Fx and e.pickup(): watched.append(e.position)
+	for q in props: if q.type in ["pick", "sign", "npc", "altar", "iceblock", "crack", "mirror"] or q.type in ["chest", "vault", "dig"] and q.visible and not q.on: watched.append(q.position)
+
+## Begleiter passend zum Spielstand erscheinen oder verschwinden lassen
+func sync_mate() -> void:
+	if mate and mate.id == Game.s.comp: return
+	if mate: fx("poof", mate.position + Vector2(0, -8)); mate.queue_free(); mate = null
+	if Game.s.comp == "": return
+	mate = Companion.new(Game.s.comp); mate.world = self; mate.position = player.position - player.face * 10; ents.add_child(mate)
+
+## Verborgenes in der Nähe: Grabstellen, brüchige Wände, Truhen
+func secrets_near(r: float) -> Array:
+	return props.filter(func(q): return q.position.distance_to(player.position) < r and (q.type == "dig" and not q.on or q.type == "crack" or q.type == "chest" and not q.on and not q.hidden_))
+
+func npc_path(a: Vector2i, b: Vector2i) -> Array[Vector2i]:
+	npc_grid.region = Rect2i(Vector2i.ZERO, size); npc_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER; npc_grid.update()
+	for y in size.y: for x in size.x: npc_grid.set_point_solid(Vector2i(x, y), blocked(Vector2i(x, y), 1))
+	npc_grid.set_point_solid(a, false)
+	var o: Array[Vector2i] = []
+	if npc_grid.is_in_boundsv(b) and not npc_grid.is_point_solid(b): o.assign(npc_grid.get_id_path(a, b).slice(1))
+	return o if o.size() < 26 else ([] as Array[Vector2i])
+func door_near(p: Vector2i) -> Vector2i:
+	var b := p
+	var bd := 14.0
+	for q in props: if q.type == "housedoor":
+		for o in [Vector2i(-1, 1), Vector2i(1, 1)]:
+			var g: Vector2i = q.tile + o
+			var dd := Vector2(g).distance_to(p)
+			if dd < bd and not blocked(g, 1): bd = dd; b = g
+	return b
 
 func gate_flag(dr: String) -> String: return "door_%s_%s" % [id, dr]
 func _update_gate(dr: String) -> void:
@@ -303,6 +352,7 @@ func tick(dt: float) -> void:
 	slow_t = maxf(0, slow_t - dt)
 	player.tick(dt)
 	if slow_t > 0: dt *= 0.3   # alles außer Kael läuft langsamer
+	_watch()
 	for e in ents.get_children():
 		if e != player and not e.is_queued_for_deletion() and (e is Actor or e is Prop or e is Fx): e.tick(dt)
 	for n in [floor_, over]:
@@ -311,6 +361,8 @@ func tick(dt: float) -> void:
 	_ice(dt)
 	_race(dt)
 	_archery(dt)
+	_hunt(dt)
+	if boss is Boss and arena: replay_t += dt
 	_plates()
 	wt += dt
 	if water: water.visible = fmod(wt, 1.1) < 0.55
@@ -334,7 +386,7 @@ func _light_color() -> void:
 		c = c.lerp(c * Color(0.75, 0.8, 0.9), weather.rain)
 	if fancy:
 		if indoor: c = Color(m.get("dark", "808aad"))
-		elif n > 0: c = Color.WHITE.lerp(Color(0.27, 0.34, 0.68), n)
+		elif n > 0: c = Color.WHITE.lerp(Color(0.4, 0.46, 0.8), n)
 		dark = n
 		shad.self_modulate = Color(1, 1, 1, 0.42 * (1 - n * 0.75) if not indoor else 0.3)
 		for i in torches.size(): torches[i].energy = float(m.get("torch", 1.45)) + 0.15 * sin(wt * 11 + i * 2) + 0.12 * sin(wt * 23 + i)
@@ -403,7 +455,11 @@ func interact() -> void:
 	var g := front_gate()
 	if g != "": _try_gate(g); return
 	var p := target()
-	if p == null: return
+	if p == null:
+		if not hunt.is_empty(): _hunt_dig(); return
+		if mate and mate.position.distance_to(player.position) < 30 and foes().filter(func(e): return e.position.distance_to(player.position) < 120).is_empty(): Sfx.play("ok"); talk.emit("" if mate.id == "dog" else mate.id, ["bye_" + mate.id], ["comp:" + mate.id])
+		return
+	if p.type == "npc": talking = p; p.path.clear()
 	match p.type:
 		"chest": _open_chest(p)
 		"vault":
@@ -420,11 +476,22 @@ func interact() -> void:
 			if not Game.s.visited.has("shrine_" + id): Game.stat("shrine")
 			if id == "forest" and (Game.s.clock > 23 or Game.s.clock < 1): Game.stat("stars")
 			Game.s.hp = Game.s.max_hp; Game.s.mp = float(Game.s.max_mp); Game.s.visited["shrine_" + id] = true; talk.emit("", [], ["shrine"])
+		"mirror": talk.emit("", [], ["mirror"]) if Game.s.best.size() > 0 or Game.enemies.keys().any(func(b): return Game.enemies[b].ai == "boss" and Game.flag("boss_" + b)) else talk.emit("", ["mirror_none"], [])
+		"altar":
+			if Game.quest("stars") != "0": talk.emit("", ["altar_done" if p.on else "altar_day"], [])
+			elif p.on: talk.emit("", ["altar_done"], [])
+			elif not Game.is_night(): Sfx.play("no"); talk.emit("", ["altar_day"], [])
+			else: p.on = true; p.spr.frame = 1; Sfx.jingle("j_secret"); fx("ring", p.position); talk.emit("", ["altar_night"], ["flag:" + p.key, "give:star_fragment:1"])
+		"dig":
+			if not Game.room_for(p.args[0], int(p.args[1])): Sfx.play("no"); talk.emit("", ["full"], []); return
+			p.on = true; p.spr.frame = 1; Game.set_flag(p.key); Game.give(p.args[0], int(p.args[1])); Sfx.play("grass"); Sfx.jingle("j_item"); player.hold_up(p.args[0]); fx("poof", p.position)
+			Game.toast.emit("%s: %s%s" % [Game.t("got"), Game.t("i_" + p.args[0]), " ×%d" % p.args[1] if p.args[1] > 1 else ""])
 		"housedoor":
+			if p.key == "house4" and Game.count("village_key") > 0: Sfx.play("door"); talk.emit("", [], ["goto:haus:9:8"]); return
 			if p.key == "house0": Game.s.clock = 8.0; talk.emit("", ["home_rest"], ["heal"])
 			else: talk.emit("", ["house_locked"], [])
 		"portal": talk.emit("", [], ["portal:" + p.key])
-		"core": var c := Game.rule_for("heart"); Sfx.play("magic"); talk.emit("", c.say, c.get("do", []))
+		"core": var c := Game.rule_for("forge" if p.key == "forge" else "heart"); Sfx.play("magic"); talk.emit("", c.say, c.get("do", []))
 		"barrier": Sfx.play("no"); talk.emit("", [p.key], [])
 		"fish":
 			if Game.count("rod") == 0: talk.emit("", ["rod_found"], ["give:rod:1", "fish"])
@@ -444,6 +511,11 @@ func _try_gate(dr: String) -> void:
 		"boss":
 			if Game.count("big_key") > 0: open_gate(dr)
 			else: Sfx.play("no"); talk.emit("", ["need_boss_key"], [])
+		"star":
+			if Game.forge_open(): open_gate(dr); Sfx.jingle("j_secret")
+			else:
+				Sfx.play("no"); talk.emit("", ["forge_door"], [])
+				for n in Game.forge_needs(): if n[1] < n[2]: Game.toast.emit("%s %d/%d" % [Game.t(n[0]), n[1], n[2]])
 		"switch": Sfx.play("no"); talk.emit("", ["locked_gate"], [])
 
 func _open_chest(p: Prop) -> void:
@@ -460,8 +532,31 @@ func _open_chest(p: Prop) -> void:
 	Game.toast.emit("%s: %s%s" % [Game.t("got"), Game.t("i_" + it), n])
 	if Game.lang.has("learn_" + it): Game.toast.emit(Game.t("learn_" + it))
 
+# Schatzsuche: heiß und kalt
+func start_hunt() -> void: hunt = {"t": float(m.hunt.time), "n": 0}; Sfx.jingle("j_secret"); _hunt_spot()
+func _hunt_spot() -> void:
+	for i in 60:
+		var q := Vector2i((player.position / 16).floor()) + Vector2i(randi_range(-9, 9), randi_range(-7, 7))
+		if q.x > 0 and q.y > 0 and q.x < size.x - 1 and q.y < size.y - 1 and tile_at(q) in [".", ":", ","] and Vector2(q * 16).distance_to(player.position) > 64 and not npc_path(Vector2i((player.position / 16).floor()), q).is_empty(): hunt.spot = Vector2(q) * 16 + Vector2(8, 12); return
+	hunt.spot = player.position
+func hunt_heat() -> int:
+	var q: float = hunt.spot.distance_to(player.position)
+	return 4 if q < 15 else 3 if q < 34 else 2 if q < 64 else 1 if q < 110 else 0
+func _hunt_dig() -> void:
+	fx("poof", player.position + player.face * 8); Sfx.play("grass")
+	if hunt_heat() < 4: return
+	hunt.n += 1; Sfx.play("save", 0); drop("coin", player.position); fx("ring", player.position)
+	if hunt.n < int(m.hunt.need): _hunt_spot(); return
+	hunt = {}
+	talk.emit("pip", ["hunt_won"], (["give:%s:1" % m.hunt.prize, "flag:hunt"] if not Game.flag("hunt") else []) + ["coins:40"])
+func _hunt(dt: float) -> void:
+	if hunt.is_empty(): return
+	hunt.t -= dt
+	if hunt.t <= 0: hunt = {}; Sfx.play("no"); talk.emit("", ["race_lost"], [])
+
 ## Sperren, deren Bedingung nach einem Gespräch erfüllt ist, verschwinden sofort.
 func refresh() -> void:
+	for q in props: if q.type == "dig" and Game.flag("pick_map" + q.key.substr(3)): q.visible = true
 	for p in props.duplicate():
 		if p.type == "barrier" and Game.check(p.args[1]): solids.erase(p.tile); props.erase(p); fx("poof", p.position + Vector2(0, -8)); p.queue_free()
 
@@ -603,6 +698,12 @@ func enemy_died(e) -> void:
 		arena = false; boss = null
 		if not touched: Game.stat("flawless")
 		update_gates(); Sfx.jingle("j_victory")
+		var rec := replay_t < float(Game.s.best.get(e.id, 9999))
+		if rec: Game.s.best[e.id] = snappedf(replay_t, 0.1)
+		if replay != "":
+			Game.toast.emit("%s: %.1f s" % [Game.t("best" if rec else "time_r"), replay_t])
+			replay = ""; gale = Vector2.ZERO
+			talk.emit("", ["replay_won"], ["coins:25", "goto:glutheim:%d:%d" % [int(Game.s.marks.get("mx", 14)), int(Game.s.marks.get("my", 17))]]); return
 		talk.emit("", m.victory_say, m.victory)
 	if foes().filter(func(x): return x != e).is_empty():
 		if m.has("waves") and arena: _next_wave()

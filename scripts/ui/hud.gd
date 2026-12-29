@@ -5,7 +5,13 @@ var area := ""
 var area_t := 0.0
 var ghost_hp := 0.0
 
-func _ready() -> void: Game.toast.connect(func(x): toasts.append([x, 2.6]); if toasts.size() > 4: toasts.pop_front())
+var part := ""               # "left" und "item" sind eigene Knoten, damit sie einzeln durchscheinen können
+var parts: Array[Hud] = []
+
+func _ready() -> void:
+	if part != "": return
+	for k in ["left", "item"]: var h := Hud.new(); h.part = k; h.world = world; parts.append(h); add_child(h)
+	Game.toast.connect(func(x): toasts.append([x, 2.6]); if toasts.size() > 4: toasts.pop_front())
 func show_area(a: String) -> void: if a != area: area = a; area_t = 2.6
 
 func tick(dt: float) -> void:
@@ -14,14 +20,18 @@ func tick(dt: float) -> void:
 	area_t = maxf(0, area_t - dt)
 	if world.boss: ghost_hp = lerpf(ghost_hp, world.boss.hp, dt * 4)
 	queue_redraw()
+	for h in parts: h.world = world; h.queue_redraw(); h.modulate.a = move_toward(h.modulate.a, 0.28 if _covers(h.part) else 1.0, dt * 5)
 
-func _draw() -> void:
-	if world == null or world.player == null: return
+## Liegt unter diesem Teil der Anzeige gerade etwas Wichtiges?
+func _covers(k: String) -> bool:
+	var pad := maxf(0, floorf((Game.view.x - 460) / 2))
+	var r := Rect2(pad, 0, 100 if Game.s.max_hp > 14 else 74, 36) if k == "left" else Rect2(Game.view.x - pad - 44, 0, 44, 36)
+	return world.watched.any(func(w): return r.intersects(Rect2(w + world.position - Vector2(8, 18), Vector2(16, 18))))
+
+func _left() -> void:
 	var s := Game.s
 	var ox := Game.view.x - 320
-	var oy := Game.view.y - 180
-	var pad := maxf(0, floorf((Game.view.x - 460) / 2))   # auf sehr breiten Monitoren zur Mitte rücken
-	if Game.set_.fps: text(Vector2(0, Game.view.y - 4), "%d FPS" % Engine.get_frames_per_second(), GOLD, 10, HORIZONTAL_ALIGNMENT_RIGHT, Game.view.x - 4)
+	var pad := maxf(0, floorf((Game.view.x - 460) / 2))
 	draw_set_transform(Vector2(pad, 0))
 	var row := 8 * ((int(s.max_hp) / 2 - 1) / 10)
 	for i in int(s.max_hp) / 2:
@@ -34,6 +44,27 @@ func _draw() -> void:
 	var bx := 62
 	for k in s.buff:     # laufende Nahrungswirkung
 		text(Vector2(bx, 21), "%s %d" % [Game.t("buff_" + k), ceilf(s.buff[k][1])], Color("90e8a0")); bx += 50
+
+func _item() -> void:
+	var s := Game.s
+	var ox := Game.view.x - 320
+	var pad := maxf(0, floorf((Game.view.x - 460) / 2))
+	draw_set_transform(Vector2(ox - pad, 0))
+	draw_rect(Rect2(291, 4, 24, 24), Color("0c0a18")); draw_rect(Rect2(292, 5, 22, 22), Color("d0a850")); draw_rect(Rect2(293, 6, 20, 20), Color("1c1732", 0.95))
+	if s.item != "":
+		icon(Vector2(295, 8), s.item)
+		if Game.items[s.item].stack > 1: text(Vector2(305, 26), str(Game.count(s.item)))
+	glyph(Vector2(288 - maxf(0, width(Controls.glyph("item")) - 6), 22), "item")
+
+func _draw() -> void:
+	if world == null or world.player == null: return
+	if part == "left": _left(); return
+	if part == "item": _item(); return
+	var s := Game.s
+	var ox := Game.view.x - 320
+	var oy := Game.view.y - 180
+	var pad := maxf(0, floorf((Game.view.x - 460) / 2))   # auf sehr breiten Monitoren zur Mitte rücken
+	if Game.set_.fps: text(Vector2(0, Game.view.y - 4), "%d FPS" % Engine.get_frames_per_second(), GOLD, 10, HORIZONTAL_ALIGNMENT_RIGHT, Game.view.x - 4)
 	draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if world.fire_t > 0 and not world.solved: center(40, "%d" % ceilf(world.fire_t), Color("ff9850"), 19)
 	if not world.archery.is_empty(): center(38, "%.1f" % maxf(0, world.archery.t), GOLD, 19); center(50, "%d/%d" % [world.archery.hits, world.m.archery.need])
@@ -45,14 +76,18 @@ func _draw() -> void:
 		var q := (Vector2(g[0] * 16 + 8, g[1] * 16 + 4) + world.position).clamp(Vector2(14, 14), Game.view - Vector2(14, 14))
 		draw_circle(q, 7 + sin(world.age * 8), Color(GOLD, 0.35)); icon(q - Vector2(8, 8 + 2 * sin(world.age * 6)), "seal_light")
 		draw_set_transform(Vector2(floorf(ox / 2), 0))
+	if not world.hunt.is_empty():
+		var h: int = world.hunt_heat()
+		center(38, "%.0f" % ceilf(world.hunt.t), GOLD, 19); center(50, "%d/%d" % [world.hunt.n, world.m.hunt.need])
+		center(64, Game.t("hot_%d" % h), Color("8cc8ff").lerp(Color("ff6040"), h / 4.0), 19)
+	if world.replay != "" and world.arena: center(38, "%.1f" % world.replay_t, GOLD, 19)
+	if Game.gear("seek") > 0:      # Ring der Schatzsuche
+		draw_set_transform(Vector2.ZERO)
+		for q in world.secrets_near(130):
+			var c: Vector2 = q.position + world.position + Vector2(0, -20 - 2 * sin(world.age * 5))
+			for i in 4: draw_line(c, c + Vector2.from_angle(i * PI / 2 + world.age) * (4 + sin(world.age * 6)), Color(1, 0.9, 0.4, 0.9), 1)
+		draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if world.slow_t > 0: draw_rect(Rect2(120, 6, 80, 4), Color("0c0a18")); draw_rect(Rect2(121, 7, 78 * world.slow_t / Game.weapons.chrono.time, 2), Color("90d8ff"))
-	# Itemfeld
-	draw_set_transform(Vector2(ox - pad, 0))
-	draw_rect(Rect2(291, 4, 24, 24), Color("0c0a18")); draw_rect(Rect2(292, 5, 22, 22), Color("d0a850")); draw_rect(Rect2(293, 6, 20, 20), Color("1c1732", 0.95))
-	if s.item != "":
-		icon(Vector2(295, 8), s.item)
-		if Game.items[s.item].stack > 1: text(Vector2(305, 26), str(Game.count(s.item)))
-	glyph(Vector2(288 - maxf(0, width(Controls.glyph("item")) - 6), 22), "item")
 	draw_set_transform(Vector2(floorf(ox / 2), oy))
 	if world.boss and world.age > 0.3:
 		var b = world.boss

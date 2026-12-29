@@ -178,6 +178,20 @@ def astraios(m):
     for i in range(7): t=np.pi+i*np.pi/6;line(a,cx+np.cos(t)*10,16+np.sin(t)*9,cx+np.cos(t)*(16+(i%2)*3),16+np.sin(t)*(15+(i%2)*3)*.95,GD[2+(i%2)],2)
     return outline(a)
 save(sheet([astraios(i) for i in range(4)]),S+"astraios.png")
+# ---- 1.0.0: Sternaltar, Grabstelle, Spiegel ----
+def altar(k):
+    a=new(24,34);R=ramp("38406c","6470a0","98a4d0","d4dcf4");rect(a,3,27,18,6,R[1]);rect(a,3,27,18,1,R[3]);rect(a,6,17,12,10,R[2]);rect(a,6,17,3,10,R[3]);rect(a,16,17,2,10,R[0]);rect(a,4,14,16,3,R[2]);rect(a,4,14,16,1,R[3])
+    c=ramp("404868","7078a0","a0a8c8") if k==0 else ramp("e0b030","fff080","ffffff")
+    for i in range(5): t=-np.pi/2+i*2*np.pi/5;line(a,12,8,12+np.cos(t)*6,8+np.sin(t)*6,c[1],2)
+    blob(a,12,8,3,3,c);return outline(a)
+def dig(k):
+    a=new(18,14);E=ramp("4c3420","785434","a07848");blob(a,9,8,7.6,4.6,E);
+    if k==0: line(a,5,5,13,11,hexc("c83040"),2);line(a,13,5,5,11,hexc("c83040"),2)
+    else: blob(a,9,8,5,2.8,ramp("201410","342218"))
+    return a
+def mirror():
+    a=new(26,42);blob(a,13,18,11.4,17,GD);blob(a,13,18,9,14.4,ramp("283468","4c74b8","98c8f0","f0fcff"));line(a,8,26,17,8,hexc("ffffff"),1);line(a,11,28,19,12,hexc("d0ecff"),1);rect(a,6,36,14,5,GD[1]);rect(a,6,36,14,1,GD[3]);return outline(a)
+save(sheet([altar(0),altar(1)]),S+"altar.png");save(sheet([dig(0),dig(1)]),S+"dig.png");save(mirror(),S+"mirror.png")
 if __name__=="__main__":
     C=new(420,470);rect(C,0,0,420,470,(88,104,104,255));y=0
     for row in(("cave_ice","cave_tomb","cave_mine","cave_well","cave_tower"),("vault","lens","prism","goal","moonstone","moonwall","glass","rockspike","vshard"),("vitra",),("nefrun",),("grahl",),("lunara",),("astraios",)):

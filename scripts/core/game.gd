@@ -19,7 +19,7 @@ var view := Vector2(320, 180)    # sichtbarer Ausschnitt in Spielpixeln, im Brei
 var s := {}                      # aktueller Spielstand
 var slot := 1
 var save_dir := "user://"
-var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "wide": true, "bigtext": false, "smooth": true, "fps": false, "full": false, "binds": {}}
+var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "wide": true, "bigtext": false, "smooth": true, "fps": false, "sens": 5, "full": false, "binds": {}}
 var _tex := {}
 
 func _ready() -> void:
@@ -34,10 +34,11 @@ func _ready() -> void:
 func apply_display() -> void:
 	var sm: bool = set_.smooth and DisplayServer.get_name() != "headless"
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS if set_.smooth else Window.CONTENT_SCALE_MODE_VIEWPORT
+	get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL if set_.smooth else Window.CONTENT_SCALE_STRETCH_INTEGER      # sonst bleibt bei krummen Fenstergrößen ein schwarzer Rand
 	get_tree().physics_interpolation = sm
 	if DisplayServer.get_name() == "headless": return
 	var fs := DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
-	if set_.full != fs: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if set_.full else DisplayServer.WINDOW_MODE_MAXIMIZED)
+	if set_.full != fs: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if set_.full else DisplayServer.WINDOW_MODE_MAXIMIZED)
 func px(v: Vector2) -> Vector2: return v if set_.smooth else v.round()
 
 func apply_view() -> void:
@@ -142,6 +143,9 @@ func take(id: String, n := 1) -> bool:
 	bag(id)[id] = count(id) - n
 	if bag(id)[id] <= 0:
 		bag(id).erase(id)
+		if s.weapon == id:      # abgegebene Waffe: nächstbeste in die Hand
+			s.weapon = ""
+			for k in s.inv: if weapons.has(k) and weapons[k].has("reach") and (s.weapon == "" or weapons[k].damage > weapons[s.weapon].damage): s.weapon = k
 		if s.item == id: s.item = ""; cycle_item()
 	return true
 
@@ -301,6 +305,25 @@ func migrate(d: Dictionary, _from: int) -> Dictionary:
 	if base.armor == "": base.armor = "clothes"
 	for k in base.inv: base.seen[k] = true
 	return base
+
+# --- Wetter ---------------------------------------------------------------------------
+## Wechselt alle zweieinhalb Minuten. Je Landschaft andere Möglichkeiten: "", rain, storm, fog, sand, blizzard
+const WEATHER := {"village": ["", "", "", "", "rain", "rain", "storm", "fog"], "forest": ["", "", "", "rain", "rain", "storm", "fog", "fog"], "lake": ["", "", "", "rain", "rain", "fog", "storm", ""], "coast": ["", "", "", "rain", "storm", "fog", "", ""], "mystic": ["", "", "fog", "fog", "fog", "rain", "", ""], "snow": ["", "", "", "", "", "blizzard", "blizzard", "fog"], "desert": ["", "", "", "", "sand", "sand", "sand", ""], "sky": ["", "", "", "storm", "fog", "", "", "rain"], "ash": ["", "", "", "", "", "storm", "", ""]}
+var force_weather := "-"        # für Tests und Bilder
+func weather(theme: String) -> String:
+	if force_weather != "-": return force_weather
+	var n := int(float(s.time) / 150.0)
+	if n == 0 or not WEATHER.has(theme): return ""
+	return WEATHER[theme][posmod(hash("%s%d" % [theme, n]), 8)]
+
+# --- Sternenschmiede --------------------------------------------------------------------
+const OPT := ["vitra", "nefrun", "grahl", "lunara", "astraios"]
+const STORY := ["merchant", "ghost", "love", "kids", "stars"]
+## Was für das geheime Ende noch fehlt: [[Text, erreicht, gesamt]]
+func forge_needs() -> Array:
+	var sh: Array = progress().st_shard
+	return [["st_shard", sh[0], sh[1]], ["need_opt", OPT.filter(func(b): return flag("boss_" + b)).size(), 5], ["need_story", STORY.filter(func(q): return quest(q) == "done").size(), 5], ["need_seal", int(count("star_seal") > 0), 1]]
+func forge_open() -> bool: return forge_needs().all(func(n): return n[1] >= n[2])
 
 # --- Abschluss --------------------------------------------------------------------
 ## Übersicht: Name -> [erreicht, gesamt]

@@ -127,5 +127,32 @@
  },
  "wager": {
   "stages": 1
+ },
+ "merchant": {
+  "stages": 3
+ },
+ "ghost": {
+  "stages": 3
+ },
+ "goldrod": {
+  "stages": 1
+ },
+ "love": {
+  "stages": 3
+ },
+ "curse": {
+  "stages": 3
+ },
+ "kids": {
+  "stages": 1
+ },
+ "smith": {
+  "stages": 2
+ },
+ "stars": {
+  "stages": 1
+ },
+ "treasure": {
+  "stages": 1
  }
 }

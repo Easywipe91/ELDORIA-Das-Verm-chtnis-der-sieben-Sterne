@@ -16,7 +16,7 @@ L={
 "r_hainfurt":["Hainfurt","Hainfurt"],"r_forest":["Flüsterpfad","Whisper Path"],"r_temple":["Waldtempel","Forest Temple"],
 "credits_text":["Code, Pixelgrafik und Klänge: eigens für dieses Projekt mit Claude erstellt. Engine: Godot (MIT-Lizenz).","Code, pixel art and audio: made for this project with Claude. Engine: Godot (MIT license)."],
 "n_mira":["Mira","Mira"],"n_torben":["Torben","Torben"],"n_fynn":["Fynn","Fynn"],"n_greta":["Greta","Greta"],"n_brom":["Brom","Brom"],"n_oskar":["Oskar","Oskar"],"n_lina":["Lina","Lina"],"n_rurik":["Rurik","Rurik"],"n_elira":["Elira","Elira"],
-"intro1":["In der Nacht fiel ein Stern über Hainfurt.","One night a star fell over Hainfurt."],
+"intro4":["Am Morgen war ihr Haus leer. Kael nahm das Amulett und ging zu Rurik, der alten Wache.","By morning her house was empty. Kael took the amulet and went to Rurik, the old guard."],"intro1":["In der Nacht fiel ein Stern über Hainfurt.","One night a star fell over Hainfurt."],
 "intro2":["„Kael … das Amulett … schütze es.“ Die Stimme deines Vaters.","'Kael … the amulet … protect it.' Your father's voice."],
 "intro3":["Schatten kamen. Morvath nahm Tante Mira mit sich.","Shadows came. Morvath carried off Aunt Mira."],
 "rurik1":["Kael! Nimm Schwert und Schild. Im Waldtempel im Nordosten liegt ein Siegel – dorthin zog der Schatten.","Kael! Take sword and shield. The shadow headed north-east, to the seal in the Forest Temple."],
@@ -700,6 +700,7 @@ for cx,cy,rx,ry in [(17.5,25,7,3.6),(8,19,5,3.6),(27,19,5,3.6),(17.5,14,6,4),(17
         for i in range(1,35):
             if ((i-cx)/rx)**2+((j-cy)/ry)**2<=1: g[j][i]="."
 for x,y,w,h in [(17,8,2,17),(10,21,4,2),(22,21,4,2),(9,15,4,2),(22,15,4,2)]: rect(g,x,y,w,h,":")
+rect(g,4,13,3,1,".");rect(g,30,13,3,1,".")
 rect(g,14,0,8,3,"#");g[2][17]="O";g[2][18]="O";rect(g,17,3,2,6,":")
 for x,y in [(13,24),(23,26),(5,18),(30,18),(13,13),(22,12),(12,6),(23,6),(8,17),(27,21)]:
     if g[y][x]==".": g[y][x]="T"
@@ -737,9 +738,16 @@ def reach(k):
             p=(x+a,y+c)
             if 0<p[0]<W-1 and 0<p[1]<H-1 and p not in s and p not in bl and t[p[1]][p[0]] in ".:,i": s.add(p);st.append(p)
     return s,bl
+def frei(k,p): # nichts Hohes direkt davor, das den Gegenstand verdeckt
+    t=M[k]["tiles"];H=len(t)
+    if any(p[1]+c<H and t[p[1]+c][p[0]+a] in "TB" for c in(1,2) for a in(-1,0,1)): return False
+    return not any(e[0]=="house" and e[2]-1<=p[0]<=e[2]+5 and e[3]-3<=p[1]<e[3]+3 for e in M[k]["ent"])
+QU=json.load(open("data/quests.json"));ALT=[]
+exec(open("tools/inhalt_quests.py").read())
+dump("quests",QU);dump("npcs",N);dump("shops",SH)
 for k,l in SCATTER.items():
     R=random.Random("eldoria"+k);s,bl=reach(k);t=M[k]["tiles"]
-    f=sorted(p for p in s if t[p[1]][p[0]]=="." and all((p[0]+a,p[1]+c) not in bl for a in(-1,0,1) for c in(-1,0,1)) and all(t[p[1]+c][p[0]+a]!=":" for a in(-1,0,1) for c in(-1,0,1)) and 1<p[0]<len(t[0])-2 and 2<p[1]<len(t)-2)
+    f=sorted(p for p in s if t[p[1]][p[0]]=="." and all((p[0]+a,p[1]+c) not in bl for a in(-1,0,1) for c in(-1,0,1)) and all(t[p[1]+c][p[0]+a]!=":" for a in(-1,0,1) for c in(-1,0,1)) and 1<p[0]<len(t[0])-2 and 2<p[1]<len(t)-2 and frei(k,p))
     used=[]
     for it,n in l:
         for i in range(n):
@@ -753,7 +761,7 @@ ERR=[]
 SOL="THFBL~#XbIlgPoc"
 for k,m in M.items():
     t=m["tiles"];W,H=len(t[0]),len(t);seen={tuple(m["start"])};st=list(seen)
-    sol={(e[2],e[3]) for e in m["ent"] if e[0] in("sign","chest","npc","shrine","crystal","brazier","core","vault","cave","lens","prism","goal","moon","glass")}
+    sol={(e[2],e[3]) for e in m["ent"] if e[0] in("sign","chest","npc","shrine","crystal","brazier","core","vault","cave","lens","prism","goal","moon","glass","altar","dig","mirror")}
     while st:
         x,y=st.pop()
         for d in((1,0),(-1,0),(0,1),(0,-1)):

@@ -13,6 +13,10 @@ var anim := randf() * 5
 var face := Vector2.DOWN
 var slide := Vector2.ZERO
 var home := Vector2i.ZERO
+var path: Array[Vector2i] = []     # NPC-Spaziergang
+var wait := randf_range(3, 9)
+var steps := 0.0
+var sh: Sprite2D
 
 func _init(t: String, tl: Vector2i, k := "", a := []) -> void:
 	type = t; tile = tl; key = k; args = a; home = tl
@@ -53,6 +57,9 @@ func _ready() -> void:
 		"moon": make("moonstone", 2)
 		"moonwall": make("moonwall", 4); solid = false; z_index = -1
 		"glass": make("glass")
+		"mirror": make("mirror"); world.light(position + Vector2(0, -20), Color(0.6, 0.8, 1), 0.7, self)
+		"altar": make("altar", 2); on = Game.flag(key); spr.frame = int(on)
+		"dig": make("dig", 2); solid = false; z_index = -1; on = Game.flag(key); spr.frame = int(on); visible = Game.flag("pick_map" + key.substr(3))
 		"core": make("core", 3); world.light(position + Vector2(0, -22), Color(1, 0.6, 0.8), 0.32, self)
 		"veil": make("veil", 3)
 		"ship": make("ship"); solid = false
@@ -80,7 +87,7 @@ func _ready() -> void:
 			add_child(f)
 			world.light(position + Vector2(0, -8), Color(1, 0.72, 0.4), 1.0, self)
 	if type == "house": position.y = (tile.y + 3) * 16; spr.offset.y = -spr.texture.get_height() + 2
-	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass", "cave", "vault"] and not hidden_: world.cast(spr, position)
+	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass", "cave", "vault"] and not hidden_: sh = world.cast(spr, position)
 
 func light_up(v: bool) -> void:
 	on = v
@@ -88,12 +95,13 @@ func light_up(v: bool) -> void:
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass"] or (type in ["chest", "vault"] and not on and not hidden_)
+func can_talk() -> bool: return type in ["core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	anim += dt
 	match type:
 		"shrine": spr.frame = int(anim * 2) % 2
+		"plate": spr.modulate = Color.WHITE if on else Color.WHITE * (1.15 + 0.3 * sin(anim * 3)); spr.modulate.a = 1
 		"veil": spr.frame = int(anim * 5) % 3; spr.modulate.a = 0.75 + 0.2 * sin(anim * 2)
 		"ship": spr.position.y = roundf(sin(anim * 1.3) * 1.5)
 		"core": spr.frame = int(anim * 3) % 3; spr.position.y = roundf(sin(anim * 1.6) * 2)
@@ -112,6 +120,7 @@ func tick(dt: float) -> void:
 			else:
 				var p: Vector2 = world.player.position - position
 				face = Actor.four(p) if p.length() < 40 else Vector2.DOWN
+				if _stroll(dt, p.length()): return
 				spr.frame_coords = Vector2i(22 if fmod(anim, 3.7) < 0.13 else (21 if fmod(anim, 1.7) < 0.75 else 0), 1 if face.y < 0 else (0 if face.y > 0 else 2))
 				spr.scale.x = -1 if face.x < 0 else 1
 		"block": if slide != Vector2.ZERO:
@@ -119,8 +128,52 @@ func tick(dt: float) -> void:
 			slide -= s
 			position += s
 		"tree": # Baum vor dem Spieler wird durchsichtig
-			var q: Vector2 = world.player.position - position
-			modulate.a = move_toward(modulate.a, 0.45 if absf(q.x) < 15 and q.y < -8 and q.y > -34 else 1.0, dt * 4)
+			_see_through(dt, 0.25)
+		"house": _see_through(dt, 0.45)
+
+## Bäume und Häuser werden durchsichtig, sobald sie Kael, Gegner, Leute, Truhen oder Fundstücke verdecken.
+var hides := false
+var look := randi() % 6
+func _see_through(dt: float, to: float) -> void:
+	look += 1
+	if look % 6 == 0:      # reicht zehnmal je Sekunde
+		hides = false
+		var r := Rect2(position + spr.offset + spr.position, Vector2(spr.texture.get_size())).grow(-2)
+		if r.intersects(Rect2(world.cam - Vector2(20, 20), Game.view + Vector2(40, 40))):
+			for w in world.watched: if w.y < position.y - 3 and r.intersects(Rect2(w - Vector2(6, 15), Vector2(12, 14))): hides = true; break
+	if modulate.a != (to if hides else 1.0): modulate.a = move_toward(modulate.a, to if hides else 1.0, dt * 4)
+
+## Tagesablauf: tagsüber kleine Runden um den eigenen Platz, nachts vor der nächsten Haustür.
+func _stroll(dt: float, near: float) -> bool:
+	if world.indoor or not Game.npcs[key].has("walk"): return false
+	if near < 34 and path.is_empty() or world.talking == self: wait = maxf(wait, 2); return false
+	if path.is_empty():
+		wait -= dt
+		if wait > 0: return false
+		wait = randf_range(5, 14)
+		var goal := home
+		if Game.is_night(): goal = world.door_near(home)
+		else:
+			for i in 8:
+				var q: Vector2i = home + Vector2i(randi_range(-3, 3), randi_range(-2, 2))
+				if not world.blocked(q, 1): goal = q; break
+		if goal != tile: path = world.npc_path(tile, goal)
+		return false
+	var n := path[0]
+	var ptl := Vector2i((world.player.position / 16).floor())
+	if world.solids.get(n, self) != self or ptl == n or near < 16:
+		wait = 2; path.clear(); return false
+	world.solids[n] = self
+	var to := Vector2(n) * 16 + Vector2(8, 16)
+	var d := to - position
+	position = position.move_toward(to, 26 * dt); steps += 26 * dt
+	face = Actor.four(d, face)
+	if position.distance_to(to) < 0.5:
+		if world.solids.get(tile) == self: world.solids.erase(tile)
+		tile = n; world.solids[tile] = self; path.pop_front()
+	spr.frame_coords = Vector2i(1 + int(steps / 4.6) % 8, 1 if face.y < 0 else (0 if face.y > 0 else 2)); spr.scale.x = -1 if face.x < 0 else 1
+	if sh: sh.position = position + Vector2(0, -2); sh.frame = spr.frame
+	return true
 
 func appear() -> void:
 	if not hidden_: return

@@ -287,6 +287,13 @@ mage("wraith",("38285c","6448a0","9474d0","c4a8f4"),("38285c","6448a0","9474d0")
 fig("soulknight",P(("343058","605c90","a09ccc","e0dcff"),("40346c","6c5ca0","a090d4"),("5c2048","983c78","d880b8"),skin=("2c2840","54507c","8c88b4"),pants=("343058","605c90"),boot=("343058","605c90","a09ccc"))|{"M":hexc("ff80d0")},HD,HU,HS)
 fig("shadeguard",P(("3c2030","703c54","a86480","e8a4b8"),("3c2438","643c58","90587c"),("701020","b82840","f86070"),skin=("3c2030","703c54","a86480"),pants=("3c2030","643c58"),boot=("3c2030","703c54","a86480"))|{"M":hexc("ffb030")},HD,HU,HS)
 mage("shademage",("240810","581020","982838","e06060"),("240810","581020","982838"),("a87c28","e8c048","fff4a0"),"ffe060")
+# --- 1.0.0
+fig("mordain",P(("4c2c50","7c4c80","b080b0","e0b8dc"),("2c4c3c","4c7c5c","80b890"),("a87c28","e8c048","fff4a0"),skin=("8c5038","c4845c","ecb488")),BD,None,BS)
+fig("alma",P(("8898b8","b4c4dc","dce8f4","ffffff"),("6078a0","90a8cc","c4d8f0"),("8898b8","c4d4ec","f4faff"),skin=("7088b0","a8c0dc","dcecfc"),pants=("6078a0","90a8cc"),boot=("5068a0","7890b8","a8c0dc"),eye="4058a0"),LD,LU,LS_)
+fig("pip",P(("84400c","c87020","f8a848","ffdc98"),("205c5c","389090","78ccc0"),("98283c","d85058","ffa090")))
+fig("lumi",P(("b08c40","e8c868","fff0a0","fffcdc"),("6c3868","b060a0","f0a0d8"),("3c6ca0","70a8dc","c0e4fc"),eye="3868a8"),LD,LU,LS_)
+fig("magus",P(("a0a0c0","d4d4ec","f4f4ff","ffffff"),("d0c8f0","ece8ff","ffffff"),("a87c28","f0c848","fff4a0"),eye="5060c0"),BD,None,BS)
+fig("maga",P(("303878","5868b8","98a8f0","dce4ff"),("d0c8f0","ece8ff","ffffff"),("a87c28","f0c848","fff4a0"),eye="5060c0"),LD,LU,LS_)
 NM=("lina","brom","skeleton","guard","mage","eldrin","torben","pirate","archer","mummy")
 C=new(32*12,32*10);rect(C,0,0,32*12,320,(92,150,88,255))
 for i,n in enumerate(NM):

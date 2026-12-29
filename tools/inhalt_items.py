@@ -90,6 +90,13 @@ X={
 "key_frag":["Schlüssel-Fragment","Key Fragment","Drei ergeben den Ruinenschlüssel.","Three form the ruin key.","quest",3,0,0,0,"",{},"sahran, oase"],
 "ruin_key":["Ruinenschlüssel","Ruin Key","Öffnet das Grabmal der Könige.","Opens the Tomb of Kings.","quest",1,0,0,1,"",{},"3 fragments"],
 "old_seal":["Altes Siegel","Old Seal","Vom Tor der Vergessenen Mine.","From the gate of the Forgotten Mine.","quest",1,0,0,0,"",{},"torben"],
+"old_map":["Alte Karte","Old Map","Ein Kreuz, ein Fluss, ein Kaffeefleck.","A cross, a river, a coffee stain.","quest",5,0,0,0,"",{},"liora, villages"],
+"broken_amulet":["Zerbrochenes Amulett","Broken Amulet","Ein grüner Stein an einem zerrissenen Band.","A green stone on a torn cord.","quest",1,0,0,0,"",{},"aschenlande"],
+"heirloom":["Familienerbstück","Family Heirloom","Eine Spieluhr. Sie kennt nur ein Lied.","A music box. It knows only one song.","quest",1,0,0,0,"",{},"linas haus"],
+"medallion":["Verlorenes Medaillon","Lost Medallion","Innen steht ein Name.","There is a name inside.","quest",1,0,0,0,"",{},"frostpfad"],
+"reply":["Dorans Antwort","Doran's Answer","Dreimal durchgestrichen, einmal ehrlich.","Crossed out three times, honest once.","quest",1,0,0,0,"",{},"doran"],
+"sealed_box":["Versiegelte Truhe","Sealed Box","Klein, schwer, und sie atmet.","Small, heavy, and it breathes.","quest",1,0,0,0,"",{},"malik"],
+"star_fragment":["Sternenfragment","Star Fragment","Eines von sieben.","One of seven.","quest",7,0,0,1,"",{},"star altars"],
 "star_seal":["Sternensiegel","Star Seal","Der Schlüssel zur Sternenschmiede.","The key to the Star Forge.","quest",1,0,0,2,"",{},"eldrin"],
 # Sammelstücke
 "crystal_shard":["Kristallscherbe","Crystal Shard","Mordain tauscht sie.","Mordain trades for them.","collectible",99,0,0,0,"",{},"world"],

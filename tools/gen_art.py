@@ -172,7 +172,9 @@ def block():
     rect(a,0,13,16,1,SN[0]);rect(a,0,14,16,5,SN[1]);rect(a,1,15,6,3,ramp("60688c")[0]);rect(a,0,19,16,1,OUT);rect(a,0,0,1,20,SN[1]);rect(a,15,0,1,20,SN[0]);return a
 save(block(),S+"block.png")
 def plate(d):
-    a=new(16,16);rect(a,1,2,14,13,SN[0]);rect(a,2,2+d,12,11-d,GD[1] if d else SN[2]);rect(a,2,2+d,12,1,GD[3] if d else SN[4]);rect(a,5,5+d,6,4,GD[2] if d else SN[3]);return a
+    # gleiches Kreuz wie auf dem Block, goldener Rahmen: hier gehört er hin
+    a=new(16,16);c=hexc("f0fcff") if d else hexc("78b8ff");rect(a,0,1,16,15,OUT);rect(a,1,2,14,13,GD[1]);rect(a,1,2,14,1,GD[3]);rect(a,1,14,14,1,GD[0]);rect(a,3,4,10,9,hexc("5890e0") if d else hexc("182850"))
+    rect(a,7,5,2,7,c);rect(a,4,7,8,2,c);return a
 save(sheet([plate(0),plate(2)]),S+"plate.png")
 def crystal(sym,on):
     a=new(18,28);rect(a,3,21,12,5,SN[1]);rect(a,3,21,12,1,SN[3]);c={"moon":ramp("38509c","6890e0","c0dcff"),"sun":ramp("a05818","f0a030","fff0a0"),"star":ramp("70389c","b870e0","f4d0ff")}[sym]
@@ -194,6 +196,19 @@ def door(k):
     for y in(2,12): rect(a,0,y,32,3,m[1]);rect(a,0,y,32,1,m[2])
     blob(a,16,8.5,5,5,m);rect(a,15,6,2,3,OUT);rect(a,14,9,4,2,OUT);return a
 save(np.concatenate([door(k) for k in("key","gate","boss")],0),S+"door.png")
+def sdoor(k): # schmale Tür in der Seitenwand, 16 breit, mit ganzem Schloss
+    a=new(16,18);c=WD if k!="gate" else SN
+    if k=="gate":
+        rect(a,0,0,16,16,hexc("100c1c"))
+        for x in(1,5,9,13): rect(a,x,0,2,16,SN[2]);rect(a,x,0,1,16,SN[4])
+        for y in(3,11): rect(a,0,y,16,2,SN[1]);rect(a,0,y,16,1,SN[3])
+        return a
+    m=GD if k=="key" else ramp("5c1838","a02c54","e05c78","ffb0b8")
+    rect(a,0,0,16,16,c[1])
+    for x in range(0,16,4): rect(a,x,0,1,16,c[0]);rect(a,x+1,0,1,16,c[2])
+    for y in(0,14): rect(a,0,y,16,2,m[1]);rect(a,0,y,16,1,m[2])
+    rect(a,0,0,1,16,c[0]);rect(a,15,0,1,16,c[0]);blob(a,8,8,4.4,4.4,m);rect(a,7,5,2,3,OUT);rect(a,6,8,4,2,OUT);return a
+save(np.concatenate([sdoor(k) for k in("key","gate","boss")],0),S+"door_side.png")
 a=new(10,16);rect(a,4,8,2,7,WD[1]);rect(a,3,7,4,2,GD[1]);save(outline(a),S+"torch.png")
 FL=ramp("c83818","f88028","ffd850","fffcd0")
 def flame(i):
@@ -370,6 +385,11 @@ for k,f in {
 "vault_key":keyi(YEL,("801c38","ff8890")),"village_key":keyi(BRN),"key_frag":frag,"ruin_key":keyi(R_("785018","c89840","fff0b0"),("185060","60ccc0")),"old_seal":lambda a:(blob(a,8,8,6.4,6.4,BRN),blob(a,8,8,4,4,R_("701c10","c0401c","f88c38"))),"star_seal":lambda a:(blob(a,8,8,7.4,7.4,GD),star(CYA)(a)),
 "crystal_shard":shardi(R_("188878","50e0c0","e0fff4")),"old_coin":lambda a:(blob(a,8,8,6,6,BRN),rect(a,6,6,4,4,OUT),rect(a,7,7,2,2,BRN[2])),"lost_page":page(("3858b8","c0f0ff")),"rare_flower":lambda a:(line(a,8,14,8,8,LF[2],1),[blob(a,8+np.cos(t)*3.6,6+np.sin(t)*3.6,2.4,2.4,R_("c04018","ff8838","ffe0a0")) for t in np.linspace(0,6.28,6)[:-1]],blob(a,8,6,1.6,1.6,GD)),
 "fossil":lambda a:(blob(a,8,8,6.4,6,SD),[blob(a,8+np.cos(t)*(5-t*.6),8+np.sin(t)*(5-t*.6),.9,.9,BRN) for t in np.linspace(0,8,50)]),"artifact":lambda a:(rect(a,4,12,8,2,GD[1]),rect(a,5,3,6,9,GD[2]),rect(a,5,3,2,9,GD[3]),blob(a,8,7,2,2.4,CYA)),
+"old_map":lambda a:(rect(a,2,3,12,10,hexc("dcc890")),rect(a,2,3,12,1,hexc("f4e8c0")),line(a,3,10,7,7,hexc("5080a8"),1),line(a,7,7,9,9,hexc("5080a8"),1),line(a,10,5,12,7,hexc("c02838"),1),line(a,12,5,10,7,hexc("c02838"),1),line(a,6,3,6,12,hexc("b8a068"),1)),
+"broken_amulet":lambda a:(line(a,3,1,6,6,BRN[1]),line(a,13,3,10,7,BRN[1]),blob(a,8,10,4.4,4.4,GRN),line(a,8,6,9,10,OUT),line(a,9,10,7,14,OUT)),
+"heirloom":lambda a:(rect(a,2,7,12,7,BRN[1]),rect(a,2,7,12,1,BRN[2]),rect(a,2,3,12,4,BRN[0]),blob(a,8,5,2,2.4,WHT),rect(a,4,9,8,3,GD[2]),rect(a,14,9,2,1,GD[1])),
+"medallion":lambda a:(line(a,4,1,8,7,GD[2]),line(a,12,1,8,7,GD[1]),blob(a,8,10,4.6,4.6,GD),blob(a,8,10,2,2,RED)),
+"reply":page(("203890","98d0ff")),"sealed_box":lambda a:(rect(a,2,5,12,9,DRK[1]),rect(a,2,5,12,1,DRK[2]),rect(a,7,4,2,11,GD[1]),rect(a,2,9,12,1,GD[1]),blob(a,8,9.5,2,2,R_("801c38","ff70a0"))),"star_fragment":star(CYA),
 }.items(): ic(k,f)
 RED,BLU,PUR,ORA,GRN=HAUS
 ORDER=["sword","iron_sword","shield","iron_shield","lightbow","bomb","potion_s","potion_l","mana_s","slime","iron","heart_piece","star_shard","seal_light","key","big_key","dmap","compass","amulet","spin_scroll","coin","heart","steel_sword","leather","frostcoat","ring_str","ring_def","ring_spd","fire","frost","chrono","tide_boots","seal_time","seal_water","fish","fish_fried","soup","berries","pearl","shell","sled","note","ice_crystal","hook","hammer","wind_cloak","firerobe","skyplate","ring_life","ring_luck","ring_mage","star_sword","gust","seal_fire","seal_earth","seal_wind","storm_boots","ember_ore","spice","feather","scroll","curry","cloudcake","tools","shadow_cloak","shadow","nova","mirror_shield","moon_blade","star_blade","moonflower","lost_ring","letter","seal_shadow"]

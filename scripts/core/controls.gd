@@ -123,7 +123,7 @@ func back() -> bool: return just("dodge") or just("back") or just("pause")
 func vec() -> Vector2:
 	if use_bot: return Vector2(int(held("right")) - int(held("left")), int(held("down")) - int(held("up"))).limit_length()
 	var v := Input.get_vector("left", "right", "up", "down")
-	return v.normalized() if v.length() > 0.6 else v
+	return v.normalized() if v.length() > 1.0 - 0.08 * int(Game.set_.sens) else v
 
 func rumble(weak: float, strong: float, t: float) -> void:
 	if pad and Game.set_.vibration and not use_bot: Input.start_joy_vibration(device, weak, strong, t)

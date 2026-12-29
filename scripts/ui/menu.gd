@@ -8,6 +8,10 @@ const CATS := ["weapon", "shield", "armor", "ring", "amulet", "boots", "tool", "
 var sorting := 0
 ## Bilder der Enden: [Karte, Ausschnitt, Tönung, Figuren [Bild, x, y, Reihe, geht], Text]
 const SLIDES := {
+	"i": [["hainfurt", Vector2(130, 70), Color(0.42, 0.5, 0.95), [["mira", 146, 98, 0, 0], ["kael", 166, 98, 0, 0], ["dog", 210, 104, 0, 0]], "intro1"],
+		["schmiede", Vector2(0, 0), Color(0.3, 0.34, 0.75), [["kael", 160, 112, 1, 0]], "intro2"],
+		["hainfurt", Vector2(130, 70), Color(0.5, 0.36, 0.72), [["MORVATH", 214, 104, 0, 1], ["mira", 176, 100, 2, 1], ["shadeguard", 146, 98, 2, 1], ["shademage", 250, 96, 2, 1], ["shadeguard", 286, 104, 2, 1]], "intro3"],
+		["hainfurt", Vector2(130, 70), Color(1, 0.86, 0.74), [["kael", 150, 98, 2, 0], ["rurik", 178, 98, 0, 0]], "intro4"]],
 	"a": [["herz", Vector2(0, 0), Color(1, 0.85, 0.95), [["kael", 160, 100, 1, 0], ["CORE", 160, 78, 0, 0]], "ea1"],
 		["herz", Vector2(0, 0), Color(1.1, 1.05, 1), [["kael", 142, 98, 2, 0], ["elenya", 178, 98, 0, 0]], "ea2"],
 		["schatten", Vector2(120, 20), Color(0.75, 0.7, 0.95), [["arvand", 160, 96, 0, 0]], "ea3"],
@@ -17,7 +21,12 @@ const SLIDES := {
 		["herz", Vector2(0, 0), Color(0.8, 0.9, 1.2), [["kael", 160, 108, 1, 0], ["elenya", 160, 74, 0, 0]], "eb2"],
 		["hainfurt", Vector2(130, 90), Color(1, 0.95, 0.85), [["mira", 130, 88, 2, 0], ["arvand", 156, 92, 0, 0], ["rurik", 190, 90, 0, 0]], "eb3"],
 		["silberhafen", Vector2(0, 170), Color(1, 0.86, 0.72), [["SHIP", 62, 112, 0, 0], ["kael", 150, 74, 2, 1], ["elira", 176, 74, 2, 1], ["doran", 120, 74, 0, 0]], "eb4"],
-		["himmel", Vector2(320, 100), Color(0.5, 0.55, 0.95), [["kael", 150, 96, 1, 0], ["elira", 172, 96, 1, 0]], "eb5"]]}
+		["himmel", Vector2(320, 100), Color(0.5, 0.55, 0.95), [["kael", 150, 96, 1, 0], ["elira", 172, 96, 1, 0]], "eb5"]],
+	"c": [["schmiede", Vector2(0, 0), Color(1.1, 1.0, 0.85), [["kael", 160, 104, 1, 0], ["CORE", 160, 78, 0, 0]], "ec1"],
+		["schmiede", Vector2(0, 0), Color(1.2, 1.15, 1.05), [["kael", 160, 108, 1, 0], ["magus", 120, 92, 2, 0], ["maga", 200, 92, 0, 0], ["CORE", 160, 78, 0, 0]], "ec2"],
+		["winterfels", Vector2(110, 90), Color(0.75, 0.82, 1.1), [["eldrin", 160, 96, 0, 0], ["magus", 134, 98, 2, 0], ["maga", 186, 98, 0, 0]], "ec3"],
+		["hainfurt", Vector2(130, 130), Color(1, 0.86, 0.72), [["kael", 160, 98, 1, 0], ["mira", 138, 100, 1, 0], ["rurik", 182, 100, 1, 0]], "ec4"],
+		["hainfurt", Vector2(150, 60), Color(0.4, 0.46, 0.85), [["pip", 140, 96, 1, 0], ["lumi", 158, 96, 1, 0], ["dog", 184, 98, 0, 0]], "ec5"]]}
 var stack := []            # [{s: name, i: cursor, ...}]
 var t := 0.0
 var msg := ""
@@ -47,6 +56,10 @@ func rows() -> Array:
 		"choice": return [["end_a_t", "end:a", Game.t("seen") if Game.flag("seen_a") else ""], ["end_b_t", "end:b", Game.t("seen") if Game.flag("seen_b") else ""], ["not_yet", "resume"]]
 		"stats": return [["ngplus", "ngplus"]] if Game.quest("main8") == "done" else []
 		"quick": return Game.usable().map(func(k): return ["i_" + k, "pick:" + k, "", "", k])
+		"mirror":
+			var r := []
+			for k in Game.maps: for e in Game.maps[k].ent: if e[0] == "boss" and (Game.flag("boss_" + e[1]) or Game.s.best.has(e[1])): r.append(["b_" + e[1], "replay:" + e[1], "%.1f s" % Game.s.best[e[1]] if Game.s.best.has(e[1]) else "-"])
+			return r
 		"over": return [["retry", "retry"], ["to_menu", "to_menu"]]
 		"shrine": return [["save", "go:save"], ["travel", "go:travel"], ["resume", "resume"]]
 		"travel":
@@ -64,7 +77,7 @@ func rows() -> Array:
 		"settings":
 			var s := Game.set_
 			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["fullscreen", "set:full", onoff(s.full)], ["smooth", "set:smooth", onoff(s.smooth)], ["fps", "set:fps", onoff(s.fps)],
-				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["wide", "set:wide", onoff(s.wide)], ["light", "set:light", onoff(s.light)], ["bigtext", "set:bigtext", onoff(s.bigtext)]] + ([["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])]] if in_game else [])
+				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["sens", "set:sens", bar(s.sens)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["wide", "set:wide", onoff(s.wide)], ["light", "set:light", onoff(s.light)], ["bigtext", "set:bigtext", onoff(s.bigtext)]] + ([["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])]] if in_game else [])
 		"controls":
 			var r := []
 			for a in Controls.REBIND: r.append(["act_" + a, "bind:" + a])
@@ -109,13 +122,13 @@ func tick(dt: float) -> void:
 	var tp := top()
 	if tp.s == "intro":
 		if (Controls.ok() or Controls.just("pause")) and t > 0.5:
-			t = 0; intro_i += 1
-			if intro_i > 2: close(); command.emit("intro_done", 0)
+			if intro_i + 1 >= SLIDES.i.size(): command.emit("intro_done", 0)
+			else: t = 0; intro_i += 1
 		return
 	if tp.s == "ending":
 		if tp.p < SLIDES[tp.e].size():
 			if (Controls.ok() or Controls.just("dodge")) and t > 1.2 or t > 14: t = 0; tp.p += 1
-		elif t > 26 or (Controls.ok() and t > 2): var e: String = tp.e; close(); command.emit("ending_done:" + e, 0)
+		elif t > 26 or (Controls.ok() and t > 2): var e: String = tp.e; command.emit("ending_done:" + e, 0)
 		return
 	var r := rows()
 	var n := Controls.nav
@@ -166,7 +179,7 @@ func _do(a: String) -> void:
 		"ngplus":
 			if not top().has("ask"): top()["ask"] = 1; say("ng_ask"); Sfx.play("no")
 			else: command.emit("ngplus", 0)
-		"travel": command.emit("travel:" + p[1], 0)
+		"travel", "replay": command.emit(p[0] + ":" + p[1], 0)
 		"new":
 			if Game.slot_exists(int(p[1])) and top().get("ask", 0) != int(p[1]): top()["ask"] = int(p[1]); say("overwrite"); Sfx.play("no"); return
 			push("diff", {"slot": int(p[1]), "i": 1})
@@ -199,6 +212,7 @@ func _change(k: String, d: int) -> void:
 		"lang": s.lang = 1 - int(s.lang)
 		"music", "sfx", "amb": s[k] = clampi(int(s[k]) + d, 0, 10); Sfx.volumes()
 		"deadzone": s.deadzone = 1 + posmod(int(s.deadzone) - 1 + d, 8); Controls.apply()
+		"sens": s.sens = 1 + posmod(int(s.sens) - 1 + d, 10)
 		"diff": Game.s.diff = posmod(int(Game.s.diff) + d, 3)
 		"full", "smooth": s[k] = not s[k]; Game.apply_display()
 		_: s[k] = not s[k]
@@ -269,20 +283,28 @@ func _title() -> void:
 
 func _intro() -> void:
 	draw_rect(full(), Color("070514"))
-	for i in 150: draw_rect(Rect2(full().position + Vector2(fmod(i * 97.3, Game.view.x), fmod(i * 53.7, 118 - full().position.y)), Vector2(1, 1)), Color(1, 1, 1, 0.35 + 0.5 * absf(sin(t + i))))
-	for i in range(-28, 68): draw_rect(Rect2(i * 8, 128 - 7 * sin(i * 0.35) - 5 * sin(i * 0.8), 8, 160), Color("0e0c22"))
-	if intro_i == 0:
-		var k := minf(1, t / 2.2)
-		var p := Vector2(270, 6).lerp(Vector2(120, 112), k)
-		for i in 14: draw_circle(p + Vector2(150, -106).normalized() * i * 4, 3 - i * 0.2, Color(0.7, 0.9, 1, 0.7 - i * 0.05))
-		icon(p - Vector2(8, 8), "star_shard")
-		if k >= 1 and t < 2.5 and Game.set_.flash: draw_rect(full(), Color(1, 1, 1, 0.6 - (t - 2.2) * 2))
-	elif intro_i == 1: icon(Vector2(136, 40 + sin(t * 2) * 3), "amulet", 3)
-	else:
-		for i in 9: draw_circle(Vector2(i * 40 + sin(t + i) * 12, 118 - fmod(t * 9 + i * 13, 40)), 22, Color(0.16, 0.05, 0.22, 0.5))
-		for i in 5: draw_rect(Rect2(60 + i * 45, 80 + i % 2 * 12, 3, 1), Color("ff5068")); draw_rect(Rect2(67 + i * 45, 80 + i % 2 * 12, 3, 1), Color("ff5068"))
-	var y := 146.0
-	for l in wrapt(Game.t("intro%d" % (intro_i + 1)), 280): center(y, l, Color(INK, minf(1, t))); y += 12
+	if intro_i >= SLIDES.i.size(): return
+	_slide(SLIDES.i[intro_i])
+	if intro_i == 0:      # der Stern fällt
+		var k := clampf((t - 0.6) / 1.5, 0, 1)
+		var p := Vector2(290, 0).lerp(Vector2(96, 92), k)
+		if k > 0 and k < 1:
+			for i in 16: draw_circle(p + Vector2(194, -92).normalized() * i * 4, 4 - i * 0.22, Color(0.7, 0.9, 1, 0.8 - i * 0.05))
+			icon(p - Vector2(8, 8), "star_shard")
+		elif k >= 1:
+			var u := t - 2.1
+			for i in 3: draw_circle(p, 14 + 5 * i + 2 * sin(t * 4), Color(0.6, 0.88, 1, 0.22))
+			icon(p - Vector2(8, 8), "star_shard")
+			if u < 0.5:
+				draw_arc(p, 10 + u * 160, 0, TAU, 48, Color(0.8, 0.95, 1, 1 - u * 2), 3)
+				if Game.set_.flash: draw_rect(full(), Color(1, 1, 1, 0.6 - u * 1.2))
+	elif intro_i == 1:
+		var c := Vector2(160, 62 + sin(t * 2) * 3)
+		for i in 4: draw_circle(c, 40 - i * 8, Color(0.6, 0.8, 1, 0.09))
+		for i in 7: var a := i * TAU / 7 + t * 0.6; draw_circle(c + Vector2.from_angle(a) * 30, 1.5, Color(1, 0.95, 0.6, 0.5 + 0.5 * sin(t * 3 + i)))
+		icon(c - Vector2(20, 20), "amulet", 2.5)
+	elif intro_i == 2:      # Schattenfetzen ziehen mit
+		for i in 26: draw_circle(Vector2(fposmod(i * 47.0 - t * 26, 340) - 10, 104 + sin(t * 2 + i * 1.7) * 7), 5 + i % 4, Color(0.12, 0.03, 0.2, 0.34))
 	if t > 0.8: glyph(Vector2(298, 164), "interact")
 
 func _ending(tp: Dictionary) -> void:
@@ -294,7 +316,10 @@ func _ending(tp: Dictionary) -> void:
 		for l in [["ELDORIA", 1], ["subtitle", 0], ["", 0], ["end_%s_t" % tp.e, 1], ["", 0], ["cr1", 0], ["cr2", 0], ["cr3", 0], ["credits_font", 0], ["", 0], ["", 0], ["thanks", 1]]:
 			for w in wrapt(Game.t(l[0]), 260): center(y, w, GOLD if l[1] else INK, 19 if l[0] == "ELDORIA" else 10); y += 14
 		return
-	var s: Array = SLIDES[tp.e][tp.p]
+	_slide(SLIDES[tp.e][tp.p])
+
+func _slide(s: Array) -> void:
+	var f := full()
 	var m: Dictionary = Game.maps[s[0]]
 	var o: Vector2 = s[1] - (f.size - Vector2(320, 180)) / 2 + Vector2(minf(t, 14) * 0.8, 0)
 	draw_set_transform(f.position)
@@ -311,12 +336,12 @@ func _ending(tp: Dictionary) -> void:
 		things.append([e[3] * 16 + 47, tx, Rect2(Vector2(e[2] * 16 + 40 - tx.get_width() / 2, e[3] * 16 + 50 - tx.get_height()) - o.round(), tx.get_size()), Rect2(Vector2.ZERO, tx.get_size())])
 	for q in s[3]:
 		var p: Vector2 = Vector2(q[1], q[2]) + (f.size - Vector2(320, 180)) / 2
-		var big_: bool = q[0] in ["CORE", "SHIP", "dog"]
+		var big_: bool = q[0] in ["CORE", "SHIP", "dog", "MORVATH"]
 		var tx := Game.tex("sprites/" + (q[0].to_lower() if q[0] != "kael" else Game.kael()))
-		var sz: Vector2 = Vector2(tx.get_width() / {"CORE": 3, "SHIP": 1, "dog": 2}[q[0]], tx.get_height()) if big_ else Vector2(22, 28)
+		var sz: Vector2 = Vector2(tx.get_width() / {"CORE": 3, "SHIP": 1, "dog": 2, "MORVATH": 4}[q[0]], tx.get_height()) if big_ else Vector2(22, 28)
 		var fr := Vector2((1 + int(t * 9) % 8 if q[4] else 0), q[3]) if not big_ else Vector2.ZERO
 		if q[4]: p.x -= minf(t, 14) * 3
-		things.append([p.y + o.y, tx, Rect2((p - Vector2(sz.x / 2, sz.y)).round(), Vector2(-sz.x if q[4] else sz.x, sz.y)), Rect2(fr * sz, sz) if q[0] != "kael" else Rect2(fr * 32 + Vector2(5, 4), sz)])   # Gehende laufen nach links
+		things.append([p.y + o.y, tx, Rect2((p - Vector2(sz.x / 2, sz.y)).round(), Vector2(-sz.x if q[4] else sz.x, sz.y)), Rect2(Vector2.ZERO, sz) if big_ else Rect2(fr * 32 + Vector2(5, 4), sz)])   # Gehende laufen nach links
 	things.sort_custom(func(a, b): return a[0] < b[0])
 	for q in things: if q[2].abs().intersects(Rect2(Vector2.ZERO, f.size)): draw_texture_rect_region(q[1], q[2], q[3], s[2])
 	draw_set_transform(Vector2.ZERO)
@@ -473,6 +498,7 @@ func _world_map(cur: String) -> void:
 		for e in m.ent:
 			var p: Vector2 = r.position + Vector2(e[2], e[3]) * sc
 			if e[0] == "house": draw_rect(Rect2(p, Vector2(5, 3)), Color("b05840"))
+			if e[0] == "dig" and Game.flag("pick_map" + e[1].substr(3)) and not Game.flag(e[1]): draw_line(p - Vector2(3, 3), p + Vector2(3, 3), Color("ff4050"), 2); draw_line(p + Vector2(3, -3), p + Vector2(-3, 3), Color("ff4050"), 2)
 			if e[0] == "cave": icon(p - Vector2(4, 5), "vault_key", 0.5)
 			if e[0] == "shrine": draw_circle(p + Vector2(1, 1), 1.5, Color("a0f0ff"))
 		for w in m.get("warp", {}): var p: PackedStringArray = w.split(","); icon(r.position + Vector2(int(p[0]), int(p[1])) * sc - Vector2(4, 5), "seal_light", 0.5)

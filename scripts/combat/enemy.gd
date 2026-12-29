@@ -43,7 +43,7 @@ func hurt_rect() -> Rect2:
 
 func go(s: String, time: float) -> void: st = s; tm = time; struck = false
 func to_p() -> Vector2: return world.player.position - position
-func sees() -> bool: return to_p().length() < d.sight * (0.6 if Game.gear("hide") > 0 and not is_mini() else 1.0) and (world.player.hidden_t <= 0 or is_mini()) and world.player.state != Player.S.DEAD and world.player.shade <= 0
+func sees() -> bool: return to_p().length() < d.sight * world.dim * (0.6 if Game.gear("hide") > 0 and not is_mini() else 1.0) and (world.player.hidden_t <= 0 or is_mini()) and world.player.state != Player.S.DEAD and world.player.shade <= 0
 func hazard() -> bool: return d.get("hazard", false)
 func telegraph(on: bool) -> void: tint = Color(1, 0.35, 0.25, 0.55 if on and fmod(tm, 0.14) < 0.07 else 0.0)
 
