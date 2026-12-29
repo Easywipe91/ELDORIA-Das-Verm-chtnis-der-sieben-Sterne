@@ -3,7 +3,7 @@ class_name World extends Node2D
 signal leave(map: String, pos: Vector2, dir: Vector2)
 signal talk(npc: String, lines: Array, actions: Array)
 signal died
-const SOLID := "THBLFb#~Ilg"
+const SOLID := "THBLFb#~Ilgv"
 const OPP := {"n": Vector2(0, -1), "s": Vector2(0, 1), "w": Vector2(-1, 0), "e": Vector2(1, 0)}
 var id := ""
 var m := {}
@@ -38,6 +38,7 @@ var ice := {}                 # gefrorenes Wasser: Kachel -> [Restzeit, Sprite]
 var slow_t := 0.0             # Zeitverlangsamung
 var gale := Vector2.ZERO      # Sturm im Bosskampf
 var race := {}                 # laufendes Rennen: {t, i}
+var archery := {}              # Bogenschießen: {t, hits}
 var wave_n := 0                # Arena-Welle
 var fire_t := 0.0             # Restzeit für das Feuerschalen-Rätsel
 var shad: CanvasGroup
@@ -58,7 +59,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
 	props.clear(); solids.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
-	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; wave_n = 0; slow_t = 0; fire_t = 0
+	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; archery = {}; wave_n = 0; slow_t = 0; fire_t = 0
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
 	freeze = 0; shake_ = 0
@@ -80,7 +81,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	player = Player.new(); player.world = self; player.position = pos; ents.add_child(player)
 	for y in size.y:
 		for x in size.x:
-			var ty: String = {"T": "tree", "B": "barrel", "L": "lamp", "F": "fence", "b": "bush", ",": "grass", "X": "crack", "I": "iceblock", "P": "peg", "o": "post", "c": "cactus"}.get(tiles[y][x], "")
+			var ty: String = {"T": "tree", "B": "barrel", "L": "lamp", "F": "fence", "b": "bush", ",": "grass", "X": "crack", "I": "iceblock", "P": "peg", "o": "post", "c": "cactus", "v": "veil"}.get(tiles[y][x], "")
 			if ty in ["crack", "iceblock", "peg"] and Game.flag("crack_%s_%d_%d" % [id, x, y]): continue
 			if ty != "": add_prop(Prop.new(ty, Vector2i(x, y)))
 	if indoor:
@@ -193,6 +194,7 @@ func blocked(tl: Vector2i, kind: int) -> bool:
 		return c in SOLID
 	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or Game.count("tide_boots") > 0)): return solids.has(tl) and kind != 3
 	if c in ["I", "P", "o", "c"]: return solids.has(tl)
+	if c == "v": return kind < 2 and not (kind == 0 and player and player.shade > 0)
 	if c in ["l", "g"] and (kind >= 2 or kind == 0 and player and player.airborne()): return false
 	if c in "bLFB" and kind >= 2: return false
 	if c in SOLID: return true
@@ -279,6 +281,7 @@ func tick(dt: float) -> void:
 	if fxl: fxl.tick(dt)
 	_ice(dt)
 	_race(dt)
+	_archery(dt)
 	_plates()
 	wt += dt
 	if water: water.visible = fmod(wt, 1.1) < 0.55
@@ -294,6 +297,7 @@ func _light_color() -> void:
 		var h: float = Game.s.clock
 		n = clampf((h - 19) / 2.0, 0, 1) if h > 12 else clampf((6.5 - h) / 2.0, 0, 1)
 		c = Color.WHITE.lerp(Color(0.4, 0.44, 0.74), n)
+		if theme in ["mystic", "void"]: n = maxf(n, 0.5 if theme == "mystic" else 0.62); c = c.lerp(Color(0.6, 0.62, 0.95), 0.4)
 		var dusk := maxf(0, 1 - absf(h - 19.2) / 1.4) + maxf(0, 1 - absf(h - 6.2) / 1.2)
 		c = c.lerp(Color(1, 0.78, 0.62), dusk * 0.4)
 		if theme == "forest": c *= Color(0.92, 0.96, 0.95)
@@ -444,6 +448,7 @@ func light_hit(r: Rect2, how := "light") -> bool:
 			if p.type == "brazier": _ignite(p)
 			else: _clear_tile(p); Sfx.play("grass")
 			return true
+		if p.type == "target" and how == "light" and r.grow(4).intersects(Rect2(p.position + Vector2(-8, -20), Vector2(16, 20))) and not archery.is_empty(): archery.hits += 1; Sfx.play("coin"); _target(); return true
 		if p.type == "crystal" and r.grow(3).intersects(Rect2(p.position + Vector2(-7, -24), Vector2(14, 24))): hit_crystal(p); return true
 	return false
 
@@ -530,7 +535,7 @@ func enemy_died(e) -> void:
 		if q < 0.3: drop("heart", e.position)
 		elif q < 0.85: for i in randi_range(1, 3): drop("coin", e.position)
 	elif e is Enemy:
-		Game.set_flag("mini_" + id); arena = false; boss = null
+		Game.set_flag("mini_" + id); arena = false; boss = null; gale = Vector2.ZERO
 		update_gates(); Sfx.play("door"); Sfx.music(m.music); Sfx.jingle("j_secret")
 		for i in 3: drop("heart", e.position)
 		_reveal("mini")
@@ -571,6 +576,38 @@ func _race(dt: float) -> void:
 			race = {}
 			return
 	if race.t <= 0: race = {}; Sfx.play("no"); talk.emit("", ["race_lost"], [])
+
+func start_archery() -> void:
+	archery = {"t": float(m.archery.time), "hits": 0, "was": Game.s.item}
+	Game.s.item = "lightbow"
+	Sfx.jingle("j_secret")
+	_target()
+
+func _target() -> void:
+	for p in props.duplicate(): if p.type == "target": solids.erase(p.tile); props.erase(p); fx("poof", p.position + Vector2(0, -10)); p.queue_free()
+	if archery.is_empty(): return
+	var g: Array = m.archery.points[randi() % m.archery.points.size()]
+	add_prop(Prop.new("target", Vector2i(g[0], g[1])))
+
+func _archery(dt: float) -> void:
+	if archery.is_empty(): return
+	Game.s.mp = float(Game.s.max_mp)
+	archery.t -= dt
+	var won: bool = archery.hits >= int(m.archery.need)
+	if not won and archery.t > 0: return
+	if Game.count(archery.was) > 0: Game.s.item = archery.was
+	archery = {}
+	_target()
+	if won: talk.emit("", ["archery_won"], (["give:%s:1" % m.archery.prize, "flag:archery"] if not Game.flag("archery") else []) + ["coins:30"])
+	else: Sfx.play("no"); talk.emit("", ["race_lost"], [])
+
+## Sternenexplosion
+func nova(p: Vector2) -> void:
+	Sfx.play("boom"); shake(8); freeze = 0.06
+	for i in 3: fx("ring", p).t = -i * 0.07
+	for i in 10: fx("spark", p + Vector2.from_angle(i * TAU / 10) * 60 + Vector2(0, -8))
+	for e in foes(): if e.position.distance_to(p) < 115: e.take(int(Game.weapons.nova.damage), p, 200, "nova")
+	for q in ents.get_children(): if q is Shot and not q.mine: q.queue_free()
 
 func _reveal(cond: String) -> void:
 	for p in props: if p.type == "chest" and p.hidden_ and p.args[2] == cond: p.appear(); Sfx.jingle("j_secret")

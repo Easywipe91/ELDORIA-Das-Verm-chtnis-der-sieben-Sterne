@@ -343,7 +343,7 @@ func _world_map(cur: String) -> void:
 			draw_rect(r, Color("201a38")); text(r.position + Vector2(0, r.size.y / 2 + 6), "?", DIM, 19, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 			continue
 		draw_texture_rect(Game.tex("maps/" + k), r, false)
-		for yy in h: for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2((r.position + Vector2(xx, yy) * sc).floor(), Vector2(2, 2)), Color({"snow": "6c98a8", "ash": "2c2028", "desert": "b88448", "sky": "3c8450"}.get(m.theme, "245c3c")))
+		for yy in h: for xx in m.tiles[yy].length(): if m.tiles[yy][xx] == "T": draw_rect(Rect2((r.position + Vector2(xx, yy) * sc).floor(), Vector2(2, 2)), Color({"snow": "6c98a8", "ash": "2c2028", "desert": "b88448", "sky": "3c8450", "mystic": "4c50a8", "coast": "3c7c48", "void": "4c3468"}.get(m.theme, "245c3c")))
 		for e in m.ent:
 			var p: Vector2 = r.position + Vector2(e[2], e[3]) * sc
 			if e[0] == "house": draw_rect(Rect2(p, Vector2(5, 3)), Color("b05840"))

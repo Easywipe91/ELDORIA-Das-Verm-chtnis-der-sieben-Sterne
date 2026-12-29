@@ -1,4 +1,4 @@
-# Entwicklungsstand 0.7.0
+# Entwicklungsstand 0.8.0
 
 „Getestet“ heißt: automatisch geprüft oder am Bild kontrolliert. „Abgenommen“ ist noch nichts, das entscheidet Jan.
 

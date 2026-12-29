@@ -537,6 +537,133 @@
    36
   ]
  },
+ "shadowwolf": {
+  "hp": 24,
+  "speed": 58,
+  "damage": 2,
+  "ai": "lunge",
+  "sight": 110,
+  "drop": "mana_s",
+  "chance": 0.3,
+  "like": "snowwolf",
+  "sheet": [
+   "shadowwolf",
+   3,
+   7,
+   9,
+   12
+  ],
+  "weak": "light"
+ },
+ "ghost": {
+  "hp": 18,
+  "speed": 34,
+  "damage": 2,
+  "ai": "ghost",
+  "sight": 120,
+  "drop": "mana_s",
+  "chance": 0.5,
+  "sheet": [
+   "ghost",
+   3,
+   7,
+   8,
+   20
+  ],
+  "flying": true,
+  "weak": "light"
+ },
+ "mushling": {
+  "hp": 18,
+  "speed": 84,
+  "damage": 1,
+  "ai": "hop",
+  "sight": 90,
+  "drop": "potion_s",
+  "chance": 0.15,
+  "like": "iceslime",
+  "sheet": [
+   "mushling",
+   3,
+   6,
+   7,
+   14
+  ],
+  "weak": "fire"
+ },
+ "wraith": {
+  "hp": 20,
+  "speed": 22,
+  "damage": 2,
+  "ai": "mage",
+  "sight": 140,
+  "drop": "mana_s",
+  "chance": 0.6,
+  "human": true,
+  "shot": "soul",
+  "weak": "light"
+ },
+ "soulknight": {
+  "hp": 30,
+  "speed": 30,
+  "damage": 2,
+  "ai": "guard",
+  "sight": 115,
+  "drop": "iron",
+  "chance": 0.6,
+  "human": true,
+  "guard": true
+ },
+ "gull": {
+  "hp": 14,
+  "speed": 50,
+  "damage": 1,
+  "ai": "harpy",
+  "sight": 110,
+  "drop": "fish",
+  "chance": 0.4,
+  "like": "harpy",
+  "sheet": [
+   "gull",
+   3,
+   8,
+   9,
+   18
+  ],
+  "flying": true
+ },
+ "pirate": {
+  "hp": 24,
+  "speed": 38,
+  "damage": 2,
+  "ai": "sword",
+  "sight": 115,
+  "drop": "iron",
+  "chance": 0.4,
+  "human": true
+ },
+ "eater": {
+  "hp": 140,
+  "speed": 28,
+  "damage": 2,
+  "ai": "eater",
+  "sight": 400,
+  "mini": true,
+  "sheet": [
+   "eater",
+   3,
+   18,
+   22,
+   38
+  ]
+ },
+ "veyra": {
+  "hp": 210,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
  "ignar": {
   "hp": 140,
   "speed": 0,

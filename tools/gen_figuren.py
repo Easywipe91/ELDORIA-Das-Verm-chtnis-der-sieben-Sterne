@@ -75,7 +75,7 @@ for an,(ov,tr) in AR.items():
             fig("kael"+("_"+an if an else "")+("_tide" if tide else "")+("_cape" if cape else ""),p,*o)
 # getragener Schild: vorn am Arm, hinten auf dem Rücken, seitlich am Arm
 W=[]
-for r,e in((("5c3418","946034","cc9c60"),"e0c890"),(("505c74","8494ac","d0dce8"),"f0c850")):
+for r,e in((("5c3418","946034","cc9c60"),"e0c890"),(("505c74","8494ac","d0dce8"),"f0c850"),(("6878b8","a8c8f0","ffffff"),"e8b0f8")):
     r=ramp(*r);fr=[]
     for k in range(3):
         a=new(22,28);x,y,w,h=((14,15,5,7),(6,14,9,9),(9,15,6,7))[k]
@@ -154,6 +154,25 @@ fig("bandit",P(("7c5020","b08038","dcb060","f8e0a0"),("6c3420","a05838","d08c60"
 mage("firemage",("5c1410","a42c18","e8602c","ffb060"),("5c1410","a42c18","e8602c"),("a87c28","f0c040","fff4a0"),"ffff80")
 mage("windmage",("2c5c58","489490","84d0c4","d0fff4"),("2c5c58","489490","84d0c4"),("c0c8e0","ecf0ff","ffffff"),"ffffff")
 fig("skyguard",P(("787038","c0b050","f0e490","ffffe0"),("48587c","7088b8","a8c4e8"),("3c7c78","60b8ac","a8f0dc"),skin=("787038","c0b050","f0e490"),pants=("48587c","7088b8"),boot=("787038","c0b050","f0e490"))|{"M":hexc("70f0ff")},HD,HU,HS)
+# --- Kapitel 7 und Finale
+fig("selene",P(("6c6c9c","a4a8d4","dce0f8","ffffff"),("2c2c5c","4c4c94","8488d0"),("8c94c0","ccd4f0","ffffff"),eye="6048b0"),LD,LU,LS_)
+fig("orwin",P(("4c5840","84946c","bccca0","f0f8dc"),("38402c","5c6c44","8ca468"),("5c3c24","8c6440","c09c6c")),BD,None,BS)
+fig("nara",P(("2c4c30","4c8050","80bc78","c4f0b0"),("5c3c64","94609c","cc98d0"),("a87c38","e0bc60","fff0a8"),eye="285838"),LD,LU,LS_)
+fig("vey",P(("241c34","403054","6c5488","a48cc0"),("2c2438","4c4060","7c6c94"),("3c5c40","60905c","98cc88"),eye="b04860"))
+fig("elun",P(("8c7050","c0a07c","ecd4b0","fff8e8"),("385064","5c8098","94bcd0"),("8c3c30","c86450","f8a088")),AP,None,None)
+fig("doran",P(("3c3c44","64646c","9c9ca8","d8d8e0"),("1c2c50","30508c","6088c4"),("a88828","ecc848","fff4a0"),skin=("8c5038","c4845c","ecb488")),BD,None,BS)
+fig("maren",P(("6c3820","a86038","e09860","ffd0a0"),("28586c","4490a4","88d0d8"),("d8d0c0","f8f4e8","ffffff")),LD|AP,LU,LS_)
+fig("yago",P(("181414","342c28","5c5048","908070"),("6c2434","a84058","e48090"),("c0a038","f0d868","fffcc0"),skin=("6c3c30","a86848","dc9c70")))
+fig("enna",P(("8c6418","d0a030","f8dc68","fffcc0"),("684488","9c6cc0","d0a4ec"),("e0e0f0","ffffff","ffffff")),LD,LU,LS_)
+fig("kett",P(("5c2818","984828","d47c48","f8b880"),("2c4c2c","4c7c48","84b878"),("6c4c28","a47c48","d8b078")))
+fig("mira",P(("40241c","6c4030","a06c50","d8a888"),("7c3438","b85c58","ec9c90"),("e0d4c0","f8f0e0","ffffff")),LD|AP,LU,LS_)
+fig("elenya",P(("343868","5460a0","98acdc","d8e4ff"),("a0a8d0","d4dcf4","ffffff"),("b89038","f0d060","fff8b0"),eye="3858a0"),LD,LU,LS_)
+fig("arvand",P(("585460","8c8894","c4c0cc","f4f4f8"),("4c1c34","843050","c0607c"),("a87c28","e8c048","fff4a0")),BD,None,BS)
+fig("pirate",P(("1c1820","38323c","605864","908894"),("7c2828","b84840","ec8878"),("2c2c34","4c4c58","80808c"),skin=("8c5038","c4845c","ecb488"),eye="c03030"),{4:"..rRRRRRRRRRRRRr..",5:".rRqqRRRRRRRRRRr..",6:".rRRRRRRRRRRRRRRr."},{4:"..rRRRRRRRRRRRRr..",5:".rRqqRRRRRRRRRRRr.",6:".rRRRRRRRRRRRRRRr."},{4:"...rRRRRRRRRRRRr..",5:"..rRqRRRRRRRRRRr..",6:".rrRRRRRRRRRRRRr.."})
+mage("wraith",("38285c","6448a0","9474d0","c4a8f4"),("38285c","6448a0","9474d0"),("4c4c60","84849c","c0c0d4"),"ff70c0")
+fig("soulknight",P(("343058","605c90","a09ccc","e0dcff"),("40346c","6c5ca0","a090d4"),("5c2048","983c78","d880b8"),skin=("2c2840","54507c","8c88b4"),pants=("343058","605c90"),boot=("343058","605c90","a09ccc"))|{"M":hexc("ff80d0")},HD,HU,HS)
+fig("shadeguard",P(("180c18","381c30","68304c","a85870"),("180c18","301828","502840"),("701020","b82840","f86070"),skin=("180c18","381c30","68304c"),pants=("180c18","301828"),boot=("180c18","381c30","68304c"))|{"M":hexc("ffb030")},HD,HU,HS)
+mage("shademage",("240810","581020","982838","e06060"),("240810","581020","982838"),("a87c28","e8c048","fff4a0"),"ffe060")
 C=new(22*9,28*9);rect(C,0,0,22*9,28*9,(92,150,88,255))
 for i,n in enumerate(("kael","lina","skeleton")): paste(C,np.array(Image.open(S+n+".png")),0,i*84)
 Image.fromarray(C).resize((C.shape[1]*6,C.shape[0]*6),0).save("/tmp/fig.png")

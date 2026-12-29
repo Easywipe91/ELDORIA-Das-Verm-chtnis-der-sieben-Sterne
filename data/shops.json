@@ -131,6 +131,83 @@
    }
   ]
  },
+ "orwin": {
+  "title": "smithy",
+  "sell": false,
+  "rows": [
+   {
+    "item": "moon_blade",
+    "n": 1,
+    "coins": 180,
+    "need": {
+     "pearl": 2,
+     "iron": 6
+    },
+    "once": true
+   }
+  ]
+ },
+ "maren": {
+  "title": "shop",
+  "sell": true,
+  "rows": [
+   {
+    "item": "curry",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "potion_l",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "bomb",
+    "n": 1,
+    "coins": 8,
+    "need": {},
+    "once": false
+   }
+  ]
+ },
+ "kett": {
+  "title": "shop",
+  "sell": true,
+  "rows": [
+   {
+    "item": "mirror_shield",
+    "n": 1,
+    "coins": 240,
+    "need": {},
+    "once": true
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false
+   },
+   {
+    "item": "iron",
+    "n": 1,
+    "coins": 28,
+    "need": {},
+    "once": false
+   }
+  ]
+ },
  "hilda": {
   "title": "inn",
   "sell": true,

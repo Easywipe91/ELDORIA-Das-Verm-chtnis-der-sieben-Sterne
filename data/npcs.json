@@ -651,7 +651,19 @@
     ],
     "do": [
      "quest:main6:done",
+     "quest:main7:0",
      "ending:end_6"
+    ]
+   },
+   {
+    "if": [
+     "quest:main7=0"
+    ],
+    "say": [
+     "aeris7"
+    ],
+    "do": [
+     "shop:aeris"
     ]
    },
    {
@@ -1226,6 +1238,367 @@
     ],
     "do": [
      "shop:orlan"
+    ]
+   }
+  ]
+ },
+ "selene": {
+  "look": "selene",
+  "rules": [
+   {
+    "if": [
+     "quest:main7=0"
+    ],
+    "say": [
+     "selene1",
+     "selene2",
+     "selene3"
+    ],
+    "do": [
+     "quest:main7:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:main7=1"
+    ],
+    "say": [
+     "selene_wait"
+    ]
+   },
+   {
+    "if": [
+     "quest:main7=2"
+    ],
+    "say": [
+     "selene4",
+     "selene5"
+    ],
+    "do": [
+     "give:nova:1",
+     "quest:main7:done",
+     "ending:end_7"
+    ]
+   },
+   {
+    "say": [
+     "selene6"
+    ]
+   }
+  ]
+ },
+ "vey": {
+  "look": "vey",
+  "rules": [
+   {
+    "if": [
+     "quest:hunt=none"
+    ],
+    "say": [
+     "vey1"
+    ],
+    "do": [
+     "mark:hunt_kills",
+     "quest:hunt:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:hunt=0",
+     "kills:hunt_kills:10"
+    ],
+    "say": [
+     "vey_done"
+    ],
+    "do": [
+     "coins:140",
+     "quest:hunt:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:hunt=0"
+    ],
+    "say": [
+     "vey_wait"
+    ]
+   },
+   {
+    "say": [
+     "vey_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "maren": {
+  "look": "maren",
+  "rules": [
+   {
+    "if": [
+     "quest:pirates=none"
+    ],
+    "say": [
+     "maren1"
+    ],
+    "do": [
+     "mark:pirate_kills",
+     "quest:pirates:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:pirates=0",
+     "kills:pirate_kills:8"
+    ],
+    "say": [
+     "maren_done"
+    ],
+    "do": [
+     "coins:120",
+     "quest:pirates:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:pirates=0"
+    ],
+    "say": [
+     "maren_wait"
+    ]
+   },
+   {
+    "say": [
+     "maren_after"
+    ],
+    "do": [
+     "shop:maren"
+    ]
+   }
+  ]
+ },
+ "nara": {
+  "look": "nara",
+  "rules": [
+   {
+    "if": [
+     "quest:flowers=none"
+    ],
+    "say": [
+     "nara1"
+    ],
+    "do": [
+     "quest:flowers:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:flowers=0",
+     "has:moonflower:4"
+    ],
+    "say": [
+     "nara_done"
+    ],
+    "do": [
+     "take:moonflower:4",
+     "give:heart_piece:1",
+     "quest:flowers:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:flowers=0"
+    ],
+    "say": [
+     "nara_wait"
+    ]
+   },
+   {
+    "say": [
+     "nara_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "elun": {
+  "look": "elun",
+  "rules": [
+   {
+    "if": [
+     "quest:ring=none"
+    ],
+    "say": [
+     "elun1"
+    ],
+    "do": [
+     "quest:ring:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:ring=0",
+     "has:lost_ring:1"
+    ],
+    "say": [
+     "elun_done"
+    ],
+    "do": [
+     "take:lost_ring:1",
+     "give:shadow:1",
+     "quest:ring:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:ring=0"
+    ],
+    "say": [
+     "elun_wait"
+    ]
+   },
+   {
+    "say": [
+     "elun_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "doran": {
+  "look": "doran",
+  "rules": [
+   {
+    "if": [
+     "quest:sail=none"
+    ],
+    "say": [
+     "doran1"
+    ],
+    "do": [
+     "quest:sail:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:sail=0",
+     "has:pearl:3"
+    ],
+    "say": [
+     "doran_done"
+    ],
+    "do": [
+     "take:pearl:3",
+     "coins:260",
+     "quest:sail:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:sail=0"
+    ],
+    "say": [
+     "doran_wait"
+    ]
+   },
+   {
+    "say": [
+     "doran_after"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "orwin": {
+  "look": "orwin",
+  "rules": [
+   {
+    "if": [
+     "quest:letter=0",
+     "has:letter:1"
+    ],
+    "say": [
+     "orwin_letter"
+    ],
+    "do": [
+     "take:letter:1",
+     "quest:letter:1"
+    ]
+   },
+   {
+    "say": [
+     "orwin1"
+    ],
+    "do": [
+     "shop:orwin"
+    ]
+   }
+  ]
+ },
+ "enna": {
+  "look": "enna",
+  "rules": [
+   {
+    "if": [
+     "quest:letter=none"
+    ],
+    "say": [
+     "enna1"
+    ],
+    "do": [
+     "give:letter:1",
+     "quest:letter:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:letter=0"
+    ],
+    "say": [
+     "enna_wait"
+    ]
+   },
+   {
+    "if": [
+     "quest:letter=1"
+    ],
+    "say": [
+     "enna_done"
+    ],
+    "do": [
+     "give:heart_piece:1",
+     "quest:letter:done"
+    ]
+   },
+   {
+    "say": [
+     "enna_after"
+    ]
+   }
+  ]
+ },
+ "yago": {
+  "look": "yago",
+  "rules": [
+   {
+    "say": [
+     "yago1"
+    ],
+    "do": [
+     "archery"
+    ]
+   }
+  ]
+ },
+ "kett": {
+  "look": "kett",
+  "rules": [
+   {
+    "say": [
+     "kett1"
+    ],
+    "do": [
+     "shop:kett"
     ]
    }
   ]

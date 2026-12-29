@@ -35,6 +35,7 @@ func _draw() -> void:
 		text(Vector2(bx, 21), "%s %d" % [Game.t("buff_" + k), ceilf(s.buff[k][1])], Color("90e8a0")); bx += 50
 	draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if world.fire_t > 0 and not world.solved: center(40, "%d" % ceilf(world.fire_t), Color("ff9850"), 19)
+	if not world.archery.is_empty(): center(38, "%.1f" % maxf(0, world.archery.t), GOLD, 19); center(50, "%d/%d" % [world.archery.hits, world.m.archery.need])
 	if not world.race.is_empty():
 		center(38, "%.1f" % world.race.t, GOLD, 19)
 		center(50, "%d/%d" % [world.race.i, world.m.race.points.size()])

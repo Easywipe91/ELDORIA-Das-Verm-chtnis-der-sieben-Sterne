@@ -22,7 +22,7 @@ var push_t := 0.0
 var blade: Sprite2D
 var shield_spr: Sprite2D
 var trail: Node2D
-const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword"]
+const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword", "moon_blade", "star_blade"]
 var worn: Sprite2D
 var got_icon := ""
 var safe := Vector2.ZERO           # letzter fester Boden
@@ -35,6 +35,7 @@ var hook_st := ""                  # out, back, pull
 var hook_len := 0.0
 var land := Vector2.ZERO
 var heal_t := 0.0
+var shade := 0.0                   # Restzeit der Schattengestalt
 
 func _init() -> void:
 	kind = 0
@@ -53,7 +54,7 @@ func _init() -> void:
 	shield_spr.visible = false
 	add_child(shield_spr)
 	worn = Sprite2D.new()       # Schild, sichtbar getragen
-	worn.texture = Game.tex("sprites/worn"); worn.hframes = 3; worn.vframes = 2; worn.centered = false
+	worn.texture = Game.tex("sprites/worn"); worn.hframes = 3; worn.vframes = 3; worn.centered = false
 	worn.offset = Vector2(-11, -27)
 	add_child(worn)
 	trail = Node2D.new()
@@ -72,6 +73,7 @@ func tick(dt: float) -> void:
 	Game.s.mp = minf(Game.s.max_mp, Game.s.mp + dt * (0.6 + Game.gear("mp")))
 	Game.tick_buffs(dt)
 	chill = maxf(0, chill - dt)
+	shade = maxf(0, shade - dt)
 	_ground()
 	if Game.gear("regen") > 0:
 		heal_t += dt * Game.gear("regen")
@@ -209,8 +211,12 @@ func _use_item() -> void:
 			if Game.s.mp < sp.mana: Sfx.play("no"); Game.toast.emit(Game.t("no_magic")); return
 			Game.s.mp -= sp.mana
 			item_cd = 0.4
+			if id == "nova": world.nova(position); return
 			if id == "chrono": world.slow_t = sp.time; Sfx.play("charge", 0); world.fx("ring", position)
 			else: Sfx.play("magic"); world.shoot(id, position + Vector2(0, -7) + face * 8, face * sp.speed, int(sp.damage), true)
+		"shade":
+			if Game.s.mp < 4: Sfx.play("no"); Game.toast.emit(Game.t("no_magic")); return
+			Game.s.mp -= 4; item_cd = 0.4; shade = 3.2; Sfx.play("magic"); world.fx("poof", position + Vector2(0, -10))
 		"hook":
 			vel = Vector2.ZERO; hook = position + Vector2(0, -7) + face * 6; hook_st = "out"; hook_len = 0
 			set_state(S.HOOK); Sfx.play("arrow"); world.fx("spark", hook)
@@ -255,7 +261,7 @@ func invulnerable() -> bool:
 
 ## opts: block (Schild hilft), magic (nur Eisenschild hilft). Rückgabe "", "hit" oder "block".
 func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
-	if invulnerable(): return ""
+	if invulnerable() or shade > 0 and opts.get("shot", false): return ""
 	var d := position - from
 	d = d.normalized() if d.length() > 0.1 else -face
 	if state == S.BLOCK and opts.get("block", true) and face.dot(-d) > 0.45 and (not opts.get("magic", false) or int(Game.items[Game.s.shield].stats.get("magic", 0)) > 0):
@@ -290,7 +296,8 @@ func _ground() -> void:
 	if airborne(): return
 	if state == S.MOVE and not world.free_at(position, hw, bh, 0): position = world.unstick(position)
 	var c: String = world.tile_at(tl)
-	if not c in ["~", "l", "g"]: safe = position
+	if not c in ["~", "l", "g", "v"]: safe = position
+	elif c == "v" and shade > 0: return
 	elif (c != "~" or not world.ice.has(tl) and Game.count("tide_boots") == 0) and state != S.DEAD:
 		world.fx("ring", position)
 		Sfx.play("dodge")
@@ -308,7 +315,7 @@ func _visual() -> void:
 	if spr.texture != look: spr.texture = look; if is_instance_valid(cast_): cast_.texture = look
 	spr.frame_coords = Vector2i(f, dir_row())
 	worn.visible = Game.s.shield != "" and not state in [S.BLOCK, S.DODGE, S.DEAD, S.GET]
-	worn.frame_coords = Vector2i(dir_row(), 0 if Game.s.shield == "shield" else 1)
+	worn.frame_coords = Vector2i(dir_row(), {"shield": 0, "mirror_shield": 2}.get(Game.s.shield, 1))
 	worn.scale.x = -1 if face.x < 0 else 1
 	worn.position.y = -1 if f in [2, 3, 6, 7] else 0
 	spr.scale.x = -1 if face.x < 0 else 1
@@ -332,6 +339,7 @@ func _visual() -> void:
 		shield_spr.frame = Game.icons[Game.s.shield]
 		shield_spr.position = Vector2(0, -8) + face * Vector2(7, 4)
 		shield_spr.show_behind_parent = face.y < 0
+	modulate = Color(0.55, 0.4, 0.9, 0.5 if shade > 0.7 or fmod(shade, 0.16) < 0.08 else 0.8) if shade > 0 else Color.WHITE
 	trail.queue_redraw()
 	if got_icon != "" or state == S.GET: queue_redraw()
 

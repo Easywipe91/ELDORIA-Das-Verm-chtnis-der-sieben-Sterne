@@ -67,7 +67,7 @@ func kael() -> String:
 # --- Ausrüstungswerte
 func gear(k: String) -> float:
 	var v := 0.0
-	for g in [s.armor, s.ring]: if g != "": v += float(items[g].stats.get(k, 0))
+	for g in [s.armor, s.ring, s.weapon]: if g != "": v += float(items[g].stats.get(k, 0))
 	if k == "spd" and s.inv.has("storm_boots"): v += 0.1
 	if s.buff.has(k): v += float(s.buff[k][0])
 	return v
@@ -243,6 +243,9 @@ func migrate(d: Dictionary, _from: int) -> Dictionary:
 			if not base.dung.has("r_temple"): base.dung["r_temple"] = {}
 			base.dung["r_temple"][k] = base.inv[k]
 			base.inv.erase(k)
+	for i in range(6, 9):    # Kapitel, die es beim Speichern noch nicht gab, schließen direkt an
+		var nx := "main%d" % (i + 1)
+		if quests.has(nx) and base.quests.get("main%d" % i, 0) == -1 and not base.quests.has(nx): base.quests[nx] = 0
 	return base
 
 func peek(i: int) -> Dictionary:

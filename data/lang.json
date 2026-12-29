@@ -1099,6 +1099,334 @@
   "Eine Windwand. Sprich mit Aeris in Aerion.",
   "A wall of wind. Talk to Aeris in Aerion."
  ],
+ "r_wisper": [
+  "Flüsterwald",
+  "Whisperwood"
+ ],
+ "r_mond": [
+  "Mondhain",
+  "Moongrove"
+ ],
+ "r_soul": [
+  "Tempel verlorener Seelen",
+  "Temple of Lost Souls"
+ ],
+ "r_silber": [
+  "Silberhafen",
+  "Silver Harbor"
+ ],
+ "b_eater": [
+  "Seelenfresser",
+  "Soul Eater"
+ ],
+ "b_veyra": [
+  "Veyra, Hüterin der Seelen",
+  "Veyra, Keeper of Souls"
+ ],
+ "barrier_wood": [
+  "Dichter Nebel. Hier komme ich noch nicht weiter.",
+  "Thick fog. I can't pass here yet."
+ ],
+ "barrier_coast": [
+  "Die Küstenstraße ist noch gesperrt.",
+  "The coast road is still closed."
+ ],
+ "barrier_soul": [
+  "Klagende Stimmen halten mich zurück. Selene in Mondhain weiß vielleicht Rat.",
+  "Wailing voices hold me back. Maybe Selene in Moongrove can help."
+ ],
+ "intro_eater": [
+  "Der Seelenfresser saugt alles ein! Halte Abstand, bis er erschöpft ist.",
+  "The Soul Eater inhales everything! Keep away until it is exhausted."
+ ],
+ "intro_veyra": [
+  "Veyra: „Keiner verlässt mich mehr.“ Ihr Schleier hält jede Klinge auf. Nur ein Schatten kommt hindurch.",
+  "Veyra: 'No one leaves me again.' Her veil stops every blade. Only a shadow can pass."
+ ],
+ "veyra_done": [
+  "Veyra: „Ich wollte sie nur behalten … Lass sie ziehen. Und nimm das letzte Siegel.“",
+  "Veyra: 'I only wanted to keep them … Let them go. And take the last seal.'"
+ ],
+ "n_selene": [
+  "Selene",
+  "Selene"
+ ],
+ "n_orwin": [
+  "Orwin",
+  "Orwin"
+ ],
+ "n_nara": [
+  "Nara",
+  "Nara"
+ ],
+ "n_vey": [
+  "Vey",
+  "Vey"
+ ],
+ "n_elun": [
+  "Elun",
+  "Elun"
+ ],
+ "n_doran": [
+  "Kapitän Doran",
+  "Captain Doran"
+ ],
+ "n_maren": [
+  "Maren",
+  "Maren"
+ ],
+ "n_yago": [
+  "Yago",
+  "Yago"
+ ],
+ "n_enna": [
+  "Enna",
+  "Enna"
+ ],
+ "n_kett": [
+  "Kett",
+  "Kett"
+ ],
+ "aeris7": [
+  "Der Weg in den Flüsterwald beginnt südlich vom Flüsterpfad. Sprich in Mondhain mit Selene.",
+  "The way into the Whisperwood starts south of the Whisper Path. Talk to Selene in Moongrove."
+ ],
+ "selene1": [
+  "Der Wald hat mir dein Kommen zugeflüstert, Kael. Ich bin Selene.",
+  "The forest whispered of your coming, Kael. I am Selene."
+ ],
+ "selene2": [
+  "Veyra geleitete einst die Toten zu den Sternen. Seit Morvath hier war, lässt sie niemanden mehr gehen.",
+  "Veyra once guided the dead to the stars. Since Morvath was here, she lets no one go."
+ ],
+ "selene3": [
+  "Ich beruhige die Stimmen vor ihrem Tempel. Er liegt im Nordosten des Waldes.",
+  "I will calm the voices at her temple. It lies in the north-east of the forest."
+ ],
+ "selene_wait": [
+  "Der Tempel verlorener Seelen liegt im Nordosten.",
+  "The Temple of Lost Souls lies in the north-east."
+ ],
+ "selene4": [
+  "Hörst du? Der Wald singt wieder. Unter den Seelen war eine, die nicht fortging: Sie wohnt in deinem Amulett.",
+  "Do you hear? The forest sings again. One soul did not leave: she lives in your amulet."
+ ],
+ "selene5": [
+  "Es ist deine Mutter Elenya. Sie gab ihr Leben für dich. Nimm die Sternenexplosion, ihren stärksten Zauber.",
+  "It is your mother Elenya. She gave her life for you. Take the Star Nova, her strongest spell."
+ ],
+ "selene6": [
+  "Alle sieben Siegel leuchten. Morvath wird es spüren.",
+  "All seven seals are shining. Morvath will feel it."
+ ],
+ "nara1": [
+  "Mondblumen blühen nur, wo der Wald träumt. Bringst du mir 4?",
+  "Moonflowers bloom only where the forest dreams. Will you bring me 4?"
+ ],
+ "nara_wait": [
+  "Sie leuchten blau, abseits der Wege.",
+  "They glow blue, away from the paths."
+ ],
+ "nara_done": [
+  "Wie sie duften! Dieser Herzsplitter ist für dich.",
+  "What a scent! This heart piece is for you."
+ ],
+ "nara_after": [
+  "Jetzt träume ich auch wieder.",
+  "Now I dream again, too."
+ ],
+ "vey1": [
+  "Schattenwölfe, überall. Erlege 10 Gegner, dann zahle ich gut.",
+  "Shadow wolves everywhere. Defeat 10 enemies and I pay well."
+ ],
+ "vey_wait": [
+  "Noch keine zehn.",
+  "Not ten yet."
+ ],
+ "vey_done": [
+  "Saubere Arbeit. 140 Münzen.",
+  "Clean work. 140 coins."
+ ],
+ "vey_after": [
+  "Der Wald gehört wieder den Lebenden.",
+  "The forest belongs to the living again."
+ ],
+ "elun1": [
+  "Ich finde keine Ruhe. Mein Ring liegt noch irgendwo im Westen des Waldes.",
+  "I find no rest. My ring still lies somewhere in the west of the forest."
+ ],
+ "elun_wait": [
+  "Er war aus Silber, mit einem blauen Stein.",
+  "It was silver, with a blue stone."
+ ],
+ "elun_done": [
+  "Mein Ring … danke. Ich lehre dich die Schattenkugel.",
+  "My ring … thank you. I will teach you the Shadow Orb."
+ ],
+ "elun_after": [
+  "Nun kann ich in Frieden ruhen.",
+  "Now I can rest in peace."
+ ],
+ "orwin1": [
+  "Orwin, Schmied der Mondklinge. Bring mir Perlen und Münzen, dann erwacht sie für dich.",
+  "Orwin, smith of the Moon Blade. Bring pearls and coins, and she will wake for you."
+ ],
+ "orwin_letter": [
+  "Ein Brief von Enna? Sie lebt! Sag ihr, ich komme zum nächsten Vollmond.",
+  "A letter from Enna? She lives! Tell her I'll come at the next full moon."
+ ],
+ "enna1": [
+  "Du reist viel, oder? Bring diesen Brief bitte zu Orwin nach Mondhain.",
+  "You travel a lot, don't you? Please take this letter to Orwin in Moongrove."
+ ],
+ "enna_wait": [
+  "Orwin ist Schmied in Mondhain.",
+  "Orwin is a smith in Moongrove."
+ ],
+ "enna_done": [
+  "Zum Vollmond! Nimm diesen Herzsplitter, und alles Glück der See.",
+  "At full moon! Take this heart piece and all the luck of the sea."
+ ],
+ "enna_after": [
+  "Noch achtmal schlafen!",
+  "Eight more sleeps!"
+ ],
+ "doran1": [
+  "Kapitän Doran, zu Diensten. Drei Perlen fehlen mir für ein neues Segel.",
+  "Captain Doran, at your service. I'm three pearls short of a new sail."
+ ],
+ "doran_wait": [
+  "Perlen findet man in Truhen am Wasser oder beim Angeln.",
+  "You find pearls in chests by the water or while fishing."
+ ],
+ "doran_done": [
+  "Prächtig! 260 Münzen, wie versprochen.",
+  "Splendid! 260 coins, as promised."
+ ],
+ "doran_after": [
+  "Wenn alles vorbei ist, segeln wir zum Horizont.",
+  "When this is over, we'll sail for the horizon."
+ ],
+ "maren1": [
+  "Piraten am Südstrand! Besiege 8 Gegner, dann kann der Markt wieder öffnen.",
+  "Pirates on the south beach! Defeat 8 enemies so the market can reopen."
+ ],
+ "maren_wait": [
+  "Der Südstrand ist noch nicht sicher.",
+  "The south beach isn't safe yet."
+ ],
+ "maren_done": [
+  "Du hast den Markt gerettet! Hier, 120 Münzen.",
+  "You saved the market! Here, 120 coins."
+ ],
+ "maren_after": [
+  "Frische Ware, frischer Wind!",
+  "Fresh goods, fresh wind!"
+ ],
+ "yago1": [
+  "Triff 8 Scheiben in 30 Sekunden mit dem Lichtbogen. Magie geht auf mich. Bereit?",
+  "Hit 8 targets in 30 seconds with the light bow. Magic is on me. Ready?"
+ ],
+ "archery_won": [
+  "Volltreffer! Was für ein Auge!",
+  "Bullseye! What an eye!"
+ ],
+ "kett1": [
+  "Echtes Spiegelglas! Dieser Schild wirft Geschosse zurück.",
+  "Real mirror glass! This shield throws projectiles back."
+ ],
+ "sign_wood": [
+  "Osten: Mondhain. Nordosten: … (Der Rest ist zerkratzt.)",
+  "East: Moongrove. North-east: … (The rest is scratched out.)"
+ ],
+ "sign_mond": [
+  "Mondhain. Tritt leise auf.",
+  "Moongrove. Tread softly."
+ ],
+ "sign_silber": [
+  "Silberhafen, Tor von Lumeria. Süden: Strand.",
+  "Silver Harbor, gate of Lumeria. South: beach."
+ ],
+ "sign_soul": [
+  "Vier Seelenlichter, ehe die Klage endet.",
+  "Four soul lights before the lament ends."
+ ],
+ "sign_veil": [
+  "Nur wer selbst zum Schatten wird, geht durch den Schleier.",
+  "Only one who becomes a shadow walks through the veil."
+ ],
+ "q_main7": [
+  "Verlorene Seelen",
+  "Lost Souls"
+ ],
+ "q_main7_0": [
+  "Reise südlich vom Flüsterpfad in den Flüsterwald und sprich in Mondhain mit Selene.",
+  "Travel south of the Whisper Path into the Whisperwood and talk to Selene in Moongrove."
+ ],
+ "q_main7_1": [
+  "Erlöse Veyra im Tempel verlorener Seelen.",
+  "Free Veyra in the Temple of Lost Souls."
+ ],
+ "q_main7_2": [
+  "Kehre zu Selene zurück.",
+  "Return to Selene."
+ ],
+ "q_flowers": [
+  "Mondblumen",
+  "Moonflowers"
+ ],
+ "q_flowers_0": [
+  "Finde 4 Mondblumen im Flüsterwald.",
+  "Find 4 moonflowers in the Whisperwood."
+ ],
+ "q_hunt": [
+  "Schattenjagd",
+  "Shadow Hunt"
+ ],
+ "q_hunt_0": [
+  "Besiege 10 Gegner und sprich mit Vey.",
+  "Defeat 10 enemies and talk to Vey."
+ ],
+ "q_ring": [
+  "Eluns Ring",
+  "Elun's Ring"
+ ],
+ "q_ring_0": [
+  "Finde Eluns Ring im Westen des Flüsterwalds.",
+  "Find Elun's ring in the west of the Whisperwood."
+ ],
+ "q_letter": [
+  "Post nach Mondhain",
+  "Mail for Moongrove"
+ ],
+ "q_letter_0": [
+  "Bring Ennas Brief zu Orwin in Mondhain.",
+  "Take Enna's letter to Orwin in Moongrove."
+ ],
+ "q_letter_1": [
+  "Bring Enna die Antwort nach Silberhafen.",
+  "Bring Enna the answer in Silver Harbor."
+ ],
+ "q_pirates": [
+  "Piraten!",
+  "Pirates!"
+ ],
+ "q_pirates_0": [
+  "Besiege 8 Gegner und sprich mit Maren.",
+  "Defeat 8 enemies and talk to Maren."
+ ],
+ "q_sail": [
+  "Ein neues Segel",
+  "A New Sail"
+ ],
+ "q_sail_0": [
+  "Bring Kapitän Doran 3 Perlen.",
+  "Bring Captain Doran 3 pearls."
+ ],
+ "end_7": [
+  "Ende von Kapitel 7",
+  "End of Chapter 7"
+ ],
  "r_asche": [
   "Aschenlande",
   "Ashlands"
@@ -1452,8 +1780,8 @@
   "The sky breathes again! Look down: the shadow realm, and in its midst Morvath's fortress."
  ],
  "aeris5": [
-  "Nur noch das Siegel des Schattens fehlt. Es ruht im Flüsterwald, bei den verlorenen Seelen. (Weiter in Kapitel 7)",
-  "Only the seal of shadow is missing. It rests in the Whisperwood, with the lost souls. (Continues in chapter 7)"
+  "Nur noch das Siegel des Schattens fehlt. Es ruht im Flüsterwald, bei den verlorenen Seelen. Selene in Mondhain kennt den Weg.",
+  "Only the seal of shadow is missing. It rests in the Whisperwood, with the lost souls. Selene in Moongrove knows the way."
  ],
  "aeris6": [
   "Der Wind kennt deinen Namen, Kael.",
@@ -1798,6 +2126,78 @@
  "id_iron_shield": [
   "Blockt auch Magie.",
   "Also blocks magic."
+ ],
+ "i_shadow_cloak": [
+  "Schattenmantel",
+  "Shadow Cloak"
+ ],
+ "id_shadow_cloak": [
+  "3 Sekunden Schatten: durch Schleier und Geschosse gehen (4 Magie).",
+  "3 seconds of shadow: walk through veils and projectiles (4 magic)."
+ ],
+ "i_shadow": [
+  "Schattenkugel",
+  "Shadow Orb"
+ ],
+ "id_shadow": [
+  "Sucht sich ihr Ziel selbst (4 Magie).",
+  "Seeks its own target (4 magic)."
+ ],
+ "i_nova": [
+  "Sternenexplosion",
+  "Star Nova"
+ ],
+ "id_nova": [
+  "Trifft alle Gegner ringsum (9 Magie).",
+  "Hits all foes around you (9 magic)."
+ ],
+ "i_mirror_shield": [
+  "Spiegelschild",
+  "Mirror Shield"
+ ],
+ "id_mirror_shield": [
+  "Wirft Geschosse zurück.",
+  "Throws projectiles back."
+ ],
+ "i_moon_blade": [
+  "Mondklinge",
+  "Moon Blade"
+ ],
+ "id_moon_blade": [
+  "Stark, Magie füllt sich schneller.",
+  "Strong, magic refills faster."
+ ],
+ "i_moonflower": [
+  "Mondblume",
+  "Moonflower"
+ ],
+ "id_moonflower": [
+  "Nara sucht sie.",
+  "Nara is looking for them."
+ ],
+ "i_lost_ring": [
+  "Silberring",
+  "Silver Ring"
+ ],
+ "id_lost_ring": [
+  "Gehört Elun.",
+  "Belongs to Elun."
+ ],
+ "i_letter": [
+  "Ennas Brief",
+  "Enna's Letter"
+ ],
+ "id_letter": [
+  "Für Orwin in Mondhain.",
+  "For Orwin in Moongrove."
+ ],
+ "i_seal_shadow": [
+  "Siegel des Schattens",
+  "Seal of Shadow"
+ ],
+ "id_seal_shadow": [
+  "Das siebte Siegel.",
+  "The seventh seal."
  ],
  "i_steel_sword": [
   "Stahlschwert",

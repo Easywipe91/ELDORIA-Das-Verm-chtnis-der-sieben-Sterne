@@ -111,6 +111,101 @@
   "use": "",
   "source": "brom"
  },
+ "shadow_cloak": {
+  "category": "tool",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "shade",
+  "source": "v_mini"
+ },
+ "shadow": {
+  "category": "spell",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 1,
+  "use": "cast",
+  "source": "elun"
+ },
+ "nova": {
+  "category": "spell",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "cast",
+  "source": "selene"
+ },
+ "mirror_shield": {
+  "category": "shield",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "magic": 1,
+   "mirror": 1
+  },
+  "rarity": 2,
+  "use": "",
+  "source": "kett"
+ },
+ "moon_blade": {
+  "category": "weapon",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "mp": 0.4
+  },
+  "rarity": 2,
+  "use": "",
+  "source": "orwin"
+ },
+ "moonflower": {
+  "category": "quest",
+  "stack": 9,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "wisperwald"
+ },
+ "lost_ring": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "wisperwald"
+ },
+ "letter": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 0,
+  "use": "",
+  "source": "enna"
+ },
+ "seal_shadow": {
+  "category": "quest",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {},
+  "rarity": 2,
+  "use": "",
+  "source": "veyra"
+ },
  "steel_sword": {
   "category": "weapon",
   "stack": 1,

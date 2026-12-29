@@ -44,10 +44,12 @@ func _ready() -> void:
 		"crystal": make("crystal", 2, 3); spr.frame_coords = Vector2i(0, ["moon", "sun", "star"].find(key))
 		"crack": make("crack", 2); spr.frame = 1 if world.indoor else 0
 		"iceblock": make("iceblock")
-		"peg", "post", "cactus": make(type)
+		"peg", "post", "cactus", "target": make(type)
+		"veil": make("veil", 3)
+		"ship": make("ship"); solid = false
 		"button": make("button", 2); solid = false; z_index = -1
 		"portal": make("portal", 3); world.light(position + Vector2(0, -16), Color(0.7, 0.85, 1), 0.8, self)
-		"barrier": make(args[0])
+		"barrier": make(args[0], 3 if args[0] == "veil" else 1)
 		"fish": make("fishspot", 2); z_index = -1
 		"pick": make("icons", Game.icons.size()); spr.frame = Game.icons[args[0]]; solid = false
 		"brazier": make("brazier"); var f := Sprite2D.new(); f.texture = Game.tex("sprites/flame"); f.hframes = 4; f.position = Vector2(0, -20); f.name = "f"; f.visible = false; add_child(f)
@@ -57,7 +59,11 @@ func _ready() -> void:
 			make(tr[(tile.x * 7 + tile.y * 13) % tr.size()])
 		"house": make(key, 1, 1, Vector2(32, 34)); solid = false; position.y += 0
 		"bush", "fence", "barrel": make(type)
-		"lamp": make("lamp"); world.light(position + Vector2(0, -24), Color(1, 0.8, 0.5), 0.9, self, true)
+		"lamp":
+			var sh: bool = world.m.get("lamp", "") == "shroom"
+			make("shroom" if sh else "lamp")
+			if sh: world.light(position + Vector2(0, -12), Color(0.4, 0.9, 1), 0.7, self)
+			else: world.light(position + Vector2(0, -24), Color(1, 0.8, 0.5), 0.9, self, true)
 		"torch":
 			make("torch"); solid = false; position.y -= 2
 			var f := Sprite2D.new()
@@ -79,6 +85,8 @@ func tick(dt: float) -> void:
 	anim += dt
 	match type:
 		"shrine": spr.frame = int(anim * 2) % 2
+		"veil": spr.frame = int(anim * 5) % 3; spr.modulate.a = 0.75 + 0.2 * sin(anim * 2)
+		"ship": spr.position.y = roundf(sin(anim * 1.3) * 1.5)
 		"portal": spr.frame = int(anim * 6) % 3
 		"fish": spr.frame = int(anim * 2) % 2
 		"pick":

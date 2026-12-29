@@ -16,7 +16,7 @@ var light: PointLight2D
 var solid := Rect2i()          # Kacheln, die Kael nicht betreten kann
 
 static func make(i: String) -> Boss:
-	var b: Boss = {"dorngar": Dorngar, "aion": Aion, "neryx": Neryx, "ignar": Ignar, "kharum": Kharum, "zephar": Zephar}[i].new()
+	var b: Boss = {"dorngar": Dorngar, "aion": Aion, "neryx": Neryx, "ignar": Ignar, "kharum": Kharum, "zephar": Zephar, "veyra": Veyra}[i].new()
 	b.id = i
 	b.d = Game.enemies[i]
 	b.max_hp = int(ceilf(b.d.hp * [0.75, 1.0, 1.35][int(Game.s.diff)]))

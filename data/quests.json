@@ -17,6 +17,36 @@
  "main6": {
   "stages": 3
  },
+ "main7": {
+  "stages": 3
+ },
+ "flowers": {
+  "stages": 1,
+  "need": {
+   "moonflower": 4
+  }
+ },
+ "hunt": {
+  "stages": 1
+ },
+ "ring": {
+  "stages": 1,
+  "need": {
+   "lost_ring": 1
+  }
+ },
+ "letter": {
+  "stages": 2
+ },
+ "pirates": {
+  "stages": 1
+ },
+ "sail": {
+  "stages": 1,
+  "need": {
+   "pearl": 3
+  }
+ },
  "ember": {
   "stages": 1,
   "need": {

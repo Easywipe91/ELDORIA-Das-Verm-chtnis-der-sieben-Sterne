@@ -3,10 +3,10 @@ from pix import *
 import json,sys
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
 M=json.load(open("data/maps.json"));T=16
-GR={"village":ramp("3c7c44","4c944c","5ca854","74bc60"),"forest":ramp("28604c","347450","428858","5ca064"),"lake":ramp("2c7464","3c8c70","54a47c","78c48c"),"snow":ramp("a8c4dc","c8dcec","e0eef8","ffffff"),"ash":ramp("3c3038","4c3c44","5c4a50","74606a"),"desert":ramp("bc9050","cca462","d8b478","e8cc94"),"sky":ramp("48905c","60ac68","7cc47c","a8e098")}
-PAS={"ash":ramp("5c4844","786058","90786c","ac9484"),"desert":ramp("a87840","dcbc80","e8cc98","f4e0b4"),"sky":ramp("848ca4","a4acc4","b8c0d4","d4dcec"),"snow":ramp("6c80a0","8ca0bc","a8bcd0","c8d8e4"),"lake":ramp("a88c58","ccb078","e4cc94","f8e8bc")}
+GR={"mystic":ramp("20305c","2c4470","345c80","487c94"),"coast":ramp("48884c","60a458","84bc68","acd484"),"void":ramp("1c1430","281c40","342650","483868"),"village":ramp("3c7c44","4c944c","5ca854","74bc60"),"forest":ramp("28604c","347450","428858","5ca064"),"lake":ramp("2c7464","3c8c70","54a47c","78c48c"),"snow":ramp("a8c4dc","c8dcec","e0eef8","ffffff"),"ash":ramp("3c3038","4c3c44","5c4a50","74606a"),"desert":ramp("bc9050","cca462","d8b478","e8cc94"),"sky":ramp("48905c","60ac68","7cc47c","a8e098")}
+PAS={"mystic":ramp("40386c","645c94","7c74ac","a49ccc"),"coast":ramp("b08c58","e0c890","f0dcac","fff0cc"),"void":ramp("30203c","503858","684a6c","8c6888"),"ash":ramp("5c4844","786058","90786c","ac9484"),"desert":ramp("a87840","dcbc80","e8cc98","f4e0b4"),"sky":ramp("848ca4","a4acc4","b8c0d4","d4dcec"),"snow":ramp("6c80a0","8ca0bc","a8bcd0","c8d8e4"),"lake":ramp("a88c58","ccb078","e4cc94","f8e8bc")}
 PA0=ramp("946840","b48854","cca468","e0c088")
-DUNP={"forge":(ramp("180c10","301c20","503030","784840","a06c54","d0a07c"),ramp("34282c","44343a","524046","645054"),ramp("2c1c1c","3c2624","4c302c")),"pyramid":(ramp("38240c","5c4020","8c6838","b89054","d8b878","f8e4ac"),ramp("8c6c44","9c7c50","ac8c5c","c4a474"),ramp("a87c3c","c89c54","e4c080")),"storm":(ramp("202848","384468","5c6c98","8c9cc4","b8c8e4","ecf4ff"),ramp("50608c","60719c","7084ac","88a0c4"),ramp("4c9c94","74c4b4","b4ecdc")),
+DUNP={"soul":(ramp("14102c","282050","443878","6858a0","988cc8","d0c8f0"),ramp("2c2850","383464","444076","58548c"),ramp("4c2c78","7048a0","a47cd0")),"fort":(ramp("100a14","241824","40283c","644058","8c6478","c0a0a8"),ramp("281c28","342634","403040","524050"),ramp("581828","882438","c04450")),"forge":(ramp("180c10","301c20","503030","784840","a06c54","d0a07c"),ramp("34282c","44343a","524046","645054"),ramp("2c1c1c","3c2624","4c302c")),"pyramid":(ramp("38240c","5c4020","8c6838","b89054","d8b878","f8e4ac"),ramp("8c6c44","9c7c50","ac8c5c","c4a474"),ramp("a87c3c","c89c54","e4c080")),"storm":(ramp("202848","384468","5c6c98","8c9cc4","b8c8e4","ecf4ff"),ramp("50608c","60719c","7084ac","88a0c4"),ramp("4c9c94","74c4b4","b4ecdc")),
 "forest":(ramp("181828","2a2c44","40465f","5c6680","7c889c","a4b0b8"),ramp("343850","444a62","525a72","626c82"),ramp("24483c","356848","508850")),
 "chrono":(ramp("1c1828","342c44","5c4c50","8c7458","b89c68","e4cc90"),ramp("2c3c5c","3c5070","4c6484","5c7898"),ramp("3c6488","5488ac","84b4cc")),
 "water":(ramp("10202c","183848","285868","3c7c84","60a4a0","a0d4c0"),ramp("1c404c","28545c","34686c","447c7c"),ramp("1c5848","2c7858","4ca070"))}
@@ -32,6 +32,8 @@ def bake(k,m):
     if m["theme"]=="ash": SW,_,MOS=DUNP["forge"]
     if m["theme"]=="desert": SW,_,MOS=DUNP["pyramid"]
     if m["theme"]=="sky": SW,_,MOS=DUNP["storm"]
+    if m["theme"]=="mystic": SW,_,MOS=DUNP["soul"]
+    if m["theme"]=="void": SW,_,MOS=DUNP["fort"]
     if m["theme"]=="snow": SW=DUNP["forest"][0];MOS=DUNP["chrono"][2]
     rng=np.random.default_rng(sum(map(ord,k)));t=m["tiles"];H,W=len(t),len(t[0]);g=np.array([list(r) for r in t]);h,w=H*T,W*T
     a=new(w,h);up=lambda c:np.kron(np.isin(g,list(c)),np.ones((T,T),bool));wat=None
@@ -54,7 +56,7 @@ def bake(k,m):
             else: a[y,x]=PA[0]
         # Blumen
         ys,xs=np.where(~pm&up(".")) 
-        for _ in range(W*H//(7 if k=="hainfurt" else 60 if m["theme"] in("snow","ash","desert") else 9 if m["theme"]=="sky" else 12)):
+        for _ in range(W*H//(7 if k=="hainfurt" else 60 if m["theme"] in("snow","ash","desert") else 900 if m["theme"]=="void" else 9 if m["theme"]=="sky" else 12)):
             q=rng.integers(len(ys));x,y=xs[q],ys[q]
             if not(3<x<w-4 and 3<y<h-4): continue
             c=[hexc(v) for v in("f8f0f8","f8d850","f07890","90b0f8")][rng.integers(4)]
@@ -84,7 +86,7 @@ def bake(k,m):
             Q=np.array(ramp("a87838","c08c48","d4a45c"),np.uint8);a[qs]=Q[np.clip(((rip+1)*1.5).astype(int),0,2)][qs]
         gm=gf(up("g").astype(float),2.6)+wob*.2>.5   # Himmel unter den Inseln
         if gm.any():
-            yy,xx=np.mgrid[0:h,0:w];n=vnoise(h,w,46,rng)*.6+vnoise(h,w,17,rng)*.4;a[gm]=np.array(SKYB,np.uint8)[np.clip((n*7-1.6).astype(int),0,4)][gm]
+            yy,xx=np.mgrid[0:h,0:w];n=vnoise(h,w,46,rng)*.6+vnoise(h,w,17,rng)*.4;a[gm]=np.array((SKYB if m["theme"]!="void" else ramp("0c0818","140e28","20143c","341c54","5c3080")),np.uint8)[np.clip((n*7-1.6).astype(int),0,4)][gm]
             for q in range(18):  # Felsunterseite
                 e=gm&np.roll(~gm,q+1,0)&(yy>q)
                 lim=11+(vnoise(h,w,7,np.random.default_rng(4))*9).astype(int)
@@ -117,7 +119,7 @@ def bake(k,m):
         cx,cy=w//2,h//2 # Bodenmosaik
         yy,xx=np.mgrid[0:h,0:w];dd=np.hypot(xx-cx+.5,(yy-cy+.5));an=np.arctan2(yy-cy+.5,xx-cx+.5)
         R=46 if k[2:] in("boss","mini") else 27
-        ring=(abs(dd-R)<1.6);a[ring]=SW[5];a[abs(dd-R-3)<1]=FLR[0];st=(dd<R*.8)&(dd<R*.34+R*.46*abs(((an*7/(2*np.pi))%1)-.5)*2);a[st]=hexc({"chrono":"b08c4c","water":"4ca8a0","forge":"b85028","pyramid":"5888a8","storm":"90a4cc"}.get(m.get("pal"),"6a7ca4") if k!="t_boss" else "7c5470");a[st&(dd<R*.2)]=hexc({"chrono":"f0dc9c","water":"b0f0dc","forge":"ffc060","pyramid":"f8d868","storm":"d8e4f8"}.get(m.get("pal"),"a8bcd8") if k!="t_boss" else "c08890")
+        ring=(abs(dd-R)<1.6);a[ring]=SW[5];a[abs(dd-R-3)<1]=FLR[0];st=(dd<R*.8)&(dd<R*.34+R*.46*abs(((an*7/(2*np.pi))%1)-.5)*2);a[st]=hexc({"chrono":"b08c4c","water":"4ca8a0","forge":"b85028","pyramid":"5888a8","storm":"90a4cc","soul":"8060c0","fort":"8c2c40"}.get(m.get("pal"),"6a7ca4") if k!="t_boss" else "7c5470");a[st&(dd<R*.2)]=hexc({"chrono":"f0dc9c","water":"b0f0dc","forge":"ffc060","pyramid":"f8d868","storm":"d8e4f8","soul":"e0c8ff","fort":"f0a060"}.get(m.get("pal"),"a8bcd8") if k!="t_boss" else "c08890")
         mo=(vnoise(h,w,24,rng)*.7+vnoise(h,w,5,rng)*.3+(rng.random((h,w))-.5)*.12)>.68;a[mo]=MOS[1];mo2=mo&(rng.random((h,w))<.2);a[mo2]=MOS[2]
         for LQ,WA_ in(("~",WA),("l",LAV)):
             wm=up(LQ)
@@ -137,7 +139,7 @@ def bake(k,m):
             rip=np.sin((xx+np.sin(yy*.2)*6)*.35+yy*.5);a[qs]=np.array(ramp("a87838","c08c48","d4a45c"),np.uint8)[np.clip(((rip+1)*1.5).astype(int),0,2)][qs]
         gm=up("g")
         if gm.any():
-            n=vnoise(h,w,30,rng);a[gm]=np.array(ramp("28345c","344878","486498","6c8cc0"),np.uint8)[np.clip((n*5-.8).astype(int),0,3)][gm]
+            n=vnoise(h,w,30,rng);a[gm]=np.array(ramp("28345c","344878","486498","6c8cc0") if m.get("pal")=="storm" else ramp("0c0818","140e28","20143c","341c54"),np.uint8)[np.clip((n*5-.8).astype(int),0,3)][gm]
             for q in range(9): e=gm&np.roll(~gm,q+1,0)&(yy>q);f2=e&~(np.roll(~gm,q,0)) if q else e;a[f2]=SW[max(0,4-q//2)]
             a[(~gm)&np.roll(gm,-1,0)&(yy<h-1)]=SW[5]
         for z in m.get("wind",[]):   # Laufband / Windgitter

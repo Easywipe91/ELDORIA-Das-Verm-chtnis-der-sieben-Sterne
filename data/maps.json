@@ -225,11 +225,11 @@
    "TTT........~~~~~~~..........................TT",
    "TTT.,,......~~~~~.b..TT.................b..TTT",
    "TT..................TT...,.....T...,,,......TT",
-   "TTT.....TTT.......TTTTT...,...TTT...........TT",
-   "TTT.....TTTTTTTTTTTTTTTT.....TTTTTT.....T...TT",
-   "TTTTT.TTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   "TTT.....TTT.......TTTTT...::..TTT...........TT",
+   "TTT.....TTTTTTTTTTTTTTTT..::.TTTTTT.....T...TT",
+   "TTTTT.TTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT"
   ],
   "exits": {
    "w": [
@@ -241,6 +241,11 @@
     "aschenlande",
     1,
     14
+   ],
+   "s": [
+    "wisperwald",
+    22,
+    2
    ]
   },
   "wpos": [
@@ -356,6 +361,20 @@
     44,
     21,
     "barrier_e"
+   ],
+   [
+    "barrier",
+    "!quest:main7=none",
+    26,
+    27,
+    "barrier_wood"
+   ],
+   [
+    "barrier",
+    "!quest:main7=none",
+    27,
+    27,
+    "barrier_wood"
    ],
    [
     "npc",
@@ -4167,9 +4186,9 @@
    "TTTTTT...........sssss..::.......TTTT.TTTTTTTTTT",
    "TTTTT...........sssssss.::................TTTTTT",
    "TTTT.............sssss..::..................TTTT",
-   "TTTT...c....B...........::...T...........c...TTT",
-   "TTT.....................::...T...............TTT",
-   "TTTT.................TT.::.TT.................TT",
+   ".......c....B...........::...T...........c...TTT",
+   "::::::::................::...T...............TTT",
+   ".....................TT.::.TT.................TT",
    "TTTT.........c...T...TT.::.TT........sssss...TTT",
    "TTTTT...........T...####OO####...c..sssssss..TTT",
    "TTTTTT.........TTT..##########.......sssss..TTTT",
@@ -4192,6 +4211,11 @@
     "oase",
     1,
     12
+   ],
+   "w": [
+    "silberhafen",
+    34,
+    14
    ]
   },
   "warp": {
@@ -4241,6 +4265,27 @@
    "prize": "heart_piece"
   },
   "ent": [
+   [
+    "barrier",
+    "!quest:main7=none",
+    1,
+    22,
+    "barrier_coast"
+   ],
+   [
+    "barrier",
+    "!quest:main7=none",
+    1,
+    23,
+    "barrier_coast"
+   ],
+   [
+    "barrier",
+    "!quest:main7=none",
+    1,
+    24,
+    "barrier_coast"
+   ],
    [
     "barrier",
     "!quest:main5=0",
@@ -6291,6 +6336,1367 @@
   ],
   "victory_say": [
    "zephar_done"
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "wisperwald": {
+  "area": "r_wisper",
+  "theme": "mystic",
+  "amb": "amb_out",
+  "trees": [
+   "mystic0",
+   "mystic1",
+   "mystic0"
+  ],
+  "lamp": "shroom",
+  "boots": true,
+  "music": "whisper",
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTT########TTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTT########TTTTT",
+   "TTTTTTTTTTTTTTTTTTT...::..TTTTTTT###OO###TTTTT",
+   "TTTTTTTTTTTTTTTTT.....::....TTTTTTT....TTTTTTT",
+   "TTTTTTTTTT.TTTTTT...L.::..,.TTTTTTT....TTTTTTT",
+   "TTTTTT.........T......::...,.TTTTTT.::.TTTTTTT",
+   "TTTTT...........T.....::....TTTT....::...TTTTT",
+   "TTTT...L..............::.L..TTT.....::....TTTT",
+   "TTTT..................::..TTTT......::..,..TTT",
+   "TTT.......::::::::::::::TTTTTT...L..::...,.TTT",
+   "TTTT.,,..:::::::::::::::TTTTT.......::......TT",
+   "TTTT.....::......TTTTT::TTTTTT......::.....TTT",
+   "TTTTT....::..L..TT....::...TTT......::..L..TTT",
+   "TTTTTT...::....TT.....::....TTT.....::....TTTT",
+   "TTTTTTTT.::.TTTT..L...::..,.........::...TTTTT",
+   "TTTTTTTT.::.TTTT......::::::::::::::::.TTTTTTT",
+   "TTTTTTTT.::.TTT.......::::::::::::::::.TTTTTTT",
+   "TTTTT....::.TTTT.,...............TT.::.TTTTTTT",
+   "TTTT.L...::..TTT.............TTTT...::....TTTT",
+   "TTT......::,..TTT.........L.TTTT....::.....TTT",
+   "TTT......::......T.........TTTT..L..::........",
+   "TT...~~~~~.......TTTT...TTTTTTT.....::::::::::",
+   "TTT.~~~~~~~......TT.......TTTT.......:::::::::",
+   "TTT..~~~~~..,.TTTT.........TTTT...............",
+   "TTTT.........TTTT...,.......TTT...,.....~~~.TT",
+   "TTTTT.......TTTT.............TTT...,...~~~~~TT",
+   "TTTTTTTT.TTTTTTTT..L....,...TTTTT.......~~~TTT",
+   "TTTTTTTTTTTTTTTTTT.........TTTTTTTTTT.TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTT.......TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "wpos": [
+   163,
+   113
+  ],
+  "exits": {
+   "n": [
+    "forest",
+    26,
+    27
+   ],
+   "e": [
+    "mondhain",
+    1,
+    12
+   ]
+  },
+  "warp": {
+   "36,2": [
+    "v_entry",
+    9,
+    8
+   ],
+   "37,2": [
+    "v_entry",
+    10,
+    8
+   ]
+  },
+  "start": [
+   22,
+   3
+  ],
+  "ent": [
+   [
+    "barrier",
+    "!quest:main7=0",
+    35,
+    5,
+    "barrier_soul",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main7=0",
+    36,
+    5,
+    "barrier_soul",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main7=0",
+    37,
+    5,
+    "barrier_soul",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main7=0",
+    38,
+    5,
+    "barrier_soul",
+    "veil"
+   ],
+   [
+    "sign",
+    "sign_wood",
+    25,
+    3
+   ],
+   [
+    "shrine",
+    "",
+    33,
+    13
+   ],
+   [
+    "fish",
+    "",
+    7,
+    22
+   ],
+   [
+    "pick",
+    "flower1",
+    5,
+    7,
+    "moonflower",
+    1
+   ],
+   [
+    "pick",
+    "flower2",
+    25,
+    26,
+    "moonflower",
+    1
+   ],
+   [
+    "pick",
+    "flower3",
+    42,
+    10,
+    "moonflower",
+    1
+   ],
+   [
+    "pick",
+    "flower4",
+    33,
+    24,
+    "moonflower",
+    1
+   ],
+   [
+    "pick",
+    "ring",
+    4,
+    19,
+    "lost_ring",
+    1
+   ],
+   [
+    "chest",
+    "c7_a1",
+    12,
+    24,
+    "star_shard",
+    1
+   ],
+   [
+    "chest",
+    "c7_a2",
+    18,
+    27,
+    "pearl",
+    2
+   ],
+   [
+    "chest",
+    "c7_a3",
+    39,
+    18,
+    "iron",
+    4
+   ],
+   [
+    "enemy",
+    "shadowwolf",
+    12,
+    7
+   ],
+   [
+    "enemy",
+    "shadowwolf",
+    37,
+    24
+   ],
+   [
+    "enemy",
+    "mushling",
+    20,
+    17
+   ],
+   [
+    "enemy",
+    "mushling",
+    24,
+    24
+   ],
+   [
+    "enemy",
+    "ghost",
+    8,
+    18
+   ],
+   [
+    "enemy",
+    "ghost",
+    35,
+    8
+   ],
+   [
+    "enemy",
+    "wraith",
+    25,
+    17
+   ],
+   [
+    "enemy",
+    "mushling",
+    40,
+    20
+   ]
+  ]
+ },
+ "mondhain": {
+  "tiles": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "T................................T",
+   "T................................T",
+   "T.T.......T..............T.......T",
+   "T...........HHHHH...HHHHH......T.T",
+   "T....HHHHH..HHHHH...HHHHH........T",
+   "T....HHHHH..HHHHH...HHHHH.HHHHH..T",
+   "T....HHHHH....:.......:...HHHHH..T",
+   "T......:..,...:...,...:...HHHHH..T",
+   "T...L..:......:....L..:.....:....T",
+   "T......:......:::::::.:.....:..T.T",
+   "T......:...L..:::::::.:.....:L...T",
+   "::::::::::::::::::::::::::::::...T",
+   "::::::::::::::::::::::::::::::...T",
+   "T.............:::::::............T",
+   "T.............:::::::.,,.........T",
+   "T..T.........L:::::::L......L.T..T",
+   "T.....HHHHH.....::....~~~~~~.....T",
+   "T.....HHHHH.....::....~~~~~~.,...T",
+   "T.....HHHHH.....::....~~~~~~.,...T",
+   "T.T.....::::::::::......~~.......T",
+   "T............T.......T........T..T",
+   "T................................T",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "exits": {
+   "w": [
+    "wisperwald",
+    44,
+    21
+   ]
+  },
+  "ent": [
+   [
+    "house",
+    "mond0",
+    5,
+    5
+   ],
+   [
+    "house",
+    "mond1",
+    12,
+    4
+   ],
+   [
+    "house",
+    "mond3",
+    20,
+    4
+   ],
+   [
+    "house",
+    "mond4",
+    26,
+    6
+   ],
+   [
+    "house",
+    "mond2",
+    6,
+    17
+   ],
+   [
+    "npc",
+    "selene",
+    17,
+    9
+   ],
+   [
+    "npc",
+    "orwin",
+    13,
+    8
+   ],
+   [
+    "npc",
+    "nara",
+    23,
+    10
+   ],
+   [
+    "npc",
+    "vey",
+    4,
+    14
+   ],
+   [
+    "npc",
+    "elun",
+    28,
+    14
+   ],
+   [
+    "sign",
+    "sign_mond",
+    3,
+    11
+   ],
+   [
+    "shrine",
+    "",
+    15,
+    15
+   ],
+   [
+    "fish",
+    "",
+    24,
+    18
+   ],
+   [
+    "chest",
+    "c7_v1",
+    31,
+    17,
+    "mana_s",
+    2
+   ]
+  ],
+  "area": "r_mond",
+  "theme": "mystic",
+  "amb": "amb_out",
+  "trees": [
+   "mystic0",
+   "mystic1",
+   "mystic0"
+  ],
+  "lamp": "shroom",
+  "boots": true,
+  "music": "moontown",
+  "wpos": [
+   218,
+   115
+  ],
+  "start": [
+   2,
+   12
+  ]
+ },
+ "silberhafen": {
+  "area": "r_silber",
+  "theme": "coast",
+  "amb": "amb_out",
+  "trees": [
+   "palm0",
+   "palm1",
+   "tree0"
+  ],
+  "music": "harbor",
+  "boots": true,
+  "tiles": [
+   "~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "~~~~~..............................T",
+   "~~~~~~.............................T",
+   "~~~~~~..........T......T...........T",
+   "~~~~~~...........HHHHH........T....T",
+   "~~~~~~..,.HHHHH..HHHHH..HHHHH......T",
+   "~~~~~~...,HHHHH..HHHHH..HHHHH......T",
+   "~~~~~~....HHHHH....:....HHHHH......T",
+   "~~~~~~..T...:......:......:......T.T",
+   "~~~~~~......:......:......:...B....T",
+   "~~~~~~......:......:......:........T",
+   "~~~~~~......:......:......:........T",
+   "~~~~~~..B...:..L...:..L...:....T...T",
+   "~~~~~~......:......:......:..L.....T",
+   "~~::::::::::::::::::::::::::::::::::",
+   "~~::::::::::::::::::::::::::::::::::",
+   "~~~~~~..::.......::.B..............T",
+   "~~~~~~.B::.HHHHH.::...HHHHH.B..,,..T",
+   "~~~~~~.B::.HHHHH.::...HHHHH........T",
+   "~~~~~~..::.HHHHH.::...HHHHH......T.T",
+   "~~~~~~..::...:...::.....:.....T....T",
+   "~~~~~~..::...:...::.....:..........T",
+   "~~~~~~..::L..:...::.L...:..........T",
+   "~~~~~~..::...:...::.....:..........T",
+   "~~::::::::::::::::::::::::::.......T",
+   "~~::::::::::::::::::::::::::.......T",
+   "~~~~~~...........::................T",
+   "~~~~~~..........L::................T",
+   "~~~~~~.......B...::................T",
+   "~~~~~~.......:::::::::::::B::::::..T",
+   "~~~~~~......T:::::::::::,,:::::::T.T",
+   "~~~~~~.::::::::::::::::::::::::::::T",
+   "~~~~~~.:::::::::::::::T:::::::,::::T",
+   "~~~~~~~~~~~~:::::::::::::::::::::::T",
+   "~~~~~~~~~~~~:::T::::::::::::T::::::T",
+   "~~~~~~~~~~~~:::::::::::::::::::::::T",
+   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "wpos": [
+   19,
+   113
+  ],
+  "exits": {
+   "e": [
+    "sahran",
+    1,
+    23
+   ]
+  },
+  "start": [
+   34,
+   14
+  ],
+  "archery": {
+   "time": 30,
+   "need": 8,
+   "prize": "heart_piece",
+   "points": [
+    [
+     22,
+     27
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     24,
+     29
+    ],
+    [
+     27,
+     30
+    ],
+    [
+     30,
+     28
+    ],
+    [
+     21,
+     30
+    ],
+    [
+     30,
+     30
+    ]
+   ]
+  },
+  "ent": [
+   [
+    "house",
+    "coast0",
+    10,
+    5
+   ],
+   [
+    "house",
+    "coast1",
+    17,
+    4
+   ],
+   [
+    "house",
+    "coast3",
+    24,
+    5
+   ],
+   [
+    "house",
+    "coast4",
+    11,
+    17
+   ],
+   [
+    "house",
+    "coast2",
+    22,
+    17
+   ],
+   [
+    "ship",
+    "",
+    3,
+    21
+   ],
+   [
+    "npc",
+    "doran",
+    7,
+    15
+   ],
+   [
+    "npc",
+    "maren",
+    20,
+    13
+   ],
+   [
+    "npc",
+    "enna",
+    28,
+    12
+   ],
+   [
+    "npc",
+    "kett",
+    12,
+    13
+   ],
+   [
+    "npc",
+    "yago",
+    20,
+    26
+   ],
+   [
+    "sign",
+    "sign_silber",
+    32,
+    13
+   ],
+   [
+    "shrine",
+    "",
+    15,
+    16
+   ],
+   [
+    "fish",
+    "",
+    4,
+    16
+   ],
+   [
+    "fish",
+    "",
+    5,
+    26
+   ],
+   [
+    "chest",
+    "c7_s1",
+    32,
+    6,
+    "star_shard",
+    1
+   ],
+   [
+    "chest",
+    "c7_s2",
+    32,
+    33,
+    "pearl",
+    2
+   ],
+   [
+    "chest",
+    "c7_s3",
+    7,
+    31,
+    "pearl",
+    1
+   ],
+   [
+    "enemy",
+    "gull",
+    24,
+    33
+   ],
+   [
+    "enemy",
+    "gull",
+    13,
+    32
+   ],
+   [
+    "enemy",
+    "pirate",
+    19,
+    33
+   ],
+   [
+    "enemy",
+    "pirate",
+    29,
+    32
+   ],
+   [
+    "enemy",
+    "crab",
+    25,
+    34
+   ],
+   [
+    "enemy",
+    "pirate",
+    11,
+    28
+   ],
+   [
+    "enemy",
+    "pirate",
+    26,
+    31
+   ],
+   [
+    "enemy",
+    "pirate",
+    15,
+    31
+   ],
+   [
+    "enemy",
+    "crab",
+    31,
+    34
+   ]
+  ]
+ },
+ "v_entry": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   4
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "n": [
+    "v_hall",
+    "open"
+   ],
+   "s": [
+    "wisperwald",
+    "open",
+    36,
+    3
+   ]
+  },
+  "ent": [
+   [
+    "shrine",
+    "",
+    16,
+    5
+   ],
+   [
+    "enemy",
+    "mushling",
+    6,
+    4
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "v_hall": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   3
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "....................",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "v_entry",
+    "open"
+   ],
+   "w": [
+    "v_lights",
+    "open"
+   ],
+   "e": [
+    "v_choir",
+    "open"
+   ],
+   "n": [
+    "v_mid",
+    "key"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "ghost",
+    7,
+    5
+   ],
+   [
+    "enemy",
+    "soulknight",
+    13,
+    5
+   ],
+   [
+    "enemy",
+    "mushling",
+    10,
+    3
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "v_lights": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "302848",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   1,
+   3
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#.....#......#.....#",
+   "#..................#",
+   "#........#..........",
+   "#..................#",
+   "#.....#......#.....#",
+   "#..................#",
+   "#..................#",
+   "####################"
+  ],
+  "doors": {
+   "e": [
+    "v_hall",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "brazier",
+    "",
+    3,
+    2
+   ],
+   [
+    "brazier",
+    "",
+    16,
+    2
+   ],
+   [
+    "brazier",
+    "",
+    3,
+    8
+   ],
+   [
+    "brazier",
+    "",
+    16,
+    8
+   ],
+   [
+    "sign",
+    "sign_soul",
+    16,
+    4
+   ],
+   [
+    "enemy",
+    "ghost",
+    11,
+    4
+   ],
+   [
+    "chest",
+    "c7_map",
+    9,
+    2,
+    "dmap",
+    1
+   ],
+   [
+    "chest",
+    "c7_k1",
+    10,
+    8,
+    "key",
+    1,
+    "switch"
+   ]
+  ],
+  "fire_time": 13,
+  "start": [
+   6,
+   5
+  ]
+ },
+ "v_choir": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   3,
+   3
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "...................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "####################"
+  ],
+  "doors": {
+   "w": [
+    "v_hall",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "wraith",
+    9,
+    3
+   ],
+   [
+    "enemy",
+    "wraith",
+    14,
+    7
+   ],
+   [
+    "enemy",
+    "ghost",
+    13,
+    4
+   ],
+   [
+    "enemy",
+    "soulknight",
+    10,
+    6
+   ],
+   [
+    "chest",
+    "c7_compass",
+    17,
+    8,
+    "compass",
+    1
+   ],
+   [
+    "chest",
+    "c7_k2",
+    17,
+    2,
+    "key",
+    1,
+    "clear"
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "v_mid": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   2
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "....................",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "v_hall",
+    "open"
+   ],
+   "e": [
+    "v_mini",
+    "open"
+   ],
+   "w": [
+    "v_veil",
+    "open"
+   ],
+   "n": [
+    "v_bridge",
+    "key"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "soulknight",
+    7,
+    4
+   ],
+   [
+    "enemy",
+    "ghost",
+    13,
+    7
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "v_mini": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   3,
+   2
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "...................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "####################"
+  ],
+  "doors": {
+   "w": [
+    "v_mid",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "mini",
+    "eater",
+    11,
+    4
+   ],
+   [
+    "chest",
+    "c7_cloak",
+    10,
+    6,
+    "shadow_cloak",
+    1,
+    "mini"
+   ]
+  ],
+  "start": [
+   6,
+   5
+  ]
+ },
+ "v_veil": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   1,
+   2
+  ],
+  "tiles": [
+   "#########..#########",
+   "#...........vv.....#",
+   "#...........vv.....#",
+   "#...........vv.....#",
+   "#...........vv.....#",
+   "#........#..vv......",
+   "#...........vv.....#",
+   "#...........vv.....#",
+   "#...........vv.....#",
+   "#...........vv.....#",
+   "####################"
+  ],
+  "doors": {
+   "e": [
+    "v_mid",
+    "open"
+   ],
+   "n": [
+    "v_push",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "sign",
+    "sign_veil",
+    17,
+    3
+   ],
+   [
+    "enemy",
+    "wraith",
+    6,
+    4
+   ],
+   [
+    "chest",
+    "c7_hp",
+    3,
+    8,
+    "heart_piece",
+    2
+   ]
+  ],
+  "start": [
+   6,
+   5
+  ]
+ },
+ "v_push": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   1,
+   1
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "###v###.####.###v###",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "v_veil",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "block",
+    "",
+    7,
+    4
+   ],
+   [
+    "block",
+    "",
+    12,
+    4
+   ],
+   [
+    "plate",
+    "",
+    7,
+    7
+   ],
+   [
+    "plate",
+    "",
+    12,
+    7
+   ],
+   [
+    "sign",
+    "sign_block",
+    17,
+    8
+   ],
+   [
+    "enemy",
+    "ghost",
+    9,
+    8
+   ],
+   [
+    "chest",
+    "c7_big",
+    3,
+    8,
+    "big_key",
+    1,
+    "switch"
+   ],
+   [
+    "chest",
+    "c7_shard",
+    10,
+    2,
+    "star_shard",
+    1
+   ]
+  ],
+  "start": [
+   6,
+   8
+  ]
+ },
+ "v_bridge": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   1
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#gggg.gggggggg.gggg#",
+   "#vvvvvvvvvvvvvvvvvv#",
+   "#gggg.gggggggg.gggg#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "v_mid",
+    "open"
+   ],
+   "n": [
+    "v_boss",
+    "boss"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "ghost",
+    5,
+    8
+   ],
+   [
+    "enemy",
+    "wraith",
+    14,
+    2
+   ],
+   [
+    "chest",
+    "c7_pot",
+    17,
+    2,
+    "potion_l",
+    1
+   ]
+  ],
+  "start": [
+   9,
+   7
+  ]
+ },
+ "v_boss": {
+  "area": "r_soul",
+  "theme": "temple",
+  "pal": "soul",
+  "music": "souls",
+  "spike": "soulspike",
+  "dark": "786ca8",
+  "beam": "b090ff",
+  "torch": 0.95,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   0
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "v_bridge",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "boss",
+    "veyra",
+    10,
+    4
+   ]
+  ],
+  "boss_music": "boss2",
+  "victory": [
+   "give:seal_shadow:1",
+   "give:heart_piece:1",
+   "coins:180",
+   "quest:main7:2",
+   "victory:seal_shadow"
+  ],
+  "victory_say": [
+   "veyra_done"
   ],
   "start": [
    10,

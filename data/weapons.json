@@ -63,6 +63,32 @@
   "charge_reach": 9,
   "spin_mult": 2.0
  },
+ "moon_blade": {
+  "damage": 8,
+  "reach": 18,
+  "width": 16,
+  "time": 0.18,
+  "active": [
+   0.03,
+   0.13
+  ],
+  "recover": 0.04,
+  "knock": 150,
+  "charge": 0.5,
+  "charge_mult": 2.0,
+  "charge_reach": 10,
+  "spin_mult": 2.0
+ },
+ "shadow": {
+  "damage": 7,
+  "mana": 4,
+  "speed": 130
+ },
+ "nova": {
+  "damage": 16,
+  "mana": 9,
+  "speed": 0
+ },
  "hook": {
   "damage": 1
  },

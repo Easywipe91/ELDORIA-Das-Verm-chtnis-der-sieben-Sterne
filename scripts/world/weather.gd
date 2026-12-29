@@ -12,7 +12,7 @@ func _init() -> void:
 func tick(dt: float) -> void:
 	t += dt
 	var want := 0.0
-	if not world.indoor and world.theme != "snow":
+	if not world.indoor and not world.theme in ["snow", "void"]:
 		var h: int = int(Game.s.clock) + int(Game.s.kills) / 40
 		want = 1.0 if h % 11 in [3, 4] else 0.0
 	rain = move_toward(rain, want, dt * 0.3)
@@ -53,7 +53,7 @@ func _draw() -> void:
 		var p: Vector3 = pts[i]
 		var q := Vector2(fposmod(p.x + sin(t * 0.7 + i) * 14 + t * (4 if world.theme != "forest" else 11) - c.x, vw), fposmod(p.y + cos(t * 0.5 + i * 2) * 9 + (t * 9 if world.theme == "forest" and not Game.is_night() else 0.0) - c.y, vh))
 		if world.indoor: draw_rect(Rect2(q.round(), Vector2.ONE), Color(0.8, 0.9, 1, 0.3 + 0.2 * sin(t + i)))
-		elif Game.is_night():
+		elif Game.is_night() or world.theme in ["mystic", "void"]:
 			var a := maxf(0, sin(t * 1.6 + i * 1.7))
-			draw_circle(q.round(), 3, Color(0.8, 1, 0.4, a * 0.18)); draw_rect(Rect2(q.round(), Vector2.ONE), Color(2, 2, 1, a))
+			draw_circle(q.round(), 3, Color(0.8, 1, 0.4, a * 0.18) if world.theme != "void" else Color(1, 0.3, 0.6, a * 0.2)); draw_rect(Rect2(q.round(), Vector2.ONE), Color(2, 2, 1, a))
 		elif world.theme == "forest" and i % 2 == 0: draw_rect(Rect2(q.round(), Vector2(2, 1 + int(sin(t * 5 + i) > 0))), Color(0.7, 0.8, 0.35, 0.9))

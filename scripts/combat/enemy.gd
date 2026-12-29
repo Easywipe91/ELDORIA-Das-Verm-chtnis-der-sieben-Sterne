@@ -43,7 +43,7 @@ func hurt_rect() -> Rect2:
 
 func go(s: String, time: float) -> void: st = s; tm = time; struck = false
 func to_p() -> Vector2: return world.player.position - position
-func sees() -> bool: return to_p().length() < d.sight and world.player.state != Player.S.DEAD
+func sees() -> bool: return to_p().length() < d.sight and world.player.state != Player.S.DEAD and world.player.shade <= 0
 func hazard() -> bool: return d.get("hazard", false)
 func telegraph(on: bool) -> void: tint = Color(1, 0.35, 0.25, 0.55 if on and fmod(tm, 0.14) < 0.07 else 0.0)
 
@@ -61,7 +61,7 @@ func tick(dt: float) -> void:
 	_visual()
 
 func _touch() -> void:
-	if st in ["stun", "gone", "under", "bubble", "frozen", "dizzy"]: return
+	if st in ["stun", "gone", "under", "bubble", "frozen", "dizzy", "inhale"] or d.ai == "ghost" and st != "dash": return
 	if hurt_rect().grow(-2).intersects(world.player.hurt_rect()):
 		var r: String = world.player.take_hit(int(d.damage), position, {"block": not st in ["charge", "spin"] and not hazard(), "cold": d.get("cold", false)})
 		if r == "block": knock = -to_p().normalized() * 130
@@ -430,6 +430,44 @@ func _ai_thunderbird(dt: float) -> void:
 			if move(aim * 230 * dt): world.shake(5); Sfx.play("boom"); z = 0; go("dizzy", 2.2)
 		"dizzy": if tm <= 0: go("chase", randf_range(0.8, 1.4))
 
+# Geist: unsichtbar und unangreifbar, bis er zustößt
+func _ai_ghost(dt: float) -> void:
+	z = 5 + sin(anim * 3) * 2
+	match st:
+		"idle":
+			modulate.a = move_toward(modulate.a, 0.22, dt * 2)
+			if sees():
+				move(to_p().normalized() * d.speed * dt)
+				if to_p().length() < 52 and tm <= 0: go("wind", 0.55)
+			else: _roam(dt)
+		"wind":
+			modulate.a = 1; telegraph(true)
+			if tm <= 0: tint.a = 0; aim = to_p().normalized(); go("dash", 0.45); Sfx.play("dodge")
+		"dash":
+			move(aim * 165 * dt)
+			if tm <= 0: go("rest", 1.0)
+		"rest", "stun": modulate.a = 1; if tm <= 0: go("idle", randf_range(0.8, 1.6))
+
+# Seelenfresser: saugt Kael an, spuckt Seelen, ist danach erschöpft
+func _ai_eater(dt: float) -> void:
+	match st:
+		"idle", "chase":
+			world.gale = Vector2.ZERO
+			move(to_p().normalized() * d.speed * dt)
+			if tm <= 0: go("inhale", 2.4); Sfx.play("roar")
+		"inhale":
+			world.gale = -to_p().normalized() * 64
+			if fmod(anim, 0.1) < dt: world.fx("drop", position + Vector2(randf_range(-50, 50), randf_range(-40, 40)))
+			if to_p().length() < 27: world.player.take_hit(int(d.damage), position, {"block": false}); tm = 0
+			if tm <= 0: world.gale = Vector2.ZERO; go("wind", 0.6)
+		"wind":
+			telegraph(true)
+			if tm <= 0:
+				tint.a = 0; Sfx.play("magic")
+				for i in range(-3, 4): world.shoot("soul", position + Vector2(0, -12), Vector2.from_angle(to_p().angle() + i * 0.3) * 88, 1, false)
+				go("dizzy", 2.5)
+		"dizzy": if tm <= 0: go("chase", randf_range(1.0, 1.6))
+
 # Uhrwächter: Kreisel prallt viermal ab, danach schwindlig
 func _ai_warden(dt: float) -> void:
 	match st:
@@ -473,12 +511,13 @@ func _ai_crabking(dt: float) -> void:
 
 func guards(from: Vector2) -> bool:
 	if bare: return false
-	if d.ai in ["warden", "crabking", "forger", "scorpking", "thunderbird"]: return st != "dizzy"
+	if d.ai in ["warden", "crabking", "forger", "scorpking", "thunderbird", "eater"]: return st != "dizzy"
 	if not (id in ["guard", "mini", "clockman"] or d.has("guard")) or st in ["stun", "rest", "swing"]: return false
 	return face.dot((from - position).normalized()) > 0.5
 
 func take(dmg: int, from: Vector2, kb: float, how: String) -> String:
 	if not alive or inv > 0 or st in ["gone", "under", "bubble"]: return ""
+	if d.ai == "ghost" and st == "idle": return ""
 	if hazard(): inv = 0.2; Sfx.play("block"); return "block"
 	if st == "shock" and how in ["slash", "charged", "spin"]: world.player.take_hit(1, position, {"block": false}); return ""
 	if how == "frost" and not is_mini() and not d.get("cold", false): dmg = 1
@@ -530,7 +569,7 @@ func _visual() -> void:
 		"golem": spr.frame = 2 if st in ["wind", "rest"] else int(anim * 4) % 2; spr.scale.x = signf(to_p().x + 0.01)
 		"warden": spr.frame = int(anim * 18) % 2 + 2 if st == "spin" else (1 if st == "wind" else 0); spr.rotation = sin(anim * 12) * 0.08 if st == "dizzy" else 0.0
 		"crab", "crabking": spr.frame = 2 if st in ["wind", "dizzy", "bubbles"] else int(anim * 8) % 2
-		"scorpion", "worm", "harpy", "scorpking", "thunderbird", "forger": spr.frame = 2 if st in ["wind", "rest", "dizzy", "bite", "dash", "spin"] else int(anim * 7) % 2; if not d.ai in ["worm", "forger"]: spr.scale.x = signf(to_p().x + 0.01) if not st in ["dash", "spin"] else (signf(aim.x) if aim.x != 0 else 1.0)
+		"scorpion", "worm", "harpy", "scorpking", "thunderbird", "forger", "eater", "ghost": spr.frame = 2 if st in ["wind", "rest", "dizzy", "bite", "dash", "spin", "inhale"] else int(anim * 7) % 2; if not d.ai in ["worm", "forger", "eater"]: spr.scale.x = signf(to_p().x + 0.01) if not st in ["dash", "spin"] else (signf(aim.x) if aim.x != 0 else 1.0)
 		"jelly", "naga": spr.frame = 2 if st in ["wind", "shock"] else int(anim * 4) % 2
 		"iceslime": spr.frame = 1 if st == "crouch" else (2 if st == "hop" else (0 if fmod(anim, 0.8) < 0.5 else 1))
 		"snowwolf":
