@@ -7491,14 +7491,14 @@
    [
     "shrine",
     "",
-    15,
-    16
+    16,
+    12
    ],
    [
     "fish",
     "",
-    4,
-    16
+    5,
+    11
    ],
    [
     "fish",
@@ -7602,23 +7602,23 @@
     "pick",
     "x_silberhafen_fossil0",
     10,
-    11,
+    28,
     "fossil",
     1
    ],
    [
     "pick",
     "x_silberhafen_old_coin0",
-    27,
-    21,
+    28,
+    18,
     "old_coin",
     1
    ],
    [
     "pick",
     "x_silberhafen_old_coin1",
-    24,
-    11,
+    28,
+    8,
     "old_coin",
     1
    ],
@@ -7626,7 +7626,7 @@
     "pick",
     "x_silberhafen_crystal_shard0",
     7,
-    3,
+    5,
     "crystal_shard",
     1
    ]

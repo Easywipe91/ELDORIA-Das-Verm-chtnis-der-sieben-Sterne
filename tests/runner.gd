@@ -1259,6 +1259,7 @@ func shots3() -> void:
 	if want("u2"): M.hud.area_t = 0; step(1); await snap("u2")
 	if want("v1"): Game.s.flags.erase("door_t_mini_w")
 	await scene("v1", "t_mini", Vector2(60, 92), Vector2.LEFT, 20)
+	if want("w1"): Game.s.flags.erase("boss_dorngar"); M.enter("t_boss", Vector2(160, 140), Vector2.UP); M.dialog.open = false; M.dialog.visible = false; step(40); W.tip.emit("tip_dorngar"); step(3); M.hud.area_t = 0; step(1); await snap("w1"); Game.set_flag("boss_dorngar")
 	await scene("t1", "t_west", Vector2(216, 62), Vector2.DOWN, 20)
 	await scene("t2", "t_west", Vector2(216, 84), Vector2.LEFT, 20)
 	await boss_shot("p1", "k_boss", Vector2(110, 140), func(b): return b.st == "laser" and b.n == 1, 12)
@@ -1530,6 +1531,11 @@ func neu_test() -> void:
 	while M.dialog.open: tap("interact")
 	step(60); W.boss.go("dying", 0.05); W.boss.alive = false; step(30); while M.dialog.open: tap("interact")
 	step(60); ok(W.id == "glutheim" and W.replay == "" and Game.s.best.has("dorngar") and Game.quest("main") == "0", "Bestzeit gespeichert, zurück in Glutheim (%s s)" % Game.s.best.get("dorngar", "-"))
+	p = arena_("t_boss", Vector2(160, 140)); W.load_map("t_boss", Vector2(160, 140)); W.boss.st = "idle"; W.boss.tm = 9.0
+	for i in 5: W.boss.inv = 0; W.boss.take(1, W.player.position, 0, "slash"); Game.s.hp = 10; step(2)
+	ok(M.hud.tip_t > 0 and M.hud.tip != "tip_dorngar", "Boss gibt nach vier Abprallern einen Tipp"); ok(["dorngar", "aion", "neryx", "ignar", "kharum", "zephar", "veyra", "morvath", "vaelkor", "vitra", "nefrun", "grahl", "lunara", "astraios"].all(func(b): return Game.lang.has("tip_" + b)), "Tipp für jeden Boss vorhanden")
+	W.arena = false; arena_("t_mini"); Game.give("potion_s"); Game.s.item = "potion_s"; W._reveal("mini"); for q in W.props: if q.key == "c_bow": W._open_chest(q)
+	ok(Game.s.item == "lightbow", "neues Werkzeug ist sofort gewählt")
 	# Schatzsuche
 	p = arena_("silberhafen", Vector2(300, 480)); Game.s.quests["treasure"] = 0; W.start_hunt()
 	for i in 4: p.position = W.hunt.spot; W._hunt_dig()
@@ -1616,7 +1622,7 @@ func atlas() -> void:
 		var n_ := 0
 		for y in range(0, maxi(1, h - 100), 150): for x in range(0, maxi(1, w - 160), 290):
 			M.enter(k, Vector2(clampf(x + 160, 24, w - 24), clampf(y + 100, 40, h - 24))); M.dialog.open = false; M.dialog.visible = false
-			W.player.visible = m.has("doors"); step(2); M.hud.area_t = 0; M.hud.toasts.clear(); M.fade_dir = 0; M.fade.color.a = 0; Game.s.hp = 24; W.player.inv = 0; step(1)
+			W.player.visible = m.has("doors"); step(2); M.hud.area_t = 0; M.hud.toasts.clear(); M.fade_dir = 0; M.fade.color.a = 0; Game.s.hp = 24; W.player.inv = 0; step(30); W.player.visible = m.has("doors"); M.hud.area_t = 0; M.dialog.open = false; M.dialog.visible = false; step(1)
 			await snap("%s_%d" % [k, n_], true); n_ += 1
 		# Verdeckungen: wird mehr als 40 % eines wichtigen Dings von später gezeichneten Bildern überlagert?
 		var imp := W.props.filter(func(q): return q.type in ["chest", "vault", "sign", "npc", "pick", "altar", "dig", "mirror", "shrine", "crystal", "brazier", "plate", "button", "cave", "portal", "block", "moon", "prism", "lens", "goal", "glass", "crack", "iceblock", "post", "peg", "fish"])
@@ -1627,5 +1633,5 @@ func atlas() -> void:
 				if b == a or not (b is Prop or b is Sprite2D) or b.position.y <= a.position.y and a.z_index >= 0 or b is Prop and (b.spr == null or b.type in ["grass", "moonwall"] or not b.visible): continue
 				var o := srect(b) if b is Prop else Rect2(b.position + b.offset, b.region_rect.size)
 				var c := o.intersection(ra).get_area() / maxf(1, ra.get_area())
-				if c > 0.4: print("VERDECKT ", k, " ", a.type, " ", a.key, " ", a.tile, " von ", b.type + " " + b.key if b is Prop else "Säule", " %d%%" % (c * 100))
+				if c > 0.4 and not (b is Prop and b.type in ["tree", "house"] and b.hides): print("VERDECKT ", k, " ", a.type, " ", a.key, " ", a.tile, " von ", b.type + " " + b.key if b is Prop else "Säule", " %d%%" % (c * 100))
 	print("Karten: ", Game.maps.size())

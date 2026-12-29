@@ -22,7 +22,7 @@ func tick(dt: float) -> void:
 				var seq: Array = [["spikes", "seeds", "gaze"], ["spikes", "sweep", "gaze", "seeds", "gaze"], ["summon", "sweep", "gaze", "spikes", "seeds", "gaze"]][phase - 1]
 				var a: String = seq[order % seq.size()]
 				order += 1
-				go(a, {"spikes": 0.2, "seeds": 0.7, "gaze": 1.7, "sweep": 0.5, "summon": 0.8}[a])
+				go(a, {"spikes": 0.2, "seeds": 0.7, "gaze": 2.3, "sweep": 0.5, "summon": 0.8}[a])
 				if a == "gaze": Sfx.play("charge", 0)
 		"spikes":
 			if tm <= 0:
@@ -68,6 +68,6 @@ func tick(dt: float) -> void:
 
 func take(dmg: int, from: Vector2, _kb: float, how: String) -> String:
 	if not alive or inv > 0: return ""
-	if how == "light" and st == "gaze" and absf(from.x - position.x) < 20: stun(3.6)
+	if how == "light" and st == "gaze" and absf(from.x - position.x) < 27: stun(3.6)
 	elif st != "stun": return deny(from)
 	return hurt(dmg)

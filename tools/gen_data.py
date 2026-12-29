@@ -680,7 +680,7 @@ for x,y in [(15,12),(22,12),(29,13),(10,22),(20,22),(16,27)]: g[y][x]="L"
 for x,y in [(7,17),(7,18),(8,12),(30,9),(28,17),(20,16),(26,29),(13,28)]: g[y][x]="B"
 for x,y in [(31,17),(32,17),(9,6),(8,5),(24,30),(25,30),(30,32)]: g[y][x]=","
 M["silberhafen"]={"area":"r_silber","theme":"coast","amb":"amb_out","trees":["palm0","palm1","tree0"],"music":"harbor","boots":True,"tiles":rows(g),"wpos":[19,113],"exits":{"e":["sahran",1,23]},"start":[34,14],"archery":{"time":30,"need":8,"prize":"heart_piece","points":[[22,27],[25,27],[28,27],[24,29],[27,30],[30,28],[21,30],[30,30]]},"ent":en+[
- ["ship","",3,21],["npc","doran",7,15],["npc","maren",20,13],["npc","enna",28,12],["npc","kett",12,13],["npc","yago",20,26],["sign","sign_silber",32,13],["shrine","",15,16],["fish","",4,16],["fish","",5,26],["chest","c7_s1",32,6,"star_shard",1],["chest","c7_s2",32,33,"pearl",2],["chest","c7_s3",7,31,"pearl",1],
+ ["ship","",3,21],["npc","doran",7,15],["npc","maren",20,13],["npc","enna",28,12],["npc","kett",12,13],["npc","yago",20,26],["sign","sign_silber",32,13],["shrine","",16,12],["fish","",5,11],["fish","",5,26],["chest","c7_s1",32,6,"star_shard",1],["chest","c7_s2",32,33,"pearl",2],["chest","c7_s3",7,31,"pearl",1],
  ["enemy","gull",24,33],["enemy","gull",13,32],["enemy","pirate",19,33],["enemy","pirate",29,32],["enemy","crab",25,34],["enemy","pirate",11,28],["enemy","pirate",26,31],["enemy","pirate",15,31],["enemy","crab",31,34]]}
 DUN={"area":"r_soul","theme":"temple","pal":"soul","music":"souls","spike":"soulspike","dark":"786ca8","beam":"b090ff","torch":0.95,"amb":"amb_cave"}
 room("v_entry",[2,4],P,[["shrine","",16,5],["enemy","mushling",6,4]],{"n":["v_hall","open"],"s":["wisperwald","open",36,3]})

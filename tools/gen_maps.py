@@ -154,10 +154,16 @@ def bake(k,m):
                     if v%16 in(0,15): a[y,x]=SW[1]
     isw=np.isin(g,list("#"));
     face=lambda x,y:y+1<H and not isw[y+1,x]
+    def lauf(x,y): # senkrechter Mauerrest ohne Anschluss an Wände: wird als Säulenreihe gezeichnet
+        a0=y
+        while a0>0 and isw[a0-1,x]: a0-=1
+        b0=y
+        while b0<H-1 and isw[b0+1,x]: b0+=1
+        return a0>0 and b0<H-1 and not any(isw[q,x-1] or isw[q,x+1] for q in range(a0,b0+1))
     for y in range(H):
         for x in range(W):
             if not isw[y,x] : continue
-            X,Y=x*T,y*T;pil=m["theme"]=="temple" and 0<x<W-1 and 0<y<H-1 and not isw[y,x-1] and not isw[y,x+1] and not isw[y-1,x]
+            X,Y=x*T,y*T;pil=m["theme"]=="temple" and 0<x<W-1 and 0<y<H-1 and lauf(x,y)
             if pil:
                 for px in range(1,15):
                     l=[2,3,4,5,4,4,3,3,3,2,2,2,1,1][px-1];a[Y-6:Y+16,X+px]=SW[l]
@@ -173,7 +179,7 @@ def bake(k,m):
     for y in range(H):
         for x in range(W):
             X,Y=x*T,y*T
-            if isw[y,x] and not face(x,y):
+            if isw[y,x] and not face(x,y) and not(m["theme"]=="temple" and 0<x<W-1 and 0<y<H-1 and lauf(x,y)):
                 if x+1<W and not isw[y,x+1]: a[Y:Y+T,X+13:X+16]=[SW[4],SW[3],SW[0]]
                 if x>0 and not isw[y,x-1]: a[Y:Y+T,X:X+3]=[SW[0],SW[4],SW[3]]
                 if y>0 and not isw[y-1,x]: a[Y:Y+4,X:X+T]=np.array([SW[0],SW[5],SW[4],SW[2]],np.uint8)[:,None]

@@ -28,6 +28,7 @@ func _ready() -> void:
 	world.leave.connect(_leave)
 	world.talk.connect(func(n, a, b): dialog.start(n, a, b))
 	world.quick.connect(func(): if not Game.usable().is_empty(): menu.push("quick"))
+	world.tip.connect(func(k): hud.tip = Game.t(k); hud.tip_t = 7.0)
 	world.died.connect(func(): over_t = 1.8)
 	dialog.finished.connect(_after_talk)
 	menu.command.connect(_cmd)

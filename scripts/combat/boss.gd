@@ -10,6 +10,8 @@ var alive := true
 var inv := 0.0
 var phase := 1
 var order := 0
+var denied := 0               # abgeprallte Treffer seit dem letzten Erfolg
+var dry := 0.0                # Sekunden ohne Schaden
 var n := 0
 var anim := 0.0
 var light: PointLight2D
@@ -31,6 +33,8 @@ func boss_tick(dt: float) -> void:
 	base_tick(dt)
 	anim += dt
 	inv = maxf(0, inv - dt)
+	dry += dt
+	if st != "dying" and (denied >= 4 or dry > 30): denied = 0; dry = 0; world.tip.emit("tip_" + id)
 	tm -= dt
 	if st == "dying":
 		if fmod(anim, 0.18) < dt: world.fx("boom", position + Vector2(randf_range(-28, 28), randf_range(-50, 0))); Sfx.play("boom"); flash = 0.06
@@ -40,7 +44,7 @@ func boss_tick(dt: float) -> void:
 			queue_free()
 
 func deny(from: Vector2) -> String:
-	inv = 0.2
+	inv = 0.2; denied += 1
 	Sfx.play("block")
 	world.fx("spark", position + (from - position).limit_length(20) + Vector2(0, -10))
 	return "block"
@@ -48,7 +52,7 @@ func deny(from: Vector2) -> String:
 func stun(t: float) -> void: go("stun", t); Sfx.play("roar"); world.shake(5); flash = 0.12; world.clear_shots()
 
 func hurt(dmg: int) -> String:
-	hp -= dmg
+	hp -= dmg; denied = 0; dry = 0
 	inv = 0.17
 	flash = 0.09
 	Sfx.play("hit")

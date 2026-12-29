@@ -5,6 +5,8 @@ var area := ""
 var area_t := 0.0
 var ghost_hp := 0.0
 
+var tip := ""                # Hilfe im Bosskampf
+var tip_t := 0.0
 var part := ""               # "left" und "item" sind eigene Knoten, damit sie einzeln durchscheinen können
 var parts: Array[Hud] = []
 
@@ -18,6 +20,7 @@ func tick(dt: float) -> void:
 	for x in toasts: x[1] -= dt
 	toasts = toasts.filter(func(x): return x[1] > 0)
 	area_t = maxf(0, area_t - dt)
+	tip_t = maxf(0, tip_t - dt) if world.arena else 0.0
 	if world.boss: ghost_hp = lerpf(ghost_hp, world.boss.hp, dt * 4)
 	queue_redraw()
 	for h in parts: h.world = world; h.queue_redraw(); h.modulate.a = move_toward(h.modulate.a, 0.28 if _covers(h.part) else 1.0, dt * 5)
@@ -103,6 +106,12 @@ func _draw() -> void:
 		var p := (tg.position + Vector2(0, -34 if tg.type == "npc" and not tg.key.begins_with("dog") else -26) if tg else world.player.position + Vector2(0, -38)) + world.position
 		glyph(p + Vector2(-5, sin(world.age * 4)), "interact")
 	draw_set_transform(Vector2(floorf(ox / 2), 0))
+	if tip_t > 0:      # unten, damit der Boss frei bleibt; blasser, wenn Kael darunter steht
+		var ls := wrapt(Game.t("tip") + ": " + tip, 286)
+		var u := 0.35 if world.player.position.y + world.position.y > Game.view.y - 60 else 1.0
+		var ty: float = Game.view.y - 25 - ls.size() * 11
+		draw_rect(Rect2(10, ty - 10, 300, 5 + ls.size() * 11), Color(0.06, 0.04, 0.14, 0.88 * u))
+		for l in ls: center(ty, l, Color(GOLD, maxf(u, 0.7))); ty += 11
 	if area_t > 0:
 		var a := minf(1, area_t) * minf(1, (2.6 - area_t) * 3)
 		center(58, Game.t(area), Color(GOLD, a), 19)

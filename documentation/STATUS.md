@@ -30,7 +30,7 @@
 | Windows-Build | Implementiert | gebaut, **von Claude nicht auf Windows gestartet** |
 
 ## Letzter Testlauf
-- `--test`: 274 Prüfungen, 0 Fehler.
+- `--test`: 277 Prüfungen, 0 Fehler.
 - `--bot`: alle Kapitel, alle fünf optionalen Dungeons, die Nebenquests und alle drei Enden am Stück, 215 Prüfungen, 1:43 h Spielzeit. Ein Fehler (Mordain verkaufte keine Magieflasche, wenn man schon eine hatte) ist behoben und einzeln nachgeprüft.
 - Stand danach: 30 von 30 Nebenquests, 14 von 14 Hauptbossen, 7 von 7 Minibossen, 3 von 3 Enden.
 - `--s`: die Sternensplitter, die der Bot unterwegs auslässt, sind alle erreichbar. Zwei Teststarts sind Abkürzungen: Angelfänge und Sandplage bekommt der Bot geschenkt.
@@ -39,6 +39,8 @@
 ## Nach Jans Rückmeldung geändert
 - Intro mit richtigen Szenen, ruhige Überblendung ins Spiel, kein schwarzer Rand im Vollbild.
 - Säulen verdecken Figuren dahinter, Druckplatten tragen das Zeichen des Blocks und pulsieren.
+- Bosse geben nach mehreren Abprallern einen Tipp, neue Werkzeuge liegen sofort auf der Item-Taste, Dorngars Auge bleibt länger offen.
+- Alle 125 Karten einzeln am Bild durchgesehen und automatisch auf Verdeckung geprüft (`--atlas`).
 - Bäume und Anzeige werden durchsichtig, wenn sie Gegner, Truhen oder Beute verdecken. Seitentüren haben ein eigenes Bild.
 
 ## Abweichungen von der Vorlage

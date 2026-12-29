@@ -138,7 +138,7 @@ func _see_through(dt: float, to: float) -> void:
 	look += 1
 	if look % 6 == 0:      # reicht zehnmal je Sekunde
 		hides = false
-		var r := Rect2(position + spr.offset + spr.position, Vector2(spr.texture.get_size())).grow(-2)
+		var r := Rect2(position + spr.offset + spr.position, Vector2(spr.texture.get_size())).grow_individual(-9 if type == "house" else -2, -4, -9 if type == "house" else -2, 0)
 		if r.intersects(Rect2(world.cam - Vector2(20, 20), Game.view + Vector2(40, 40))):
 			for w in world.watched: if w.y < position.y - 3 and r.intersects(Rect2(w - Vector2(6, 15), Vector2(12, 14))): hides = true; break
 	if modulate.a != (to if hides else 1.0): modulate.a = move_toward(modulate.a, to if hides else 1.0, dt * 4)

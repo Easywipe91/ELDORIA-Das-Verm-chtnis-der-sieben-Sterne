@@ -4,6 +4,7 @@ signal leave(map: String, pos: Vector2, dir: Vector2)
 signal talk(npc: String, lines: Array, actions: Array)
 signal died
 signal quick
+signal tip(key: String)
 const SOLID := "THBLFb#~Ilgv"
 const OPP := {"n": Vector2(0, -1), "s": Vector2(0, 1), "w": Vector2(-1, 0), "e": Vector2(1, 0)}
 var id := ""
@@ -99,7 +100,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	if not indoor: light(player.position, Color(0.75, 0.82, 1), 0.4, player, true)
 	if indoor:      # Säulen ragen über ihr Feld hinaus: als eigenes Bild einsortieren, damit sie Figuren dahinter verdecken
 		for y in range(1, size.y - 1): for x in range(1, size.x - 1):
-			if tiles[y][x] == "#" and tiles[y][x - 1] != "#" and tiles[y][x + 1] != "#" and not tiles[y - 1][x] in ["#", "X", "P", "I"]:
+			if tiles[y][x] == "#" and tiles[y][x - 1] != "#" and tiles[y][x + 1] != "#" and not tiles[y - 1][x] in ["X", "P", "I"] and _pillar(x, y):
 				var q := Sprite2D.new(); q.texture = g.texture; q.region_enabled = true; q.region_rect = Rect2(x * 16, y * 16 - 8, 16, 24)
 				q.centered = false; q.offset = Vector2(0, -24); q.position = Vector2(x * 16, y * 16 + 16); ents.add_child(q)
 	if indoor:
@@ -181,6 +182,15 @@ func _make_gate(dr: String, def: Array) -> void:
 	floor_.add_child(n)
 	gates[dr] = {"kind": def[1], "tiles": tl, "node": n, "wide": dr in ["n", "s"], "closed": false}
 	_update_gate(dr)
+
+## Freistehender Mauerrest: wird im Untergrund als Säulenreihe gezeichnet
+func _pillar(x: int, y: int) -> bool:
+	for d in [-1, 1]:
+		var q: int = y
+		while tiles[q][x] == "#":
+			if q == 0 or q == size.y - 1 or tiles[q][x - 1] == "#" or tiles[q][x + 1] == "#": return false
+			q += d
+	return true
 
 func _watch() -> void:
 	watched.clear(); watched.append(player.position)
@@ -530,6 +540,8 @@ func _open_chest(p: Prop) -> void:
 	player.hold_up(it)
 	var n: String = " ×%d" % p.args[1] if p.args[1] > 1 else ""
 	Game.toast.emit("%s: %s%s" % [Game.t("got"), Game.t("i_" + it), n])
+	if Game.items[it].category in ["tool", "spell"] and Game.items[it].use != "" or it in ["lightbow", "hook", "hammer", "shadow_cloak"]:      # Neues Werkzeug liegt sofort auf der Item-Taste
+		Game.choose(it); Game.toast.emit("%s: %s %s" % [Controls.glyph("item").trim_prefix("{").trim_suffix("}"), Game.t("i_" + it), Game.t("selected")])
 	if Game.lang.has("learn_" + it): Game.toast.emit(Game.t("learn_" + it))
 
 # Schatzsuche: heiß und kalt
