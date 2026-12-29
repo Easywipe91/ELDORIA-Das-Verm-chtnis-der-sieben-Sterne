@@ -591,6 +591,12 @@ a=new(16,16);blob(a,8,8,4,4,ramp("2060b0","50a0e0","c0f0ff","ffffff"));f.append(
 save(np.concatenate(f,1),S+"proj.png")
 # Schneebäume und -dächer
 SNW=ramp("88a8cc","b8d4ec","e4f4ff","ffffff")
+def rand(a,c,c2=None,bis=None): # klare Kontur, damit sich Schnee vom verschneiten Boden abhebt
+    m=np.pad(a[...,3]>0,1);n=~(m[:-2,1:-1]&m[2:,1:-1]&m[1:-1,:-2]&m[1:-1,2:])&(a[...,3]>0)
+    m2=np.pad((a[...,3]>0)&~n,1);n2=~(m2[:-2,1:-1]&m2[2:,1:-1]&m2[1:-1,:-2]&m2[1:-1,2:])&(a[...,3]>0)&~n
+    if bis: n[bis:]=False;n2[bis:]=False
+    if c2: hell=a[...,:3].astype(int).sum(-1)>560;a[n2&hell]=c2
+    a[n]=c
 def snowy(n,out,thr=.6):
     a=np.array(Image.open(S+n+".png"));H,W=a.shape[:2];R=np.random.default_rng(3)
     for x in range(W):
@@ -601,17 +607,18 @@ def snowy(n,out,thr=.6):
             if a[y,x,3] and a[y,x,:3].sum()>90:
                 l=a[y,x,:3].sum()/765
                 if l>thr*.55 and R.random()<(.92 if y<H*.45 else .5) or (y>0 and not a[y-1,x,3]): a[y,x]=SNW[int(np.clip(l*5.2,0,3))]
-    save(a,S+out+".png")
+    rand(a,hexc("2c4468"),hexc("9cbcdc"));save(a,S+out+".png")
 snowy("tree3","snowtree0",.35);snowy("tree2","snowtree1",.5)
+RSN=ramp("7898c4","a4c0e2","c8dcf2","eef6ff")
 for i in range(5): 
     a=np.array(Image.open(S+f"house{i}.png"));R=np.random.default_rng(i)
     for y in range(1,42):
         for x in range(a.shape[1]):
             if a[y,x,3] and a[y,x,:3].sum()>60 and not(58<x<72 and y<15):
                 e=26+4*np.sin(x*.35+i)+3*np.sin(x*.9)
-                if y<e: a[y,x]=SNW[int(np.clip(3-(x/88)*1.6-(y%5==4)*.8+R.random()*.4,0,3))]
-                elif y<e+1.5: a[y,x]=SNW[0]
-    save(a,S+f"snow{i}.png")
+                if y<e: a[y,x]=RSN[int(np.clip(3.2-(x/88)*1.7-(y%5==4)*1.0-(y>e-4)*.8+R.random()*.4,0,3))]
+                elif y<e+1.5: a[y,x]=RSN[0]
+    rand(a,hexc("2c3c68"),hexc("8cacd4"),44);save(a,S+f"snow{i}.png")
 # ---------- Kapitel 4 bis 6: Gegner ----------
 save(sheet([slime(14,11,0,LV),slime(16,9,0,LV),slime(11,14,0,LV)]),S+"emberslime.png")
 save(sheet([slime(14,11,0,CL),slime(16,9,0,CL),slime(11,14,0,CL)]),S+"cloudslime.png")

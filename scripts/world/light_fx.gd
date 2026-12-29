@@ -3,7 +3,9 @@ class_name LightFx extends Node2D
 const POST := """shader_type canvas_item;
 uniform sampler2D scr : hint_screen_texture, filter_linear, repeat_disable;
 uniform vec2 cam; uniform vec2 view = vec2(320.0,180.0); uniform float t; uniform float cloud; uniform float night; uniform float cave; uniform float heat;
-float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5); }
+// Zufallswerte aus einem festen Bild: Rechenformeln liefern je Grafikkarte leicht andere Werte und damit harte Kanten
+uniform sampler2D zufall : filter_nearest, repeat_enable;
+float h(vec2 p){ return texelFetch(zufall, ivec2(p) & ivec2(63), 0).r; }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 void fragment(){
 	vec2 uv=SCREEN_UV; uv.x+=sin(uv.y*60.0+t*5.0)*heat; vec3 c=texture(scr,uv).rgb; vec3 b=vec3(0.0); float w=0.0;
@@ -42,6 +44,10 @@ func _init() -> void:
 	var sm := ShaderMaterial.new()
 	sm.shader = sh
 	post.material = sm
+	var im := Image.create(64, 64, false, Image.FORMAT_L8)
+	var rn := RandomNumberGenerator.new(); rn.seed = 7
+	for y in 64: for x in 64: im.set_pixel(x, y, Color.from_hsv(0, 0, rn.randf()))
+	sm.set_shader_parameter("zufall", ImageTexture.create_from_image(im))
 	l.add_child(post)
 
 func tick(dt: float) -> void:

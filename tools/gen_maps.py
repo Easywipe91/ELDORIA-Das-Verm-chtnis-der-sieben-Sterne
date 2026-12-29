@@ -108,9 +108,7 @@ def bake(k,m):
         for y in range(H):
             for x in range(W):
                 if g[y,x]=="T" or g[y,x] in "bBLFc":
-                    r=9 if g[y,x]=="T" else 6;yy,xx=np.mgrid[y*T:y*T+T,max(0,x*T-4):min(w,x*T+T+4)];mm=((xx-x*T-8)/(r+3))**2+((yy-y*T-12)/5.)**2<1;s=a[yy[mm],xx[mm]];s[:,:3]=(s[:,:3]*.68).astype(np.uint8);a[yy[mm],xx[mm]]=s
-                if g[y,x]=="H":
-                    if y+1<H and g[y+1,x]!="H": z=a[y*T+T:y*T+T+4,x*T:x*T+T,:3];z[:]=(z*.7).astype(np.uint8)
+                    r=11 if g[y,x]=="T" else 6;yy,xx=np.mgrid[y*T+8:min(h,y*T+22),max(0,x*T-6):min(w,x*T+T+6)];mm=((xx-x*T-7.5)/r)**2+((yy-y*T-14.5)/(4. if r>6 else 2.6))**2<1;s=a[yy[mm],xx[mm]];s[:,:3]=(s[:,:3]*.68).astype(np.uint8);a[yy[mm],xx[mm]]=s
     else:
         F=np.array(FLR,np.uint8);n=vnoise(h,w,30,rng)
         for y in range(H):

@@ -1,4 +1,6 @@
-# Entwicklungsstand 1.0.0
+# Entwicklungsstand 1.0.1
+
+**1.0.1:** Eckige Kanten behoben: Wolkenschatten nutzen ein festes Zufallsbild statt einer Formel, die je Grafikkarte abweicht; Bodenschatten sind weich statt kastenförmig; Schneedächer und Schneebäume haben eine klare Kontur.
 
 „Getestet“ heißt: automatisch geprüft oder am Bild kontrolliert. „Abgenommen“ entscheidet Jan. Freigegeben hat er bisher die Animationen.
 
