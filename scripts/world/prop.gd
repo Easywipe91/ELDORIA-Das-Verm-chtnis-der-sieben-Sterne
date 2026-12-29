@@ -45,6 +45,7 @@ func _ready() -> void:
 		"crack": make("crack", 2); spr.frame = 1 if world.indoor else 0
 		"iceblock": make("iceblock")
 		"peg", "post", "cactus", "target": make(type)
+		"core": make("core", 3); world.light(position + Vector2(0, -22), Color(1, 0.6, 0.8), 0.32, self)
 		"veil": make("veil", 3)
 		"ship": make("ship"); solid = false
 		"button": make("button", 2); solid = false; z_index = -1
@@ -79,7 +80,7 @@ func light_up(v: bool) -> void:
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
+func can_talk() -> bool: return type in ["core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	anim += dt
@@ -87,6 +88,7 @@ func tick(dt: float) -> void:
 		"shrine": spr.frame = int(anim * 2) % 2
 		"veil": spr.frame = int(anim * 5) % 3; spr.modulate.a = 0.75 + 0.2 * sin(anim * 2)
 		"ship": spr.position.y = roundf(sin(anim * 1.3) * 1.5)
+		"core": spr.frame = int(anim * 3) % 3; spr.position.y = roundf(sin(anim * 1.6) * 2)
 		"portal": spr.frame = int(anim * 6) % 3
 		"fish": spr.frame = int(anim * 2) % 2
 		"pick":

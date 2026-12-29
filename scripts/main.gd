@@ -111,6 +111,17 @@ func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
 		Sfx.music("boss" if world.boss is Enemy else Game.maps[m].get("boss_music", "boss"))
 
 func _cmd(c: String, a: int) -> void:
+	if c.begins_with("end:"):
+		menu.close(); menu.push("ending", {"e": c.substr(4), "p": 0}); Sfx.music("ending"); Sfx.ambience("")
+		return
+	if c.begins_with("ending_done:"):      # die Welt bleibt danach offen, das zweite Ende auch
+		var e := c.substr(12)
+		Game.s.flags.erase("end_a"); Game.s.flags.erase("end_b")
+		Game.set_flag("end_" + e); Game.set_flag("seen_" + e)
+		Game.set_quest("main8", "done")
+		Game.s.clock = 9.0; Game.s.hp = Game.s.max_hp
+		do_fade(func(): enter("hainfurt", Vector2(7 * 16, 10 * 16)); Game.save_game(); Game.toast.emit(Game.t("after_end")))
+		return
 	if c.begins_with("travel:"):
 		var k := c.substr(7)
 		for e in Game.maps[k].ent: if e[0] == "shrine": _leave(k, Vector2(e[2] * 16 + 8, e[3] * 16 + 30), Vector2.DOWN)
@@ -144,6 +155,7 @@ func _after_talk(acts: Array) -> void:
 			"shrine": menu.push("shrine")
 			"fish": fishing.start()
 			"archery": world.start_archery()
+			"choice": menu.push("choice")
 			"race": world.start_race()
 			"goto": _leave(p[1], Vector2(int(p[2]) * 16 + 8, int(p[3]) * 16 + 12), Vector2.UP)
 			"portal": var d: Array = Game.maps[world.id].portals[p[1]]; Sfx.play("magic"); _leave(d[0], Vector2(d[1] * 16 + 8, d[2] * 16 + 12), Vector2.DOWN)

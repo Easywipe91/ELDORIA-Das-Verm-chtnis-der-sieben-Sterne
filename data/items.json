@@ -166,6 +166,18 @@
   "use": "",
   "source": "orwin"
  },
+ "star_blade": {
+  "category": "weapon",
+  "stack": 1,
+  "buy": 0,
+  "sell": 0,
+  "stats": {
+   "mp": 0.4
+  },
+  "rarity": 2,
+  "use": "",
+  "source": "m_ice"
+ },
  "moonflower": {
   "category": "quest",
   "stack": 9,

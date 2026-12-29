@@ -221,9 +221,21 @@
  "elira": {
   "look": "elira",
   "show": [
-   "flag:boss_dorngar"
+   "flag:boss_dorngar",
+   "!quest:main8=0",
+   "!quest:main8=1",
+   "!quest:main8=2",
+   "!quest:main8=3"
   ],
   "rules": [
+   {
+    "if": [
+     "quest:main8=done"
+    ],
+    "say": [
+     "elira7"
+    ]
+   },
    {
     "if": [
      "quest:main=2"
@@ -1277,7 +1289,16 @@
     "do": [
      "give:nova:1",
      "quest:main7:done",
+     "quest:main8:0",
      "ending:end_7"
+    ]
+   },
+   {
+    "if": [
+     "quest:main8=0"
+    ],
+    "say": [
+     "selene7"
     ]
    },
    {
@@ -1599,6 +1620,153 @@
     ],
     "do": [
      "shop:kett"
+    ]
+   }
+  ]
+ },
+ "elira_v": {
+  "look": "elira",
+  "show": [
+   "!quest:main8=2",
+   "!quest:main8=3",
+   "!quest:main8=done"
+  ],
+  "rules": [
+   {
+    "if": [
+     "quest:main8=0"
+    ],
+    "say": [
+     "elira_v1",
+     "elira_v2",
+     "elira_v3"
+    ],
+    "do": [
+     "quest:main8:1"
+    ]
+   },
+   {
+    "say": [
+     "elira_v4"
+    ]
+   }
+  ]
+ },
+ "mira_h": {
+  "look": "mira",
+  "show": [
+   "quest:main8=3"
+  ],
+  "rules": [
+   {
+    "say": [
+     "mira_h1"
+    ]
+   }
+  ]
+ },
+ "arvand_h": {
+  "look": "arvand",
+  "show": [
+   "quest:main8=3"
+  ],
+  "rules": [
+   {
+    "say": [
+     "arvand_h1"
+    ]
+   }
+  ]
+ },
+ "elenya_h": {
+  "look": "elenya",
+  "show": [
+   "quest:main8=3"
+  ],
+  "rules": [
+   {
+    "say": [
+     "elenya_h1",
+     "elenya_h2"
+    ]
+   }
+  ]
+ },
+ "elira_h": {
+  "look": "elira",
+  "show": [
+   "quest:main8=3"
+  ],
+  "rules": [
+   {
+    "say": [
+     "elira_h1"
+    ]
+   }
+  ]
+ },
+ "mira_z": {
+  "look": "mira",
+  "show": [
+   "quest:main8=done"
+  ],
+  "rules": [
+   {
+    "say": [
+     "mira_z1"
+    ],
+    "do": [
+     "heal"
+    ]
+   }
+  ]
+ },
+ "elenya_z": {
+  "look": "elenya",
+  "show": [
+   "flag:end_a"
+  ],
+  "rules": [
+   {
+    "say": [
+     "elenya_z1"
+    ]
+   }
+  ]
+ },
+ "arvand_z": {
+  "look": "arvand",
+  "show": [
+   "quest:main8=done"
+  ],
+  "rules": [
+   {
+    "say": [
+     "arvand_z1"
+    ]
+   }
+  ]
+ },
+ "heart": {
+  "look": "elenya",
+  "rules": [
+   {
+    "if": [
+     "quest:main8=done"
+    ],
+    "say": [
+     "heart2"
+    ],
+    "do": [
+     "choice"
+    ]
+   },
+   {
+    "say": [
+     "heart1"
+    ],
+    "do": [
+     "choice"
     ]
    }
   ]

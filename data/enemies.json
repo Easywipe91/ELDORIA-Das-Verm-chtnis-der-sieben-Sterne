@@ -642,6 +642,44 @@
   "chance": 0.4,
   "human": true
  },
+ "shadeguard": {
+  "hp": 40,
+  "speed": 32,
+  "damage": 2,
+  "ai": "guard",
+  "sight": 120,
+  "drop": "iron",
+  "chance": 0.6,
+  "human": true,
+  "guard": true,
+  "weak": "light"
+ },
+ "shademage": {
+  "hp": 28,
+  "speed": 22,
+  "damage": 2,
+  "ai": "mage",
+  "sight": 145,
+  "drop": "mana_s",
+  "chance": 0.7,
+  "human": true,
+  "shot": "soul",
+  "weak": "light"
+ },
+ "morvath": {
+  "hp": 360,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
+ "vaelkor": {
+  "hp": 460,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
  "eater": {
   "hp": 140,
   "speed": 28,

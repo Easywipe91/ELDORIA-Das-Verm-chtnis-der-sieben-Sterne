@@ -171,7 +171,7 @@ fig("arvand",P(("585460","8c8894","c4c0cc","f4f4f8"),("4c1c34","843050","c0607c"
 fig("pirate",P(("1c1820","38323c","605864","908894"),("7c2828","b84840","ec8878"),("2c2c34","4c4c58","80808c"),skin=("8c5038","c4845c","ecb488"),eye="c03030"),{4:"..rRRRRRRRRRRRRr..",5:".rRqqRRRRRRRRRRr..",6:".rRRRRRRRRRRRRRRr."},{4:"..rRRRRRRRRRRRRr..",5:".rRqqRRRRRRRRRRRr.",6:".rRRRRRRRRRRRRRRr."},{4:"...rRRRRRRRRRRRr..",5:"..rRqRRRRRRRRRRr..",6:".rrRRRRRRRRRRRRr.."})
 mage("wraith",("38285c","6448a0","9474d0","c4a8f4"),("38285c","6448a0","9474d0"),("4c4c60","84849c","c0c0d4"),"ff70c0")
 fig("soulknight",P(("343058","605c90","a09ccc","e0dcff"),("40346c","6c5ca0","a090d4"),("5c2048","983c78","d880b8"),skin=("2c2840","54507c","8c88b4"),pants=("343058","605c90"),boot=("343058","605c90","a09ccc"))|{"M":hexc("ff80d0")},HD,HU,HS)
-fig("shadeguard",P(("180c18","381c30","68304c","a85870"),("180c18","301828","502840"),("701020","b82840","f86070"),skin=("180c18","381c30","68304c"),pants=("180c18","301828"),boot=("180c18","381c30","68304c"))|{"M":hexc("ffb030")},HD,HU,HS)
+fig("shadeguard",P(("3c2030","703c54","a86480","e8a4b8"),("3c2438","643c58","90587c"),("701020","b82840","f86070"),skin=("3c2030","703c54","a86480"),pants=("3c2030","643c58"),boot=("3c2030","703c54","a86480"))|{"M":hexc("ffb030")},HD,HU,HS)
 mage("shademage",("240810","581020","982838","e06060"),("240810","581020","982838"),("a87c28","e8c048","fff4a0"),"ffe060")
 C=new(22*9,28*9);rect(C,0,0,22*9,28*9,(92,150,88,255))
 for i,n in enumerate(("kael","lina","skeleton")): paste(C,np.array(Image.open(S+n+".png")),0,i*84)

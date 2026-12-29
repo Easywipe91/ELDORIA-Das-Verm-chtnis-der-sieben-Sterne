@@ -141,6 +141,18 @@
     14
    ],
    [
+    "npc",
+    "mira_z",
+    8,
+    8
+   ],
+   [
+    "npc",
+    "elenya_z",
+    5,
+    8
+   ],
+   [
     "barrier",
     "!quest:main2=none",
     16,
@@ -6685,6 +6697,13 @@
     11
    ],
    [
+    "portal",
+    "shadow",
+    27,
+    14,
+    "!quest:main8=none"
+   ],
+   [
     "shrine",
     "",
     15,
@@ -6716,6 +6735,13 @@
   "lamp": "shroom",
   "boots": true,
   "music": "moontown",
+  "portals": {
+   "shadow": [
+    "schatten",
+    17,
+    23
+   ]
+  },
   "wpos": [
    218,
    115
@@ -7701,6 +7727,1006 @@
   "start": [
    10,
    4
+  ]
+ },
+ "schatten": {
+  "area": "r_schatten",
+  "theme": "void",
+  "amb": "amb_wind",
+  "trees": [
+   "voidtree0",
+   "deadtree1"
+  ],
+  "boots": true,
+  "music": "void",
+  "tiles": [
+   "gggggggggggggg########gggggggggggggg",
+   "gggggggggggggg########gggggggggggggg",
+   "gggggggggggggg###OO###gggggggggggggg",
+   "gggggggggggggg...::...gggggggggggggg",
+   "gggggggggggg.....::.....gggggggggggg",
+   "ggggggggggg......::......ggggggggggg",
+   "ggggggggggg.T....::....T.ggggggggggg",
+   "gggg...gggg......::......ggggg...ggg",
+   "ggg.....gggg.....::.....ggggg.....gg",
+   "gg.......ggggg...::...gggggg.......g",
+   "ggg.....ggggggggg::gggggggggg.....gg",
+   "gggg...ggggggg...::...gggggggg...ggg",
+   "ggggggggggggg....::...Tggggggggggggg",
+   "gggggggggggg.T...::.....gggggggggggg",
+   "gggggggggggg.....::.....gggggggggggg",
+   "ggggggggg::::....::...::::gggggggggg",
+   "gggggg...::::....::.L.::::....gggggg",
+   "gggg....T....g...::...g.........gggg",
+   "gggg.T.......gggg::gggg.......T.gggg",
+   "ggg...........ggg::ggg...........ggg",
+   "gggg.........gggg::gggg.........gggg",
+   "gggg......::::ggg::ggg::::.T....gggg",
+   "gggggg....::::...::...::::....gggggg",
+   "gggggggggggg...L.::.L...gggggggggggg",
+   "ggggggggggg..T...::......ggggggggggg",
+   "ggggggggggg..............ggggggggggg",
+   "ggggggggggg............T.ggggggggggg",
+   "gggggggggggg............gggggggggggg",
+   "gggggggggggggg........gggggggggggggg",
+   "gggggggggggggggggggggggggggggggggggg"
+  ],
+  "wpos": [
+   258,
+   113
+  ],
+  "exits": {},
+  "portals": {
+   "home": [
+    "mondhain",
+    27,
+    16
+   ]
+  },
+  "warp": {
+   "17,2": [
+    "m_entry",
+    9,
+    8
+   ],
+   "18,2": [
+    "m_entry",
+    10,
+    8
+   ]
+  },
+  "start": [
+   17,
+   24
+  ],
+  "ent": [
+   [
+    "barrier",
+    "!quest:main8=0",
+    13,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    14,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    15,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    16,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    17,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    18,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    19,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    20,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    21,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "barrier",
+    "!quest:main8=0",
+    22,
+    4,
+    "barrier_fort",
+    "veil"
+   ],
+   [
+    "npc",
+    "elira_v",
+    19,
+    6
+   ],
+   [
+    "npc",
+    "arvand_z",
+    20,
+    8
+   ],
+   [
+    "sign",
+    "sign_fort",
+    15,
+    7
+   ],
+   [
+    "portal",
+    "home",
+    17,
+    26,
+    "!quest:main8=none"
+   ],
+   [
+    "shrine",
+    "",
+    15,
+    14
+   ],
+   [
+    "chest",
+    "c8_a1",
+    5,
+    9,
+    "star_shard",
+    1
+   ],
+   [
+    "chest",
+    "c8_a2",
+    31,
+    9,
+    "pearl",
+    2
+   ],
+   [
+    "chest",
+    "c8_a3",
+    28,
+    18,
+    "potion_l",
+    1
+   ],
+   [
+    "enemy",
+    "shadowwolf",
+    8,
+    20
+   ],
+   [
+    "enemy",
+    "wraith",
+    26,
+    18
+   ],
+   [
+    "enemy",
+    "shadeguard",
+    19,
+    12
+   ],
+   [
+    "enemy",
+    "ghost",
+    16,
+    16
+   ],
+   [
+    "enemy",
+    "shademage",
+    9,
+    18
+   ]
+  ]
+ },
+ "m_entry": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   5
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "n": [
+    "m_hall",
+    "open"
+   ],
+   "s": [
+    "schatten",
+    "open",
+    17,
+    3
+   ]
+  },
+  "ent": [
+   [
+    "shrine",
+    "",
+    16,
+    5
+   ],
+   [
+    "enemy",
+    "shadeguard",
+    6,
+    4
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "m_hall": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   4
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "....................",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "m_entry",
+    "open"
+   ],
+   "w": [
+    "m_lava",
+    "open"
+   ],
+   "e": [
+    "m_sky",
+    "open"
+   ],
+   "n": [
+    "m_mid",
+    "key"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "shadeguard",
+    7,
+    5
+   ],
+   [
+    "enemy",
+    "shademage",
+    13,
+    3
+   ],
+   [
+    "enemy",
+    "wraith",
+    12,
+    7
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "m_lava": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   1,
+   4
+  ],
+  "tiles": [
+   "####################",
+   "#....#......llll...#",
+   "#....#......llll...#",
+   "#....#......llll.o.#",
+   "#....#......llll...#",
+   "#....P....o.llll....",
+   "#....#......llll...#",
+   "#....#......llll...#",
+   "#....#......llll...#",
+   "#....#......llll...#",
+   "####################"
+  ],
+  "doors": {
+   "e": [
+    "m_hall",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "lavagolem",
+    9,
+    8
+   ],
+   [
+    "chest",
+    "c8_map",
+    2,
+    8,
+    "dmap",
+    1
+   ],
+   [
+    "chest",
+    "c8_k1",
+    2,
+    4,
+    "key",
+    1
+   ]
+  ],
+  "start": [
+   6,
+   5
+  ]
+ },
+ "m_sky": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   3,
+   4
+  ],
+  "tiles": [
+   "####################",
+   "#...gg......ggg....#",
+   "#...gg......ggg....#",
+   "#...gg......ggg....#",
+   "#...gg......ggg....#",
+   "....gg......ggg....#",
+   "#...gg......ggg....#",
+   "#...gg......ggg....#",
+   "#...gg......ggg....#",
+   "#...gg......ggg....#",
+   "####################"
+  ],
+  "doors": {
+   "w": [
+    "m_hall",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "harpy",
+    9,
+    3
+   ],
+   [
+    "enemy",
+    "windmage",
+    9,
+    7
+   ],
+   [
+    "chest",
+    "c8_k2",
+    17,
+    3,
+    "key",
+    1
+   ],
+   [
+    "chest",
+    "c8_compass",
+    17,
+    7,
+    "compass",
+    1
+   ]
+  ],
+  "wind": [
+   [
+    12,
+    1,
+    3,
+    9,
+    -14,
+    0
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "m_mid": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   3
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "....................",
+   "#..................#",
+   "#...#..........#...#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "m_hall",
+    "open"
+   ],
+   "e": [
+    "m_elite",
+    "open"
+   ],
+   "w": [
+    "m_ice",
+    "open"
+   ],
+   "n": [
+    "m_veil",
+    "key"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "shadeguard",
+    7,
+    4
+   ],
+   [
+    "enemy",
+    "shademage",
+    13,
+    7
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "m_ice": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "504460",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   1,
+   3
+  ],
+  "tiles": [
+   "####################",
+   "#............#.....#",
+   "#............#.....#",
+   "#............#.....#",
+   "#......#.....#.....#",
+   "#............I......",
+   "#......#.....#.....#",
+   "#............#.....#",
+   "#............#.....#",
+   "#............#.....#",
+   "####################"
+  ],
+  "doors": {
+   "e": [
+    "m_mid",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "brazier",
+    "",
+    3,
+    2
+   ],
+   [
+    "brazier",
+    "",
+    11,
+    2
+   ],
+   [
+    "brazier",
+    "",
+    3,
+    8
+   ],
+   [
+    "brazier",
+    "",
+    11,
+    8
+   ],
+   [
+    "sign",
+    "sign_glut2",
+    16,
+    3
+   ],
+   [
+    "enemy",
+    "golem",
+    9,
+    5
+   ],
+   [
+    "chest",
+    "c8_blade",
+    5,
+    5,
+    "star_blade",
+    1,
+    "switch"
+   ]
+  ],
+  "fire_time": 13,
+  "start": [
+   10,
+   4
+  ]
+ },
+ "m_elite": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   3,
+   3
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#.#..............#.#",
+   "#..................#",
+   "#..................#",
+   "...................#",
+   "#..................#",
+   "#..................#",
+   "#.#..............#.#",
+   "#..................#",
+   "####################"
+  ],
+  "doors": {
+   "w": [
+    "m_mid",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "soulknight",
+    8,
+    3
+   ],
+   [
+    "enemy",
+    "shadeguard",
+    13,
+    3
+   ],
+   [
+    "enemy",
+    "shademage",
+    16,
+    6
+   ],
+   [
+    "enemy",
+    "wraith",
+    10,
+    8
+   ],
+   [
+    "enemy",
+    "shadeguard",
+    6,
+    7
+   ],
+   [
+    "chest",
+    "c8_big",
+    10,
+    5,
+    "big_key",
+    1,
+    "clear"
+   ]
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "m_veil": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   2
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#llll.llllllll.llll#",
+   "#vvvvvvvvvvvvvvvvvv#",
+   "#llll.llllllll.llll#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "m_mid",
+    "open"
+   ],
+   "n": [
+    "m_throne",
+    "boss"
+   ]
+  },
+  "ent": [
+   [
+    "enemy",
+    "ghost",
+    5,
+    8
+   ],
+   [
+    "enemy",
+    "ghost",
+    15,
+    8
+   ],
+   [
+    "enemy",
+    "shademage",
+    10,
+    3
+   ],
+   [
+    "chest",
+    "c8_pot",
+    17,
+    2,
+    "potion_l",
+    1
+   ],
+   [
+    "chest",
+    "c8_hp",
+    2,
+    2,
+    "heart_piece",
+    2
+   ]
+  ],
+  "start": [
+   9,
+   7
+  ]
+ },
+ "m_throne": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   1
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "m_veil",
+    "open"
+   ],
+   "n": [
+    "m_core",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "boss",
+    "morvath",
+    10,
+    4
+   ]
+  ],
+  "boss_music": "fortress",
+  "victory": [
+   "give:heart_piece:1",
+   "coins:200",
+   "quest:main8:2",
+   "victory:heart_piece"
+  ],
+  "victory_say": [
+   "morvath_1",
+   "morvath_2"
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "m_core": {
+  "area": "r_fort",
+  "theme": "temple",
+  "pal": "fort",
+  "music": "fortress",
+  "spike": "soulspike",
+  "dark": "98808c",
+  "beam": "d08080",
+  "torch": 1.1,
+  "amb": "amb_cave",
+  "cell": [
+   2,
+   0
+  ],
+  "tiles": [
+   "#########..#########",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "m_throne",
+    "open"
+   ],
+   "n": [
+    "herz",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "boss",
+    "vaelkor",
+    10,
+    4
+   ]
+  ],
+  "boss_music": "finale",
+  "victory": [
+   "quest:main8:3",
+   "victory:amulet",
+   "goto:herz:9:8"
+  ],
+  "victory_say": [
+   "vaelkor_1",
+   "vaelkor_2"
+  ],
+  "start": [
+   10,
+   4
+  ]
+ },
+ "herz": {
+  "area": "r_herz",
+  "theme": "temple",
+  "pal": "storm",
+  "music": "ending",
+  "spike": "soulspike",
+  "dark": "c8b8d8",
+  "beam": "ffd0f0",
+  "torch": 0.8,
+  "amb": "amb_cave",
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#.#..............#.#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#.#..............#.#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "m_core",
+    "open"
+   ]
+  },
+  "ent": [
+   [
+    "core",
+    "",
+    10,
+    4
+   ],
+   [
+    "npc",
+    "mira_h",
+    5,
+    6
+   ],
+   [
+    "npc",
+    "arvand_h",
+    3,
+    4
+   ],
+   [
+    "npc",
+    "elenya_h",
+    13,
+    5
+   ],
+   [
+    "npc",
+    "elira_h",
+    15,
+    7
+   ]
+  ],
+  "start": [
+   9,
+   7
   ]
  }
 }

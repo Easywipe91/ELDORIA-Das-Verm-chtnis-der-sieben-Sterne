@@ -403,7 +403,7 @@ func playthrough() -> void:
 	chapter3()
 	chapter4()
 	chapter5()
-	chapter6()
+	chapter6(); chapter7(); chapter8()
 	var st := Game.s.duplicate(true)
 	ok(Game.load_game(Game.slot) and Game.quest("main6") == "done" and st.inv.keys().all(func(k): return Game.count(k) == int(st.inv[k])), "Endstand gespeichert und gleich geladen")
 	print("Spielzeit des Bots: %s h, Notheilungen: %d, Tode: 0 (Notheilung verhindert)" % [Game.time_text(frames / 60.0), topups])
@@ -595,6 +595,9 @@ func start_at(k: int) -> void:
 	if k > 6:
 		for i in ["wind_cloak", "storm_boots", "gust", "star_sword", "skyplate"]: Game.give(i)
 		Game.s.quests["main6"] = -1; Game.s.quests["main7"] = 0; Game.set_flag("boss_zephar"); Game.s.max_hp = 18; Game.s.hp = 18; Game.s.coins = 450; Game.s.visited["shrine_sahran"] = true
+	if k > 7:
+		for i in ["shadow_cloak", "moon_blade", "mirror_shield", "nova", "shadow"]: Game.give(i)
+		Game.s.quests["main7"] = -1; Game.s.quests["main8"] = 0; Game.set_flag("boss_veyra"); Game.s.max_hp = 22; Game.s.hp = 22; Game.s.visited["shrine_mondhain"] = true
 	M.enter("hainfurt", Vector2(270, 200))
 
 func later() -> void:
@@ -620,7 +623,7 @@ func later() -> void:
 	var miss := []
 	for a in ["", "leather", "frostcoat", "firerobe", "skyplate"]: for t in [0, 1]: for c in [0, 1]: if not ResourceLoader.exists("res://assets/sprites/kael%s%s%s.png" % ["_" + a if a else "", "_tide" if t else "", "_cape" if c else ""]): miss.append([a, t, c])
 	ok(miss.is_empty(), "alle Rüstungsbilder vorhanden")
-	for bi in [["ignar", "f_boss"], ["kharum", "p_boss"], ["zephar", "s_boss"], ["veyra", "v_boss"]]:
+	for bi in [["ignar", "f_boss"], ["kharum", "p_boss"], ["zephar", "s_boss"], ["veyra", "v_boss"], ["morvath", "m_throne"], ["vaelkor", "m_core"]]:
 		p = arena_(bi[1], Vector2(160, 140)); W.load_map(bi[1], Vector2(160, 140)); p = W.player; Game.s.max_hp = 9999; Game.s.hp = 9999
 		var b: Boss = W.boss; var seen := {}
 		for ph in 3:
@@ -631,6 +634,9 @@ func later() -> void:
 				"ignar": b.st = "stuck"; b.take(1, p.position, 0, "hook")
 				"kharum":
 					for h in 2: b.hi = h; b.st = "down"; b.tm = 2; b.hammered(b.hpos[h])
+				"morvath": b.position = Vector2(160, 90); b.aim = Vector2.DOWN; p.position = b.position + Vector2(0, 26); p.face = Vector2.UP; p.inv = 0; p.set_state(Player.S.BLOCK); b._strike()
+				"vaelkor":
+					b.stars = [Vector2(40, 140)]; b.go("stars", 9); p.position = Vector2(40, 140); step(2)
 				"veyra": p.shade = 1; b.take(1, p.position, 0, "slash")
 				"zephar": b.st = "perched"; b.take(1, p.position, 0, "slash")
 			if ph == 0: ok(b.st == "stun", bi[0] + " wird mit der richtigen Mechanik betäubt")
@@ -648,6 +654,15 @@ func later() -> void:
 	p = arena_(); step(40); e = W.spawn("ghost", p.position + Vector2(80, 0)); step(2); ok(e.take(3, p.position, 0, "slash") == "", "Geist ist unsichtbar unangreifbar"); e.st = "rest"; e.tm = 1; ok(e.take(3, p.position, 0, "slash") == "hit", "Geist nach dem Stoß verwundbar")
 	p = arena_(); step(40); e = W.spawn("soulknight", p.position + Vector2(50, 0)); Game.give("nova"); Game.s.item = "nova"; var h2: int = e.hp; e.bare = true; tap("item"); step(10); ok(e.hp < h2 and Game.s.mp < 13, "Sternenexplosion trifft")
 	p = arena_(); step(40); e = W.spawn("bat", p.position + Vector2(60, -30)); h2 = e.hp; Game.give("shadow"); Game.s.item = "shadow"; p.face = Vector2.LEFT; tap("item"); step(200); ok(not is_instance_valid(e) or e.hp < h2, "Schattenkugel sucht ihr Ziel")
+	arena_("herz", Vector2(160, 100)); Game.s.quests["main8"] = 3; Game.slot = 3
+	for en in ["a", "b"]:
+		M._cmd("end:" + en, 0)
+		for i in 9000:
+			if not M.menu.open(): break
+			step(1, ["interact"] if i % 90 == 0 else [])
+		step(40); ok(W.id == "hainfurt" and Game.quest("main8") == "done" and Game.flag("end_" + en) and Game.load_game(3) and Game.flag("end_" + en), "Ende %s läuft durch und ist gespeichert" % en)
+		M.enter("hainfurt", Vector2(110, 160)); ok(W.props.any(func(q): return q.key == "elenya_z") == (en == "a") and W.props.any(func(q): return q.key == "mira_z"), "Welt nach Ende " + en)
+	ok(Game.flag("seen_a") and Game.flag("seen_b"), "beide Enden erreichbar"); Game.slot = 1
 	Game.new_state(); Game.s.quests = {"main6": -1}; var mg := Game.migrate(JSON.parse_string(JSON.stringify(Game.s)), 1); ok(mg.quests.get("main7", -5) == 0, "Stand aus 0.7.0 bekommt Kapitel 7")
 	p = arena_("arena", Vector2(160, 100)); W.load_map("arena", Vector2(160, 100)); Game.s.hp = 8
 	for i in 3000:
@@ -818,6 +833,64 @@ func chapter7() -> void:
 	ok(Game.flag("archery"), "Bogenschießen gewonnen")
 	M._cmd("travel:wisperwald", 0); step(40); clear_room(); leave("e", "mondhain"); talk_to("orwin"); ok(Game.quest("letter") == "1", "Brief zugestellt")
 	M._cmd("travel:silberhafen", 0); step(40); talk_to("enna"); ok(Game.quest("letter") == "done", "Antwort überbracht")
+
+func chapter8() -> void:
+	M._cmd("travel:mondhain", 0); step(40); talk_to("selene"); use(ent("portal", "shadow")); step(60); ok(W.id == "schatten", "Schattentor")
+	use(ent("shrine", "")); clear_room(); talk_to("elira_v"); ok(Game.quest("main8") == "1", "Elira öffnet die Schattenwand"); walk(Vector2i(17, 2)); step(25); ok(W.id == "m_entry", "Festung betreten")
+	clear_room(); leave("n", "m_hall"); clear_room(); leave("w", "m_lava"); hookshot(Vector2i(17, 5), Vector2.LEFT); ok(ptile().x < 12, "Lava mit Haken"); clear_room(); cast("hammer", Vector2i(6, 5), Vector2.LEFT); step(30); use(ent("chest", "c8_k1")); use(ent("chest", "c8_map")); hookshot(Vector2i(10, 3), Vector2.RIGHT)
+	leave("e", "m_hall"); clear_room(); leave("e", "m_sky")
+	for i in 6: if ptile().x < 6: leap(Vector2i(3, 5), "right")
+	clear_room()
+	for i in 6: if ptile().x < 15: leap(Vector2i(11, 5), "right", 24)
+	use(ent("chest", "c8_k2")); use(ent("chest", "c8_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
+	for i in 6: if ptile().x > 14: leap(Vector2i(15, 5), "left", 24)
+	for i in 6: if ptile().x > 5 and ptile().x < 14: leap(Vector2i(6, 5), "left")
+	leave("w", "m_hall"); clear_room(); leave("n", "m_mid"); clear_room(); leave("w", "m_ice"); Game.s.mp = 20.0; cast("fire", Vector2i(15, 5), Vector2.LEFT); step(20); clear_room()
+	for i in 6:
+		if W.solved: break
+		for q in [[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(10, 8), Vector2.RIGHT], [Vector2i(10, 2), Vector2.RIGHT]]: Game.s.mp = 20.0; cast("fire", q[0], q[1])
+	ok(W.solved, "vier Feuer"); use(ent("chest", "c8_blade")); ok(Game.s.weapon == "star_blade", "Sternenklinge")
+	leave("e", "m_mid"); clear_room(); leave("e", "m_elite"); clear_room(); step(30); use(ent("chest", "c8_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel")
+	leave("w", "m_mid"); clear_room(); leave("n", "m_veil"); clear_room()
+	for i in 6: if ptile().y > 3: veil(Vector2i(5, 7), "up", 60)
+	ok(ptile().y < 4, "Schleier über der Lava"); clear_room(); use(ent("chest", "c8_hp")); leave("n", "m_throne"); boss_loop(morvath_step); ok(Game.quest("main8") == "2", "Morvath besiegt")
+	step(90); leave("n", "m_core"); boss_loop(vaelkor_step); step(90); ok(W.id == "herz" and Game.quest("main8") == "3", "Vaelkor besiegt, Herz der Schöpfung")
+	for x in ["mira_h", "elenya_h", "arvand_h", "elira_h"]: talk_to(x)
+	for en in ["a", "b"]:
+		if en == "b": M.enter("herz", Vector2(160, 130))
+		walk(Vector2i(10, 5)); W.player.face = Vector2.UP; step(2); tap("interact"); step(5)
+		for i in 40: if M.dialog.open: tap("interact"); step(3)
+		ok(M.menu.open() and M.menu.top().s == "choice", "Wahl am Herz")
+		if en == "b": tap("down"); step(3)
+		tap("interact"); step(3); ok(M.menu.top().get("e", "") == en, "Ende " + en + " gewählt")
+		for i in 9000:
+			if not M.menu.open(): break
+			step(1, ["interact"] if i % 90 == 0 else [])
+		step(60); ok(W.id == "hainfurt" and Game.flag("end_" + en), "Ende " + en + " erreicht, zurück in Hainfurt"); talk_to("mira_z")
+
+func morvath_step(b, p: Player) -> void:
+	var d: Vector2 = b.position - p.position
+	if b.st == "stun": strike_at(b, p); return
+	if b.st == "raise":
+		if d.length() > 40: step(1, keys_to(d, 4)); return
+		if Actor.four(d) != p.face and p.state != Player.S.BLOCK: step(1, keys_to(Actor.four(d) * 9)); return
+		if Actor.four(d) != p.face: step(); return
+		step(1, ["shield"] if b.tm < 0.35 else [])
+	elif d.length() < 34: step(1, keys_to(-d, 6))
+	else: step(1, keys_to(Vector2(160, 110) - p.position, 10))
+
+func vaelkor_step(b, p: Player) -> void:
+	if b.st == "stun":
+		if p.position.y < 114 and absf(p.position.x - 160) < 60: step(1, keys_to(Vector2(112 if p.position.x < 160 else 208, p.position.y if absf(p.position.x - 160) < 44 else 124.0) - p.position, 4))
+		elif absf(p.position.x - 160) > 8 or p.position.y > 126: step(1, keys_to(Vector2(160, 121) - p.position, 4))
+		elif p.face != Vector2.UP: step(1, ["up"])
+		else: tap("attack")
+	elif b.st == "stars" and not b.stars.is_empty():
+		var q: Vector2 = b.stars[0]
+		for s in b.stars: if s.distance_to(p.position) < q.distance_to(p.position): q = s
+		path_step(Vector2i(floori(q.x / 16), floori((q.y - 4) / 16)))
+		if ptile() == Vector2i(floori(q.x / 16), floori((q.y - 4) / 16)): step(1, keys_to(q - p.position, 3))
+	else: step(1, ["right"] if int(b.anim * 0.8) % 2 else ["left"])
 
 func veyra_step(b, p: Player) -> void:
 	if b.st == "stun": strike_at(b, p); return
@@ -1089,6 +1162,16 @@ func shots3() -> void:
 	M.enter("v_veil", Vector2(240, 92), Vector2.LEFT); step(20); Game.s.item = "shadow_cloak"; tap("item"); step(16, ["left"]); M.hud.area_t = 0; await snap("g5_schleier")
 	await boss_shot("g6_fresser", "v_mini", Vector2(100, 130), func(b): return b.st == "inhale", 40)
 	await boss_shot("g7_veyra", "v_boss", Vector2(160, 135), func(b): return b.st == "souls" and b.n == 1, 20)
+	Game.give("star_blade")
+	await scene("h1_schatten", "schatten", Vector2(290, 150), Vector2.UP)
+	await scene("h2_festung", "m_hall", Vector2(160, 130), Vector2.UP, 70)
+	await boss_shot("h3_morvath", "m_throne", Vector2(180, 118), func(b): return b.st == "raise" and b.tm < 0.5)
+	await boss_shot("h4_vaelkor", "m_core", Vector2(160, 125), func(b): return b.st == "souls" and b.n == 1, 16)
+	await boss_shot("h5_sterne", "m_core", Vector2(120, 130), func(b): return b.st == "stars" and b.tm < 10)
+	Game.s.quests["main8"] = 3
+	await scene("h6_herz", "herz", Vector2(160, 110), Vector2.UP); M.menu.push("choice"); step(3); await snap("h7_wahl"); M.menu.close()
+	for en in ["a", "b"]: for i in 5: M.menu.push("ending", {"e": en, "p": i}); step(150); await snap("i_%s%d" % [en, i + 1]); M.menu.close()
+	M.menu.push("ending", {"e": "a", "p": 5}); step(600); await snap("i_c"); M.menu.close()
 	M.menu.push("map"); Game.s.map = "himmel"
 	for k in Game.maps: if Game.maps[k].has("wpos"): Game.s.visited[k] = true
 	step(3); await snap("f6_karte")

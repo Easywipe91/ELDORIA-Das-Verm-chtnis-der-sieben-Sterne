@@ -896,6 +896,16 @@ for i in range(5):
 # Weiches Licht
 y,x=np.mgrid[0:256,0:256];d=np.hypot(x-127.5,y-127.5)/128;v=np.clip(1-d,0,1)**2;l=np.zeros((256,256,4),np.uint8);l[...,:3]=255;l[...,3]=v*255;save(l,S+"light.png")
 # Kontaktbogen zur Sichtprüfung
+def core(f): # Herz der Schöpfung
+    a=new(40,48);R=ramp("b03878","f070b0","ffb8d8","fff4fa");k=1+.06*[0,1,0][f]
+    for y in range(4,40):
+        for x in range(2,38):
+            u=(x-20)/14/k;v=-(y-20)/14/k+.15
+            if (u*u+v*v-1)**3-u*u*v**3*1.2<0: a[y,x]=R[int(np.clip(1.9-u*1.1+v*1.0+((x+y)%6==0)*.5,0,3))]
+    for x0,y0,x1,y1 in((20,12,12,22),(20,12,27,22),(12,22,20,36),(27,22,20,36),(12,22,27,22)): line(a,x0,y0,x1,y1,hexc("ffe0f0"))
+    for i in range(7): t=i*2*np.pi/7+f*.3;blob(a,20+np.cos(t)*17,22+np.sin(t)*17,1.6,1.6,ramp("f8d860","fffce0"))
+    rect(a,10,43,20,4,SW[3] if "SW" in globals() else hexc("5c6680"));return outline(a)
+save(sheet([core(i) for i in range(3)]),S+"core.png")
 import sys
 if len(sys.argv)>1:
     C=new(420,420);rect(C,0,0,420,420,(100,120,116,255));y=0

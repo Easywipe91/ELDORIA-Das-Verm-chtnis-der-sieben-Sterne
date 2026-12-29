@@ -1427,6 +1427,274 @@
   "Ende von Kapitel 7",
   "End of Chapter 7"
  ],
+ "r_schatten": [
+  "Schattenreich",
+  "Shadow Realm"
+ ],
+ "r_fort": [
+  "Morvaths Festung",
+  "Morvath's Fortress"
+ ],
+ "r_herz": [
+  "Herz der Schöpfung",
+  "Heart of Creation"
+ ],
+ "b_morvath": [
+  "Morvath",
+  "Morvath"
+ ],
+ "b_vaelkor": [
+  "Vaelkor, der Flüsterer",
+  "Vaelkor, the Whisperer"
+ ],
+ "barrier_fort": [
+  "Eine Wand aus Schatten. Elira steht davor.",
+  "A wall of shadow. Elira stands before it."
+ ],
+ "intro_morvath": [
+  "Morvath: „Du trägst das Licht, das mir fehlt.“ Fang seinen schweren Hieb mit dem Schild ab!",
+  "Morvath: 'You carry the light I lack.' Catch his heavy blow with your shield!"
+ ],
+ "intro_vaelkor": [
+  "Vaelkor: „Ein König war mein Schwert. Du wirst meine Krone.“ Wenn Sterne fallen, sammle sie alle!",
+  "Vaelkor: 'A king was my sword. You shall be my crown.' When stars fall, gather them all!"
+ ],
+ "morvath_1": [
+  "Der Helm fällt. Arvand: „Ich wollte nur ihre Stimme noch einmal hören …“",
+  "The helmet falls. Arvand: 'I only wanted to hear her voice once more …'"
+ ],
+ "morvath_2": [
+  "„Er hat mir zugeflüstert. Jede Nacht. Sein Name ist Vaelkor, und er wartet im Norden.“",
+  "'He whispered to me. Every night. His name is Vaelkor, and he waits to the north.'"
+ ],
+ "vaelkor_1": [
+  "Vaelkor: „Solange jemand trauert … flüstere ich …“ Seine Stimme verweht.",
+  "Vaelkor: 'As long as someone grieves … I whisper …' His voice fades."
+ ],
+ "vaelkor_2": [
+  "Dahinter schlägt etwas. Langsam und warm.",
+  "Something is beating behind him. Slow and warm."
+ ],
+ "n_elira_v": [
+  "Elira",
+  "Elira"
+ ],
+ "n_elira_h": [
+  "Elira",
+  "Elira"
+ ],
+ "n_mira_h": [
+  "Mira",
+  "Mira"
+ ],
+ "n_mira_z": [
+  "Mira",
+  "Mira"
+ ],
+ "n_elenya_h": [
+  "Elenya",
+  "Elenya"
+ ],
+ "n_elenya_z": [
+  "Elenya",
+  "Elenya"
+ ],
+ "n_arvand_h": [
+  "Arvand",
+  "Arvand"
+ ],
+ "n_arvand_z": [
+  "Arvand",
+  "Arvand"
+ ],
+ "n_heart": [
+  "Herz der Schöpfung",
+  "Heart of Creation"
+ ],
+ "selene7": [
+  "Das Schattentor am Teich ist offen. Geh, wenn du bereit bist. Der Wald wartet auf dich.",
+  "The shadow gate by the pond is open. Go when you are ready. The forest will wait for you."
+ ],
+ "elira_v1": [
+  "Du dachtest doch nicht, dass ich dich allein gehen lasse?",
+  "You didn't think I'd let you go alone, did you?"
+ ],
+ "elira_v2": [
+  "Dein Vater starb hier, um das Herz der Schöpfung zu schützen. Morvath will es öffnen und seine Königin zurückholen.",
+  "Your father died here protecting the Heart of Creation. Morvath wants to open it and bring back his queen."
+ ],
+ "elira_v3": [
+  "Ich halte die Schattenwand offen. Hol Mira nach Hause, Kael.",
+  "I will hold the wall of shadow open. Bring Mira home, Kael."
+ ],
+ "elira_v4": [
+  "Ich bin hier. Geh.",
+  "I'm here. Go."
+ ],
+ "mira_h1": [
+  "Kael! Du bist gewachsen. Oder ist das die Rüstung? Komm her, Junge.",
+  "Kael! You've grown. Or is that the armor? Come here, boy."
+ ],
+ "arvand_h1": [
+  "Sieben Reiche habe ich verdunkelt, für einen Tag mit ihr. Verzeih mir nicht. Mach es besser.",
+  "I darkened seven realms for one day with her. Do not forgive me. Do better."
+ ],
+ "elenya_h1": [
+  "Mein Kleiner. All die Jahre habe ich dein Herz schlagen hören.",
+  "My little one. All these years I have heard your heart beating."
+ ],
+ "elenya_h2": [
+  "Das Herz kann mich zurückgeben, wenn du ihm dein Licht schenkst. Aber wähle für dich, nicht für mich.",
+  "The Heart can give me back if you give it your light. But choose for yourself, not for me."
+ ],
+ "elira_h1": [
+  "Es gibt einen anderen Weg. Zwei können tragen, was einen zerbricht.",
+  "There is another way. Two can carry what breaks one."
+ ],
+ "heart1": [
+  "Das Herz der Schöpfung schlägt. Es fragt nicht mit Worten.",
+  "The Heart of Creation beats. It does not ask in words."
+ ],
+ "heart2": [
+  "Das Herz zeigt dir noch einmal beide Wege.",
+  "The Heart shows you both paths once more."
+ ],
+ "choice": [
+  "Was tust du?",
+  "What will you do?"
+ ],
+ "end_a_t": [
+  "Das Opfer",
+  "The Sacrifice"
+ ],
+ "end_b_t": [
+  "Das Gleichgewicht",
+  "The Balance"
+ ],
+ "end_a_d": [
+  "Kael gibt dem Herzen sein Sternenlicht. Seine Mutter kehrt zurück.",
+  "Kael gives the Heart his starlight. His mother returns."
+ ],
+ "end_b_d": [
+  "Kael teilt sein Licht mit Elira. Zusammen hüten sie die Siegel.",
+  "Kael shares his light with Elira. Together they guard the seals."
+ ],
+ "not_yet": [
+  "Noch nicht",
+  "Not yet"
+ ],
+ "not_yet_d": [
+  "Du kannst dir Zeit lassen.",
+  "You can take your time."
+ ],
+ "seen": [
+  "gesehen",
+  "seen"
+ ],
+ "after_end": [
+  "Die Welt bleibt offen. Das Herz zeigt dir auch das andere Ende.",
+  "The world stays open. The Heart can show you the other ending, too."
+ ],
+ "ea1": [
+  "Kael legt das Amulett in das Herz. Das Licht, das ihn durch sieben Tempel trug, verlässt ihn.",
+  "Kael lays the amulet into the Heart. The light that carried him through seven temples leaves him."
+ ],
+ "ea2": [
+  "Aus dem Leuchten tritt eine Frau, die er nur aus Liedern kennt. „Da bist du ja“, sagt sie.",
+  "From the glow steps a woman he knows only from songs. 'There you are,' she says."
+ ],
+ "ea3": [
+  "Arvand bleibt im Schattenreich. Er räumt Stein für Stein, bis dort wieder etwas wächst.",
+  "Arvand stays in the shadow realm. He clears it stone by stone, until something grows there again."
+ ],
+ "ea4": [
+  "In Hainfurt ist der Tisch zu klein geworden. Mira holt einen Stuhl. Flocke bekommt den Rest.",
+  "In Hainfurt the table has become too small. Mira fetches a chair. Flocke gets the leftovers."
+ ],
+ "ea5": [
+  "Die Sterne leuchten jetzt ohne ihn. Kael schaut trotzdem jede Nacht hinauf.",
+  "The stars now shine without him. Kael looks up every night all the same."
+ ],
+ "eb1": [
+  "Kael gibt das Licht nicht her, und er behält es nicht. Elira legt ihre Hand auf seine.",
+  "Kael does not give the light away, nor does he keep it. Elira lays her hand on his."
+ ],
+ "eb2": [
+  "„Dann darf ich gehen“, sagt Elenya. Sie küsst ihn auf die Stirn und wird ein Stern unter Sternen.",
+  "'Then I may go,' says Elenya. She kisses his forehead and becomes a star among stars."
+ ],
+ "eb3": [
+  "Arvand kehrt ohne Krone zurück. Rurik gibt ihm eine Schaufel, Mira eine Suppe.",
+  "Arvand returns without a crown. Rurik hands him a shovel, Mira a bowl of soup."
+ ],
+ "eb4": [
+  "Sieben Siegel brauchen Hüter. Kapitän Dorans neues Segel ist schon gesetzt.",
+  "Seven seals need guardians. Captain Doran's new sail is already set."
+ ],
+ "eb5": [
+  "„Welcher ist deine Mutter?“, fragt Elira. Kael zeigt hinauf. Er muss nicht suchen.",
+  "'Which one is your mother?' asks Elira. Kael points up. He doesn't have to search."
+ ],
+ "cr1": [
+  "Idee und Leitung: Jan",
+  "Idea and direction: Jan"
+ ],
+ "cr2": [
+  "Code, Pixelgrafik und Musik: mit Claude erstellt",
+  "Code, pixel art and music: made with Claude"
+ ],
+ "cr3": [
+  "Engine: Godot (MIT-Lizenz)",
+  "Engine: Godot (MIT license)"
+ ],
+ "thanks": [
+  "Danke fürs Spielen!",
+  "Thank you for playing!"
+ ],
+ "mira_z1": [
+  "Die Suppe steht auf dem Herd. Helden müssen auch essen.",
+  "Soup's on the stove. Heroes need to eat, too."
+ ],
+ "elenya_z1": [
+  "Erzähl mir noch mal von den Himmelsinseln. Von Anfang an.",
+  "Tell me about the Sky Islands again. From the beginning."
+ ],
+ "arvand_z1": [
+  "Hier wächst etwas. Siehst du? Ganz klein.",
+  "Something is growing here. See? Very small."
+ ],
+ "elira7": [
+  "Seit es vorbei ist, schlafe ich wieder. Du auch?",
+  "Since it ended I can sleep again. You too?"
+ ],
+ "sign_fort": [
+  "Der Weg nach Norden gehört dem König.",
+  "The way north belongs to the king."
+ ],
+ "sign_glut2": [
+  "Vier Feuer, und das Eis gibt die Klinge frei.",
+  "Four fires, and the ice releases the blade."
+ ],
+ "q_main8": [
+  "Das Herz der Schöpfung",
+  "The Heart of Creation"
+ ],
+ "q_main8_0": [
+  "Geh durch das Schattentor in Mondhain und sprich mit Elira.",
+  "Go through the shadow gate in Moongrove and talk to Elira."
+ ],
+ "q_main8_1": [
+  "Besiege Morvath in seiner Festung.",
+  "Defeat Morvath in his fortress."
+ ],
+ "q_main8_2": [
+  "Besiege Vaelkor hinter dem Thronsaal.",
+  "Defeat Vaelkor beyond the throne room."
+ ],
+ "q_main8_3": [
+  "Entscheide am Herz der Schöpfung.",
+  "Decide at the Heart of Creation."
+ ],
  "r_asche": [
   "Aschenlande",
   "Ashlands"
@@ -2166,6 +2434,14 @@
  "id_moon_blade": [
   "Stark, Magie füllt sich schneller.",
   "Strong, magic refills faster."
+ ],
+ "i_star_blade": [
+  "Sternenklinge",
+  "Star Blade"
+ ],
+ "id_star_blade": [
+  "Geschmiedet aus dem Licht der sieben Sterne.",
+  "Forged from the light of the seven stars."
  ],
  "i_moonflower": [
   "Mondblume",

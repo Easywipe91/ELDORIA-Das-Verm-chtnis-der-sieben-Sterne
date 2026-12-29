@@ -1,6 +1,6 @@
 # ELDORIA – Das Vermächtnis der sieben Sterne
 
-2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.7.0: Kapitel 1 bis 6** (Waldtempel, Chronostempel, Versunkener Tempel, Schmiede des Feuers, Wüstenpyramide, Tempel des Sturms).
+2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **0.9.0: die Hauptgeschichte ist komplett**, von Hainfurt bis zu zwei Enden (sieben Tempel, Morvaths Festung).
 Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 
 ## Steuerung
@@ -16,6 +16,7 @@ Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 | Inventar, Karte, Pause | I, M, Esc | RS, Back, Start |
 
 Windmantel (ab Kapitel 6): Ausweichen gedrückt halten, um zu gleiten.
+Schattenmantel (ab Kapitel 7): als Item benutzen und durch Schleier gehen.
 Schwertwirbel (nach Fund der Schriftrolle): voll aufladen, dann Ausweichen. Alles ist im Spiel änderbar.
 
 ## Bauen

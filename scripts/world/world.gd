@@ -382,6 +382,7 @@ func interact() -> void:
 			if p.key == "house0": Game.s.clock = 8.0; talk.emit("", ["home_rest"], ["heal"])
 			else: talk.emit("", ["house_locked"], [])
 		"portal": talk.emit("", [], ["portal:" + p.key])
+		"core": var c := Game.rule_for("heart"); Sfx.play("magic"); talk.emit("", c.say, c.get("do", []))
 		"barrier": Sfx.play("no"); talk.emit("", [p.key], [])
 		"fish": talk.emit("", [], ["fish"])
 		"npc":

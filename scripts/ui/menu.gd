@@ -2,6 +2,18 @@ class_name Menu extends UiBase
 ## Alle Menüs. Listenbasiert, vollständig mit Tastatur und Controller bedienbar.
 signal command(c: String, arg: int)
 const TABS := [["tab_all", []], ["tab_gear", ["weapon", "shield", "armor", "ring", "boots", "tool", "spell"]], ["tab_items", ["consumable", "material"]], ["tab_quest", ["quest", "collectible"]]]
+## Bilder der Enden: [Karte, Ausschnitt, Tönung, Figuren [Bild, x, y, Reihe, geht], Text]
+const SLIDES := {
+	"a": [["herz", Vector2(0, 0), Color(1, 0.85, 0.95), [["kael", 160, 100, 1, 0], ["CORE", 160, 78, 0, 0]], "ea1"],
+		["herz", Vector2(0, 0), Color(1.1, 1.05, 1), [["kael", 142, 98, 2, 0], ["elenya", 178, 98, 0, 0]], "ea2"],
+		["schatten", Vector2(120, 20), Color(0.75, 0.7, 0.95), [["arvand", 160, 96, 0, 0]], "ea3"],
+		["hainfurt", Vector2(16, 40), Color(1, 0.92, 0.8), [["kael", 90, 106, 0, 0], ["elenya", 116, 106, 0, 0], ["mira", 64, 106, 0, 0], ["dog", 150, 112, 0, 0]], "ea4"],
+		["hainfurt", Vector2(150, 80), Color(0.42, 0.48, 0.85), [["kael", 150, 92, 1, 0]], "ea5"]],
+	"b": [["herz", Vector2(0, 0), Color(1, 0.9, 1), [["kael", 142, 100, 2, 0], ["elira", 178, 100, 0, 0], ["CORE", 160, 78, 0, 0]], "eb1"],
+		["herz", Vector2(0, 0), Color(0.8, 0.9, 1.2), [["kael", 160, 108, 1, 0], ["elenya", 160, 74, 0, 0]], "eb2"],
+		["hainfurt", Vector2(130, 90), Color(1, 0.95, 0.85), [["mira", 130, 88, 2, 0], ["arvand", 156, 92, 0, 0], ["rurik", 190, 90, 0, 0]], "eb3"],
+		["silberhafen", Vector2(0, 170), Color(1, 0.86, 0.72), [["SHIP", 62, 112, 0, 0], ["kael", 150, 74, 2, 1], ["elira", 176, 74, 2, 1], ["doran", 120, 74, 0, 0]], "eb4"],
+		["himmel", Vector2(320, 100), Color(0.5, 0.55, 0.95), [["kael", 150, 96, 1, 0], ["elira", 172, 96, 1, 0]], "eb5"]]}
 var stack := []            # [{s: name, i: cursor, ...}]
 var t := 0.0
 var msg := ""
@@ -28,6 +40,7 @@ func rows() -> Array:
 			if Game.last_slot() > 0: r.append(["continue", "continue"]); r.append(["load", "go:load"])
 			return r + [["new", "go:new"], ["settings", "go:settings"], ["controls", "go:controls"], ["credits", "go:credits"], ["quit", "quit"]]
 		"pause": return [["resume", "resume"], ["inventory", "go:inv"], ["quests", "go:quests"], ["map", "go:map"], ["save", "go:save"], ["settings", "go:settings"], ["controls", "go:controls"], ["to_menu", "to_menu"]]
+		"choice": return [["end_a_t", "end:a", Game.t("seen") if Game.flag("seen_a") else ""], ["end_b_t", "end:b", Game.t("seen") if Game.flag("seen_b") else ""], ["not_yet", "resume"]]
 		"over": return [["retry", "retry"], ["to_menu", "to_menu"]]
 		"shrine": return [["save", "go:save"], ["travel", "go:travel"], ["resume", "resume"]]
 		"travel":
@@ -81,6 +94,11 @@ func tick(dt: float) -> void:
 			t = 0; intro_i += 1
 			if intro_i > 2: close(); command.emit("intro_done", 0)
 		return
+	if tp.s == "ending":
+		if tp.p < SLIDES[tp.e].size():
+			if (Controls.ok() or Controls.just("dodge")) and t > 1.2 or t > 14: t = 0; tp.p += 1
+		elif t > 26 or (Controls.ok() and t > 2): var e: String = tp.e; close(); command.emit("ending_done:" + e, 0)
+		return
 	var r := rows()
 	var n := Controls.nav
 	var cols := 8 if tp.s == "inv" else 1
@@ -116,6 +134,7 @@ func _do(a: String) -> void:
 		"set": _change(p[1], 1)
 		"bind": Controls.capture = p[1]; Sfx.play("ok")
 		"bindreset": Controls.reset(); Sfx.play("ok")
+		"end": command.emit("end:" + p[1], 0)
 		"travel": command.emit("travel:" + p[1], 0)
 		"new":
 			if Game.slot_exists(int(p[1])) and top().get("ask", 0) != int(p[1]): top()["ask"] = int(p[1]); say("overwrite"); Sfx.play("no"); return
@@ -174,10 +193,15 @@ func _draw() -> void:
 	if not open(): return
 	var tp := top()
 	var r := rows()
-	if not tp.s in ["title", "intro"]: draw_rect(full(), Color(0.03, 0.02, 0.08, 0.62))
+	if not tp.s in ["title", "intro", "ending"]: draw_rect(full(), Color(0.03, 0.02, 0.08, 0.62))
 	match tp.s:
 		"title": _title(); _list(122, 98, 76, r, 7, 11)
 		"intro": _intro()
+		"ending": _ending(tp)
+		"choice":
+			panel(Rect2(40, 24, 240, 118)); center(40, Game.t("choice"), GOLD); _list(56, 58, 208, r, 3, 13)
+			var yy := 104.0
+			for l in wrapt(Game.t(["end_a_d", "end_b_d", "not_yet_d"][tp.i]), 210): center(yy, l); yy += 11
 		"over": center(70, Game.t("game_over"), Color("f07080"), 19); panel(Rect2(84, 92, 152, 36)); _list(94, 106, 132, r)
 		"pause": panel(Rect2(96, 26, 128, 126)); center(41, Game.t("act_pause"), GOLD); _list(108, 56, 104, r, 8, 12)
 		"inv": _inv(r)
@@ -195,7 +219,7 @@ func _draw() -> void:
 	if msg_t > 0:
 		var w := width(msg) + 16
 		panel(Rect2(160 - w / 2, 156, w, 18)); center(168, msg, GOLD)
-	if not tp.s in ["title", "intro", "over"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]])
+	if not tp.s in ["title", "intro", "over", "ending"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]])
 
 func _title() -> void:
 	draw_rect(full(), Color(0.04, 0.03, 0.14, 0.3))
@@ -227,6 +251,47 @@ func _intro() -> void:
 	var y := 146.0
 	for l in wrapt(Game.t("intro%d" % (intro_i + 1)), 280): center(y, l, Color(INK, minf(1, t))); y += 12
 	if t > 0.8: glyph(Vector2(298, 164), "interact")
+
+func _ending(tp: Dictionary) -> void:
+	var f := full()
+	draw_rect(f, Color("070514"))
+	if tp.p >= SLIDES[tp.e].size():
+		for i in 90: draw_rect(Rect2(f.position + Vector2(fmod(i * 97.3, f.size.x), fmod(i * 53.7 + t * 3, f.size.y)), Vector2(1, 1)), Color(1, 1, 1, 0.3 + 0.5 * absf(sin(t + i))))
+		var y := 190.0 - t * 13
+		for l in [["ELDORIA", 1], ["subtitle", 0], ["", 0], ["end_%s_t" % tp.e, 1], ["", 0], ["cr1", 0], ["cr2", 0], ["cr3", 0], ["credits_font", 0], ["", 0], ["", 0], ["thanks", 1]]:
+			for w in wrapt(Game.t(l[0]), 260): center(y, w, GOLD if l[1] else INK, 19 if l[0] == "ELDORIA" else 10); y += 14
+		return
+	var s: Array = SLIDES[tp.e][tp.p]
+	var m: Dictionary = Game.maps[s[0]]
+	var o: Vector2 = s[1] - (f.size - Vector2(320, 180)) / 2 + Vector2(minf(t, 14) * 0.8, 0)
+	draw_set_transform(f.position)
+	draw_texture_rect_region(Game.tex("maps/" + s[0]), Rect2(Vector2.ZERO, f.size), Rect2(o.round(), f.size), s[2])
+	var things := []      # nach Tiefe sortiert: [y, Bild, Ziel, Ausschnitt]
+	for y in m.tiles.size(): for x in m.tiles[y].length():
+		var c: String = m.tiles[y][x]
+		if not c in "TLB": continue
+		var tr: Array = m.get("trees", ["tree0", "tree1"])
+		var tx := Game.tex("sprites/" + ({"L": "lamp", "B": "barrel"}.get(c, tr[(x * 7 + y * 13) % tr.size()]) as String))
+		things.append([y * 16 + 15, tx, Rect2(Vector2(x * 16 + 8 - tx.get_width() / 2, y * 16 + 16 - tx.get_height()) - o.round(), tx.get_size()), Rect2(Vector2.ZERO, tx.get_size())])
+	for e in m.ent: if e[0] == "house":
+		var tx := Game.tex("sprites/" + e[1])
+		things.append([e[3] * 16 + 47, tx, Rect2(Vector2(e[2] * 16 + 40 - tx.get_width() / 2, e[3] * 16 + 50 - tx.get_height()) - o.round(), tx.get_size()), Rect2(Vector2.ZERO, tx.get_size())])
+	for q in s[3]:
+		var p: Vector2 = Vector2(q[1], q[2]) + (f.size - Vector2(320, 180)) / 2
+		var big_: bool = q[0] in ["CORE", "SHIP", "dog"]
+		var tx := Game.tex("sprites/" + (q[0].to_lower() if q[0] != "kael" else Game.kael()))
+		var sz: Vector2 = Vector2(tx.get_width() / {"CORE": 3, "SHIP": 1, "dog": 2}[q[0]], tx.get_height()) if big_ else Vector2(22, 28)
+		var fr := Vector2((1 + int(t * 9) % 8 if q[4] else 0), q[3]) if not big_ else Vector2.ZERO
+		if q[4]: p.x -= minf(t, 14) * 3
+		things.append([p.y + o.y, tx, Rect2((p - Vector2(sz.x / 2, sz.y)).round(), Vector2(-sz.x if q[4] else sz.x, sz.y)), Rect2(fr * sz, sz)])   # Gehende laufen nach links
+	things.sort_custom(func(a, b): return a[0] < b[0])
+	for q in things: if q[2].abs().intersects(Rect2(Vector2.ZERO, f.size)): draw_texture_rect_region(q[1], q[2], q[3], s[2])
+	draw_set_transform(Vector2.ZERO)
+	draw_rect(Rect2(f.position, Vector2(f.size.x, 14)), Color("070514")); draw_rect(Rect2(f.position.x, 124, f.size.x, f.end.y - 124), Color("070514"))
+	if t < 0.8: draw_rect(f, Color(0.03, 0.02, 0.08, 1 - t / 0.8))
+	var y := 142.0
+	for l in wrapt(Game.t(s[4]), 290): center(y, l, Color(INK, clampf(t - 0.3, 0, 1))); y += 12
+	if t > 1.2: glyph(Vector2(298, 164), "interact")
 
 func _inv(r: Array) -> void:
 	var tp := top()

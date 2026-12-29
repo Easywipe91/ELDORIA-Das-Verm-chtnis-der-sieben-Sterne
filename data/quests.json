@@ -20,6 +20,9 @@
  "main7": {
   "stages": 3
  },
+ "main8": {
+  "stages": 4
+ },
  "flowers": {
   "stages": 1,
   "need": {
