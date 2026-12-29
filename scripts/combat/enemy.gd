@@ -21,7 +21,7 @@ var shield_spr: Sprite2D
 func setup(i: String) -> void:
 	id = i
 	d = Game.enemies[i]
-	hp = int(ceilf(d.hp * [0.75, 1.0, 1.35][int(Game.s.diff)]))
+	hp = int(ceilf(d.hp * [0.75, 1.0, 1.35][int(Game.s.diff)] * (1 + 0.5 * int(Game.s.ng))))
 	tm = randf_range(0.4, 1.1)
 	if d.get("flying", false): kind = 2; z = 12
 	if id in HUMAN or d.has("human"): make_sprite(id, 9, 3)
@@ -43,7 +43,7 @@ func hurt_rect() -> Rect2:
 
 func go(s: String, time: float) -> void: st = s; tm = time; struck = false
 func to_p() -> Vector2: return world.player.position - position
-func sees() -> bool: return to_p().length() < d.sight and world.player.state != Player.S.DEAD and world.player.shade <= 0
+func sees() -> bool: return to_p().length() < d.sight * (0.6 if Game.gear("hide") > 0 and not is_mini() else 1.0) and (world.player.hidden_t <= 0 or is_mini()) and world.player.state != Player.S.DEAD and world.player.shade <= 0
 func hazard() -> bool: return d.get("hazard", false)
 func telegraph(on: bool) -> void: tint = Color(1, 0.35, 0.25, 0.55 if on and fmod(tm, 0.14) < 0.07 else 0.0)
 
@@ -521,6 +521,8 @@ func take(dmg: int, from: Vector2, kb: float, how: String) -> String:
 	if hazard(): inv = 0.2; Sfx.play("block"); return "block"
 	if st == "shock" and how in ["slash", "charged", "spin"]: world.player.take_hit(1, position, {"block": false}); return ""
 	if how == "frost" and not is_mini() and not d.get("cold", false): dmg = 1
+	if Game.s.weapon == "sun_blade" and how in ["slash", "charged", "spin"] and d.get("weak", "") == "light": dmg = int(dmg * 1.6)
+	if Game.s.weapon == "broken_blade" and how in ["slash", "charged", "spin"]: Game.s.mp = minf(Game.s.max_mp, Game.s.mp + 2)
 	if how == d.get("weak", "-"): dmg *= 2
 	elif how == d.get("immune", "-"): inv = 0.2; Sfx.play("block"); return "block"
 	if how == "hook" and shield_spr and not is_mini():     # Haken reißt den Schild weg

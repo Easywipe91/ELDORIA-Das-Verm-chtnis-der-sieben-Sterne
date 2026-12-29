@@ -205,6 +205,22 @@
     3,
     "potion_s",
     1
+   ],
+   [
+    "pick",
+    "x_hainfurt_old_coin0",
+    4,
+    15,
+    "old_coin",
+    1
+   ],
+   [
+    "pick",
+    "x_hainfurt_herb0",
+    2,
+    21,
+    "herb",
+    1
    ]
   ]
  },
@@ -421,6 +437,46 @@
     "",
     33,
     8
+   ],
+   [
+    "pick",
+    "x_forest_old_wood0",
+    26,
+    9,
+    "old_wood",
+    1
+   ],
+   [
+    "pick",
+    "x_forest_old_wood1",
+    18,
+    5,
+    "old_wood",
+    1
+   ],
+   [
+    "pick",
+    "x_forest_rare_flower0",
+    18,
+    20,
+    "rare_flower",
+    1
+   ],
+   [
+    "pick",
+    "x_forest_lost_page0",
+    10,
+    16,
+    "lost_page",
+    1
+   ],
+   [
+    "pick",
+    "x_forest_herb0",
+    39,
+    18,
+    "herb",
+    1
    ]
   ]
  },
@@ -1274,6 +1330,38 @@
     16,
     "iron",
     3
+   ],
+   [
+    "pick",
+    "x_frostpfad_fossil0",
+    14,
+    4,
+    "fossil",
+    1
+   ],
+   [
+    "pick",
+    "x_frostpfad_crystal_shard0",
+    35,
+    16,
+    "crystal_shard",
+    1
+   ],
+   [
+    "pick",
+    "x_frostpfad_old_coin0",
+    43,
+    20,
+    "old_coin",
+    1
+   ],
+   [
+    "pick",
+    "x_frostpfad_old_wood0",
+    24,
+    18,
+    "old_wood",
+    1
    ]
   ]
  },
@@ -1447,6 +1535,14 @@
     30,
     17,
     "mana_s",
+    1
+   ],
+   [
+    "pick",
+    "x_winterfels_old_coin0",
+    13,
+    4,
+    "old_coin",
     1
    ]
   ]
@@ -2439,6 +2535,38 @@
     "slime",
     45,
     24
+   ],
+   [
+    "pick",
+    "x_aqualis_rare_flower0",
+    2,
+    17,
+    "rare_flower",
+    1
+   ],
+   [
+    "pick",
+    "x_aqualis_lost_page0",
+    37,
+    10,
+    "lost_page",
+    1
+   ],
+   [
+    "pick",
+    "x_aqualis_old_coin0",
+    47,
+    29,
+    "old_coin",
+    1
+   ],
+   [
+    "pick",
+    "x_aqualis_old_wood0",
+    45,
+    7,
+    "old_wood",
+    1
    ]
   ]
  },
@@ -3309,6 +3437,38 @@
     "salamander",
     20,
     23
+   ],
+   [
+    "pick",
+    "x_aschenlande_fossil0",
+    20,
+    26,
+    "fossil",
+    1
+   ],
+   [
+    "pick",
+    "x_aschenlande_crystal_shard0",
+    39,
+    27,
+    "crystal_shard",
+    1
+   ],
+   [
+    "pick",
+    "x_aschenlande_lost_page0",
+    39,
+    9,
+    "lost_page",
+    1
+   ],
+   [
+    "pick",
+    "x_aschenlande_flint0",
+    12,
+    7,
+    "flint",
+    1
    ]
   ]
  },
@@ -3420,6 +3580,14 @@
     17,
     "mana_s",
     2
+   ],
+   [
+    "pick",
+    "x_glutheim_old_coin0",
+    5,
+    15,
+    "old_coin",
+    1
    ]
   ],
   "area": "r_glutheim",
@@ -4451,6 +4619,46 @@
     "bandit",
     34,
     22
+   ],
+   [
+    "pick",
+    "x_sahran_fossil0",
+    40,
+    21,
+    "fossil",
+    1
+   ],
+   [
+    "pick",
+    "x_sahran_fossil1",
+    10,
+    19,
+    "fossil",
+    1
+   ],
+   [
+    "pick",
+    "x_sahran_old_coin0",
+    22,
+    7,
+    "old_coin",
+    1
+   ],
+   [
+    "pick",
+    "x_sahran_old_coin1",
+    32,
+    9,
+    "old_coin",
+    1
+   ],
+   [
+    "pick",
+    "x_sahran_lost_page0",
+    14,
+    22,
+    "lost_page",
+    1
    ]
   ]
  },
@@ -4568,6 +4776,14 @@
     17,
     "mana_s",
     2
+   ],
+   [
+    "pick",
+    "x_oase_rare_flower0",
+    2,
+    4,
+    "rare_flower",
+    1
    ]
   ],
   "area": "r_oase",
@@ -5485,6 +5701,38 @@
     "windmage",
     37,
     21
+   ],
+   [
+    "pick",
+    "x_himmel_rare_flower0",
+    11,
+    23,
+    "rare_flower",
+    1
+   ],
+   [
+    "pick",
+    "x_himmel_lost_page0",
+    18,
+    13,
+    "lost_page",
+    1
+   ],
+   [
+    "pick",
+    "x_himmel_crystal_shard0",
+    11,
+    12,
+    "crystal_shard",
+    1
+   ],
+   [
+    "pick",
+    "x_himmel_star_ore0",
+    39,
+    7,
+    "star_ore",
+    1
    ]
   ]
  },
@@ -5597,6 +5845,14 @@
     17,
     "mana_s",
     2
+   ],
+   [
+    "pick",
+    "x_aerion_old_coin0",
+    12,
+    7,
+    "old_coin",
+    1
    ]
   ],
   "area": "r_aerion",
@@ -6592,6 +6848,46 @@
     "mushling",
     40,
     20
+   ],
+   [
+    "pick",
+    "x_wisperwald_rare_flower0",
+    7,
+    18,
+    "rare_flower",
+    1
+   ],
+   [
+    "pick",
+    "x_wisperwald_lost_page0",
+    23,
+    24,
+    "lost_page",
+    1
+   ],
+   [
+    "pick",
+    "x_wisperwald_crystal_shard0",
+    17,
+    19,
+    "crystal_shard",
+    1
+   ],
+   [
+    "pick",
+    "x_wisperwald_heart_fruit0",
+    6,
+    24,
+    "heart_fruit",
+    1
+   ],
+   [
+    "pick",
+    "x_wisperwald_heart_fruit1",
+    13,
+    13,
+    "heart_fruit",
+    1
    ]
   ]
  },
@@ -6722,6 +7018,14 @@
     17,
     "mana_s",
     2
+   ],
+   [
+    "pick",
+    "x_mondhain_rare_flower0",
+    2,
+    9,
+    "rare_flower",
+    1
    ]
   ],
   "area": "r_mond",
@@ -7026,6 +7330,38 @@
     "crab",
     31,
     34
+   ],
+   [
+    "pick",
+    "x_silberhafen_fossil0",
+    14,
+    12,
+    "fossil",
+    1
+   ],
+   [
+    "pick",
+    "x_silberhafen_old_coin0",
+    29,
+    23,
+    "old_coin",
+    1
+   ],
+   [
+    "pick",
+    "x_silberhafen_old_coin1",
+    29,
+    17,
+    "old_coin",
+    1
+   ],
+   [
+    "pick",
+    "x_silberhafen_crystal_shard0",
+    28,
+    8,
+    "crystal_shard",
+    1
    ]
   ]
  },
@@ -7964,6 +8300,30 @@
     "shademage",
     9,
     18
+   ],
+   [
+    "pick",
+    "x_schatten_lost_page0",
+    15,
+    16,
+    "lost_page",
+    1
+   ],
+   [
+    "pick",
+    "x_schatten_crystal_shard0",
+    28,
+    16,
+    "crystal_shard",
+    1
+   ],
+   [
+    "pick",
+    "x_schatten_star_ore0",
+    21,
+    13,
+    "star_ore",
+    1
    ]
   ]
  },

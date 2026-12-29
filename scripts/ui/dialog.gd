@@ -38,6 +38,13 @@ func _draw() -> void:
 		draw_texture_rect_region(tx, Rect2(16, 134, 32, 22) if dog else Rect2(14, 131, 38, 36), Rect2(0, 0, 16, 11) if dog else Rect2(1, 1, 20, 19))
 		x = 60
 		text(Vector2(x, 136), Game.t("n_" + npc), GOLD)
+	if Game.set_.bigtext:       # große Schrift: Kasten nach oben vergrößern
+		panel(Rect2(8, 74, 304, 100))
+		if npc != "": text(Vector2(18, 92), Game.t("n_" + npc), GOLD, 19)
+		var yb := 112.0 if npc != "" else 98.0
+		for l in wrapt(Game.t(lines[i]), 284, 19): text(Vector2(18, yb), l, INK, 19); yb += 17
+		if shown >= Game.t(lines[i]).length(): glyph(Vector2(298 - width(Controls.glyph("interact")), 160), "interact")
+		return
 	var left := int(shown)
 	var y := 147.0 if npc != "" else 141.0
 	for l in wrapt(Game.t(lines[i]), 300 - x):

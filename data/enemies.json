@@ -15,7 +15,11 @@
   "ai": "lunge",
   "sight": 90,
   "drop": "iron",
-  "chance": 0.4
+  "chance": 0.4,
+  "drop2": [
+   "hide",
+   0.4
+  ]
  },
  "bat": {
   "hp": 2,
@@ -25,7 +29,11 @@
   "sight": 100,
   "drop": "mana_s",
   "chance": 0.2,
-  "flying": true
+  "flying": true,
+  "drop2": [
+   "tooth",
+   0.25
+  ]
  },
  "skeleton": {
   "hp": 8,
@@ -34,7 +42,11 @@
   "ai": "sword",
   "sight": 110,
   "drop": "iron",
-  "chance": 0.4
+  "chance": 0.4,
+  "drop2": [
+   "tooth",
+   0.3
+  ]
  },
  "archer": {
   "hp": 5,
@@ -61,7 +73,11 @@
   "ai": "mage",
   "sight": 140,
   "drop": "mana_s",
-  "chance": 0.6
+  "chance": 0.6,
+  "drop2": [
+   "magic_crystal",
+   0.35
+  ]
  },
  "mini": {
   "hp": 24,
@@ -105,7 +121,11 @@
    9,
    12
   ],
-  "weak": "fire"
+  "weak": "fire",
+  "drop2": [
+   "hide",
+   0.4
+  ]
  },
  "golem": {
   "hp": 18,
@@ -124,7 +144,11 @@
   ],
   "cold": true,
   "weak": "fire",
-  "immune": "frost"
+  "immune": "frost",
+  "drop2": [
+   "flint",
+   0.6
+  ]
  },
  "frostmage": {
   "hp": 9,
@@ -136,7 +160,11 @@
   "chance": 0.6,
   "cold": true,
   "weak": "fire",
-  "immune": "frost"
+  "immune": "frost",
+  "drop2": [
+   "magic_crystal",
+   0.35
+  ]
  },
  "clockman": {
   "hp": 12,
@@ -145,7 +173,11 @@
   "ai": "guard",
   "sight": 110,
   "drop": "iron",
-  "chance": 0.7
+  "chance": 0.7,
+  "drop2": [
+   "ess_time",
+   0.1
+  ]
  },
  "gear": {
   "hp": 99,
@@ -235,7 +267,11 @@
   "ai": "sword",
   "sight": 110,
   "drop": "iron",
-  "chance": 0.4
+  "chance": 0.4,
+  "drop2": [
+   "old_coin",
+   0.12
+  ]
  },
  "crabking": {
   "hp": 60,
@@ -308,7 +344,11 @@
    28
   ],
   "weak": "frost",
-  "immune": "fire"
+  "immune": "fire",
+  "drop2": [
+   "star_ore",
+   0.2
+  ]
  },
  "salamander": {
   "hp": 14,
@@ -342,7 +382,11 @@
   "human": true,
   "shot": "ember",
   "weak": "frost",
-  "immune": "fire"
+  "immune": "fire",
+  "drop2": [
+   "magic_crystal",
+   0.4
+  ]
  },
  "forger": {
   "hp": 80,
@@ -375,7 +419,11 @@
    16
   ],
   "shot": "seed",
-  "weak": "hammer"
+  "weak": "hammer",
+  "drop2": [
+   "flint",
+   0.35
+  ]
  },
  "scarab": {
   "hp": 8,
@@ -393,7 +441,11 @@
    6,
    10
   ],
-  "weak": "hammer"
+  "weak": "hammer",
+  "drop2": [
+   "flint",
+   0.25
+  ]
  },
  "worm": {
   "hp": 18,
@@ -420,7 +472,11 @@
   "drop": "mana_s",
   "chance": 0.4,
   "human": true,
-  "weak": "fire"
+  "weak": "fire",
+  "drop2": [
+   "tooth",
+   0.35
+  ]
  },
  "bandit": {
   "hp": 16,
@@ -430,7 +486,11 @@
   "sight": 120,
   "drop": "iron",
   "chance": 0.5,
-  "human": true
+  "human": true,
+  "drop2": [
+   "old_coin",
+   0.15
+  ]
  },
  "scorpking": {
   "hp": 100,
@@ -497,7 +557,11 @@
    8,
    20
   ],
-  "flying": true
+  "flying": true,
+  "drop2": [
+   "ess_light",
+   0.12
+  ]
  },
  "windmage": {
   "hp": 16,
@@ -508,7 +572,11 @@
   "drop": "mana_s",
   "chance": 0.6,
   "human": true,
-  "shot": "bolt"
+  "shot": "bolt",
+  "drop2": [
+   "magic_crystal",
+   0.4
+  ]
  },
  "skyguard": {
   "hp": 24,
@@ -519,7 +587,11 @@
   "drop": "iron",
   "chance": 0.7,
   "human": true,
-  "guard": true
+  "guard": true,
+  "drop2": [
+   "steel",
+   0.35
+  ]
  },
  "thunderbird": {
   "hp": 110,
@@ -553,7 +625,11 @@
    9,
    12
   ],
-  "weak": "light"
+  "weak": "light",
+  "drop2": [
+   "hide",
+   0.35
+  ]
  },
  "ghost": {
   "hp": 18,
@@ -571,7 +647,11 @@
    20
   ],
   "flying": true,
-  "weak": "light"
+  "weak": "light",
+  "drop2": [
+   "shadow_dust",
+   0.35
+  ]
  },
  "mushling": {
   "hp": 18,
@@ -589,7 +669,11 @@
    7,
    14
   ],
-  "weak": "fire"
+  "weak": "fire",
+  "drop2": [
+   "herb",
+   0.6
+  ]
  },
  "wraith": {
   "hp": 20,
@@ -601,7 +685,11 @@
   "chance": 0.6,
   "human": true,
   "shot": "soul",
-  "weak": "light"
+  "weak": "light",
+  "drop2": [
+   "shadow_dust",
+   0.5
+  ]
  },
  "soulknight": {
   "hp": 30,
@@ -612,7 +700,11 @@
   "drop": "iron",
   "chance": 0.6,
   "human": true,
-  "guard": true
+  "guard": true,
+  "drop2": [
+   "steel",
+   0.4
+  ]
  },
  "gull": {
   "hp": 14,
@@ -640,7 +732,11 @@
   "sight": 115,
   "drop": "iron",
   "chance": 0.4,
-  "human": true
+  "human": true,
+  "drop2": [
+   "old_coin",
+   0.15
+  ]
  },
  "shadeguard": {
   "hp": 40,
@@ -652,7 +748,11 @@
   "chance": 0.6,
   "human": true,
   "guard": true,
-  "weak": "light"
+  "weak": "light",
+  "drop2": [
+   "ess_shadow",
+   0.12
+  ]
  },
  "shademage": {
   "hp": 28,
@@ -664,7 +764,11 @@
   "chance": 0.7,
   "human": true,
   "shot": "soul",
-  "weak": "light"
+  "weak": "light",
+  "drop2": [
+   "shadow_dust",
+   0.6
+  ]
  },
  "morvath": {
   "hp": 360,

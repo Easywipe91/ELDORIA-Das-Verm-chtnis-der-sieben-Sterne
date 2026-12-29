@@ -50,7 +50,7 @@ func tick(dt: float) -> void:
 	var cave := 1.0 if world.indoor else 0.0
 	post.size = Game.view
 	m.set_shader_parameter("view", Game.view)
-	m.set_shader_parameter("cam", world.cam.round())
+	m.set_shader_parameter("cam", Game.px(world.cam))
 	m.set_shader_parameter("t", t)
 	m.set_shader_parameter("night", world.dark)
 	m.set_shader_parameter("cave", cave)

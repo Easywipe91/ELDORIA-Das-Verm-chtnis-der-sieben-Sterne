@@ -13,19 +13,32 @@ var maps := {}
 var npcs := {}
 var shops := {}
 var icons := {}
+var secrets := {}
+var raining := false
 var view := Vector2(320, 180)    # sichtbarer Ausschnitt in Spielpixeln, im Breitbild größer
 var s := {}                      # aktueller Spielstand
 var slot := 1
 var save_dir := "user://"
-var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "wide": true, "binds": {}}
+var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "wide": true, "bigtext": false, "smooth": true, "fps": false, "full": false, "binds": {}}
 var _tex := {}
 
 func _ready() -> void:
-	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons"]:
+	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets"]:
 		set(n, JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % n)))
 	if not OS.get_locale_language() == "de": set_.lang = 1
 	load_settings()
 	new_state()
+	apply_display()
+
+## Vollbild und weiche Bewegung. Weich: Bewegung in Bildschirmpixeln und mit der Bildrate des Monitors.
+func apply_display() -> void:
+	var sm: bool = set_.smooth and DisplayServer.get_name() != "headless"
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS if set_.smooth else Window.CONTENT_SCALE_MODE_VIEWPORT
+	get_tree().physics_interpolation = sm
+	if DisplayServer.get_name() == "headless": return
+	var fs := DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+	if set_.full != fs: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if set_.full else DisplayServer.WINDOW_MODE_MAXIMIZED)
+func px(v: Vector2) -> Vector2: return v if set_.smooth else v.round()
 
 func apply_view() -> void:
 	var w := get_window()
@@ -46,9 +59,9 @@ func tex(n: String) -> Texture2D:
 # --- Spielstand -------------------------------------------------------------
 func new_state() -> void:
 	s = {"map": "hainfurt", "pos": [6 * 16 + 8, 8 * 16], "hp": 8, "max_hp": 8, "mp": 20.0, "max_mp": 20, "coins": 0,
-		"inv": {"amulet": 1}, "weapon": "", "shield": "", "item": "", "flags": {}, "quests": {"main": 0}, "marks": {},
+		"inv": {"amulet": 1, "clothes": 1, "boots": 1}, "weapon": "", "shield": "", "item": "", "amu": "amulet", "fav": [], "stat": {}, "secret": {}, "seen": {}, "best": {}, "comp": "", "ng": 0, "lamp": false, "flags": {}, "quests": {"main": 0}, "marks": {},
 		"kills": 0, "clock": 8.0, "time": 0.0, "diff": 1, "visited": {},
-		"dung": {}, "armor": "", "ring": "", "buff": {}}
+		"dung": {}, "armor": "clothes", "ring": "", "buff": {}}
 
 func flag(f: String) -> bool: return s.flags.has(f)
 func set_flag(f: String) -> void: s.flags[f] = true
@@ -61,13 +74,13 @@ func count(id: String) -> int: return int(bag(id).get(id, 0))
 
 ## Name des Kael-Bildes zur getragenen Ausrüstung.
 func kael() -> String:
-	var n := "kael" + ("_" + str(s.armor) if s.armor != "" else "") + ("_tide" if s.inv.has("tide_boots") else "") + ("_cape" if s.inv.has("wind_cloak") else "")
+	var n := "kael" + ("_" + str(s.armor) if not s.armor in ["", "clothes"] else "") + ("_tide" if s.inv.has("tide_boots") else "") + ("_cape" if s.inv.has("wind_cloak") else "")
 	return n if ResourceLoader.exists("res://assets/sprites/%s.png" % n) else "kael"
 
 # --- Ausrüstungswerte
 func gear(k: String) -> float:
 	var v := 0.0
-	for g in [s.armor, s.ring, s.weapon]: if g != "": v += float(items[g].stats.get(k, 0))
+	for g in [s.armor, s.ring, s.weapon, s.amu]: if g != "": v += float(items[g].stats.get(k, 0))
 	if k == "spd" and s.inv.has("storm_boots"): v += 0.1
 	if s.buff.has(k): v += float(s.buff[k][0])
 	return v
@@ -79,23 +92,43 @@ func equip(id: String) -> bool:
 	match items[id].category:
 		"weapon": s.weapon = id
 		"shield": s.shield = id
-		"armor": s.armor = "" if s.armor == id else id
+		"armor": s.armor = "clothes" if s.armor == id else id
+		"amulet": s.amu = id
 		"ring": s.ring = "" if s.ring == id else id
 		_: return false
 	return true
-func equipped(id: String) -> bool: return id in [s.weapon, s.shield, s.item, s.armor, s.ring]
+func equipped(id: String) -> bool: return id in [s.weapon, s.shield, s.item, s.armor, s.ring, s.amu]
 
-func room_for(id: String, n := 1) -> bool: return count(id) + n <= int(items[id].stack)
+## Fassungsvermögen: Stapelgröße, durch Köcher und Bombentasche verdoppelt.
+func cap(id: String) -> int:
+	return int(items[id].stack) * (2 if id.begins_with("arrow") and s.inv.has("quiver") or id in ["bomb", "bomb2"] and s.inv.has("bombbag") else 1)
+func room_for(id: String, n := 1) -> bool: return count(id) + n <= cap(id)
+
+## Zähler für Statistik und versteckte Aufgaben.
+func stat(k: String, v := 1.0) -> void:
+	s.stat[k] = float(s.stat.get(k, 0)) + v
+	for q in secrets:
+		if secrets[q][0] == k and s.stat[k] >= secrets[q][1] and not s.secret.has(q):
+			s.secret[q] = true
+			s.coins = int(s.coins) + 40; give("star_dust", 1)
+			toast.emit(t("secret_found")); toast.emit(t("s_" + q)); Sfx.jingle("j_secret")
+
+func spell_cost(id: String) -> float: return maxf(1, float(weapons[id].mana) - (1 if s.inv.has("focus") else 0) - gear("wise"))
+func spell_damage(id: String) -> int: return int(ceilf(weapons[id].damage * (1.3 if s.inv.has("focus") else 1.0)))
 
 ## Gibt false zurück, wenn der Stapel voll ist. Es geht dann nichts verloren.
 func give(id: String, n := 1) -> bool:
 	if not room_for(id, n): return false
 	bag(id)[id] = count(id) + n
+	s.seen[id] = true
+	if id == "mana_flask": s.max_mp = int(s.max_mp) + 5 * n; s.mp = float(s.max_mp)
+	if items[id].category == "amulet" and s.amu == "": s.amu = id
+	if id == "key_frag" and count("key_frag") >= 3: take("key_frag", 3); give("ruin_key"); toast.emit("%s: %s" % [t("got"), t("i_ruin_key")])
 	if weapons.has(id) and weapons[id].has("reach"):
 		if s.weapon == "" or weapons[id].damage > weapons[s.weapon].damage: s.weapon = id
 	if items[id].category == "shield" and (s.shield == "" or items[id].rarity >= items[s.shield].rarity): s.shield = id
-	if items[id].category == "armor" and (s.armor == "" or items[id].stats.def > items[s.armor].stats.def): s.armor = id
-	if items[id].category == "ring" and s.ring == "": s.ring = id
+	if items[id].category == "armor" and (s.armor == "" or items[id].stats.get("def", 0) > items[s.armor].stats.get("def", 0)): s.armor = id
+	if items[id].category == "ring" and s.ring == "" and not items[id].stats.has("curse"): s.ring = id
 	if s.item == "" and items[id].use != "": s.item = id
 	while count("heart_piece") >= 4:
 		take("heart_piece", 4)
@@ -116,21 +149,33 @@ func usable() -> Array:
 	return items.keys().filter(func(k): return items[k].use != "" and count(k) > 0)
 
 func cycle_item() -> void:
+	var fav: Array = s.fav.filter(func(k): return count(k) > 0)
+	if fav.size() >= 2: s.item = fav[(fav.find(s.item) + 1) % fav.size()]; return
 	var u := usable()
 	s.item = "" if u.is_empty() else u[(u.find(s.item) + 1) % u.size()]
+
+## Item wählen. Die letzten fünf gewählten bilden die Runde für die Wechseltaste.
+func choose(id: String) -> void:
+	s.item = id
+	if not id in s.fav: s.fav.append(id)
+	if s.fav.size() > 5: s.fav.pop_front()
 
 func heal(n: int) -> void: s.hp = mini(int(s.hp) + n, int(s.max_hp))
 
 ## Trank benutzen. False, wenn er nichts bewirken würde.
 func use_item(id: String) -> bool:
 	var u: PackedStringArray = items[id].use.split(":")
+	if u[0] == "full" and count(id) > 0:
+		if s.hp >= s.max_hp and s.mp >= s.max_mp: return false
+		s.hp = s.max_hp; s.mp = float(s.max_mp); take(id)
+		return true
 	if count(id) < 1 or u.size() < 2: return false
 	if u[0] == "food":     # food:Wert:Stärke:Sekunden:Heilung – gleiche Wirkung wird ersetzt, nie gestapelt
 		s.buff = {u[1]: [float(u[2]), float(u[3])]}
 		heal(int(u[4]))
 	elif u[0] == "heal":
 		if s.hp >= s.max_hp: return false
-		heal(int(u[1]))
+		heal(int(ceilf(int(u[1]) * (1.5 if gear("heal") > 0 else 1.0))))
 	else:
 		if s.mp >= s.max_mp: return false
 		s.mp = minf(s.mp + int(u[1]), s.max_mp)
@@ -174,6 +219,10 @@ func check(c: String) -> bool:
 		"flag": return flag(p[1])
 		"has": return count(p[1]) >= int(p[2])
 		"kills": return int(s.kills) - int(s.marks.get(p[1], 0)) >= int(p[2])
+		"night": return is_night()
+		"rain": return raining
+		"stat": return float(s.stat.get(p[1], 0)) >= float(p[2])
+		"comp": return s.comp == p[1]
 		"quest": return quest(p[1].split("=")[0]) == p[1].split("=")[1]
 	push_error("Unbekannte Bedingung " + c)
 	return false
@@ -191,11 +240,13 @@ func act(a: String) -> bool:
 	match p[0]:
 		"give":
 			if give(p[1], int(p[2])): toast.emit("%s: %s" % [t("got"), t("i_" + p[1])])
-			else: s.coins = int(s.coins) + 30
+			else: s.coins = int(s.coins) + 30; toast.emit("+30")
 		"take": take(p[1], int(p[2]))
 		"coins": s.coins = int(s.coins) + int(p[1]); toast.emit("+%s" % p[1])
 		"quest": set_quest(p[1], p[2])
 		"flag": set_flag(p[1])
+		"stat": stat(p[1])
+		"comp": s.comp = "" if s.comp == p[1] else p[1]
 		"mark": s.marks[p[1]] = s.kills
 		"unlock": s.visited[p[1]] = true
 		"heal": s.hp = s.max_hp; s.mp = float(s.max_mp)
@@ -246,7 +297,43 @@ func migrate(d: Dictionary, _from: int) -> Dictionary:
 	for i in range(6, 9):    # Kapitel, die es beim Speichern noch nicht gab, schließen direkt an
 		var nx := "main%d" % (i + 1)
 		if quests.has(nx) and base.quests.get("main%d" % i, 0) == -1 and not base.quests.has(nx): base.quests[nx] = 0
+	for k in ["clothes", "boots"]: base.inv[k] = 1      # seit 0.10.0 eigene Gegenstände
+	if base.armor == "": base.armor = "clothes"
+	for k in base.inv: base.seen[k] = true
 	return base
+
+# --- Abschluss --------------------------------------------------------------------
+## Übersicht: Name -> [erreicht, gesamt]
+func progress() -> Dictionary:
+	var c := [0, 0]; var sh := [0, 0]; var b := [0, 0]; var mi := [0, 0]
+	for k in maps: for e in maps[k].ent:
+		if e[0] == "chest" or e[0] == "vault":
+			c[1] += 1; c[0] += int(flag("chest_" + e[1]))
+			if e[4] == "star_shard": sh[1] += 1; sh[0] += int(flag("chest_" + e[1]))
+		if e[0] == "boss": b[1] += 1; b[0] += int(flag("boss_" + e[1]))
+		if e[0] == "mini": mi[1] += 1; mi[0] += int(flag("mini_" + k))
+	var mq := quests.keys().filter(func(q): return q.begins_with("main"))
+	var sq := quests.keys().filter(func(q): return not q.begins_with("main"))
+	var fin := func(a: Array) -> int: return a.filter(func(q): return quest(q) == "done").size()
+	var known := items.keys().filter(func(k): return not k in DUNGEON_ITEMS)
+	var o := {"st_main": [fin.call(mq), mq.size()], "st_side": [fin.call(sq), sq.size()], "st_boss": b, "st_mini": mi, "st_chest": c, "st_shard": sh,
+		"st_items": [known.filter(func(k): return s.seen.has(k)).size(), known.size()], "st_secret": [s.secret.size(), secrets.size()], "st_ends": [["a", "b", "c"].filter(func(e): return flag("seen_" + e)).size(), 3]}
+	return o
+func percent() -> float:
+	var v := 0.0
+	var p := progress()
+	for k in p: v += float(p[k][0]) / maxi(1, p[k][1])
+	return floorf(v / p.size() * 1000) / 10
+
+## Neues Spiel +: Geschichte und Welt von vorn, Ausrüstung, Werte und Übersicht bleiben.
+func new_game_plus() -> void:
+	var o := s
+	new_state()
+	for k in o.inv: if items[k].category in ["weapon", "shield", "armor", "ring", "amulet", "boots", "tool", "spell", "upgrade", "consumable", "material"]: s.inv[k] = o.inv[k]
+	for k in ["max_hp", "max_mp", "coins", "weapon", "shield", "armor", "ring", "amu", "item", "fav", "stat", "secret", "seen", "best", "kills", "time", "diff"]: s[k] = o[k]
+	for e in ["a", "b", "c"]: if o.flags.has("seen_" + e): s.flags["seen_" + e] = true
+	s.inv["spin_scroll"] = 1
+	s.hp = s.max_hp; s.mp = float(s.max_mp); s.ng = int(o.ng) + 1
 
 func peek(i: int) -> Dictionary:
 	var d := _read(path(i))

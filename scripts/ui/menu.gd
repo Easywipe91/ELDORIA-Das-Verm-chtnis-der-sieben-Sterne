@@ -1,7 +1,11 @@
 class_name Menu extends UiBase
 ## Alle Menüs. Listenbasiert, vollständig mit Tastatur und Controller bedienbar.
 signal command(c: String, arg: int)
-const TABS := [["tab_all", []], ["tab_gear", ["weapon", "shield", "armor", "ring", "boots", "tool", "spell"]], ["tab_items", ["consumable", "material"]], ["tab_quest", ["quest", "collectible"]]]
+const DOCS := ["dmap", "compass", "scroll", "lost_page", "letter", "note", "spin_scroll"]
+## Inventarbereiche: [Name, Kategorien, Symbol]
+const TABS := [["tab_all", [], "coin"], ["tab_1", ["weapon", "shield"], "sword"], ["tab_2", ["armor", "ring", "amulet", "boots", "upgrade"], "leather"], ["tab_3", ["tool", "spell"], "lightbow"], ["tab_4", ["consumable"], "potion_s"], ["tab_5", ["material"], "iron"], ["tab_6", ["quest"], "key"], ["tab_7", ["collectible"], "star_shard"], ["tab_8", ["doc"], "scroll"]]
+const CATS := ["weapon", "shield", "armor", "ring", "amulet", "boots", "tool", "spell", "upgrade", "consumable", "material", "quest", "collectible"]
+var sorting := 0
 ## Bilder der Enden: [Karte, Ausschnitt, Tönung, Figuren [Bild, x, y, Reihe, geht], Text]
 const SLIDES := {
 	"a": [["herz", Vector2(0, 0), Color(1, 0.85, 0.95), [["kael", 160, 100, 1, 0], ["CORE", 160, 78, 0, 0]], "ea1"],
@@ -39,8 +43,10 @@ func rows() -> Array:
 			var r := []
 			if Game.last_slot() > 0: r.append(["continue", "continue"]); r.append(["load", "go:load"])
 			return r + [["new", "go:new"], ["settings", "go:settings"], ["controls", "go:controls"], ["credits", "go:credits"], ["quit", "quit"]]
-		"pause": return [["resume", "resume"], ["inventory", "go:inv"], ["quests", "go:quests"], ["map", "go:map"], ["save", "go:save"], ["settings", "go:settings"], ["controls", "go:controls"], ["to_menu", "to_menu"]]
+		"pause": return [["resume", "resume"], ["inventory", "go:inv"], ["quests", "go:quests"], ["map", "go:map"], ["stats", "go:stats"], ["save", "go:save"], ["settings", "go:settings"], ["controls", "go:controls"], ["to_menu", "to_menu"]]
 		"choice": return [["end_a_t", "end:a", Game.t("seen") if Game.flag("seen_a") else ""], ["end_b_t", "end:b", Game.t("seen") if Game.flag("seen_b") else ""], ["not_yet", "resume"]]
+		"stats": return [["ngplus", "ngplus"]] if Game.quest("main8") == "done" else []
+		"quick": return Game.usable().map(func(k): return ["i_" + k, "pick:" + k, "", "", k])
 		"over": return [["retry", "retry"], ["to_menu", "to_menu"]]
 		"shrine": return [["save", "go:save"], ["travel", "go:travel"], ["resume", "resume"]]
 		"travel":
@@ -57,8 +63,8 @@ func rows() -> Array:
 			return r
 		"settings":
 			var s := Game.set_
-			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])] if in_game else ["fullscreen", "set:full", onoff(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)],
-				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["wide", "set:wide", onoff(s.wide)], ["light", "set:light", onoff(s.light)]]
+			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["fullscreen", "set:full", onoff(s.full)], ["smooth", "set:smooth", onoff(s.smooth)], ["fps", "set:fps", onoff(s.fps)],
+				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["wide", "set:wide", onoff(s.wide)], ["light", "set:light", onoff(s.light)], ["bigtext", "set:bigtext", onoff(s.bigtext)]] + ([["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])]] if in_game else [])
 		"controls":
 			var r := []
 			for a in Controls.REBIND: r.append(["act_" + a, "bind:" + a])
@@ -69,12 +75,17 @@ func rows() -> Array:
 			if top().get("sell", false):
 				for k in Game.sellable(): r.append(["i_" + k, "sell:" + k, "+%d" % Game.items[k].sell, "", k])
 				return r
-			for i in sh.rows.size(): var q: Dictionary = sh.rows[i]; r.append(["i_" + q.item, "buy:%d" % i, Game.t("owned") if Game.can_buy(q) == "owned" else str(int(q.coins)), "", q.item])
+			for i in sh.rows.size():
+				var q: Dictionary = sh.rows[i]
+				if q.get("if", "") == "" or Game.check(q["if"]): r.append(["i_" + q.item, "buy:%d" % i, Game.t("owned") if Game.can_buy(q) == "owned" else str(int(q.coins)), "", q.item])
 			return r
 		"inv":
 			var f: Array = TABS[top().get("tab", 0)][1]
 			var r := []
-			for k in Game.items: if Game.count(k) > 0 and (f.is_empty() or Game.items[k].category in f): r.append(["i_" + k, "useitem:" + k, "", "", k])
+			for k in Game.items:
+				var c: String = "doc" if k in DOCS or k.begins_with("map") else Game.items[k].category
+				if Game.count(k) > 0 and (f.is_empty() or c in f): r.append(["i_" + k, "useitem:" + k, "", "", k])
+			r.sort_custom(_before)
 			return r
 		"quests":
 			var r := []
@@ -82,6 +93,13 @@ func rows() -> Array:
 			for k in Game.s.quests: if Game.quest(k) == "done": r.append(["q_" + k, "none", "", "", k])
 			return r
 	return []
+
+func _before(a: Array, b: Array) -> bool:
+	var x: Dictionary = Game.items[a[4]]
+	var y: Dictionary = Game.items[b[4]]
+	if sorting == 1 and x.rarity != y.rarity: return x.rarity > y.rarity
+	if sorting < 2 and x.category != y.category: return CATS.find(x.category) < CATS.find(y.category)
+	return Game.t(a[0]) < Game.t(b[0])
 
 func tick(dt: float) -> void:
 	t += dt
@@ -101,7 +119,7 @@ func tick(dt: float) -> void:
 		return
 	var r := rows()
 	var n := Controls.nav
-	var cols := 8 if tp.s == "inv" else 1
+	var cols := 8 if tp.s == "inv" else 12 if tp.s == "quick" else 1
 	if r.size() > 0:
 		var o: int = tp.i
 		tp.i = clampi(tp.i, 0, r.size() - 1)
@@ -109,12 +127,21 @@ func tick(dt: float) -> void:
 		elif n.y != 0: tp.i = posmod(tp.i + n.y, r.size())
 		if o != tp.i: Sfx.play("ui")
 	if tp.s == "settings" and n.x != 0: _change(r[tp.i][1].substr(4), n.x)
+	if tp.s == "inv" and Controls.just("aim"): sorting = (sorting + 1) % 3; Sfx.play("ui"); say("sort_%d" % sorting)
+	if tp.s == "inv" and Controls.just("item") and r.size() > 0: _drop(r[tp.i][4]); return
+	if tp.s == "quick" and Controls.just("cycle"): pop(); return
 	if tp.s in ["inv", "shop"] and Controls.just("cycle") or (tp.s == "inv" and Controls.just("shield")): _tab()
 	if Controls.back() or (tp.s == "inv" and Controls.just("inventory")) or (tp.s == "map" and Controls.just("map")):
 		if tp.s == "title" or tp.s == "over": return
 		if tp.s in ["pause", "shrine"] or stack.size() == 1: close(); Sfx.play("back")
 		else: pop()
 	elif Controls.ok() and r.size() > 0: _do(r[tp.i][1])
+
+## Ein Stück ablegen. Ausgerüstetes, Quest- und Einzelstücke bleiben geschützt.
+func _drop(k: String) -> void:
+	if not Game.items[k].category in ["consumable", "material"]: say("cant_drop"); Sfx.play("no"); return
+	if top().get("drop", "") != k: top()["drop"] = k; say("drop_ask"); Sfx.play("ui"); return
+	Game.take(k); say("dropped"); Sfx.play("back"); top()["drop"] = ""
 
 func _tab() -> void:
 	var tp := top()
@@ -135,6 +162,10 @@ func _do(a: String) -> void:
 		"bind": Controls.capture = p[1]; Sfx.play("ok")
 		"bindreset": Controls.reset(); Sfx.play("ok")
 		"end": command.emit("end:" + p[1], 0)
+		"pick": Game.choose(p[1]); close(); Sfx.play("ok")
+		"ngplus":
+			if not top().has("ask"): top()["ask"] = 1; say("ng_ask"); Sfx.play("no")
+			else: command.emit("ngplus", 0)
 		"travel": command.emit("travel:" + p[1], 0)
 		"new":
 			if Game.slot_exists(int(p[1])) and top().get("ask", 0) != int(p[1]): top()["ask"] = int(p[1]); say("overwrite"); Sfx.play("no"); return
@@ -158,8 +189,8 @@ func _do(a: String) -> void:
 func _use(k: String) -> void:
 	var u: String = Game.items[k].use
 	if Game.equip(k): Sfx.play("ok")
-	elif u.begins_with("heal") or u.begins_with("mana") or u.begins_with("food"): Sfx.play("heal" if Game.use_item(k) else "no")
-	elif u != "": Game.s.item = k; Sfx.play("ok")
+	elif u == "full" or u.begins_with("heal") or u.begins_with("mana") or u.begins_with("food"): Sfx.play("heal" if Game.use_item(k) else "no")
+	elif u != "": Game.choose(k); Sfx.play("ok")
 	else: Sfx.play("no")
 
 func _change(k: String, d: int) -> void:
@@ -169,7 +200,7 @@ func _change(k: String, d: int) -> void:
 		"music", "sfx", "amb": s[k] = clampi(int(s[k]) + d, 0, 10); Sfx.volumes()
 		"deadzone": s.deadzone = 1 + posmod(int(s.deadzone) - 1 + d, 8); Controls.apply()
 		"diff": Game.s.diff = posmod(int(Game.s.diff) + d, 3)
-		"full": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		"full", "smooth": s[k] = not s[k]; Game.apply_display()
 		_: s[k] = not s[k]
 	Game.save_settings()
 	Sfx.play("ui")
@@ -203,9 +234,11 @@ func _draw() -> void:
 			var yy := 104.0
 			for l in wrapt(Game.t(["end_a_d", "end_b_d", "not_yet_d"][tp.i]), 210): center(yy, l); yy += 11
 		"over": center(70, Game.t("game_over"), Color("f07080"), 19); panel(Rect2(84, 92, 152, 36)); _list(94, 106, 132, r)
-		"pause": panel(Rect2(96, 26, 128, 126)); center(41, Game.t("act_pause"), GOLD); _list(108, 56, 104, r, 8, 12)
+		"pause": panel(Rect2(96, 18, 128, 138)); center(33, Game.t("act_pause"), GOLD); _list(108, 48, 104, r, 9, 12)
 		"inv": _inv(r)
 		"map": _map()
+		"stats": _stats(r)
+		"quick": _quick(r)
 		"quests": _quests(r)
 		"shop": _shop(r)
 		"controls": _controls(r)
@@ -219,7 +252,7 @@ func _draw() -> void:
 	if msg_t > 0:
 		var w := width(msg) + 16
 		panel(Rect2(160 - w / 2, 156, w, 18)); center(168, msg, GOLD)
-	if not tp.s in ["title", "intro", "over", "ending"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]])
+	if not tp.s in ["title", "intro", "over", "ending"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]] + ([["item", "drop"], ["aim", "sort"]] if tp.s == "inv" else []))
 
 func _title() -> void:
 	draw_rect(full(), Color(0.04, 0.03, 0.14, 0.3))
@@ -283,7 +316,7 @@ func _ending(tp: Dictionary) -> void:
 		var sz: Vector2 = Vector2(tx.get_width() / {"CORE": 3, "SHIP": 1, "dog": 2}[q[0]], tx.get_height()) if big_ else Vector2(22, 28)
 		var fr := Vector2((1 + int(t * 9) % 8 if q[4] else 0), q[3]) if not big_ else Vector2.ZERO
 		if q[4]: p.x -= minf(t, 14) * 3
-		things.append([p.y + o.y, tx, Rect2((p - Vector2(sz.x / 2, sz.y)).round(), Vector2(-sz.x if q[4] else sz.x, sz.y)), Rect2(fr * sz, sz)])   # Gehende laufen nach links
+		things.append([p.y + o.y, tx, Rect2((p - Vector2(sz.x / 2, sz.y)).round(), Vector2(-sz.x if q[4] else sz.x, sz.y)), Rect2(fr * sz, sz) if q[0] != "kael" else Rect2(fr * 32 + Vector2(5, 4), sz)])   # Gehende laufen nach links
 	things.sort_custom(func(a, b): return a[0] < b[0])
 	for q in things: if q[2].abs().intersects(Rect2(Vector2.ZERO, f.size)): draw_texture_rect_region(q[1], q[2], q[3], s[2])
 	draw_set_transform(Vector2.ZERO)
@@ -293,13 +326,41 @@ func _ending(tp: Dictionary) -> void:
 	for l in wrapt(Game.t(s[4]), 290): center(y, l, Color(INK, clampf(t - 0.3, 0, 1))); y += 12
 	if t > 1.2: glyph(Vector2(298, 164), "interact")
 
+func _quick(r: Array) -> void:
+	var n := ceili(r.size() / 12.0)
+	panel(Rect2(20, 30, 280, 30 + n * 22)); center(43, Game.t(r[top().i][0]) if r.size() > 0 else Game.t("quick"), GOLD)
+	for i in r.size():
+		var p := Vector2(29 + i % 12 * 22, 50 + i / 12 * 22)
+		draw_rect(Rect2(p, Vector2(20, 19)), Color("3a3058")); draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 17)), Color("38406c") if r[i][4] in Game.s.fav else Color("14102a"))
+		icon(p + Vector2(2, 1), r[i][4])
+		if Game.count(r[i][4]) > 1: text(p + Vector2(0, 18), str(Game.count(r[i][4])), INK, 10, HORIZONTAL_ALIGNMENT_RIGHT, 19)
+		if i == top().i: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
+
+func num(v: float) -> String: return ("%.1f" % v).replace(".", "," if Game.set_.lang == 0 else ".")
+func _stats(r: Array) -> void:
+	panel(Rect2(20, 8, 280, 152)); center(23, "%s: %s %%" % [Game.t("st_total"), num(Game.percent())], GOLD)
+	var pr := Game.progress()
+	var y := 40.0
+	for k in pr:
+		text(Vector2(32, y), Game.t(k), Color("80e0a0") if pr[k][0] >= pr[k][1] else INK); text(Vector2(32, y), "%d/%d" % pr[k], GOLD, 10, HORIZONTAL_ALIGNMENT_RIGHT, 118); y += 12
+	y = 40
+	for q in [["st_time", Game.time_text(Game.s.time)], ["st_kills", str(int(Game.s.kills))], ["st_shots", num(float(Game.s.stat.get("walk", 0)) / 16000.0)], ["st_diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)]) + ("" if int(Game.s.ng) == 0 else " +%d" % Game.s.ng)]]:
+		text(Vector2(164, y), Game.t(q[0]), DIM); text(Vector2(164, y), q[1], INK, 10, HORIZONTAL_ALIGNMENT_RIGHT, 124); y += 12
+	var found: Array = Game.s.secret.keys()      # gefundene Geheimnisse nacheinander im Klartext
+	if not found.is_empty():
+		y += 6
+		for l in wrapt(Game.t("s_" + str(found[int(t / 3) % found.size()])), 124): text(Vector2(164, y), l, Color("80e0a0")); y += 11
+	if r.size() > 0: _list(168, 150, 116, r, 1)
+
 func _inv(r: Array) -> void:
 	var tp := top()
 	panel(Rect2(12, 10, 296, 148))
 	var x := 22.0
 	for i in TABS.size():
-		var n := Game.t(TABS[i][0])
-		text(Vector2(x, 25), n, GOLD if i == tp.get("tab", 0) else DIM); x += width(n) + 12
+		var on: bool = i == tp.get("tab", 0)
+		if on: draw_rect(Rect2(x - 1, 14, 15, 14), Color("4a3a78"))
+		icon(Vector2(x, 15), TABS[i][2], 0.75, Color.WHITE if on else Color(1, 1, 1, 0.45)); x += 16
+	text(Vector2(x + 4, 25), Game.t(TABS[tp.get("tab", 0)][0]), GOLD)
 	glyph(Vector2(286 - width(Controls.glyph("cycle")), 16), "cycle")
 	var row0 := maxi(0, tp.i / 8 - 2)
 	for i in range(row0 * 8, row0 * 8 + 24):
@@ -313,10 +374,10 @@ func _inv(r: Array) -> void:
 		if i == tp.i and r.size() > 0: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
 	panel(Rect2(204, 30, 96, 68))
 	var st := [["damage", str(int(Game.weapons[Game.s.weapon].damage)) if Game.s.weapon != "" else "-"], ["time", Game.time_text(Game.s.time)]]
-	draw_texture_rect_region(Game.tex("sprites/" + Game.kael()), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 9) % 8) * 22, 0, 22, 28))
+	draw_texture_rect_region(Game.tex("sprites/" + Game.kael()), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 11) % 8) * 32 + 5, 4, 22, 28))
 	text(Vector2(248, 46), "HP %d/%d" % [Game.s.hp, Game.s.max_hp], Color("ff9098")); text(Vector2(248, 57), "MP %d" % Game.s.max_mp, Color("90c0ff"))
 	icon(Vector2(246, 60), "coin", 0.75); text(Vector2(259, 70), str(int(Game.s.coins)))
-	icon(Vector2(209, 82), "sword", 0.75); text(Vector2(223, 92), str(int(st[0][1]) + int(Game.gear("atk"))), INK); icon(Vector2(246, 82), "shield", 0.75); text(Vector2(260, 92), "%d%%" % roundi(Game.gear("def") * 100), INK)
+	icon(Vector2(209, 82), "sword", 0.75); text(Vector2(223, 92), str(int(st[0][1]) + int(Game.gear("atk")) + int(Game.s.inv.has("whet1")) + 2 * int(Game.s.inv.has("whet2"))), INK); icon(Vector2(246, 82), "shield", 0.75); text(Vector2(260, 92), "%d%%" % roundi(Game.gear("def") * 100), INK)
 	if r.size() > 0:
 		var k: String = r[tp.i][4]
 		var it: Dictionary = Game.items[k]
@@ -353,10 +414,10 @@ func _shop(r: Array) -> void:
 	icon(Vector2(230, 34), k, 2)
 	var y := 78.0
 	for l in wrapt(Game.t("id_" + k), 88): text(Vector2(204, y), l); y += 11
-	text(Vector2(204, y + 2), "%d/%d" % [Game.count(k), Game.items[k].stack], DIM)
+	text(Vector2(204, y + 2), "%d/%d" % [Game.count(k), Game.cap(k)], DIM)
 	if not tp.get("sell", false):
 		var x := 204.0
-		var need: Dictionary = sh.rows[tp.i].need
+		var need: Dictionary = sh.rows[int(r[tp.i][1].split(":")[1])].need
 		for q in need: icon(Vector2(x, 128), q, 0.75); text(Vector2(x + 14, 138), "%d/%d" % [Game.count(q), need[q]], INK if Game.count(q) >= need[q] else Color("f07080")); x += 40
 
 func _controls(r: Array) -> void:
@@ -387,7 +448,7 @@ func _dungeon_map(cur: String) -> void:
 		var q := Rect2(60 + m.cell[0] * 42, 32 + m.cell[1] * 24, 36, 19)
 		for d in m.doors: if d in ["n", "e"]: draw_rect(Rect2(q.get_center() + Vector2(-2, -13), Vector2(4, 5)) if d == "n" else Rect2(q.end.x, q.get_center().y - 2, 6, 4), Color("8070b0"))
 		draw_rect(q, Color("0c0a18")); draw_rect(q.grow(-1), Color("5868a0") if seen else Color("38344c"))
-		if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(2, 2, 18, 16))
+		if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(7, 6, 18, 16))
 		if comp:
 			var c := 0
 			for e in m.ent: if e[0] == "chest" and not Game.flag("chest_" + e[1]): c += 1

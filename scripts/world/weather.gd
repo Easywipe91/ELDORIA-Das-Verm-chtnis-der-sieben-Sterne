@@ -19,7 +19,6 @@ func tick(dt: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	position = world.cam.round()
 	var c: Vector2 = world.cam
 	var vw := Game.view.x + 10
 	var vh := Game.view.y + 10

@@ -9,6 +9,7 @@ var vz := 0.0
 var spr: Sprite2D
 var hit := false
 static var dmg := 1
+var mode := ""             # Bombe: "", big, remote
 var delay := 0.6
 static var skin := "thorn"      # Stacheln, Eiszapfen oder Wasserstrahl
 const ANIM := {"poof": [4, 0.35], "spark": [3, 0.18], "boom": [4, 0.4]}
@@ -35,6 +36,18 @@ func tick(dt: float) -> void:
 	elif type == "ring":
 		queue_redraw()
 		if t > 0.35: queue_free()
+	elif type == "burst":
+		queue_redraw()
+		if t > 0.38: queue_free()
+	elif type == "beam":
+		queue_redraw()
+		if t > 0.22: queue_free()
+	elif type == "sprout":
+		queue_redraw()
+		if t > 0.9 and not hit:
+			hit = true
+			for i in 4: world.drop("heart", position)
+		if t > 2.2: queue_free()
 	elif type == "wave":
 		queue_redraw()
 		var r := t * vel.x
@@ -55,7 +68,7 @@ func tick(dt: float) -> void:
 		queue_redraw()
 	elif type == "bomb":
 		spr.modulate = Color(2, 1, 1) if fmod(t, 0.3 if t < 0.9 else 0.12) < 0.06 else Color.WHITE
-		if t > 1.4: world.explode(position); queue_free()
+		if t > (8.0 if mode == "remote" else 1.4): world.explode(position, mode == "big"); queue_free()
 	elif type == "thorn":
 		if t < delay: spr.frame = 0; spr.scale = Vector2.ONE * (0.6 + 0.4 * t / delay)
 		elif t < delay + 0.45:
@@ -91,5 +104,21 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.74))
 		draw_arc(Vector2.ZERO, t * vel.x, 0, TAU, 48, Color(0.3, 0.6, 1, 0.5), 8)
 		draw_arc(Vector2.ZERO, t * vel.x, 0, TAU, 48, Color(0.85, 0.96, 1, 0.95), 3)
+	elif type == "burst":       # Druckwelle des aufgeladenen Hiebs
+		var u := t / 0.38
+		var e := 1 - pow(1 - u, 3)
+		draw_set_transform(Vector2(0, 4), 0, Vector2(1, 0.66))
+		draw_arc(Vector2.ZERO, 12 + e * 34, 0, TAU, 40, Color(0.6, 0.88, 1, (1 - u) * 0.8), 5 * (1 - u) + 0.5)
+		draw_arc(Vector2.ZERO, 8 + e * 26, 0, TAU, 40, Color(1, 1, 1, (1 - u) * 0.7), 1.5)
+		draw_set_transform(Vector2.ZERO)
+		for i in 12:
+			var d := Vector2.from_angle(i * TAU / 12 + 0.2)
+			draw_line(d * (14 + e * 26), d * (17 + e * (34 + i % 3 * 6)), Color(1, 0.98, 0.85, 1 - u), 1.5)
+	elif type == "beam":
+		for w in [[7, 0.25], [4, 0.6], [2, 1.0]]: draw_line(Vector2.ZERO, vel, Color(1, 0.96, 0.7, w[1] * maxf(0, 1 - t / 0.22)), w[0])
+	elif type == "sprout":
+		var h := minf(1, t / 0.7) * 14
+		draw_line(Vector2.ZERO, Vector2(0, -h), Color("3c8450"), 2)
+		for i in 6: draw_circle(Vector2(0, -h) + Vector2.from_angle(i * TAU / 6 + t) * h * 0.35, h * 0.22, Color("f078a8") if i % 2 else Color("ffc0d8"))
 	elif type == "drop": draw_rect(Rect2(0, 0, 2, 2), Color(0.7, 0.9, 1))
 	elif type == "leaf": draw_rect(Rect2(0, 0, 2, 2), Color(0.45, 0.72, 0.3))

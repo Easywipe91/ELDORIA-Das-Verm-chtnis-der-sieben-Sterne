@@ -21,6 +21,7 @@ func _draw() -> void:
 	var ox := Game.view.x - 320
 	var oy := Game.view.y - 180
 	var pad := maxf(0, floorf((Game.view.x - 460) / 2))   # auf sehr breiten Monitoren zur Mitte rücken
+	if Game.set_.fps: text(Vector2(0, Game.view.y - 4), "%d FPS" % Engine.get_frames_per_second(), GOLD, 10, HORIZONTAL_ALIGNMENT_RIGHT, Game.view.x - 4)
 	draw_set_transform(Vector2(pad, 0))
 	var row := 8 * ((int(s.max_hp) / 2 - 1) / 10)
 	for i in int(s.max_hp) / 2:

@@ -198,9 +198,25 @@ items={}
 for k,v in I.items():
     L["i_"+k]=v[:2]; L["id_"+k]=v[2:4]
     items[k]={"category":v[4],"stack":v[5],"buy":v[6],"sell":v[7],"stats":STATS.get(k,{}),"rarity":2 if k in("star_sword","shadow_cloak","nova","mirror_shield","moon_blade","seal_shadow","star_blade","skyplate","wind_cloak","seal_fire","seal_earth","seal_wind","seal_light","seal_time","seal_water","amulet","chrono","tide_boots") else 1 if k in("shadow","hook","hammer","gust","storm_boots","firerobe","ring_life","ring_luck","ring_mage","steel_sword","frostcoat","ring_str","ring_def","ring_spd","fire","frost","pearl","iron_sword","iron_shield","lightbow","spin_scroll","star_shard","heart_piece","potion_l","big_key") else 0,"use":{"lightbow":"bow","bomb":"bomb","potion_s":"heal:4","potion_l":"heal:99","mana_s":"mana:10","fire":"cast","frost":"cast","chrono":"cast","soup":"food:def:0.25:60:4","berries":"food:spd:0.18:45:2","fish_fried":"food:atk:1:60:4","curry":"food:atk:2:60:6","cloudcake":"food:spd:0.2:60:6","shadow":"cast","nova":"cast","shadow_cloak":"shade","hook":"hook","hammer":"hammer","gust":"cast"}.get(k,""),"source":SRC.get(k,"")}
+import sys;sys.path.insert(0,"tools")
+from inhalt_items import X,SHOP,NEWSHOP,DROP2,SCATTER,SECRETS
+for k,v in X.items():
+    L["i_"+k]=v[:2]; L["id_"+k]=v[2:4]
+    items[k]={"category":v[4],"stack":v[5],"buy":v[6],"sell":v[7],"rarity":v[8],"use":v[9],"stats":v[10],"source":v[11]}
+items["amulet"]["category"]="amulet";items["amulet"]["stats"]={"mp":0.1};L["id_amulet"]=["Warm wie eine Hand. Magie kehrt etwas schneller zurück.","Warm as a hand. Magic returns a little faster."]
+for k,v in SECRETS.items(): L["s_"+k]=v[2:4]
+L.update({"buff_mp":["Magie","Magic"],"buff_warm":["Wärme","Warmth"],"bigtext":["Große Schrift","Large text"],"smooth":["Weiche Bewegung","Smooth motion"],"fps":["Bildrate anzeigen","Show frame rate"],"stats":["Übersicht","Overview"],"secret_found":["Geheimnis entdeckt!","Secret discovered!"],"revived":["Der Kristall zerspringt. Du lebst!","The crystal shatters. You live!"],
+"no_arrows":["Keine Pfeile.","No arrows."],"no_bow":["Dafür brauchst du einen Bogen.","You need a bow for that."],"rod_found":["Hier lehnt eine alte Angel. Du nimmst sie mit.","An old fishing rod leans here. You take it."],"drop":["Ablegen","Drop"],"sort":["Sortieren","Sort"],"dropped":["Abgelegt","Dropped"],"cant_drop":["Das behältst du lieber.","Better keep that."],"drop_ask":["Nochmal drücken: 1 ablegen","Press again: drop 1"],
+"tab_1":["Waffen","Weapons"],"tab_2":["Ausrüstung","Equipment"],"tab_3":["Werkzeuge und Zauber","Tools and spells"],"tab_4":["Verbrauch","Consumables"],"tab_5":["Materialien","Materials"],"tab_6":["Questgegenstände","Quest items"],"tab_7":["Sammelstücke","Collectibles"],"tab_8":["Karten und Dokumente","Maps and documents"],
+"sort_0":["Art","Type"],"sort_1":["Seltenheit","Rarity"],"sort_2":["Name","Name"],"quick":["Schnellwahl","Quick select"],"ngplus":["Neues Spiel +","New Game +"],"ng_ask":["Nochmal bestätigen: Geschichte neu, Ausrüstung bleibt.","Confirm again: story restarts, gear stays."],"ng_start":["Alles beginnt von vorn. Die Gegner sind stärker.","Everything begins anew. Foes are stronger."],
+"st_total":["Abschluss","Completion"],"st_main":["Hauptkapitel","Main chapters"],"st_side":["Nebenquests","Side quests"],"st_boss":["Bosse","Bosses"],"st_mini":["Minibosse","Minibosses"],"st_chest":["Truhen","Chests"],"st_shard":["Sternensplitter","Star shards"],"st_items":["Gegenstände","Items"],"st_secret":["Geheimnisse","Secrets"],"st_kills":["Besiegte Gegner","Foes defeated"],"st_time":["Spielzeit","Play time"],"st_ends":["Enden","Endings"],"st_diff":["Schwierigkeit","Difficulty"],"st_shots":["Schritte in km","Kilometers walked"]})
 def dump(n,d): json.dump(d,open("data/%s.json"%n,"w"),ensure_ascii=False,indent=1)
-dump("lang",L); dump("items",items)
+dump("lang",L); dump("items",items); dump("secrets",{k:v[:2] for k,v in SECRETS.items()})
 dump("weapons",{
+ "broken_blade":{"damage":3,"reach":10,"width":14,"time":0.17,"active":[0.02,0.12],"recover":0.03,"knock":90,"charge":0.5,"charge_mult":2.0,"charge_reach":5,"spin_mult":2.0},
+ "sun_blade":{"damage":9,"reach":18,"width":17,"time":0.2,"active":[0.03,0.14],"recover":0.05,"knock":170,"charge":0.6,"charge_mult":2.0,"charge_reach":9,"spin_mult":2.2},
+ "bow":{"damage":3,"speed":190,"cd":0.42},"bow2":{"damage":5,"speed":215,"cd":0.32},"star_bow":{"damage":8,"speed":240,"cd":0.3},"crossbow":{"damage":4,"mana":4,"speed":220},"knife":{"damage":4,"speed":210},"lorb":{"damage":3,"speed":130},
+ "ray":{"damage":9,"mana":4,"speed":0},"earth":{"damage":8,"mana":4,"speed":150},
  "sword":{"damage":2,"reach":13,"width":14,"time":0.24,"active":[0.04,0.16],"recover":0.06,"knock":110,"charge":0.7,"charge_mult":2.0,"charge_reach":6,"spin_mult":2.0},
  "iron_sword":{"damage":3,"reach":15,"width":15,"time":0.22,"active":[0.03,0.15],"recover":0.05,"knock":130,"charge":0.65,"charge_mult":2.0,"charge_reach":7,"spin_mult":2.0},
  "steel_sword":{"damage":4,"reach":16,"width":15,"time":0.2,"active":[0.03,0.14],"recover":0.04,"knock":140,"charge":0.6,"charge_mult":2.0,"charge_reach":8,"spin_mult":2.0},
@@ -211,7 +227,7 @@ dump("weapons",{
  "hook":{"damage":1},"hammer":{"damage":4},"gust":{"damage":1,"mana":2,"speed":190},
  "fire":{"damage":4,"mana":3,"speed":150},"frost":{"damage":2,"mana":3,"speed":165},"chrono":{"damage":0,"mana":6,"time":4.5},
  "lightbow":{"damage":3,"mana":2,"speed":190}})
-dump("enemies",{
+EN=({
  "slime":{"hp":4,"speed":70,"damage":1,"ai":"hop","sight":80,"drop":"slime","chance":0.7},
  "wolf":{"hp":6,"speed":46,"damage":1,"ai":"lunge","sight":90,"drop":"iron","chance":0.4},
  "bat":{"hp":2,"speed":40,"damage":1,"ai":"flutter","sight":100,"drop":"mana_s","chance":0.2,"flying":True},
@@ -265,6 +281,9 @@ dump("enemies",{
  "ignar":{"hp":140,"speed":0,"damage":2,"ai":"boss","sight":400},"kharum":{"hp":170,"speed":0,"damage":2,"ai":"boss","sight":400},"zephar":{"hp":170,"speed":0,"damage":2,"ai":"boss","sight":400},
  "aion":{"hp":80,"speed":0,"damage":2,"ai":"boss","sight":400},"neryx":{"hp":96,"speed":0,"damage":2,"ai":"boss","sight":400},
  "dorngar":{"hp":48,"speed":22,"damage":2,"ai":"boss","sight":400}})
+for k,v in DROP2.items():
+    if v[1]: EN[k]["drop2"]=v
+dump("enemies",EN)
 dump("quests",{"main":{"stages":3},"main2":{"stages":3},"main3":{"stages":3},"main4":{"stages":3},"main5":{"stages":3},"main6":{"stages":3},"main7":{"stages":3},"main8":{"stages":4},"flowers":{"stages":1,"need":{"moonflower":4}},"hunt":{"stages":1},"ring":{"stages":1,"need":{"lost_ring":1}},"letter":{"stages":2},"pirates":{"stages":1},"sail":{"stages":1,"need":{"pearl":3}},"ember":{"stages":1,"need":{"ember_ore":3}},"tools":{"stages":1,"need":{"tools":1}},"scrolls":{"stages":1,"need":{"scroll":2}},"spice":{"stages":1,"need":{"spice":3}},"sandpest":{"stages":1},"feathers":{"stages":1,"need":{"feather":4}},"ice":{"stages":1,"need":{"ice_crystal":3}},"sled":{"stages":1,"need":{"sled":1}},"melody":{"stages":1,"need":{"note":3}},"shells":{"stages":1,"need":{"shell":4}},"fish":{"stages":1,"need":{"fish":3}},"pest":{"stages":1},"herbs":{"stages":1,"need":{"slime":3}},"dog":{"stages":2},"wager":{"stages":1}})
 
 # Dialogregeln: erste passende Regel gilt. if = Bedingungen, do = Folgen
@@ -319,7 +338,7 @@ N["cirrus"]={"look":"cirrus","rules":[{"say":["cirrus1"],"do":["shop:cirrus"]}]}
 N["malik"]={"look":"malik","rules":[{"if":["quest:sandpest=none"],"say":["malik1"],"do":["mark:sand_kills","quest:sandpest:0"]},{"if":["quest:sandpest=0","kills:sand_kills:10"],"say":["malik_done"],"do":["coins:100","quest:sandpest:done"]},{"if":["quest:sandpest=0"],"say":["malik_wait"]},{"say":["malik_after"]}]}
 fetch("asha","ember","ember_ore",3,["give:potion_l:1","coins:70"])
 fetch("pyra","tools","tools",1,["give:heart_piece:1"])
-fetch("jafar","scrolls","scroll",2,["coins:120"])
+fetch("jafar","scrolls","scroll",2,["coins:120"],["shop:jafar"])
 fetch("zahra","spice","spice",3,["give:ring_luck:1","coins:30"])
 fetch("talia","feathers","feather",4,["give:ring_mage:1","coins:50"],["shop:talia"])
 fetch("edda","ice","ice_crystal",3,["give:ring_def:1","coins:30"])
@@ -331,7 +350,7 @@ def hunt(npc,q,mark,n,coins,after=()):
     N[npc]={"look":npc,"rules":[{"if":["quest:%s=none"%q],"say":[npc+"1"],"do":["mark:"+mark,"quest:%s:0"%q]},{"if":["quest:%s=0"%q,"kills:%s:%d"%(mark,n)],"say":[npc+"_done"],"do":["coins:%d"%coins,"quest:%s:done"%q]},{"if":["quest:%s=0"%q],"say":[npc+"_wait"]},{"say":[npc+"_after"],"do":list(after)}]}
 chief("selene","main7","main8","end_7");N["selene"]["rules"][2]["do"].insert(0,"give:nova:1")
 hunt("vey","hunt","hunt_kills",10,140);hunt("maren","pirates","pirate_kills",8,120,["shop:maren"])
-fetch("nara","flowers","moonflower",4,["give:heart_piece:1"])
+fetch("nara","flowers","moonflower",4,["give:heart_piece:1"],["shop:nara"])
 fetch("elun","ring","lost_ring",1,["give:shadow:1"])
 fetch("doran","sail","pearl",3,["coins:260"])
 N["orwin"]={"look":"orwin","rules":[{"if":["quest:letter=0","has:letter:1"],"say":["orwin_letter"],"do":["take:letter:1","quest:letter:1"]},{"say":["orwin1"],"do":["shop:orwin"]}]}
@@ -348,7 +367,7 @@ N["arvand_z"]={"look":"arvand","show":["quest:main8=done"],"rules":[{"say":["arv
 N["heart"]={"look":"elenya","rules":[{"if":["quest:main8=done"],"say":["heart2"],"do":["choice"]},{"say":["heart1"],"do":["choice"]}]}
 dump("npcs",N)
 def b(i,n,c,once=False,**need): return {"item":i,"n":n,"coins":c,"need":need,"once":once}
-dump("shops",{"varek":{"title":"smithy","sell":True,"rows":[b("bomb",1,8),b("potion_l",1,60),b("mana_s",1,25),b("iron",1,28)]},
+SH=({"varek":{"title":"smithy","sell":True,"rows":[b("bomb",1,8),b("potion_l",1,60),b("mana_s",1,25),b("iron",1,28)]},
 "samira":{"title":"shop","sell":True,"rows":[b("curry",1,25),b("potion_l",1,60),b("mana_s",1,25),b("bomb",1,8)]},
 "aeris":{"title":"shop","sell":True,"rows":[b("cloudcake",1,25),b("potion_l",1,60),b("mana_s",1,25),b("gust",1,120,True)]},
 "cirrus":{"title":"smithy","sell":False,"rows":[b("star_sword",1,150,True,star_shard=4)]},
@@ -363,6 +382,12 @@ dump("shops",{"varek":{"title":"smithy","sell":True,"rows":[b("bomb",1,8),b("pot
 "torben":{"title":"shop","sell":True,"rows":[b("bomb",1,8),b("potion_s",1,20),b("potion_l",1,60),b("mana_s",1,25),b("iron",1,30)]},
 "brom":{"title":"smithy","sell":False,"rows":[b("iron_sword",1,50,True,iron=3),b("iron_shield",1,60,True,iron=3)]},
 "greta":{"title":"brew","sell":False,"rows":[b("potion_s",1,6,slime=2),b("mana_s",1,8,slime=3)]}})
+def row(w): return {"item":w[0],"n":w[1],"coins":w[2],"need":w[4],"once":bool(w[3]),"if":w[5]}
+for q in SHOP: SH[q[0]]["rows"].append(row(q[1:]))
+for k,(t,s,r) in NEWSHOP.items(): SH[k]={"title":t,"sell":s,"rows":[row(w) for w in r]}
+for k in SH:
+    for r in SH[k]["rows"]: r["need"]={a:b for a,b in r["need"].items()}
+dump("shops",SH)
 M={}
 def grid(w,h,fill="."): return [[fill]*w for _ in range(h)]
 def rect(g,x,y,w,h,c):
@@ -697,6 +722,27 @@ DUN={"area":"r_herz","theme":"temple","pal":"storm","music":"ending","spike":"so
 room("herz",None,C,[["core","",10,4],["npc","mira_h",5,6],["npc","arvand_h",3,4],["npc","elenya_h",13,5],["npc","elira_h",15,7]],{"s":["m_core","open"]})
 del M["herz"]["cell"]
 for k in M: M[k].setdefault("start",[9,7] if k in("c_shell","p_wall","f_lock","s_bridge","v_bridge","m_veil","herz") else [7,7] if k=="w_order" else [6,6] if k in("w_hall","w_boss") else [9,3] if k=="w_plate" else [10,7] if k in("w_bridge","c_ice") else [6,8] if k in("f_order","s_crys","v_push") else [6,5] if k in("m_lava","v_veil","v_lights","v_mini","w_mini","c_fire","f_mini","f_belt","p_sand","p_pegs","p_dark","s_mini","s_wind") else [10,4])
+# Sammelstücke auf freie, erreichbare Felder verteilen (fester Zufall, damit Spielstände passen)
+import random
+def reach(k):
+    m=M[k];t=m["tiles"];W,H=len(t[0]),len(t);bl={(e[2],e[3]) for e in m["ent"] if e[0] not in("enemy","house","ship")}
+    for e in m["ent"]:
+        if e[0]=="barrier": bl.add((e[2],e[3]))
+    s={tuple(m["start"])};st=list(s)
+    while st:
+        x,y=st.pop()
+        for a,c in((1,0),(-1,0),(0,1),(0,-1)):
+            p=(x+a,y+c)
+            if 0<p[0]<W-1 and 0<p[1]<H-1 and p not in s and p not in bl and t[p[1]][p[0]] in ".:,i": s.add(p);st.append(p)
+    return s,bl
+for k,l in SCATTER.items():
+    R=random.Random("eldoria"+k);s,bl=reach(k);t=M[k]["tiles"]
+    f=sorted(p for p in s if t[p[1]][p[0]]=="." and all((p[0]+a,p[1]+c) not in bl for a in(-1,0,1) for c in(-1,0,1)) and all(t[p[1]+c][p[0]+a]!=":" for a in(-1,0,1) for c in(-1,0,1)) and 1<p[0]<len(t[0])-2 and 2<p[1]<len(t)-2)
+    used=[]
+    for it,n in l:
+        for i in range(n):
+            q=[p for p in f if all(abs(p[0]-u[0])+abs(p[1]-u[1])>5 for u in used)] or f
+            p=R.choice(q);used.append(p);M[k]["ent"].append(["pick","x_%s_%s%d"%(k,it,i),p[0],p[1],it,1])
 dump("maps",M)
 # Texte zuletzt: alle Schlüssel vorhanden
 dump("lang",L)

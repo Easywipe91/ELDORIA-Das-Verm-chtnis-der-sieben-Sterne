@@ -315,7 +315,65 @@ ic("mirror_shield",shd(ramp("6878b8","a8c8f0","ffffff"),hexc("e8b0f8")));ic("moo
 ic("moonflower",lambda a:(line(a,8,14,8,8,LF[2],1),[blob(a,8+np.cos(t)*3.4,6+np.sin(t)*3.4,2.2,2.2,ramp("7888e0","c8d4ff","ffffff")) for t in np.linspace(0,6.28,7)[:-1]],blob(a,8,6,1.6,1.6,GD)))
 ic("lost_ring",ring(ramp("3878a8","80d0f0","e8ffff")));ic("letter",lambda a:(rect(a,2,4,12,9,hexc("f4ecd8")),line(a,2,4,8,9,hexc("b8a888")),line(a,8,9,13,4,hexc("b8a888")),blob(a,8,9,2,2,ramp("a82028","f05050"))))
 ic("seal_shadow",star(ramp("4c2088","a060e0","f0d0ff")))
+# --- 0.10.0: übrige Gegenstände
+R_=ramp
+def bw(c,st="d8d8e0",ar=None):
+    def f(a):
+        for t in np.linspace(-1.35,1.35,40): blob(a,5+np.cos(t)*7,8+np.sin(t)*7,1.1,1.1,c)
+        line(a,6,1,6,14,hexc(st))
+        if ar: line(a,3,8,13,8,hexc(ar));rect(a,12,7,2,3,hexc("ffffff"))
+    return f
+def arr(c,h):
+    def f(a):
+        for o in(0,4,8): line(a,2+o*.6,13-o*.2,9+o*.5,5-o*.2,WD[2],1);blob(a,10+o*.5,4-o*.2,1.7,1.7,c);rect(a,int(1+o*.6),int(13-o*.2),2,2,hexc(h))
+    return f
+def amu(c): return lambda a:(line(a,3,1,8,8,GD[1]),line(a,13,1,8,8,GD[2]),blob(a,8,10,4.2,4.2,c),rect(a,6,8,2,2,hexc("ffffff")))
+def boot(c,hi,so): return lambda a:(rect(a,3,2,4,9,hexc(c)),rect(a,3,9,8,4,hexc(c)),rect(a,3,2,1,9,hexc(hi)),rect(a,3,13,10,1,hexc(so)))
+def cloak(c,g): return lambda a:([rect(a,int(8-(2+y*.42)),2+y,int(2*(2+y*.42)),1,c[1 if y%4 else 2]) for y in range(12)],rect(a,6,1,4,2,hexc(g)))
+def bag(c,s="e8d8a8"): return lambda a:(blob(a,8,10,5.6,4.6,c),blob(a,8,5,2.6,1.8,c),line(a,5,6,11,6,hexc(s)))
+def gemi(c):
+    def f(a):
+        for y in range(3,14):
+            w=(y+1 if y<6 else 13-y)*.95+.5
+            for x in range(int(8-w),int(8+w)): a[y,x]=c[2 if x+y<11 else 1 if x<9 else 0]
+    return f
+def shardi(c): return lambda a:[blob(a,x,y,2.2,h,c) for x,y,h in((5,10,3.6),(11,11,3),(8,7,6))]
+def rock(c,sp=None): return lambda a:(blob(a,8,9.5,6,5,c),[rect(a,x,y,2,2,hexc(sp)) for x,y in((5,8),(9,10),(10,6))] if sp else 0)
+def bowl(c,b=("5c3418","946034","cc9c60")): return lambda a:(blob(a,8,9,6.5,5,R_(*b)),blob(a,8,7,5.4,2.4,c))
+def orb(c): return lambda a:(blob(a,8,8,6,6,c),rect(a,5,5,2,2,hexc("ffffff")))
+def keyi(c,g=None): return lambda a:(key(c)(a),blob(a,5,8,1.8,1.8,R_(*g)) if g else 0)
+def page(seal): return lambda a:(rect(a,3,2,10,12,hexc("e8d8a8")),rect(a,3,2,1,12,hexc("c8b080")),[line(a,5,y,11,y,WD[1]) for y in(5,7,9)],blob(a,10,12,2,2,R_(*seal)))
+def bread(a): heart(0)(a);m=a[...,3]>0;a[m]=np.clip(a[m].astype(float)*[.85,.6,.5,1]+[10,80,20,0],0,255)
+def frag(a): key(GD)(a);a[:,9:]=0
+HAUS=(RED,BLU,PUR,ORA,GRN)
+RED=R_("801c38","d83850","ff8890");BLU=R_("203890","4078e0","98d0ff");GRN=R_("185030","38985c","98e0a0");PUR=R_("4c2088","a060e0","f0d0ff");YEL=R_("a07818","f0c838","fffcb0");GRY=R_("505c74","8494ac","d0dce8");BRN=R_("5c3418","946034","cc9c60");DRK=R_("1c1230","403060","806ca8");CYA=R_("28789c","60d0e8","f0ffff");ORA=R_("a83010","f87030","ffe0a0");WHT=R_("a898c0","e0d4f0","ffffff");SBL=R_("283070","5468c8","b0c8ff")
+for k,f in {
+"potion_m":pot(R_("882038","e84448","ffa098"),5.2),"elixir":pot(R_("a07818","f8d848","fffce0"),6),"life_elixir":pot(R_("a02870","f068b0","ffd8f0"),6),"revive":shardi(R_("b02868","ff80b8","fff0f8")),"heart_fruit":lambda a:(blob(a,8,9.5,5.4,5,RED),line(a,8,5,9,1,LF[1],1),blob(a,11,3,2.4,1.4,LF[1:])),
+"mana_l":pot(BLU,6),"star_dust":bag(SBL,"ffe070"),"mana_flask":lambda a:(pot(R_("2848b0","5890f0","e0f0ff"),5.6)(a),line(a,3,4,13,4,GD[2],1),blob(a,8,10,2,2,GD)),
+"bomb2":lambda a:(blob(a,8,9,6.6,6.4,R_("401018","802830","c85858","ffc0b0")),rect(a,8,1,3,3,SN[3]),rect(a,11,0,3,2,FL[2])),"bomb_remote":lambda a:(rect(a,3,6,10,8,hexc("505c74")),rect(a,3,6,10,2,hexc("8494ac")),blob(a,8,11,2.4,2.2,RED),line(a,12,6,14,1,hexc("c8d8e8"),1)),
+"smoke":lambda a:(blob(a,6,10,4.6,4.2,R_("484858","787888","b0b0c0")),blob(a,11,7,3.6,3.2,R_("787888","b0b0c0","e8e8f0")),blob(a,8,4,2.4,2,R_("b0b0c0","ffffff"))),"knife":lambda a:(line(a,6,10,13,3,hexc("c8d8e8"),2),line(a,6,9,12,3,hexc("ffffff"),1),line(a,2,14,6,10,WD[1],2)),
+"seed":lambda a:(blob(a,8,10,4,4.6,BRN),line(a,8,6,8,3,LF[1],1),blob(a,5.5,3,2.4,1.4,LF[1:]),blob(a,10.5,3,2.4,1.4,LF[1:])),"fire_powder":bag(ORA),"frost_powder":bag(CYA),"light_orb":orb(YEL),"star_torch":lambda a:(line(a,4,14,9,7,WD[2],2),blob(a,10,5,4,4,YEL),blob(a,10,5,2,2,R_("ffffff","ffffff"))),
+"arrow":arr(GRY,"d84850"),"arrow_fire":arr(ORA,"f0c838"),"arrow_frost":arr(CYA,"ffffff"),"broken_blade":lambda a:(line(a,5,10,9,6,hexc("98a4c0"),2),line(a,5,9,8,6,hexc("e0e8f4"),1),line(a,3,7,8,12,WD[2],2),line(a,2,13,4,11,WD[1],2),rect(a,11,3,2,2,hexc("98a4c0")),rect(a,13,1,1,1,hexc("e0e8f4"))),"sun_blade":swd(hexc("ff9830"),hexc("fff8a0"),hexc("c83020")),
+"bow":bw(BRN),"bow2":bw(GRY,ar="c8d8e8"),"star_bow":bw(SBL,"fff0a0","ffe070"),"crossbow":lambda a:(line(a,3,13,12,4,WD[2],2),line(a,5,2,14,11,PUR[1],2),line(a,5,2,3,6,PUR[2],1),line(a,14,11,10,13,PUR[2],1),blob(a,11,5,1.8,1.8,PUR)),
+"steel_shield":shd(R_("3c5878","7098c0","d0e8fc"),hexc("f4f8ff")),"star_shield":shd(SBL,hexc("ffe070")),"lantern":lambda a:(rect(a,4,4,8,10,GD[0]),rect(a,5,6,6,6,hexc("ffd860")),rect(a,7,7,2,4,hexc("fffce0")),rect(a,3,13,10,2,GD[1]),line(a,5,3,8,1,GD[2]),line(a,11,3,8,1,GD[2])),"focus":lambda a:(line(a,3,14,9,8,WD[2],2),blob(a,11,5,3.8,3.8,CYA),blob(a,11,5,1.6,1.6,R_("ffffff","ffffff"))),
+"rod":lambda a:(line(a,2,14,12,2,WD[2],1),line(a,12,2,13,10,hexc("e8e8f0"),1),rect(a,12,10,2,3,hexc("d84850"))),"gold_rod":lambda a:(line(a,2,14,12,2,GD[2],2),line(a,12,2,13,10,hexc("ffffff"),1),rect(a,12,10,2,3,hexc("58a8f0"))),
+"ray":lambda a:(line(a,1,14,14,1,hexc("ffe070"),4),line(a,1,14,14,1,hexc("ffffff"),2)),"earth":lambda a:(blob(a,8,11,7,3.4,BRN),line(a,3,11,6,9,OUT,1),line(a,6,9,9,12,OUT,1),line(a,9,12,13,9,OUT,1),blob(a,5,5,2,2.4,RK),blob(a,11,4,2.4,2.6,RK)),
+"clothes":coat(R_("1c3c74","2c68ac","5ca4dc"),hexc("d03444")),"ranger":coat(R_("1c4028","347848","78b868"),hexc("d8b060")),"star_armor":coat(SBL,hexc("ffe070")),"shadow_armor":coat(DRK,hexc("ff70c0")),"star_robe":coat(WHT,hexc("ffd860")),
+"boots":boot("804c30","b87848","3c1c10"),"frost_boots":boot("5090c0","c0ecfc","ffffff"),"light_cloak":cloak(R_("c09028","f0d868","fffce0"),"ffffff"),
+"ring_treasure":ring(R_("986018","f0a030","ffe8a0")),"ring_shadow":ring(DRK),"ring_time":ring(CYA),"amu_life":amu(RED),"amu_guard":amu(GRY),"amu_wise":amu(PUR),"amu_soul":amu(R_("60c0a0","b0ffe0","ffffff")),
+"whet1":lambda a:(rect(a,2,9,12,4,hexc("8494ac")),rect(a,2,9,12,1,hexc("d0dce8")),line(a,4,7,12,2,hexc("ffffff"),1)),"whet2":lambda a:(rect(a,2,9,12,4,GD[1]),rect(a,2,9,12,1,GD[3]),line(a,4,7,12,2,hexc("ffffff"),1),line(a,7,8,14,4,hexc("ffe070"),1)),"hilt":lambda a:(line(a,4,13,9,8,WD[2],3),line(a,6,5,12,11,GD[1],2),blob(a,3,14,1.6,1.6,GD)),"long":lambda a:(line(a,2,14,14,2,hexc("a0d0ff"),3),line(a,2,14,14,2,hexc("ffffff"),1)),
+"string":lambda a:[blob(a,8+np.cos(t)*4.6,8+np.sin(t)*4.6,1.2,1.2,R_("b8a888","f4ecd8")) for t in np.linspace(0,7,40)],"quiver":lambda a:(rect(a,5,5,6,10,BRN[1]),rect(a,5,5,2,10,BRN[2]),[line(a,x,6,x,1,WD[3],1) for x in(6,8,10)],[rect(a,x-1,0,2,2,hexc("d84850")) for x in(6,8,10)]),"bombbag":lambda a:(bag(BRN)(a),blob(a,8,10.5,2.6,2.6,R_("181828","303850","586890"))),"powder":bag(GRY,"f87030"),"rim":lambda a:[blob(a,8+np.cos(t)*5.6,8+np.sin(t)*5.8,1.6,1.6,GRY) for t in np.linspace(0,6.3,30)],
+"steel":lambda a:[rect(a,2+i//2,12-i,12-i,1,hexc(("3c5878","7098c0","b0d0ec","ffffff")[min(3,i//2+(i==5))])) for i in range(6)],"star_ore":rock(DRK,"ffe070"),"magic_crystal":shardi(PUR),"elem_crystal":lambda a:(blob(a,4.5,10,2.2,4,ORA),blob(a,11.5,10,2.2,4,CYA),blob(a,8,7,2.2,6,YEL)),"ess_light":orb(R_("e0b030","fff4a0","ffffff")),"ess_shadow":orb(DRK),"ess_time":orb(CYA),
+"flint":rock(R_("302c38","585468","9490a8")),"old_wood":lambda a:(line(a,2,12,13,5,WD[1],4),line(a,2,11,13,4,WD[2],2),blob(a,13,5,2,2.4,R_("cc9c60","f0d0a0"))),"tooth":lambda a:[rect(a,int(5+y*.3),3+y,max(1,int(6-y*.5)),1,hexc("f4ecd8" if y%4 else "d0c4a0")) for y in range(11)],"hide":lambda a:(blob(a,8,8,5.6,5.4,BRN),[blob(a,x,y,2.2,2.2,BRN) for x,y in((3,3),(13,3),(3,13),(13,13))]),"shadow_dust":bag(DRK,"ff70c0"),
+"herb":lambda a:(line(a,8,14,8,5,LF[1],1),[blob(a,x,y,2.6,1.7,LF[1:]) for x,y in((5,10),(11,9),(5.5,6),(10.5,5),(8,3))]),"gem":gemi(R_("a01850","f04888","ffd0e8")),
+"tea":bowl(R_("487028","88b848","d0f088"),("a8b0c8","dce4f4","ffffff")),"heart_bread":bread,"star_meal":lambda a:(blob(a,8,12,7,3.4,WHT),star(YEL)(a)),"frost_berries":lambda a:([blob(a,x,y,2.8,2.8,CYA) for x,y in((5,10),(11,10),(8,6))],line(a,8,3,11,1,LF[2],2)),
+"vault_key":keyi(YEL,("801c38","ff8890")),"village_key":keyi(BRN),"key_frag":frag,"ruin_key":keyi(R_("785018","c89840","fff0b0"),("185060","60ccc0")),"old_seal":lambda a:(blob(a,8,8,6.4,6.4,BRN),blob(a,8,8,4,4,R_("701c10","c0401c","f88c38"))),"star_seal":lambda a:(blob(a,8,8,7.4,7.4,GD),star(CYA)(a)),
+"crystal_shard":shardi(R_("188878","50e0c0","e0fff4")),"old_coin":lambda a:(blob(a,8,8,6,6,BRN),rect(a,6,6,4,4,OUT),rect(a,7,7,2,2,BRN[2])),"lost_page":page(("3858b8","c0f0ff")),"rare_flower":lambda a:(line(a,8,14,8,8,LF[2],1),[blob(a,8+np.cos(t)*3.6,6+np.sin(t)*3.6,2.4,2.4,R_("c04018","ff8838","ffe0a0")) for t in np.linspace(0,6.28,6)[:-1]],blob(a,8,6,1.6,1.6,GD)),
+"fossil":lambda a:(blob(a,8,8,6.4,6,SD),[blob(a,8+np.cos(t)*(5-t*.6),8+np.sin(t)*(5-t*.6),.9,.9,BRN) for t in np.linspace(0,8,50)]),"artifact":lambda a:(rect(a,4,12,8,2,GD[1]),rect(a,5,3,6,9,GD[2]),rect(a,5,3,2,9,GD[3]),blob(a,8,7,2,2.4,CYA)),
+}.items(): ic(k,f)
+RED,BLU,PUR,ORA,GRN=HAUS
 ORDER=["sword","iron_sword","shield","iron_shield","lightbow","bomb","potion_s","potion_l","mana_s","slime","iron","heart_piece","star_shard","seal_light","key","big_key","dmap","compass","amulet","spin_scroll","coin","heart","steel_sword","leather","frostcoat","ring_str","ring_def","ring_spd","fire","frost","chrono","tide_boots","seal_time","seal_water","fish","fish_fried","soup","berries","pearl","shell","sled","note","ice_crystal","hook","hammer","wind_cloak","firerobe","skyplate","ring_life","ring_luck","ring_mage","star_sword","gust","seal_fire","seal_earth","seal_wind","storm_boots","ember_ore","spice","feather","scroll","curry","cloudcake","tools","shadow_cloak","shadow","nova","mirror_shield","moon_blade","star_blade","moonflower","lost_ring","letter","seal_shadow"]
+ORDER+=[k for k in IC if k not in ORDER]
 save(np.concatenate([IC[k] for k in ORDER],1),S+"icons.png")
 import json;json.dump({k:i for i,k in enumerate(ORDER)},open("data/icons.json","w"))
 # ---------- Effekte / Kampf ----------
@@ -323,7 +381,7 @@ def blade(c):  # zeigt nach rechts, Griff links
     a=new(22,7);rect(a,5,2,14,3,c[1]);rect(a,5,2,14,1,c[2]);rect(a,5,4,13,1,c[0]);rect(a,19,3,2,1,c[2]);rect(a,4,0,2,7,GD[1]);rect(a,1,2,3,3,WD[1]);return outline(a)
 def blade2(c,g,L):
     a=new(26,7);rect(a,5,2,L-7,3,c[1]);rect(a,5,2,L-7,1,c[2]);rect(a,5,4,L-8,1,c[0]);rect(a,L-3,3,2,1,c[2]);rect(a,4,0,2,7,g[1]);a[0,4]=g[2];rect(a,1,2,3,3,WD[1]);return outline(a)
-save(np.concatenate([blade2(WD[1:],WD,20),blade2(ramp("707480","a8b0bc","e8ecf0"),GD,22),blade2(ramp("3c78b0","84c4ec","f4feff"),ramp("384878","5878b8","a8c8f8"),24),blade2(ramp("a050d0","f0c0ff","ffffff"),ramp("a87010","ffd850","fffcd0"),25),blade2(ramp("6878c0","c0d0ff","ffffff"),ramp("404880","8c98e0","e0e8ff"),24),blade2(ramp("e0a020","fff080","ffffff"),ramp("5070d0","a0d0ff","ffffff"),26)],0),S+"blade.png")
+save(np.concatenate([blade2(WD[1:],WD,20),blade2(ramp("707480","a8b0bc","e8ecf0"),GD,22),blade2(ramp("3c78b0","84c4ec","f4feff"),ramp("384878","5878b8","a8c8f8"),24),blade2(ramp("a050d0","f0c0ff","ffffff"),ramp("a87010","ffd850","fffcd0"),25),blade2(ramp("6878c0","c0d0ff","ffffff"),ramp("404880","8c98e0","e0e8ff"),24),blade2(ramp("e0a020","fff080","ffffff"),ramp("5070d0","a0d0ff","ffffff"),26),blade2(ramp("5c6480","98a4c0","dce4f4"),ramp("5c3418","946034","cc9c60"),15),blade2(ramp("f07818","ffd048","fffce0"),ramp("a02818","f06030","ffc890"),26)],0),S+"blade.png")
 def heartui(n):
     a=new(9,8);R=[".hh.hh.","hhhhhhh","hhhhhhh",".hhhhh.","..hhh..","...h..."]
     for y,r in enumerate(R):
@@ -906,6 +964,12 @@ def core(f): # Herz der Schöpfung
     for i in range(7): t=i*2*np.pi/7+f*.3;blob(a,20+np.cos(t)*17,22+np.sin(t)*17,1.6,1.6,ramp("f8d860","fffce0"))
     rect(a,10,43,20,4,SW[3] if "SW" in globals() else hexc("5c6680"));return outline(a)
 save(sheet([core(i) for i in range(3)]),S+"core.png")
+P0=np.array(Image.open(S+"proj.png"))[:,:224];f=[P0]
+a=new(16,16);line(a,3,8,8,8,WD[1],2);line(a,8,8,14,8,hexc("d8e8f8"),2);f.append(outline(a))
+for c,t in(("f87030","fff0a0"),("60d0e8","ffffff")): a=new(16,16);line(a,1,8,12,8,WD[2],1);blob(a,12,8,3,3,ramp(c,t));rect(a,0,7,3,1,hexc(c));rect(a,0,9,3,1,hexc(c));f.append(outline(a))
+a=new(16,16);line(a,0,8,14,8,hexc("ffd860"),3);line(a,2,8,15,8,hexc("ffffff"),1);f.append(a)
+a=new(16,16);blob(a,8,8,4.4,4.4,ramp("e0b030","fff4a0","ffffff"));f.append(a)
+save(np.concatenate(f,1),S+"proj.png")
 import sys
 if len(sys.argv)>1:
     C=new(420,420);rect(C,0,0,420,420,(100,120,116,255));y=0
@@ -913,4 +977,6 @@ if len(sys.argv)>1:
         x=0;H=0
         for n in row: im=np.array(Image.open(S+n+".png"));paste(C,im,x,y);x+=im.shape[1]+4;H=max(H,im.shape[0])
         y+=H+1
-    paste(C,np.array(Image.open(S+"icons.png"))[:,62*16:],0,400);Image.fromarray(C).resize((1260,1260),0).save(sys.argv[1])
+    I_=np.array(Image.open(S+"icons.png"))[:,72*16:]
+    C=new(420,420);rect(C,0,0,420,420,(100,120,116,255))
+    for q in range(0,I_.shape[1]//16): paste(C,I_[:,q*16:q*16+16],4+(q%20)*20,4+(q//20)*20);Image.fromarray(C).resize((1260,1260),0).save(sys.argv[1])

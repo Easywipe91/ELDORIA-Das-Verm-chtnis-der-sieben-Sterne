@@ -26,12 +26,13 @@ func _ready() -> void:
 	fade = ColorRect.new(); fade.color = Color(0.02, 0.01, 0.06, 0); fade.size = Vector2(320, 180); fade.mouse_filter = Control.MOUSE_FILTER_IGNORE; l.add_child(fade)
 	world.leave.connect(_leave)
 	world.talk.connect(func(n, a, b): dialog.start(n, a, b))
+	world.quick.connect(func(): if not Game.usable().is_empty(): menu.push("quick"))
 	world.died.connect(func(): over_t = 1.8)
 	dialog.finished.connect(_after_talk)
 	menu.command.connect(_cmd)
 	title()
 	var a := OS.get_cmdline_user_args()
-	if a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--bot"):
+	if a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
 		auto_step = false
 		add_child(load("res://tests/runner.gd").new())
 
@@ -128,6 +129,9 @@ func _cmd(c: String, a: int) -> void:
 		menu.close()
 		return
 	match c:
+		"ngplus":
+			Game.new_game_plus(); menu.close()
+			do_fade(func(): enter("hainfurt", Vector2(Game.s.pos[0], Game.s.pos[1])); Game.save_game(); Game.toast.emit(Game.t("ng_start")))
 		"new":
 			Game.new_state()
 			Game.s.diff = a % 10
@@ -169,6 +173,7 @@ func _after_talk(acts: Array) -> void:
 
 func _fished(success: bool) -> void:
 	if not success: Game.toast.emit(Game.t("fish_lost")); return
-	var it := "pearl" if randf() < 0.15 else "fish"
+	Game.stat("fish")
+	var it := "pearl" if randf() < (0.35 if Game.count("gold_rod") > 0 else 0.15) else "fish"
 	if Game.give(it): Game.toast.emit("%s: %s" % [Game.t("got"), Game.t("i_" + it)]); world.player.hold_up(it)
 	else: Game.toast.emit(Game.t("full"))

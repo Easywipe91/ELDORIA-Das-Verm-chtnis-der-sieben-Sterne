@@ -47,15 +47,138 @@ def fig(name,p,d=None,u=None,s=None):
             fr.append(outline(c))
         out.append(np.concatenate(fr,1))
     save(np.concatenate(out,0),S+name+".png")
+# --- Kael: eigenes Blatt, 32x32 je Bild, Arme und Beine mit Gelenken.
+# Spalten: 0 Stand, 1-8 Lauf, 9-13 Hieb (Winkel von hinten nach vorn), 14 Schild, 15 Hochhalten, 16 Treffer, 17-20 Rolle, 21 Atmen, 22 Blinzeln
+KN=23;SW0,SW1=-1.9,1.45      # Hiebwinkel, gleich in player.gd
+def limb(c,x0,y0,x1,y1,r,hand,back=False):
+    """Ärmel mit Hand: r = drei Stofftöne, hand = drei Hauttöne."""
+    n=max(2,int(np.hypot(x1-x0,y1-y0)*2))
+    for i in range(n+1):
+        t=i/n;x,y=int(round(x0+(x1-x0)*t)),int(round(y0+(y1-y0)*t));q=r
+        rect(c,x-1,y-1,3,3,q[0] if back else q[1]);
+        if not back: rect(c,x-1,y-1,1,2,q[2]);rect(c,x+1,y,1,2,q[0])
+    x,y=int(round(x1)),int(round(y1));rect(c,x-1,y-1,3,3,hand[0] if back else hand[1]);
+    if not back: rect(c,x-1,y-1,2,2,hand[2])
+def sleg(c,hx,hy,th,kb,p,dark,gy=30):
+    """Bein von der Seite: Oberschenkel, Knie, Stiefel."""
+    k=.62 if dark else 1;f=lambda q:(np.array(q)*[k,k,k,1]).astype(np.uint8)
+    kx,ky=hx+3*np.sin(th),hy+2.6*np.cos(th);fx,fy=kx+3.4*np.sin(th-kb),ky+3.2*np.cos(th-kb);fy=min(fy,gy-1)
+    for a0,b0,a1,b1 in((hx,hy,kx,ky),(kx,ky,fx,fy)):
+        for i in range(7):
+            t=i/6;x,y=int(round(a0+(a1-a0)*t)),int(round(b0+(b1-b0)*t));rect(c,x-1,y-1,3,2,f(p["p"]));rect(c,x+1,y-1,1,2,f(p["P"]))
+    x,y=int(round(fx)),int(round(fy));lift=kb>1.0
+    rect(c,x-1,y-2,3,3,f(p["k"]));rect(c,x-1,y-2,1,3,f(p["j"]))
+    if lift: rect(c,x-2,y-1,2,3,f(p["K"]))
+    else: rect(c,x-1,y,5,2,f(p["k"]));rect(c,x-1,y+1,5,1,f(p["K"]));rect(c,x+2,y,1,1,f(p["j"]))
+def kael(name,p,d=None,u=None,sd=None):
+    out=[];CL=[p["5"],p["6"],p["7"]];HD_=[p["a"],p["b"],p["c"]]
+    for ri,(T,ov) in enumerate(((D,d),(U,u),(R,sd))):
+        rows=list(T)
+        for y,r in (ov or {}).items(): rows[y]="".join(c if o=="_" else o for o,c in zip(r,rows[y]))
+        if ri==2: rows[16]=rows[16].replace("ccb","666");rows[17]=rows[17].replace("bba","LLL")
+        full=asc(rows,p,18);head=full[:12].copy();tors=full[12:20].copy()
+        if ri<2: # Arme aus der Vorlage lösen
+            tors[2:7,0:3]=0;tors[2:7,15:18]=0;tors[1:3,0:1]=0;tors[1:3,17:18]=0
+        scarf=None
+        if ri==2: scarf=np.zeros_like(tors);m=np.zeros((8,18),bool);m[0:4,0:5]=True;scarf[m]=tors[m];tors[m]=0
+        def body(c,bx=0,by=0,hx=0,hy=0,tail=0,blink=False,hd=None):
+            h=(hd if hd is not None else head).copy()
+            if scarf is not None:
+                for y in range(4):
+                    for x in range(5):
+                        if scarf[y,x,3]: yy=20+by+y+int(round(np.sin(tail+(4-x)*.9)*(4-x)*.42));c[yy,7+bx+x-0]=scarf[y,x]
+            paste(c,tors,7+bx,20+by)
+            if blink and ri!=1:
+                for y in range(12):
+                    for x in range(18):
+                        if tuple(h[y,x][:3]) in(tuple(p["e"][:3]),tuple(p["w"][:3])): h[y,x]=p["c"] if y<9 else p["a"]
+            paste(c,h,7+bx+hx,8+by+hy)
+        def legs_f(c,l,r,sp=0,bx=0): # vorn/hinten: Fuß heben (l, r) und spreizen
+            for x0,lift,sg in((9,l,-1),(17,r,1)):
+                x=x0+sg*sp+bx;h=int(round(lift))
+                rect(c,x,26,5,3-min(h,1),p["p"]);rect(c,x+(4 if sg>0 else 0),26,1,3,p["P"])
+                y=28-h;rect(c,x,y,5,3,p["k"]);rect(c,x,y,1,2,p["j"]);rect(c,x,y+2,5,1,p["K"]);
+                if h==0: rect(c,x-(sg<0),y+1,6,2,p["k"]);rect(c,x-(sg<0),y+2,6,1,p["K"]);rect(c,x,y,2,1,p["j"])
+        def arms_f(c,l,r,bx=0,by=0,only=None): # l, r = Schwung -1..1 (vor = hoch und nach innen)
+            for x0,sw,sg in((9,l,-1),(23,r,1)):
+                if only and sg!=only: continue
+                hx=x0+sg*(.9-max(0,sw)*2.4)+bx;hy=26.2-max(0,sw)*3.2+max(0,-sw)*.4+by-(max(0,-sw)*1.6 if ri==1 else 0)
+                limb(c,x0+bx,21.4+by,hx,hy,CL,HD_)
+        fr=[]
+        for f in range(KN):
+            c=new(32,32)
+            if f in(0,21,22): # Stand, Atmen, Blinzeln
+                b=int(f==21)
+                if ri<2: legs_f(c,0,0);arms_f(c,0,0,0,b);body(c,0,b,0,0,blink=f==22)
+                else: sleg(c,15,27,-.12,0,p,True);sleg(c,17,27,.1,0,p,False);body(c,0,b,tail=b*.8,blink=f==22);limb(c,16,22+b,15.6,26+b,CL,HD_)
+            elif f<9:
+                ph=(f-1)/8*2*np.pi
+                if ri<2:
+                    a=np.sin(ph);by=-int(round(abs(np.cos(ph))*1.6-.3)) if abs(np.cos(ph))>.3 else 0;bx=int(round(a*.8))
+                    legs_f(c,max(0,a)*3.4,max(0,-a)*3.4,0,0)
+                    if ri==0: body(c,bx,by,0,-(f in(3,7))*0);arms_f(c,-a,a,bx,by)
+                    else: arms_f(c,-a,a,bx,by);body(c,bx,by)
+                else:
+                    by=[0,-1,-2,-1,0,-1,-2,-1][f-1]
+                    leg=lambda q:(.95*np.cos(q),.25+1.5*max(0,-np.sin(q)) if np.sin(q)<0 else .15)
+                    arm=lambda q:(16+4.6*np.cos(q),25.2+by-1.8*abs(np.cos(q)))
+                    limb(c,17,22+by,*arm(ph),CL,HD_,True)
+                    th,kb=leg(ph+np.pi);sleg(c,16,26+by*.5,th,kb,p,True)
+                    th,kb=leg(ph);sleg(c,16,26+by*.5,th,kb,p,False)
+                    body(c,1,by,1,0,tail=ph*1);limb(c,16,22+by,*arm(ph+np.pi),CL,HD_)
+            elif f<14: # Hieb
+                k=(f-9)/4;a={0:np.pi/2,1:-np.pi/2,2:0}[ri]+SW0+(SW1-SW0)*k
+                lx=int(round(np.interp(k,[0,.5,1],[-1,1,1])));hx,hy=16+np.cos(a)*8.4,22+np.sin(a)*6.6
+                if ri<2:
+                    dy=(0,1,1,1,0)[f-9]*(1 if ri==0 else -1);tw=int(round(np.interp(k,[0,1],[1,-1])))
+                    legs_f(c,0,0,1,0);far=np.sin(a)<-.15 # Arm hinter dem Körper
+                    if far: limb(c,20 if np.cos(a)>0 else 12,21+dy,hx,hy,CL,HD_)
+                    if ri==1: arms_f(c,0,0,tw,dy,-1)
+                    body(c,tw,dy,0,0)
+                    if ri==0: arms_f(c,0,0,tw,dy,1 if np.cos(a)<0 else -1)
+                    if not far: limb(c,20 if np.cos(a)>0 else 12,22+dy,hx,hy,CL,HD_)
+                else:
+                    sleg(c,14,27,-.75,.1,p,True);sleg(c,18,27,.7,.35,p,False)
+                    if np.sin(a)<-.6: limb(c,16,21,hx,hy,CL,HD_)
+                    body(c,lx,0,1 if k>.2 else 0,0,tail=2-k*2.4)
+                    if not np.sin(a)<-.6: limb(c,16+lx,22,hx,hy,CL,HD_)
+            elif f==14: # Schild vorn: breiter Stand, Arme vor dem Körper
+                if ri==0: legs_f(c,0,0,1);body(c,0,1);limb(c,9,22,13,24,CL,HD_);limb(c,23,22,19,24,CL,HD_)
+                elif ri==1: legs_f(c,0,0,1);limb(c,9,22,11,20,CL,HD_);limb(c,23,22,21,20,CL,HD_);body(c,0,1)
+                else: sleg(c,14,27,-.6,.1,p,True);sleg(c,18,27,.55,.3,p,False);body(c,1,1);limb(c,16,23,22,23,CL,HD_)
+            elif f==15:
+                if ri<2: legs_f(c,0,0)
+                else: sleg(c,15,27,-.1,0,p,True);sleg(c,17,27,.1,0,p,False)
+                limb(c,9,22,8,13,CL,HD_);limb(c,23,22,24,13,CL,HD_);body(c)
+            elif f==16:
+                if ri<2: legs_f(c,2,0,1);body(c,0,-1,0,1);limb(c,9,21,5,18,CL,HD_);limb(c,23,21,27,18,CL,HD_)
+                else: sleg(c,15,26,-.5,.9,p,True);sleg(c,17,26,.9,0,p,False);limb(c,16,21,22,18,CL,HD_);body(c,-2,-1,-1,0,tail=3)
+            else: # Rolle: zusammengekauert, dreht sich
+                q=(f-17);b=new(18,18);pr=(full if ri==2 else asc([(D,U,U,D)[q][y] for y in range(20)],p,18))
+                b[1:13]=pr[:12]
+                cy,cx=np.mgrid[0:18,0:18];ring=((cx-8.5)/8)**2+((cy-10)/7.2)**2<=1
+                for y in range(11,18):
+                    for x in range(18):
+                        if ring[y,x] and b[y,x,3]==0: b[y,x]=CL[2 if x<6 else 1 if x<12 else 0] if y<15 else p["k"]
+                if ri==2: b=np.rot90(b,-q)
+                elif q in(1,3): b=b[::-1]
+                paste(c,b,7,13)
+            fr.append(outline(c))
+        out.append(np.concatenate(fr,1))
+    save(np.concatenate(out,0),S+name+".png")
 KH=("1c1c40","343868","5460a0","98acdc");KS=("801c34","d03444","ff7c68")
-CLOTH={"":("1c3c74","2c68ac","5ca4dc"),"leather":("4c2814","885028","c48c50"),"frostcoat":("3c6c98","78b4d8","c0ecfc"),"firerobe":("701c10","c0401c","f88c38"),"skyplate":("50587c","98a4c4","e8f0ff")}
+CLOTH={"":("1c3c74","2c68ac","5ca4dc"),"leather":("4c2814","885028","c48c50"),"frostcoat":("3c6c98","78b4d8","c0ecfc"),"firerobe":("701c10","c0401c","f88c38"),"skyplate":("50587c","98a4c4","e8f0ff"),"ranger":("1c4028","347848","78b868"),"star_armor":("283070","5468c8","b0c8ff"),"shadow_armor":("1c1430","3c2c5c","74589c"),"star_robe":("b8b4d8","e8e8fc","ffffff")}
 # 7/8 = Zierfarbe der Rüstung: Schulterstücke, Fellkragen, Goldsaum
 def trim(p,a,b): q=dict(p);q["7"]=p["7"];q["y"]=hexc(a);q["z"]=hexc(b);return q
 AR={"":((None,None,None),None),
 "leather":(({13:"_yyz__________zyy_",14:"yzzy__________yzzy",18:"___y_y_y__y_y_y___"},{13:"_yyz__________zyy_",14:"yzzy__________yzzy"},{14:"_______zzy________",15:"_______yyy________"}),("34180c","a87040")),
 "frostcoat":(({12:"___yzzzzzzzzzzy___",13:"__yz__________zy__",19:"___zyzyzzyzyzz____"},{12:"___yzzzzzzzzzzy___",19:"___zyzyzzyzyzz____"},{12:"___zzzzzzzzzz_____",19:"____zyzyzzyzy_____"}),("c8d8e8","ffffff")),
 "firerobe":(({14:"_y______zz______y_",18:"___y___zyyz___y___",19:"___zyzyzyyzyzyz___"},{19:"___zyzyzyzyzyzy___"},{18:"____y___zy___y____",19:"____zyzyzyzyzyz___"}),("e8a830","fff090")),
-"skyplate":(({13:"_zzy__________yzz_",14:"zyyz__yzzzzy__zyyz",15:"______zyyyyz______",16:"_______zyyz_______"},{13:"_zzy__________yzz_",14:"zyyz__yzzzzy__zyyz",15:"______zyyyyz______"},{14:"_____yzzy_zyy_____",15:"______zyyy________"}),("a87c28","ffe070"))}
+"skyplate":(({13:"_zzy__________yzz_",14:"zyyz__yzzzzy__zyyz",15:"______zyyyyz______",16:"_______zyyz_______"},{13:"_zzy__________yzz_",14:"zyyz__yzzzzy__zyyz",15:"______zyyyyz______"},{14:"_____yzzy_zyy_____",15:"______zyyy________"}),("a87c28","ffe070")),
+"ranger":(({13:"_yyz__________zyy_",18:"___y_y_y__y_y_y___",19:"____y_y_yy_y_y____"},{13:"_yyz__________zyy_",19:"____y_y_yy_y_y____"},{14:"_______zzy________",19:"_____y_y_y_y______"}),("5c3418","d8b060")),
+"star_armor":(({13:"_zzy__________yzz_",14:"zyyz____zz____zyyz",15:"_______zyyz_______",16:"________zz________",19:"___y_y_y__y_y_y___"},{13:"_zzy__________yzz_",14:"zyyz____zz____zyyz",15:"_______zyyz_______"},{14:"_____yzzy_zz______",19:"_____y_y_y_y______"}),("d09828","fff0a0")),
+"shadow_armor":(({13:"_zy____________yz_",14:"zyy____________yyz",16:"_______zzzz_______",19:"___z__z__z__z_z___"},{13:"_zy____________yz_",14:"zyy____________yyz",19:"___z__z__z__z_z___"},{14:"_____yyz__________",16:"________zz________"}),("802858","ff70c0")),
+"star_robe":(({12:"___zyzyzzyzyzz____",14:"_y______zz______y_",16:"_______zyyz_______",19:"___zyzyzyyzyzyz___"},{12:"___zyzyzzyzyzz____",15:"________zz________",19:"___zyzyzyzyzyzy___"},{14:"_________z________",19:"____zyzyzyzyzyz___"}),("4868d0","ffd860"))}
 CAPE=({},{12:"_____zyyyyyyz_____",13:"____zyyyyyyyyz____",14:"____zyyyyyyyyz____",15:"___zyyyyyyyyyyz___",16:"___zyyyyyyyyyyz___",17:"___zyyyyyyyyyyz___",18:"__zyyyyyyyyyyyyz__",19:"__zyyzyyyyyyzyyz__"},{13:"_zyyy_____________",14:"zyyyy_____________",15:"zyyyyy____________",16:"zyyyyy____________",17:"zyyyyy____________",18:"zyyyyyy___________",19:"zyzyyzy___________"})
 def merge(a,b):
     a=dict(a or {})
@@ -72,16 +195,28 @@ for an,(ov,tr) in AR.items():
                 # Umhang nutzt eigene Zeichen, damit er die Zierfarbe nicht überschreibt
                 p["Y"],p["Z"]=c1,c2;cp=[{y:r.replace("y","Y").replace("z","Z") for y,r in q.items()} for q in CAPE]
                 o=[merge(q,c) for q,c in zip(o,cp)]
-            fig("kael"+("_"+an if an else "")+("_tide" if tide else "")+("_cape" if cape else ""),p,*o)
+            kael("kael"+("_"+an if an else "")+("_tide" if tide else "")+("_cape" if cape else ""),p,*o)
 # getragener Schild: vorn am Arm, hinten auf dem Rücken, seitlich am Arm
 W=[]
-for r,e in((("5c3418","946034","cc9c60"),"e0c890"),(("505c74","8494ac","d0dce8"),"f0c850"),(("6878b8","a8c8f0","ffffff"),"e8b0f8")):
-    r=ramp(*r);fr=[]
-    for k in range(3):
-        a=new(22,28);x,y,w,h=((14,15,5,7),(6,14,9,9),(9,15,6,7))[k]
+for r,e in((("5c3418","946034","cc9c60"),"e0c890"),(("505c74","8494ac","d0dce8"),"f0c850"),(("6878b8","a8c8f0","ffffff"),"e8b0f8"),(("3c5878","7098c0","d0e8fc"),"f4f8ff"),(("283070","5468c8","b0c8ff"),"ffe070")):
+    r=ramp(*r);e=hexc(e);fr=[]
+    def kite(c,x,y,w,h,back=False): # Drachenschild
         for j in range(h):
-            q=0 if j<h-3 else j-(h-4);rect(a,x+q//2+(q>0 and w<7)*0,y+j,max(1,w-2*(q//2)),1,r[1]);a[y+j,x+q//2]=r[2];a[y+j,x+w-1-q//2]=r[0]
-        rect(a,x+w//2,y+1,1,h-2,hexc(e));rect(a,x+1,y+2,w-2,1,hexc(e));fr.append(outline(a))
+            q=w/2 if j<h*.5 else max(1,w/2*(1-((j-h*.5)/(h*.52))**1.6))
+            x0,x1=int(round(x+w/2-q)),int(round(x+w/2+q))
+            for i in range(x0,x1): c[y+j,i]=r[2 if i<x0+2 and j<h*.6 else 0 if i>=x1-1 or j>h*.8 else 1]
+        rect(c,x+1,y+1,w-2,1,e)
+        for j in range(1,h-2): c[y+j,x+w//2]=e
+        if w>6: rect(c,x+2,y+int(h*.42),w-4,1,e)
+    for k in range(6):
+        c=new(32,32)
+        if k==0: kite(c,18,15,10,12)       # Rücken, von vorn: lugt über die Schulter
+        if k==1: kite(c,10,18,12,12)       # Rücken, von hinten: ganz zu sehen
+        if k==2: kite(c,6,18,6,12)         # Rücken, von der Seite
+        if k==3: kite(c,9,17,14,14)        # erhoben, nach vorn
+        if k==4: kite(c,9,12,14,13)        # erhoben, nach hinten
+        if k==5: kite(c,21,15,7,15)        # erhoben, zur Seite
+        fr.append(outline(c))
     W.append(np.concatenate(fr,1))
 save(np.concatenate(W,0),S+"worn.png")
 BD={9:"___b__________b___",10:"__233cc22cc332____"[:18],11:"___2333443332_____",12:"____23344332______",13:"_____233332_______",14:"_______22_________"}

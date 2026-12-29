@@ -30,6 +30,94 @@
     "coins": 28,
     "need": {},
     "once": false
+   },
+   {
+    "item": "arrow_fire",
+    "n": 5,
+    "coins": 8,
+    "need": {
+     "ember_ore": 1,
+     "arrow": 5
+    },
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "bomb2",
+    "n": 2,
+    "coins": 12,
+    "need": {
+     "bomb": 2,
+     "flint": 1
+    },
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "bomb_remote",
+    "n": 1,
+    "coins": 120,
+    "need": {
+     "flint": 3,
+     "steel": 1
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "powder",
+    "n": 1,
+    "coins": 110,
+    "need": {
+     "flint": 4,
+     "ember_ore": 4
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "hilt",
+    "n": 1,
+    "coins": 120,
+    "need": {
+     "steel": 2,
+     "magic_crystal": 1
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "bow2",
+    "n": 1,
+    "coins": 120,
+    "need": {
+     "old_wood": 3,
+     "steel": 2
+    },
+    "once": true,
+    "if": "has:bow:1"
+   },
+   {
+    "item": "string",
+    "n": 1,
+    "coins": 140,
+    "need": {
+     "hide": 3,
+     "magic_crystal": 2
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "whet2",
+    "n": 1,
+    "coins": 180,
+    "need": {
+     "steel": 4,
+     "star_ore": 1
+    },
+    "once": true,
+    "if": "has:whet1:1"
    }
   ]
  },
@@ -64,6 +152,30 @@
     "coins": 8,
     "need": {},
     "once": false
+   },
+   {
+    "item": "star_meal",
+    "n": 1,
+    "coins": 90,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "amu_guard",
+    "n": 1,
+    "coins": 160,
+    "need": {},
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "arrow",
+    "n": 10,
+    "coins": 12,
+    "need": {},
+    "once": false,
+    "if": ""
    }
   ]
  },
@@ -98,6 +210,14 @@
     "coins": 120,
     "need": {},
     "once": true
+   },
+   {
+    "item": "arrow",
+    "n": 10,
+    "coins": 12,
+    "need": {},
+    "once": false,
+    "if": ""
    }
   ]
  },
@@ -113,6 +233,50 @@
      "star_shard": 4
     },
     "once": true
+   },
+   {
+    "item": "star_bow",
+    "n": 1,
+    "coins": 200,
+    "need": {
+     "star_ore": 2,
+     "magic_crystal": 3
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "star_shield",
+    "n": 1,
+    "coins": 220,
+    "need": {
+     "star_ore": 2,
+     "steel": 3
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "long",
+    "n": 1,
+    "coins": 240,
+    "need": {
+     "star_ore": 2,
+     "gem": 1
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "star_armor",
+    "n": 1,
+    "coins": 300,
+    "need": {
+     "star_ore": 4,
+     "steel": 4
+    },
+    "once": true,
+    "if": ""
    }
   ]
  },
@@ -144,6 +308,28 @@
      "iron": 6
     },
     "once": true
+   },
+   {
+    "item": "shadow_armor",
+    "n": 1,
+    "coins": 280,
+    "need": {
+     "shadow_dust": 8,
+     "hide": 4
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "focus",
+    "n": 1,
+    "coins": 160,
+    "need": {
+     "magic_crystal": 4,
+     "star_dust": 2
+    },
+    "once": true,
+    "if": ""
    }
   ]
  },
@@ -178,6 +364,14 @@
     "coins": 8,
     "need": {},
     "once": false
+   },
+   {
+    "item": "arrow",
+    "n": 10,
+    "coins": 12,
+    "need": {},
+    "once": false,
+    "if": ""
    }
   ]
  },
@@ -205,6 +399,30 @@
     "coins": 28,
     "need": {},
     "once": false
+   },
+   {
+    "item": "knife",
+    "n": 5,
+    "coins": 15,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "smoke",
+    "n": 1,
+    "coins": 18,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "ring_time",
+    "n": 1,
+    "coins": 350,
+    "need": {},
+    "once": true,
+    "if": ""
    }
   ]
  },
@@ -239,6 +457,22 @@
     "coins": 60,
     "need": {},
     "once": false
+   },
+   {
+    "item": "frost_berries",
+    "n": 1,
+    "coins": 14,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "heart_bread",
+    "n": 1,
+    "coins": 32,
+    "need": {},
+    "once": false,
+    "if": ""
    }
   ]
  },
@@ -271,6 +505,48 @@
      "ice_crystal": 5
     },
     "once": true
+   },
+   {
+    "item": "ranger",
+    "n": 1,
+    "coins": 80,
+    "need": {
+     "hide": 4
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "steel_shield",
+    "n": 1,
+    "coins": 120,
+    "need": {
+     "steel": 3
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "frost_boots",
+    "n": 1,
+    "coins": 90,
+    "need": {
+     "ice_crystal": 4,
+     "hide": 2
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "arrow_frost",
+    "n": 5,
+    "coins": 8,
+    "need": {
+     "ice_crystal": 1,
+     "arrow": 5
+    },
+    "once": false,
+    "if": ""
    }
   ]
  },
@@ -305,6 +581,38 @@
     "coins": 30,
     "need": {},
     "once": false
+   },
+   {
+    "item": "fire_powder",
+    "n": 1,
+    "coins": 10,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "frost_powder",
+    "n": 1,
+    "coins": 10,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "star_torch",
+    "n": 1,
+    "coins": 15,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "arrow",
+    "n": 10,
+    "coins": 12,
+    "need": {},
+    "once": false,
+    "if": ""
    }
   ]
  },
@@ -361,6 +669,46 @@
     "coins": 30,
     "need": {},
     "once": false
+   },
+   {
+    "item": "arrow",
+    "n": 10,
+    "coins": 12,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "bow",
+    "n": 1,
+    "coins": 60,
+    "need": {},
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "knife",
+    "n": 5,
+    "coins": 15,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "lantern",
+    "n": 1,
+    "coins": 45,
+    "need": {},
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "old_wood",
+    "n": 1,
+    "coins": 8,
+    "need": {},
+    "once": false,
+    "if": ""
    }
   ]
  },
@@ -385,6 +733,58 @@
      "iron": 3
     },
     "once": true
+   },
+   {
+    "item": "steel",
+    "n": 1,
+    "coins": 8,
+    "need": {
+     "iron": 2
+    },
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "whet1",
+    "n": 1,
+    "coins": 60,
+    "need": {
+     "iron": 4,
+     "tooth": 2
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "quiver",
+    "n": 1,
+    "coins": 50,
+    "need": {
+     "hide": 3
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "bombbag",
+    "n": 1,
+    "coins": 60,
+    "need": {
+     "hide": 3,
+     "flint": 1
+    },
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "rim",
+    "n": 1,
+    "coins": 80,
+    "need": {
+     "steel": 2
+    },
+    "once": true,
+    "if": ""
    }
   ]
  },
@@ -409,6 +809,123 @@
      "slime": 3
     },
     "once": false
+   },
+   {
+    "item": "potion_m",
+    "n": 1,
+    "coins": 15,
+    "need": {
+     "herb": 2,
+     "slime": 2
+    },
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "tea",
+    "n": 1,
+    "coins": 6,
+    "need": {
+     "herb": 2
+    },
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "mana_l",
+    "n": 1,
+    "coins": 20,
+    "need": {
+     "magic_crystal": 1,
+     "slime": 3
+    },
+    "once": false,
+    "if": ""
+   }
+  ]
+ },
+ "nara": {
+  "title": "brew",
+  "sell": true,
+  "rows": [
+   {
+    "item": "elixir",
+    "n": 1,
+    "coins": 30,
+    "need": {
+     "star_dust": 2,
+     "herb": 3
+    },
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "potion_l",
+    "n": 1,
+    "coins": 20,
+    "need": {
+     "herb": 3,
+     "heart_fruit": 1
+    },
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "seed",
+    "n": 1,
+    "coins": 30,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "light_orb",
+    "n": 3,
+    "coins": 18,
+    "need": {},
+    "once": false,
+    "if": ""
+   },
+   {
+    "item": "mana_l",
+    "n": 1,
+    "coins": 20,
+    "need": {
+     "magic_crystal": 1,
+     "slime": 3
+    },
+    "once": false,
+    "if": ""
+   }
+  ]
+ },
+ "jafar": {
+  "title": "shop",
+  "sell": true,
+  "rows": [
+   {
+    "item": "crossbow",
+    "n": 1,
+    "coins": 300,
+    "need": {},
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "amu_wise",
+    "n": 1,
+    "coins": 220,
+    "need": {},
+    "once": true,
+    "if": ""
+   },
+   {
+    "item": "mana_s",
+    "n": 1,
+    "coins": 25,
+    "need": {},
+    "once": false,
+    "if": ""
    }
   ]
  }

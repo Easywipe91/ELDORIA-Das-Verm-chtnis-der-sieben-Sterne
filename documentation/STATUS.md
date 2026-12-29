@@ -1,10 +1,11 @@
-# Entwicklungsstand 0.9.0
+# Entwicklungsstand 0.10.0
 
 „Getestet“ heißt: automatisch geprüft oder am Bild kontrolliert. „Abgenommen“ ist noch nichts, das entscheidet Jan.
 
 | Bereich | Zustand | Umfang |
 |---|---|---|
-| Kampf nach Vorgabe | Getestet | Hieb, Aufladen, Wirbel, Schild, Rolle, Rückstoß |
+| Kampf nach Vorgabe | Getestet | Hieb, Aufladeschlag mit voller Drehung, Wirbel, Schild, Rolle, Rückstoß |
+| Neue Animationen | In Arbeit | nur Kael (23 Bilder je Richtung), übrige Figuren warten auf Jans OK |
 | Gegner | Getestet | 40 Arten und ein Zahnrad-Hindernis, Schwächen je Element |
 | Minibosse | Getestet | 7 |
 | Hauptbosse | Getestet | Dorngar, Aion, Neryx, Ignar, Kharum, Zephar, Veyra (**7 von 7**), dazu Morvath und Vaelkor, je 3 Phasen und eigene Mechanik |
@@ -13,31 +14,33 @@
 | Optionale Dungeons | Geplant | 0 von 5 |
 | Hauptgeschichte | Getestet | Kapitel 1 bis 8, Ende A und B. **Geheimes Ende fehlt** |
 | Nebenquests | In Arbeit | 21 von 30 |
-| Zauber | In Arbeit | Feuerstoß, Eisgeschoss, Windstoß, Zeitverlangsamung, Schattenkugel, Sternenexplosion, 6 von 8 |
-| Werkzeuge | In Arbeit | Lichtbogen, Bomben, Greifhaken, Erdhammer, Windmantel, Schattenmantel |
-| Ausrüstung | In Arbeit | 6 Schwerter, 3 Schilde, 4 Rüstungen, 6 Ringe, 2 Stiefel, 2 Mäntel |
+| Zauber | Getestet | dazu Lichtstrahl und Erdspalte; ihre Fundorte in optionalen Dungeons folgen mit 0.11.0 |
+| Werkzeuge und Fernwaffen | Getestet | dazu Bögen, Armbrust, Wurfmesser, Pfeilarten, Pulver, Laterne, weitere Bomben |
+| Ausrüstung | Getestet | 160 Items insgesamt, jedes mit Bild, Text und Fundort |
 | Ausrüstung an der Figur sichtbar | Getestet | Rüstung, Klinge, Schild, Gezeitenstiefel, Windmantel |
 | Nahrung mit Laufzeit | Getestet | 5 Gerichte, stapelt nicht |
 | Schmieden, Händler, Grill | Getestet | 15 Läden |
 | Schnellreise über Schreine | Getestet | |
 | Minispiele | In Arbeit | Angeln, Arena, Wettrennen, Sprungprüfung, Bogenschießen, 5 von 7 |
 | Breitbild | Getestet | bis 32:9, abschaltbar; Dungeons behalten Ränder |
-| Inventar, Questlog, Karten, Menüs | Getestet | Ablegen und Sortieren fehlen |
+| Inventar, Questlog, Karten, Menüs | Getestet | mit Sortieren, Ablegen, Schnellwahl, Abschluss-Übersicht |
 | Speichern | Getestet | 3 Plätze, Autosave, Backup, alte Stände werden übernommen |
 | Lichteffekte | Getestet | abschaltbar |
 | Tag/Nacht, Regen, Schnee, Asche, Sand | Implementiert | nur Stimmung, keine Tagesabläufe |
 | Musik, Klänge | Implementiert | 28 Stücke, **nicht probegehört** |
 | Controller | Implementiert | Eingaben simuliert, **kein echtes Gerät getestet** |
 | Deutsch, Englisch | Getestet | alle Texte vorhanden |
-| Barrierefreiheit | In Arbeit | Textgröße fehlt |
-| Begleiter, New Game Plus | Geplant | |
+| Barrierefreiheit | Implementiert | Großer Text, Blitze, Wackeln, Tasten einstellbar |
+| Weiche Bewegung | Getestet | bei 144 Bildern/s gemessen: gleichmäßig 2 bis 3 Pixel je Bild (vorher 0 bis 8), abschaltbar. Nicht auf echter Grafikkarte |
+| Neues Spiel + | Getestet | |
+| Begleiter | Geplant | |
 | Windows-Build | Implementiert | gebaut, **von Claude nicht auf Windows gestartet** |
 | Linux-Build | Getestet | startet bis ins Hauptmenü |
 
 ## Letzter Testlauf
-- `--test`: 208 Prüfungen, 0 Fehler.
-- `--bot`: Kapitel 1 bis 8 mit beiden Enden am Stück durchgespielt, 125 Prüfungen, 0 Fehler. 1:28 h Spielzeit des Bots.
-- Der Bot wurde 35-mal bei wenig Leben geheilt. Über die Schwierigkeit sagt der Lauf deshalb wenig.
+- `--test`: 253 Prüfungen, 0 Fehler.
+- `--k2` bis `--k8`: jedes Kapitel einzeln durchgespielt, 0 Fehler. Der Lauf am Stück (`--bot`) ist für diese Version noch nicht abgeschlossen.
+- `--glatt` mit `--fixed-fps 144` speichert jedes gezeichnete Bild, um die Laufruhe zu messen.
 
 ## Entscheidungen
 - Der Chronostempel steht in den Frostgipfeln, weil die Vorlage dort keinen Hauptdungeon nennt.
@@ -55,4 +58,4 @@
 - Leistung mit Lichteffekten ist auf echter Grafikkarte nicht gemessen.
 
 ## Nächster Schritt
-1.0: fünf optionale Dungeons, geheimes Ende, restliche Nebenquests und Minispiele, Feinschliff nach Jans Rückmeldung.
+0.11.0: fünf optionale Dungeons. Danach 1.0.0: geheimes Ende, restliche Nebenquests und Minispiele, Feinschliff nach Jans Rückmeldung.

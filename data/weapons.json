@@ -1,4 +1,74 @@
 {
+ "broken_blade": {
+  "damage": 3,
+  "reach": 10,
+  "width": 14,
+  "time": 0.17,
+  "active": [
+   0.02,
+   0.12
+  ],
+  "recover": 0.03,
+  "knock": 90,
+  "charge": 0.5,
+  "charge_mult": 2.0,
+  "charge_reach": 5,
+  "spin_mult": 2.0
+ },
+ "sun_blade": {
+  "damage": 9,
+  "reach": 18,
+  "width": 17,
+  "time": 0.2,
+  "active": [
+   0.03,
+   0.14
+  ],
+  "recover": 0.05,
+  "knock": 170,
+  "charge": 0.6,
+  "charge_mult": 2.0,
+  "charge_reach": 9,
+  "spin_mult": 2.2
+ },
+ "bow": {
+  "damage": 3,
+  "speed": 190,
+  "cd": 0.42
+ },
+ "bow2": {
+  "damage": 5,
+  "speed": 215,
+  "cd": 0.32
+ },
+ "star_bow": {
+  "damage": 8,
+  "speed": 240,
+  "cd": 0.3
+ },
+ "crossbow": {
+  "damage": 4,
+  "mana": 4,
+  "speed": 220
+ },
+ "knife": {
+  "damage": 4,
+  "speed": 210
+ },
+ "lorb": {
+  "damage": 3,
+  "speed": 130
+ },
+ "ray": {
+  "damage": 9,
+  "mana": 4,
+  "speed": 0
+ },
+ "earth": {
+  "damage": 8,
+  "mana": 4,
+  "speed": 150
+ },
  "sword": {
   "damage": 2,
   "reach": 13,

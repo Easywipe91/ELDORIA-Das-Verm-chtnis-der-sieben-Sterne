@@ -2880,7 +2880,931 @@
   "Star Amulet"
  ],
  "id_amulet": [
-  "Warm wie eine Hand.",
-  "Warm as a hand."
+  "Warm wie eine Hand. Magie kehrt etwas schneller zurück.",
+  "Warm as a hand. Magic returns a little faster."
+ ],
+ "i_potion_m": [
+  "Mittlerer Heiltrank",
+  "Medium Potion"
+ ],
+ "id_potion_m": [
+  "Heilt 5 Herzen.",
+  "Heals 5 hearts."
+ ],
+ "i_elixir": [
+  "Sternenelixier",
+  "Star Elixir"
+ ],
+ "id_elixir": [
+  "Füllt Herzen und Magie ganz auf.",
+  "Fully restores hearts and magic."
+ ],
+ "i_life_elixir": [
+  "Lebenselixier",
+  "Elixir of Life"
+ ],
+ "id_life_elixir": [
+  "Alle Herzen und 90 s Schutz.",
+  "All hearts and 90 s of defense."
+ ],
+ "i_revive": [
+  "Wiederbelebungskristall",
+  "Revival Crystal"
+ ],
+ "id_revive": [
+  "Rettet dich einmal von selbst.",
+  "Saves you once, on its own."
+ ],
+ "i_heart_fruit": [
+  "Herzfrucht",
+  "Heart Fruit"
+ ],
+ "id_heart_fruit": [
+  "Heilt 3 Herzen.",
+  "Heals 3 hearts."
+ ],
+ "i_mana_l": [
+  "Große Manaportion",
+  "Large Mana Potion"
+ ],
+ "id_mana_l": [
+  "Füllt die Magie ganz auf.",
+  "Fully restores magic."
+ ],
+ "i_star_dust": [
+  "Sternenstaub",
+  "Stardust"
+ ],
+ "id_star_dust": [
+  "5 Magie. Zutat für Elixiere.",
+  "5 magic. Used for elixirs."
+ ],
+ "i_mana_flask": [
+  "Magieflasche",
+  "Magic Flask"
+ ],
+ "id_mana_flask": [
+  "Jede Flasche: 5 mehr Magie.",
+  "Each flask: 5 more magic."
+ ],
+ "i_bomb2": [
+  "Große Bombe",
+  "Big Bomb"
+ ],
+ "id_bomb2": [
+  "Mehr Wucht, größerer Radius.",
+  "More power, wider blast."
+ ],
+ "i_bomb_remote": [
+  "Fernzünder",
+  "Remote Fuse"
+ ],
+ "id_bomb_remote": [
+  "Bombe legen, nochmal drücken: zünden.",
+  "Drop a bomb, press again to detonate."
+ ],
+ "i_smoke": [
+  "Rauchbombe",
+  "Smoke Bomb"
+ ],
+ "id_smoke": [
+  "Gegner verlieren dich 5 s aus den Augen.",
+  "Foes lose sight of you for 5 s."
+ ],
+ "i_knife": [
+  "Wurfmesser",
+  "Throwing Knife"
+ ],
+ "id_knife": [
+  "Fliegt weit, trifft auch Kristalle.",
+  "Flies far, hits crystals too."
+ ],
+ "i_seed": [
+  "Magische Saat",
+  "Magic Seed"
+ ],
+ "id_seed": [
+  "Eine Blüte voller Herzen.",
+  "A blossom full of hearts."
+ ],
+ "i_fire_powder": [
+  "Feuerpulver",
+  "Fire Powder"
+ ],
+ "id_fire_powder": [
+  "Flammenstoß ohne Magie.",
+  "Burst of flame without magic."
+ ],
+ "i_frost_powder": [
+  "Frostpulver",
+  "Frost Powder"
+ ],
+ "id_frost_powder": [
+  "Friert ein, ohne Magie.",
+  "Freezes without magic."
+ ],
+ "i_light_orb": [
+  "Lichtkugel",
+  "Light Orb"
+ ],
+ "id_light_orb": [
+  "Wurfkugel. Lässt Kristalle leuchten.",
+  "Throwable. Makes crystals glow."
+ ],
+ "i_star_torch": [
+  "Sternenfackel",
+  "Star Torch"
+ ],
+ "id_star_torch": [
+  "60 s helles Licht.",
+  "60 s of bright light."
+ ],
+ "i_arrow": [
+  "Pfeile",
+  "Arrows"
+ ],
+ "id_arrow": [
+  "Für Bogen und Sternenbogen.",
+  "For bow and star bow."
+ ],
+ "i_arrow_fire": [
+  "Feuerpfeile",
+  "Fire Arrows"
+ ],
+ "id_arrow_fire": [
+  "Entzünden und schmelzen. Brauchen einen Bogen.",
+  "Ignite and melt. Need a bow."
+ ],
+ "i_arrow_frost": [
+  "Frostpfeile",
+  "Frost Arrows"
+ ],
+ "id_arrow_frost": [
+  "Frieren Gegner ein. Brauchen einen Bogen.",
+  "Freeze foes. Need a bow."
+ ],
+ "i_broken_blade": [
+  "Zerbrochene Klinge",
+  "Broken Blade"
+ ],
+ "id_broken_blade": [
+  "Kurz, aber jeder Treffer gibt Magie zurück.",
+  "Short, but every hit restores magic."
+ ],
+ "i_sun_blade": [
+  "Sonnenklinge",
+  "Sun Blade"
+ ],
+ "id_sun_blade": [
+  "Aufgeladen schießt sie einen Lichtbogen. Stark gegen Schatten.",
+  "Charged, it fires an arc of light. Strong against shadow."
+ ],
+ "i_bow": [
+  "Einfacher Bogen",
+  "Simple Bow"
+ ],
+ "id_bow": [
+  "Verschießt Pfeile.",
+  "Shoots arrows."
+ ],
+ "i_bow2": [
+  "Verbesserter Bogen",
+  "Improved Bow"
+ ],
+ "id_bow2": [
+  "Stärker und schneller.",
+  "Stronger and faster."
+ ],
+ "i_star_bow": [
+  "Sternenbogen",
+  "Star Bow"
+ ],
+ "id_star_bow": [
+  "Pfeile aus Licht durchschlagen Gegner.",
+  "Arrows of light pierce foes."
+ ],
+ "i_crossbow": [
+  "Magische Armbrust",
+  "Magic Crossbow"
+ ],
+ "id_crossbow": [
+  "Drei Bolzen auf einmal (4 Magie).",
+  "Three bolts at once (4 magic)."
+ ],
+ "i_steel_shield": [
+  "Stahlschild",
+  "Steel Shield"
+ ],
+ "id_steel_shield": [
+  "Kaum Rückstoß, hält auch Magie ab.",
+  "Barely any knockback, stops magic too."
+ ],
+ "i_star_shield": [
+  "Sternenschild",
+  "Star Shield"
+ ],
+ "id_star_shield": [
+  "Jeder Block gibt Magie. Dämpft Feuer und Frost.",
+  "Every block restores magic. Dampens fire and frost."
+ ],
+ "i_lantern": [
+  "Laterne",
+  "Lantern"
+ ],
+ "id_lantern": [
+  "Erhellt dunkle Räume, entzündet Schalen.",
+  "Lights dark rooms and braziers."
+ ],
+ "i_focus": [
+  "Sternenfokus",
+  "Star Focus"
+ ],
+ "id_focus": [
+  "Alle Zauber kosten 1 weniger und treffen härter.",
+  "All spells cost 1 less and hit harder."
+ ],
+ "i_rod": [
+  "Angel",
+  "Fishing Rod"
+ ],
+ "id_rod": [
+  "Zum Angeln an Ufern.",
+  "For fishing from the shore."
+ ],
+ "i_gold_rod": [
+  "Goldene Angel",
+  "Golden Rod"
+ ],
+ "id_gold_rod": [
+  "Fische beißen schneller, öfter Perlen.",
+  "Fish bite faster, more pearls."
+ ],
+ "i_ray": [
+  "Lichtstrahl",
+  "Light Ray"
+ ],
+ "id_ray": [
+  "Durchdringt alle Gegner in einer Linie (4 Magie).",
+  "Pierces every foe in a line (4 magic)."
+ ],
+ "i_earth": [
+  "Erdspalte",
+  "Earth Rift"
+ ],
+ "id_earth": [
+  "Reißt den Boden auf: Risse, Pflöcke, Gegner (4 Magie).",
+  "Splits the ground: cracks, pegs, foes (4 magic)."
+ ],
+ "i_clothes": [
+  "Abenteurerkleidung",
+  "Adventurer's Clothes"
+ ],
+ "id_clothes": [
+  "Bequem und geflickt.",
+  "Comfortable and patched."
+ ],
+ "i_ranger": [
+  "Waldläufergewand",
+  "Ranger's Garb"
+ ],
+ "id_ranger": [
+  "Fängt 25 % ab, macht schneller.",
+  "Absorbs 25 %, makes you faster."
+ ],
+ "i_star_armor": [
+  "Sternenrüstung",
+  "Star Armor"
+ ],
+ "id_star_armor": [
+  "Fängt 55 % ab, Magie kehrt schneller zurück.",
+  "Absorbs 55 %, magic returns faster."
+ ],
+ "i_shadow_armor": [
+  "Schattenrüstung",
+  "Shadow Armor"
+ ],
+ "id_shadow_armor": [
+  "Fängt 40 % ab, 2 mehr Schaden.",
+  "Absorbs 40 %, 2 more damage."
+ ],
+ "i_star_robe": [
+  "Legendäre Sternenrobe",
+  "Legendary Star Robe"
+ ],
+ "id_star_robe": [
+  "Das Gewand der Sternenmagier.",
+  "The garment of the star mages."
+ ],
+ "i_boots": [
+  "Normale Stiefel",
+  "Plain Boots"
+ ],
+ "id_boots": [
+  "Eingelaufen.",
+  "Well worn."
+ ],
+ "i_frost_boots": [
+  "Froststiefel",
+  "Frost Boots"
+ ],
+ "id_frost_boots": [
+  "Kein Rutschen, kein Frieren.",
+  "No slipping, no freezing."
+ ],
+ "i_light_cloak": [
+  "Lichtmantel",
+  "Cloak of Light"
+ ],
+ "id_light_cloak": [
+  "Ausweichen blendet Gegner und schützt länger.",
+  "Dodging dazzles foes and protects longer."
+ ],
+ "i_ring_treasure": [
+  "Ring der Schatzsuche",
+  "Ring of Treasure"
+ ],
+ "id_ring_treasure": [
+  "Zeigt verborgene Schätze in der Nähe.",
+  "Shows hidden treasure nearby."
+ ],
+ "i_ring_shadow": [
+  "Ring der Schatten",
+  "Ring of Shadows"
+ ],
+ "id_ring_shadow": [
+  "Gegner sehen dich erst spät.",
+  "Foes notice you late."
+ ],
+ "i_ring_time": [
+  "Ring der Zeit",
+  "Ring of Time"
+ ],
+ "id_ring_time": [
+  "Nach einem Treffer läuft alles kurz langsamer.",
+  "After a hit, everything slows for a moment."
+ ],
+ "i_amu_life": [
+  "Amulett des Lebens",
+  "Amulet of Life"
+ ],
+ "id_amu_life": [
+  "Heilt langsam, Tränke wirken stärker.",
+  "Heals slowly, potions work better."
+ ],
+ "i_amu_guard": [
+  "Amulett des Schutzes",
+  "Amulet of Protection"
+ ],
+ "id_amu_guard": [
+  "Fängt 15 % ab.",
+  "Absorbs 15 %."
+ ],
+ "i_amu_wise": [
+  "Amulett der Weisheit",
+  "Amulet of Wisdom"
+ ],
+ "id_amu_wise": [
+  "Zauber kosten 1 weniger.",
+  "Spells cost 1 less."
+ ],
+ "i_amu_soul": [
+  "Amulett der verlorenen Seele",
+  "Amulet of the Lost Soul"
+ ],
+ "id_amu_soul": [
+  "Besiegte Gegner geben Magie.",
+  "Defeated foes restore magic."
+ ],
+ "i_whet1": [
+  "Schärfung I",
+  "Sharpening I"
+ ],
+ "id_whet1": [
+  "Alle Klingen: 1 mehr Schaden.",
+  "All blades: 1 more damage."
+ ],
+ "i_whet2": [
+  "Schärfung II",
+  "Sharpening II"
+ ],
+ "id_whet2": [
+  "Alle Klingen: noch 2 mehr Schaden.",
+  "All blades: 2 more damage still."
+ ],
+ "i_hilt": [
+  "Leichter Griff",
+  "Light Hilt"
+ ],
+ "id_hilt": [
+  "Hiebe und Aufladen gehen schneller.",
+  "Faster swings and charging."
+ ],
+ "i_long": [
+  "Sternenschneide",
+  "Star Edge"
+ ],
+ "id_long": [
+  "Klingen reichen weiter.",
+  "Blades reach further."
+ ],
+ "i_string": [
+  "Neue Sehne",
+  "New String"
+ ],
+ "id_string": [
+  "Bögen: 2 mehr Schaden, schneller.",
+  "Bows: 2 more damage, faster."
+ ],
+ "i_quiver": [
+  "Großer Köcher",
+  "Big Quiver"
+ ],
+ "id_quiver": [
+  "Doppelt so viele Pfeile.",
+  "Twice as many arrows."
+ ],
+ "i_bombbag": [
+  "Bombentasche",
+  "Bomb Bag"
+ ],
+ "id_bombbag": [
+  "Doppelt so viele Bomben.",
+  "Twice as many bombs."
+ ],
+ "i_powder": [
+  "Feines Pulver",
+  "Fine Powder"
+ ],
+ "id_powder": [
+  "Bomben: größer und stärker.",
+  "Bombs: bigger and stronger."
+ ],
+ "i_rim": [
+  "Schildrand",
+  "Shield Rim"
+ ],
+ "id_rim": [
+  "Schilde: weniger Rückstoß, breiterer Schutz.",
+  "Shields: less knockback, wider guard."
+ ],
+ "i_steel": [
+  "Stahl",
+  "Steel"
+ ],
+ "id_steel": [
+  "Aus Eisen gebrannt.",
+  "Refined iron."
+ ],
+ "i_star_ore": [
+  "Sternenerz",
+  "Star Ore"
+ ],
+ "id_star_ore": [
+  "Vom Himmel gefallen.",
+  "Fallen from the sky."
+ ],
+ "i_magic_crystal": [
+  "Magiekristall",
+  "Magic Crystal"
+ ],
+ "id_magic_crystal": [
+  "Summt leise.",
+  "Hums softly."
+ ],
+ "i_elem_crystal": [
+  "Elementarkristall",
+  "Elemental Crystal"
+ ],
+ "id_elem_crystal": [
+  "Feuer, Frost und Blitz in einem Stein.",
+  "Fire, frost and lightning in one stone."
+ ],
+ "i_ess_light": [
+  "Lichtessenz",
+  "Light Essence"
+ ],
+ "id_ess_light": [
+  "Wärmt ohne zu brennen.",
+  "Warms without burning."
+ ],
+ "i_ess_shadow": [
+  "Schattenessenz",
+  "Shadow Essence"
+ ],
+ "id_ess_shadow": [
+  "Kälter als Nacht.",
+  "Colder than night."
+ ],
+ "i_ess_time": [
+  "Zeitessenz",
+  "Time Essence"
+ ],
+ "id_ess_time": [
+  "Tickt.",
+  "Ticks."
+ ],
+ "i_flint": [
+  "Feuerstein",
+  "Flint"
+ ],
+ "id_flint": [
+  "Schlägt Funken.",
+  "Strikes sparks."
+ ],
+ "i_old_wood": [
+  "Altes Holz",
+  "Old Wood"
+ ],
+ "id_old_wood": [
+  "Hart wie Stein.",
+  "Hard as stone."
+ ],
+ "i_tooth": [
+  "Monsterzahn",
+  "Monster Tooth"
+ ],
+ "id_tooth": [
+  "Spitz.",
+  "Pointy."
+ ],
+ "i_hide": [
+  "Monsterhaut",
+  "Monster Hide"
+ ],
+ "id_hide": [
+  "Zäh und warm.",
+  "Tough and warm."
+ ],
+ "i_shadow_dust": [
+  "Schattenstaub",
+  "Shadow Dust"
+ ],
+ "id_shadow_dust": [
+  "Rinnt durch die Finger nach oben.",
+  "Trickles upward through your fingers."
+ ],
+ "i_herb": [
+  "Kräuter",
+  "Herbs"
+ ],
+ "id_herb": [
+  "Greta erkennt sie am Geruch.",
+  "Greta knows them by smell."
+ ],
+ "i_gem": [
+  "Edelstein",
+  "Gem"
+ ],
+ "id_gem": [
+  "Funkelt in jeder Farbe.",
+  "Sparkles in every color."
+ ],
+ "i_tea": [
+  "Kräutertee",
+  "Herbal Tea"
+ ],
+ "id_tea": [
+  "1 Herz, 90 s Magie schneller.",
+  "1 heart, 90 s faster magic."
+ ],
+ "i_heart_bread": [
+  "Herzbrot",
+  "Heart Bread"
+ ],
+ "id_heart_bread": [
+  "5 Herzen, 45 s Schutz.",
+  "5 hearts, 45 s of defense."
+ ],
+ "i_star_meal": [
+  "Sternenmahl",
+  "Star Meal"
+ ],
+ "id_star_meal": [
+  "Alle Herzen, 120 s viel Kraft.",
+  "All hearts, 120 s of great power."
+ ],
+ "i_frost_berries": [
+  "Frostbeeren",
+  "Frost Berries"
+ ],
+ "id_frost_berries": [
+  "1 Herz, 90 s Schutz vor Frost und Feuer.",
+  "1 heart, 90 s of frost and fire resistance."
+ ],
+ "i_vault_key": [
+  "Schatzkammer-Schlüssel",
+  "Vault Key"
+ ],
+ "id_vault_key": [
+  "Für eine versiegelte Truhe.",
+  "For a sealed chest."
+ ],
+ "i_village_key": [
+  "Dorf-Schlüssel",
+  "Village Key"
+ ],
+ "id_village_key": [
+  "Öffnet Linas altes Haus in Hainfurt.",
+  "Opens Lina's old house in Hainfurt."
+ ],
+ "i_key_frag": [
+  "Schlüssel-Fragment",
+  "Key Fragment"
+ ],
+ "id_key_frag": [
+  "Drei ergeben den Ruinenschlüssel.",
+  "Three form the ruin key."
+ ],
+ "i_ruin_key": [
+  "Ruinenschlüssel",
+  "Ruin Key"
+ ],
+ "id_ruin_key": [
+  "Öffnet das Grabmal der Könige.",
+  "Opens the Tomb of Kings."
+ ],
+ "i_old_seal": [
+  "Altes Siegel",
+  "Old Seal"
+ ],
+ "id_old_seal": [
+  "Vom Tor der Vergessenen Mine.",
+  "From the gate of the Forgotten Mine."
+ ],
+ "i_star_seal": [
+  "Sternensiegel",
+  "Star Seal"
+ ],
+ "id_star_seal": [
+  "Der Schlüssel zur Sternenschmiede.",
+  "The key to the Star Forge."
+ ],
+ "i_crystal_shard": [
+  "Kristallscherbe",
+  "Crystal Shard"
+ ],
+ "id_crystal_shard": [
+  "Mordain tauscht sie.",
+  "Mordain trades for them."
+ ],
+ "i_old_coin": [
+  "Alte Münze",
+  "Old Coin"
+ ],
+ "id_old_coin": [
+  "Geprägt vor Arvands Zeit.",
+  "Minted before Arvand's time."
+ ],
+ "i_lost_page": [
+  "Verlorene Schriftrolle",
+  "Lost Scroll"
+ ],
+ "id_lost_page": [
+  "Ein Blatt aus der Chronik der Sternenmagier.",
+  "A leaf from the star mages' chronicle."
+ ],
+ "i_rare_flower": [
+  "Seltene Blume",
+  "Rare Flower"
+ ],
+ "id_rare_flower": [
+  "Riecht nach Regen.",
+  "Smells of rain."
+ ],
+ "i_fossil": [
+  "Fossil",
+  "Fossil"
+ ],
+ "id_fossil": [
+  "Ein Tier, das niemand mehr kennt.",
+  "A creature no one remembers."
+ ],
+ "i_artifact": [
+  "Geheimes Artefakt",
+  "Secret Artifact"
+ ],
+ "id_artifact": [
+  "Aus der Zeit der Sternenschmiede.",
+  "From the age of the Star Forge."
+ ],
+ "s_mower": [
+  "Rasenmäher: 80-mal Gras geschnitten",
+  "Lawn mower: cut grass 80 times"
+ ],
+ "s_angler": [
+  "Geduld: 10 Fänge",
+  "Patience: 10 catches"
+ ],
+ "s_wall": [
+  "Mauer aus Holz: 25 Angriffe geblockt",
+  "Wooden wall: blocked 25 attacks"
+ ],
+ "s_return": [
+  "Zurück an Absender: 5 Geschosse zurückgeworfen",
+  "Return to sender: reflected 5 shots"
+ ],
+ "s_whirl": [
+  "Drehwurm: 20 Schwertwirbel",
+  "Dizzy: 20 spin attacks"
+ ],
+ "s_boom": [
+  "Lautes Hobby: 15 Bomben gezündet",
+  "Loud hobby: set off 15 bombs"
+ ],
+ "s_pilgrim": [
+  "Pilger: an 14 Sternenschreinen gebetet",
+  "Pilgrim: prayed at 14 star shrines"
+ ],
+ "s_flawless": [
+  "Unberührt: Boss ohne Treffer besiegt",
+  "Untouched: beat a boss without a scratch"
+ ],
+ "s_friend": [
+  "Bester Freund: Flocke dreimal gestreichelt",
+  "Best friend: petted Flocke three times"
+ ],
+ "s_stars": [
+  "Sternengucker: um Mitternacht am Schrein im Flüsterpfad gebetet",
+  "Stargazer: prayed at the Whisper Path shrine at midnight"
+ ],
+ "buff_mp": [
+  "Magie",
+  "Magic"
+ ],
+ "buff_warm": [
+  "Wärme",
+  "Warmth"
+ ],
+ "bigtext": [
+  "Große Schrift",
+  "Large text"
+ ],
+ "smooth": [
+  "Weiche Bewegung",
+  "Smooth motion"
+ ],
+ "fps": [
+  "Bildrate anzeigen",
+  "Show frame rate"
+ ],
+ "stats": [
+  "Übersicht",
+  "Overview"
+ ],
+ "secret_found": [
+  "Geheimnis entdeckt!",
+  "Secret discovered!"
+ ],
+ "revived": [
+  "Der Kristall zerspringt. Du lebst!",
+  "The crystal shatters. You live!"
+ ],
+ "no_arrows": [
+  "Keine Pfeile.",
+  "No arrows."
+ ],
+ "no_bow": [
+  "Dafür brauchst du einen Bogen.",
+  "You need a bow for that."
+ ],
+ "rod_found": [
+  "Hier lehnt eine alte Angel. Du nimmst sie mit.",
+  "An old fishing rod leans here. You take it."
+ ],
+ "drop": [
+  "Ablegen",
+  "Drop"
+ ],
+ "sort": [
+  "Sortieren",
+  "Sort"
+ ],
+ "dropped": [
+  "Abgelegt",
+  "Dropped"
+ ],
+ "cant_drop": [
+  "Das behältst du lieber.",
+  "Better keep that."
+ ],
+ "drop_ask": [
+  "Nochmal drücken: 1 ablegen",
+  "Press again: drop 1"
+ ],
+ "tab_1": [
+  "Waffen",
+  "Weapons"
+ ],
+ "tab_2": [
+  "Ausrüstung",
+  "Equipment"
+ ],
+ "tab_3": [
+  "Werkzeuge und Zauber",
+  "Tools and spells"
+ ],
+ "tab_4": [
+  "Verbrauch",
+  "Consumables"
+ ],
+ "tab_5": [
+  "Materialien",
+  "Materials"
+ ],
+ "tab_6": [
+  "Questgegenstände",
+  "Quest items"
+ ],
+ "tab_7": [
+  "Sammelstücke",
+  "Collectibles"
+ ],
+ "tab_8": [
+  "Karten und Dokumente",
+  "Maps and documents"
+ ],
+ "sort_0": [
+  "Art",
+  "Type"
+ ],
+ "sort_1": [
+  "Seltenheit",
+  "Rarity"
+ ],
+ "sort_2": [
+  "Name",
+  "Name"
+ ],
+ "quick": [
+  "Schnellwahl",
+  "Quick select"
+ ],
+ "ngplus": [
+  "Neues Spiel +",
+  "New Game +"
+ ],
+ "ng_ask": [
+  "Nochmal bestätigen: Geschichte neu, Ausrüstung bleibt.",
+  "Confirm again: story restarts, gear stays."
+ ],
+ "ng_start": [
+  "Alles beginnt von vorn. Die Gegner sind stärker.",
+  "Everything begins anew. Foes are stronger."
+ ],
+ "st_total": [
+  "Abschluss",
+  "Completion"
+ ],
+ "st_main": [
+  "Hauptkapitel",
+  "Main chapters"
+ ],
+ "st_side": [
+  "Nebenquests",
+  "Side quests"
+ ],
+ "st_boss": [
+  "Bosse",
+  "Bosses"
+ ],
+ "st_mini": [
+  "Minibosse",
+  "Minibosses"
+ ],
+ "st_chest": [
+  "Truhen",
+  "Chests"
+ ],
+ "st_shard": [
+  "Sternensplitter",
+  "Star shards"
+ ],
+ "st_items": [
+  "Gegenstände",
+  "Items"
+ ],
+ "st_secret": [
+  "Geheimnisse",
+  "Secrets"
+ ],
+ "st_kills": [
+  "Besiegte Gegner",
+  "Foes defeated"
+ ],
+ "st_time": [
+  "Spielzeit",
+  "Play time"
+ ],
+ "st_ends": [
+  "Enden",
+  "Endings"
+ ],
+ "st_diff": [
+  "Schwierigkeit",
+  "Difficulty"
+ ],
+ "st_shots": [
+  "Schritte in km",
+  "Kilometers walked"
  ]
 }

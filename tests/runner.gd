@@ -13,7 +13,8 @@ func run() -> void:
 	M = get_parent(); W = M.world
 	seed(12345)
 	Controls.use_bot = true
-	Game.save_dir = "user://test_"
+	get_tree().physics_interpolation = false
+	Game.save_dir = "user://test%d_" % OS.get_process_id()
 	var keep := Game.set_.duplicate(true)
 	Game.set_.binds = {}
 	Game.set_.lang = 0
@@ -37,7 +38,9 @@ func run() -> void:
 	if a.has("--shots"): await shots()
 	if a.has("--shots2"): await shots2()
 	if a.has("--shots3"): await shots3()
+	if a.has("--film") and not a.has("--muster"): start_at(4); W.player.inv = 0; await film()
 	if a.has("--muster"): await muster()
+	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
 	Game.set_ = keep
 	Game.save_settings()
 	print("ERGEBNIS: %d Prüfungen, %d Fehler" % [n, bad])
@@ -663,6 +666,7 @@ func later() -> void:
 		step(40); ok(W.id == "hainfurt" and Game.quest("main8") == "done" and Game.flag("end_" + en) and Game.load_game(3) and Game.flag("end_" + en), "Ende %s läuft durch und ist gespeichert" % en)
 		M.enter("hainfurt", Vector2(110, 160)); ok(W.props.any(func(q): return q.key == "elenya_z") == (en == "a") and W.props.any(func(q): return q.key == "mira_z"), "Welt nach Ende " + en)
 	ok(Game.flag("seen_a") and Game.flag("seen_b"), "beide Enden erreichbar"); Game.slot = 1
+	items_test()
 	Game.new_state(); Game.s.quests = {"main6": -1}; var mg := Game.migrate(JSON.parse_string(JSON.stringify(Game.s)), 1); ok(mg.quests.get("main7", -5) == 0, "Stand aus 0.7.0 bekommt Kapitel 7")
 	p = arena_("arena", Vector2(160, 100)); W.load_map("arena", Vector2(160, 100)); Game.s.hp = 8
 	for i in 3000:
@@ -798,6 +802,9 @@ func chapter7() -> void:
 	ok(ptile().x < 12, "durch den Schleier"); clear_room(); use(ent("chest", "c7_hp")); leave("n", "v_push"); clear_room()
 	for i in 5:
 		if W.solved: break
+		if i > 0:      # Blöcke verschoben: Raum verlassen setzt sie zurück
+			if ptile().y < 4: veil(Vector2i(3, 3), "down", 30)
+			leave("s", "v_veil"); clear_room(); leave("n", "v_push"); clear_room()
 		for k in 4: if ptile().y > 3: veil(Vector2i(3, 5), "up", 30)
 		push(Vector2i(7, 4), 0)
 		for bx in [7, 12]:
@@ -891,6 +898,58 @@ func vaelkor_step(b, p: Player) -> void:
 		path_step(Vector2i(floori(q.x / 16), floori((q.y - 4) / 16)))
 		if ptile() == Vector2i(floori(q.x / 16), floori((q.y - 4) / 16)): step(1, keys_to(q - p.position, 3))
 	else: step(1, ["right"] if int(b.anim * 0.8) % 2 else ["left"])
+
+## Ausrüstung, Werkzeuge, Verbesserungen und Übersicht aus 0.10.0
+func use_(id: String, dir := Vector2.RIGHT, n := 1) -> void:
+	if n > 0: Game.give(id, n)
+	W.player.item_cd = 0; W.player.set_state(Player.S.MOVE); Game.s.item = id; W.player.face = dir; tap("item")
+func items_test() -> void:
+	print("Ausrüstung und Übersicht")
+	var p := arena_(); step(40)
+	use_("bow"); ok(W.ents.get_children().all(func(q): return not q is Shot), "Bogen ohne Pfeile schießt nicht")
+	Game.give("arrow", 10); var e: Enemy = W.spawn("skeleton", p.position + Vector2(60, 4)); var h: int = e.hp; use_("bow", Vector2.RIGHT, 0); step(30); ok(e.hp < h and Game.count("arrow") == 9, "Bogen trifft und verbraucht einen Pfeil")
+	h = e.hp; use_("arrow_frost", Vector2.RIGHT, 3); step(30); ok(e.st == "frozen" or e.hp < h, "Frostpfeil wirkt")
+	Game.give("quiver"); ok(Game.cap("arrow") == 60, "Köcher verdoppelt Pfeile"); Game.give("bombbag"); ok(Game.cap("bomb") == 20, "Bombentasche")
+	p = arena_(); step(40); e = W.spawn("skeleton", p.position + Vector2(40, 4)); var e2: Enemy = W.spawn("skeleton", p.position + Vector2(75, 4)); h = e.hp + e2.hp; Game.give("star_bow"); Game.give("arrow", 5); use_("star_bow", Vector2.RIGHT, 0); step(40); ok(e.hp + e2.hp <= h - 14, "Sternenbogen durchschlägt zwei Gegner")
+	p = arena_(); step(40); e = W.spawn("skeleton", p.position + Vector2(50, 4)); h = e.hp; use_("crossbow"); step(30); ok(e.hp < h and Game.s.mp < 17, "Armbrust")
+	p = arena_(); step(40); e = W.spawn("skeleton", p.position + Vector2(50, 4)); e2 = W.spawn("skeleton", p.position + Vector2(85, 4)); h = e.hp + e2.hp; use_("ray"); step(5); ok(e.hp + e2.hp < h - 9, "Lichtstrahl durchdringt")
+	p = arena_(); step(40); e = W.spawn("guard", p.position + Vector2(50, 0)); h = e.hp; use_("earth"); step(50); ok(e.hp < h or not e.alive, "Erdspalte trifft")
+	arena_("p_wall", Vector2(160, 110)); p = W.player; use_("earth", Vector2.UP); step(50); ok(Game.flag("crack_p_wall_9_5") or Game.flag("crack_p_wall_10_5"), "Erdspalte räumt Pflöcke")
+	p = arena_(); step(40); e = W.spawn("skeleton", p.position + Vector2(60, 0)); h = e.hp; use_("knife", Vector2.RIGHT, 5); step(30); ok(e.hp < h and Game.count("knife") == 4, "Wurfmesser")
+	p = arena_(); step(40); e = W.spawn("skeleton", p.position + Vector2(26, 0)); h = e.hp; use_("fire_powder", Vector2.RIGHT, 2); step(3); ok(e.hp < h, "Feuerpulver"); use_("smoke"); step(2); ok(not e.sees() and p.hidden_t > 4, "Rauch macht unsichtbar")
+	p = arena_(); step(40); e = W.spawn("golem", p.position + Vector2(50, 0)); h = e.hp; use_("bomb2"); step(100); ok(e.hp <= h - 10, "Große Bombe")
+	p = arena_(); Game.give("bomb", 3); use_("bomb_remote", Vector2.RIGHT, 1); step(150); ok(W.ents.get_children().any(func(q): return q is Fx and q.type == "bomb"), "Fernzünder wartet"); use_("bomb_remote", Vector2.RIGHT, 0); step(5); ok(not W.ents.get_children().any(func(q): return q is Fx and q.type == "bomb" and not q.is_queued_for_deletion()), "Fernzünder zündet")
+	p = arena_(); Game.s.hp = 2; use_("seed"); step(100); for q in 8: step(8, ["right"]); step(5, ["down"]); step(8, ["left"]); step(5, ["up"])
+	ok(Game.s.hp > 2, "Magische Saat heilt")
+	p = arena_("c_fire", Vector2(72, 80)); use_("lantern", Vector2.UP); ok(W.props.any(func(q): return q.type == "brazier" and q.on), "Laterne entzündet Schale"); use_("lantern", Vector2.DOWN, 0); ok(Game.s.lamp and p.lamp_l and p.lamp_l.enabled, "Laterne leuchtet")
+	p = arena_(); Game.give("revive"); Game.s.hp = 1; p.inv = 0; p.take_hit(2, p.position + Vector2(9, 0)); ok(Game.s.hp > 1 and p.state != Player.S.DEAD and Game.count("revive") == 0, "Wiederbelebungskristall")
+	p = arena_(); Game.s.max_hp = 20; Game.s.hp = 3; Game.s.mp = 1; Game.give("elixir"); Game.use_item("elixir"); ok(Game.s.hp == 20 and Game.s.mp == 20, "Sternenelixier")
+	var c0 := Game.spell_cost("fire"); Game.give("focus"); Game.give("amu_wise"); Game.equip("amu_wise"); ok(Game.spell_cost("fire") == c0 - 2 and Game.s.amu == "amu_wise", "Fokus und Amulett senken Kosten")
+	Game.give("mana_flask"); ok(Game.s.max_mp == 25, "Magieflasche"); var d0 := p.damage(); Game.give("whet1"); Game.give("whet2"); ok(p.damage() == d0 + 3, "Schärfungen")
+	for i in ["ranger", "star_armor", "shadow_armor", "star_robe"]: Game.give(i); Game.s.armor = i; ok(Game.kael() == "kael_" + i, i + " ist an der Figur sichtbar")
+	p = arena_(); Game.give("ring_time"); Game.equip("ring_time") if Game.s.ring != "ring_time" else null; p.inv = 0; p.take_hit(1, p.position + Vector2(9, 0)); ok(W.slow_t > 1, "Ring der Zeit")
+	p = arena_(); Game.give("sun_blade"); Game.s.weapon = "sun_blade"; p.face = Vector2.RIGHT; step(55, ["attack"]); step(2); step(3); ok(W.ents.get_children().any(func(q): return q is Shot and q.id == "sarrow"), "Sonnenklinge schießt aufgeladen")
+	p = arena_(); Game.give("light_cloak"); step(40); e = W.spawn("ghost", p.position + Vector2(20, 0)); e.st = "rest"; e.tm = 3; h = e.hp; tap("dodge"); ok(e.hp < h, "Lichtmantel blendet")
+	Game.new_state(); Game.give("iron", 10); Game.give("hide", 5); Game.s.coins = 500
+	var r: Array = Game.shops.brom.rows.filter(func(q): return q.item == "steel"); ok(Game.buy(r[0]) and Game.count("steel") == 1 and Game.count("iron") == 8, "Stahl brennen")
+	r = Game.shops.varek.rows.filter(func(q): return q.item == "whet2"); ok(not Game.check(r[0]["if"]), "Schärfung II erst nach Schärfung I"); 
+	ok(Game.shops.values().all(func(sh): return sh.rows.all(func(q): return Game.items.has(q.item) and q.need.keys().all(func(k): return Game.items.has(k)))), "alle Rezepte kennen ihre Zutaten")
+	ok(Game.items.keys().all(func(k): return Game.icons.has(k) and Game.lang.has("i_" + k) and Game.lang.has("id_" + k) and Game.items[k].source != ""), "jeder der %d Gegenstände hat Bild, Text und Fundort" % Game.items.size())
+	for i in 80: Game.stat("grass")
+	ok(Game.s.secret.has("mower"), "versteckte Aufgabe wird erkannt")
+	arena_(); for k in ["iron", "potion_s", "sword", "lantern", "bow"]: Game.give(k, 1)
+	tap("inventory"); for i in 9: tap("cycle"); step(1)
+	ok(M.menu.top().tab == 0, "neun Inventarbereiche"); tap("aim"); ok(M.menu.sorting == 1, "Sortieren"); M.menu.sorting = 0
+	while M.menu.rows()[M.menu.top().i][4] != "iron": tap("right"); if M.menu.top().i >= M.menu.rows().size() - 1: break
+	var ir := Game.count("iron"); tap("item"); tap("item"); ok(Game.count("iron") == ir - 1, "Ablegen nach Rückfrage"); M.menu.close()
+	step(30, ["cycle"]); ok(M.menu.open() and M.menu.top().s == "quick", "Schnellwahl"); step(2); tap("interact"); ok(not M.menu.open() and Game.s.item != "", "Schnellwahl wählt")
+	M.menu.push("stats"); step(3); ok(Game.percent() >= 0 and Game.percent() < 5, "Übersicht: neuer Stand bei %.1f %%" % Game.percent()); M.menu.close()
+	Game.s.quests = {"main8": -1}; Game.give("star_blade"); Game.give("lightbow"); Game.set_flag("seen_a"); Game.s.max_hp = 24; Game.new_game_plus()
+	ok(Game.quest("main") == "0" and Game.count("star_blade") == 1 and Game.s.max_hp == 24 and Game.s.ng == 1 and Game.flag("seen_a") and not Game.flag("boss_dorngar"), "Neues Spiel + behält Ausrüstung")
+	M.enter("arena", Vector2(160, 100)); var g := W.spawn("golem", Vector2(200, 60)); ok(g.hp == 27, "Neues Spiel +: stärkere Gegner")
+	M.enter("t_mini", Vector2(160, 130)); Game.set_flag("mini_t_mini"); W.load_map("t_mini", Vector2(160, 130)); W._reveal("mini"); var c1: int = Game.s.coins; for q in W.props: if q.key == "c_bow": W._open_chest(q)
+	ok(Game.s.coins == c1 + 50 and Game.flag("chest_c_bow"), "doppeltes Einzelstück wird zu Münzen")
+	Game.new_state()
 
 func veyra_step(b, p: Player) -> void:
 	if b.st == "stun": strike_at(b, p); return
@@ -1010,11 +1069,14 @@ func neryx_fight() -> void:
 		else: step()
 
 # ------------------------------------------------------------------ Bilder
-func snap(name_: String) -> void:
-	await RenderingServer.frame_post_draw
+## ONLY=a,b,c: nur diese Bilder aufnehmen (überspringt den Rest)
+func want(n_: String) -> bool: return OS.get_environment("ONLY") == "" or n_ in OS.get_environment("ONLY").split(",")
+func snap(name_: String, once := false) -> void:
+	if not want(name_): return
+	if not once: await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	var im := get_viewport().get_texture().get_image()
-	im.resize(960, int(960.0 * im.get_height() / im.get_width()), Image.INTERPOLATE_NEAREST)
+	if OS.get_environment("VOLL") == "": im.resize(960, int(960.0 * im.get_height() / im.get_width()), Image.INTERPOLATE_NEAREST)
 	im.save_png(OS.get_environment("SHOTS") + "/" + name_ + ".png")
 
 func shots() -> void:
@@ -1060,11 +1122,24 @@ func muster() -> void:
 			await snap("m_%s_%s" % [sc[0], v])
 	if OS.get_cmdline_user_args().has("--film"): await film()
 
+## Mit --fixed-fps 144: läuft das echte Spiel (nicht step) und speichert jedes gezeichnete Bild
+func glatt() -> void:
+	get_window().mode = Window.MODE_WINDOWED; get_window().size = Vector2i(1280, 720)
+	Game.set_.smooth = OS.get_environment("GROB") == ""; Game.apply_display()
+	Game.s.clock = 12.0; M.enter("hainfurt", Vector2(170, 215), Vector2.RIGHT); Controls.bot = {"right": 1.0}; M.auto_step = true
+	for i in 40: await get_tree().process_frame
+	for i in 50:
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(OS.get_environment("SHOTS") + "/s_%03d.png" % i)
+	M.auto_step = false
+
 func film() -> void:
+	get_window().mode = Window.MODE_WINDOWED; get_window().size = Vector2i(640, 360); await get_tree().process_frame; await get_tree().process_frame
 	# Jeder Rechenschritt wird ein Bild: echte 60 FPS
 	Game.s.clock = 10.0; Game.s.hp = 8; seed(4)
 	M.enter("hainfurt", Vector2(140, 215), Vector2.RIGHT)
-	var plan := [[70, ["right"]], [40, ["right", "up"]], [35, ["up"]], [50, ["left"]], [55, ["down"]], [1, ["attack"]], [24, []], [1, ["right", "dodge"]], [24, ["right"]], [20, []]]
+	var hit := [[1, ["attack"]], [16, []], [1, ["attack"]], [16, []], [1, ["attack"]], [22, []]]
+	var plan := [[12, []], [45, ["right"]]] + hit + [[24, ["down"]]] + hit + [[24, ["left"]]] + hit + [[1, ["right", "dodge"]], [24, ["right"]], [14, ["shield"]], [12, ["shield", "down"]], [10, ["down"]], [78, ["attack"]], [40, []], [30, ["right"]], [78, ["attack", "right"]], [40, []], [78, ["attack"]], [1, ["attack", "dodge"]], [50, ["right"]]]
 	var f := 0
 	var last := 0
 	var jit := 0
@@ -1072,11 +1147,12 @@ func film() -> void:
 		for i in p[0]:
 			M.hud.area_t = 0; step(1, p[1])
 			var sx := int(floorf(W.player.position.x + W.position.x + 0.5))
-			if f > 1 and absi(sx - last) == 1 and W.cam.x > 0 and W.cam.x < W.size.x * 16 - 320: jit += 1
+			if f > 1 and W.shake_ <= 0 and absi(sx - last) == 1 and W.cam.x > 0 and W.cam.x < W.size.x * 16 - 320: jit += 1
 			last = sx
-			await snap("g_%04d" % f); f += 1
+			await snap("g_%04d" % f, true); f += 1
 	# Ein Pixel ist erlaubt: der Moment, in dem die Kamera am Kartenrand losläuft
 	ok(jit <= 1, "kein Pixelzittern der Figur (%d)" % jit)
+	if OS.get_environment("KURZ") != "": return
 	Game.s.kills = 0; M.enter("t_mid", Vector2(200, 100), Vector2.LEFT); W.age = 1
 	for i in 170:
 		M.hud.area_t = 0; Game.s.hp = maxi(Game.s.hp, 4)
@@ -1090,6 +1166,7 @@ func film() -> void:
 		await snap("g_%04d" % f); f += 1
 
 func scene(n_: String, map: String, pos: Vector2, dr: Vector2, wait := 60) -> void:
+	if not want(n_): return
 	M.menu.close(); M.dialog.open = false; M.dialog.visible = false
 	M.enter(map, pos, dr); M.dialog.open = false; M.dialog.visible = false
 	for i in wait: Game.s.hp = Game.s.max_hp; step()
@@ -1125,6 +1202,7 @@ func shots2() -> void:
 	M.menu.push("map"); step(3); await snap("b7_karte"); M.menu.close(); M.menu.push("shop", {"id": "borin"}); step(3); await snap("b8_schmied")
 
 func boss_shot(n_: String, map: String, pos: Vector2, cond: Callable, extra := 0) -> void:
+	if not want(n_): return
 	M.enter(map, pos, Vector2.UP); M.dialog.open = false; M.dialog.visible = false
 	for i in 4000:
 		Game.s.hp = Game.s.max_hp; W.player.position = pos; step()
@@ -1172,6 +1250,14 @@ func shots3() -> void:
 	await scene("h6_herz", "herz", Vector2(160, 110), Vector2.UP); M.menu.push("choice"); step(3); await snap("h7_wahl"); M.menu.close()
 	for en in ["a", "b"]: for i in 5: M.menu.push("ending", {"e": en, "p": i}); step(150); await snap("i_%s%d" % [en, i + 1]); M.menu.close()
 	M.menu.push("ending", {"e": "a", "p": 5}); step(600); await snap("i_c"); M.menu.close()
+	Game.give("sun_blade"); Game.give("star_shield"); Game.s.shield = "star_shield"
+	for q in [["star_armor", "j1_sternenruestung"], ["shadow_armor", "j2_schattenruestung"], ["star_robe", "j3_sternenrobe"], ["ranger", "j4_waldlaeufer"]]:
+		Game.give(q[0]); Game.s.armor = q[0]; await scene(q[1], "hainfurt", Vector2(270, 200), Vector2.DOWN)
+	for k in Game.items: if not k in Game.DUNGEON_ITEMS: Game.give(k)
+	M.menu.push("inv"); step(3); await snap("j5_inventar"); M.menu.top().i = 40; step(3); await snap("j6_inventar2"); M.menu.close()
+	M.menu.push("stats"); step(3); await snap("j7_uebersicht"); M.menu.close(); M.menu.push("quick"); step(3); await snap("j8_schnellwahl"); M.menu.close()
+	M.menu.push("shop", {"id": "varek"}); step(3); await snap("j9_schmiede"); M.menu.close()
+	Game.set_.bigtext = true; M.dialog.start("rurik", ["rurik1"], []); step(200); await snap("j10_grosse_schrift"); Game.set_.bigtext = false; M.dialog._end(); M.menu.close()
 	M.menu.push("map"); Game.s.map = "himmel"
 	for k in Game.maps: if Game.maps[k].has("wpos"): Game.s.visited[k] = true
 	step(3); await snap("f6_karte")

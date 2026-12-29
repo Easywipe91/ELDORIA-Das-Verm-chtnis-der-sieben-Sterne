@@ -15,6 +15,7 @@ var tint := Color(1, 1, 1, 0)
 var shadow := 6.0
 var cast_: Sprite2D
 
+var last_pos := Vector2.INF
 var smooth := false              # neue Figuren: Bild 0 Stand, 1-8 Laufzyklus
 
 func walk_frame(dist: float) -> int: return 1 + int(dist / 4.6) % 8 if smooth else int(dist / 9.0) % 4
@@ -29,6 +30,7 @@ func make_sprite(tex: String, hf: int, vf := 1) -> void:
 	spr.vframes = vf
 	spr.centered = false
 	spr.offset = Vector2(-spr.texture.get_width() / hf / 2, 1 - spr.texture.get_height() / vf)
+	spr.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF   # sonst verzerrt sich die Figur beim Umdrehen
 	spr.material = ShaderMaterial.new()
 	spr.material.shader = _shader
 	add_child(spr)
@@ -40,13 +42,15 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, r, Color(0.05, 0.03, 0.12, 0.42))
 
 func base_tick(dt: float) -> void:
+	if last_pos.distance_to(position) > 22: reset_physics_interpolation()   # Teleport: nicht dazwischen zeichnen
+	last_pos = position
 	flash = maxf(0, flash - dt)
 	if knock.length() > 4:
 		move(knock * dt)
 		knock *= pow(0.0012, dt)
 	else: knock = Vector2.ZERO
 	if spr:
-		spr.position.y = -roundf(z)
+		spr.position.y = -z if Game.set_.smooth else -roundf(z)
 		spr.material.set_shader_parameter("tint", Color(1, 1, 1, 0.85) if flash > 0 else tint)
 
 ## Achsengetrennte Bewegung, damit man an Wänden entlanggleitet.

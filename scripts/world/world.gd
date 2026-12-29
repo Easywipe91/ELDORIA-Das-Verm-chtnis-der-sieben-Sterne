@@ -3,6 +3,7 @@ class_name World extends Node2D
 signal leave(map: String, pos: Vector2, dir: Vector2)
 signal talk(npc: String, lines: Array, actions: Array)
 signal died
+signal quick
 const SOLID := "THBLFb#~Ilgv"
 const OPP := {"n": Vector2(0, -1), "s": Vector2(0, 1), "w": Vector2(-1, 0), "e": Vector2(1, 0)}
 var id := ""
@@ -42,6 +43,7 @@ var archery := {}              # Bogenschießen: {t, hits}
 var wave_n := 0                # Arena-Welle
 var fire_t := 0.0             # Restzeit für das Feuerschalen-Rätsel
 var shad: CanvasGroup
+var touched := false          # wurde Kael in diesem Raum getroffen?
 var fxl: LightFx
 var torches: Array[PointLight2D] = []
 
@@ -62,7 +64,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; archery = {}; wave_n = 0; slow_t = 0; fire_t = 0
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
-	freeze = 0; shake_ = 0
+	freeze = 0; shake_ = 0; touched = false
 	age = 0; solved = Game.flag("solved_" + id); arena = false; boss = null; push_t = 0
 	Game.s.map = id; Game.s.pos = [pos.x, pos.y]; Game.s.visited[id] = true
 	mod = CanvasModulate.new(); add_child(mod)
@@ -99,6 +101,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	_light_color()
 	cam = _cam_target()
 	_apply_cam()
+	reset_physics_interpolation()
 	Sfx.ambience(m.get("amb", "amb_cave" if indoor else "amb_out"))
 	if not arena: Sfx.music(m.music)
 
@@ -241,6 +244,27 @@ func quake(p: Vector2) -> void:
 			q.on = true; q.spr.frame = 1; Sfx.play("door")
 			if props.all(func(b): return b.type != "button" or b.on): solve()
 
+## Erdspalte: wie der Hammer, aber als laufender Riss
+func rift(p: Vector2, dmg: int) -> void:
+	fx("poof", p + Vector2(0, -4)).modulate = Color(0.8, 0.6, 0.35); shake(3); Sfx.play("grass")
+	for e in foes(): if e.position.distance_to(p) < 20 and e.kind != 2: e.take(dmg, p, 120, "hammer")
+	for q in props.duplicate():
+		if q.type in ["crack", "peg"] and (Vector2(q.tile) * 16 + Vector2(8, 8)).distance_to(p) < 15: _clear_tile(q)
+	if boss is Boss: boss.hammered(p)
+
+## Lichtstrahl: trifft alles bis zur nächsten Wand
+func ray(p: Vector2, d: Vector2) -> void:
+	var q := p
+	var hit := []
+	for i in 40:
+		q += d * 4
+		if blocked(Vector2i((q / 16).floor()), 3) or not bounds().has_point(q): break
+		var r := Rect2(q - Vector2(4, 4), Vector2(8, 8))
+		light_hit(r, "light")
+		for e in foes(): if not e in hit and e.hurt_rect().grow(2).intersects(r): hit.append(e); e.take(Game.spell_damage("ray"), p, 90, "light")
+	fx("beam", p).vel = q - p
+	Sfx.play("charge", 0)
+
 func free_at(p: Vector2, hw: float, bh: float, kind: int) -> bool:
 	var a := Vector2i(floori((p.x - hw) / 16), floori((p.y - bh) / 16))
 	var b := Vector2i(floori((p.x + hw - 0.01) / 16), floori((p.y - 0.01) / 16))
@@ -312,7 +336,7 @@ func _light_color() -> void:
 		for a in ents.get_children():
 			if a is Actor and a.spr and not a is Shot:
 				if a.cast_ == null: a.cast_ = cast(a.spr, a.position)
-				a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); a.cast_.transform.x = Vector2(a.spr.scale.x, 0)
+				a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); if a.cast_.transform.x.x != a.spr.scale.x: a.cast_.transform.x = Vector2(a.spr.scale.x, 0); a.cast_.reset_physics_interpolation()
 			if a is Prop and a.type == "shrine": for q in a.get_children(): if q is PointLight2D: q.energy = 0.2 + n * 0.22
 		for q in shad.get_children(): if q.has_meta("o") and not is_instance_valid(q.get_meta("o")): q.queue_free()
 	if slow_t > 0: c = c.lerp(Color(0.6, 0.75, 1.1), 0.5)
@@ -329,7 +353,8 @@ func _cam_target() -> Vector2:
 
 func _apply_cam() -> void:
 	var o := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_ if shake_ > 0 and Game.set_.shake else Vector2.ZERO
-	position = -(cam + o).round()
+	position = -Game.px(cam + o)
+	if weather: weather.position = Game.px(cam)
 
 func shake(a: float) -> void: shake_ = maxf(shake_, a)
 
@@ -377,16 +402,22 @@ func interact() -> void:
 	match p.type:
 		"chest": _open_chest(p)
 		"sign": Sfx.play("ok"); talk.emit("", [p.key], [])
-		"shrine": Game.s.hp = Game.s.max_hp; Game.s.mp = float(Game.s.max_mp); Game.s.visited["shrine_" + id] = true; talk.emit("", [], ["shrine"])
+		"shrine":
+			if not Game.s.visited.has("shrine_" + id): Game.stat("shrine")
+			if id == "forest" and (Game.s.clock > 23 or Game.s.clock < 1): Game.stat("stars")
+			Game.s.hp = Game.s.max_hp; Game.s.mp = float(Game.s.max_mp); Game.s.visited["shrine_" + id] = true; talk.emit("", [], ["shrine"])
 		"housedoor":
 			if p.key == "house0": Game.s.clock = 8.0; talk.emit("", ["home_rest"], ["heal"])
 			else: talk.emit("", ["house_locked"], [])
 		"portal": talk.emit("", [], ["portal:" + p.key])
 		"core": var c := Game.rule_for("heart"); Sfx.play("magic"); talk.emit("", c.say, c.get("do", []))
 		"barrier": Sfx.play("no"); talk.emit("", [p.key], [])
-		"fish": talk.emit("", [], ["fish"])
+		"fish":
+			if Game.count("rod") == 0: talk.emit("", ["rod_found"], ["give:rod:1", "fish"])
+			else: talk.emit("", [], ["fish"])
 		"npc":
 			var r := Game.rule_for(p.key)
+			if p.key == "dog_home": Game.stat("feed"); fx("spark", p.position + Vector2(0, -14))
 			Sfx.play("ok")
 			talk.emit(p.key, r.say, r.get("do", []))
 
@@ -403,6 +434,8 @@ func _try_gate(dr: String) -> void:
 
 func _open_chest(p: Prop) -> void:
 	var it: String = p.args[0]
+	if int(Game.items[it].stack) == 1 and Game.count(it) > 0:     # schon vorhanden (Neues Spiel +): Münzen statt Gegenstand
+		Game.s.coins = int(Game.s.coins) + 50; Game.set_flag("chest_" + p.key); p.on = true; p.spr.frame = 1; Sfx.play("chest"); Game.toast.emit("+50"); return
 	if not Game.room_for(it, int(p.args[1])): Sfx.play("no"); talk.emit("", ["full"], []); return
 	Game.give(it, int(p.args[1]))
 	Game.set_flag("chest_" + p.key)
@@ -436,7 +469,8 @@ func strike(r: Rect2, dmg: int, from: Vector2, kb: float, how: String, done: Arr
 	for p in props.duplicate():
 		if p in done or not r.intersects(Rect2(Vector2(p.tile) * 16 + Vector2(2, 2), Vector2(12, 12))): continue
 		if p.type == "grass" and not p.on:
-			p.on = true; p.spr.frame = 1; Sfx.play("grass")
+			p.on = true; p.spr.frame = 1; Sfx.play("grass"); Game.stat("grass")
+			if randf() < 0.07: drop("herb", p.position)
 			for i in 5: var f := fx("leaf", p.position + Vector2(randf_range(-5, 5), -8)); f.vel = Vector2(randf_range(-40, 40), randf_range(-70, -20))
 			var q := randf()
 			if q < 0.1: drop("heart", p.position)
@@ -449,7 +483,7 @@ func light_hit(r: Rect2, how := "light") -> bool:
 			if p.type == "brazier": _ignite(p)
 			else: _clear_tile(p); Sfx.play("grass")
 			return true
-		if p.type == "target" and how == "light" and r.grow(4).intersects(Rect2(p.position + Vector2(-8, -20), Vector2(16, 20))) and not archery.is_empty(): archery.hits += 1; Sfx.play("coin"); _target(); return true
+		if p.type == "target" and how in ["light", "arrow", "fire", "frost", "knife"] and r.grow(4).intersects(Rect2(p.position + Vector2(-8, -20), Vector2(16, 20))) and not archery.is_empty(): archery.hits += 1; Sfx.play("coin"); _target(); return true
 		if p.type == "crystal" and r.grow(3).intersects(Rect2(p.position + Vector2(-7, -24), Vector2(14, 24))): hit_crystal(p); return true
 	return false
 
@@ -481,20 +515,27 @@ func thorn(p: Vector2, delay := 0.62) -> void:
 func wave(p: Vector2, sp: float) -> void: fx("wave", p).vel = Vector2(sp, 0)
 
 func drop(i: String, p: Vector2) -> void: fx(i, p)
-func drop_bomb(p: Vector2) -> void: fx("bomb", p); Sfx.play("ui")
+func drop_bomb(p: Vector2, mode := "") -> void:
+	var b := fx("bomb", p); b.mode = mode; Sfx.play("ui")
+	if mode == "big": b.spr.scale = Vector2(1.35, 1.35)
 
 func ghost(p: Player) -> void:
 	var f := Fx.new("ghost", p.position); f.world = self
 	var s: Sprite2D = p.spr.duplicate(); s.material = null; s.modulate = Color(0.5, 0.7, 1)
 	f.add_child(s); over.add_child(f)
 
-func explode(p: Vector2) -> void:
+func explode(p: Vector2, big := false) -> void:
+	var fine: bool = Game.s.inv.has("powder")
+	var rad := (46.0 if big else 30.0) + (8 if fine else 0)
+	var dm := (10 if big else 4) + (4 if fine else 0)
+	Game.stat("bomb")
+	if big: for i in 5: fx("boom", p + Vector2.from_angle(i * TAU / 5) * 22)
 	fx("boom", p + Vector2(0, -6)); Sfx.play("boom"); shake(6)
-	for e in foes(): if e.hurt_rect().get_center().distance_to(p) < 30: e.take(4, p, 160, "bomb")
+	for e in foes(): if e.hurt_rect().get_center().distance_to(p) < rad: e.take(dm, p, 160, "bomb")
 	if player.position.distance_to(p) < 24: player.take_hit(2, p, {"block": false})
 	var opened := false
 	for q in props.duplicate():
-		if q.type in ["crack", "iceblock"] and (Vector2(q.tile) * 16 + Vector2(8, 8)).distance_to(p) < 34:
+		if q.type in ["crack", "iceblock"] and (Vector2(q.tile) * 16 + Vector2(8, 8)).distance_to(p) < rad + 4:
 			_clear_tile(q); opened = true
 	if opened: Sfx.jingle("j_secret")
 
@@ -532,6 +573,9 @@ func _ice(dt: float) -> void:
 func enemy_died(e) -> void:
 	if e is Enemy and not e.is_mini():
 		if randf() < float(e.d.get("chance", 0)) * (1.5 if Game.gear("luck") > 0 else 1.0): drop(e.d.drop, e.position)
+		var d2: Array = e.d.get("drop2", [])
+		if not d2.is_empty() and randf() < d2[1] * (1.4 if Game.gear("luck") > 0 else 1.0): drop(d2[0], e.position)
+		if Game.gear("soul") > 0: Game.s.mp = minf(Game.s.max_mp, Game.s.mp + 2)
 		var q := randf()
 		if q < 0.3: drop("heart", e.position)
 		elif q < 0.85: for i in randi_range(1, 3): drop("coin", e.position)
@@ -542,6 +586,7 @@ func enemy_died(e) -> void:
 		_reveal("mini")
 	else:
 		arena = false; boss = null
+		if not touched: Game.stat("flawless")
 		update_gates(); Sfx.jingle("j_victory")
 		talk.emit("", m.victory_say, m.victory)
 	if foes().filter(func(x): return x != e).is_empty():
@@ -607,7 +652,7 @@ func nova(p: Vector2) -> void:
 	Sfx.play("boom"); shake(8); freeze = 0.06
 	for i in 3: fx("ring", p).t = -i * 0.07
 	for i in 10: fx("spark", p + Vector2.from_angle(i * TAU / 10) * 60 + Vector2(0, -8))
-	for e in foes(): if e.position.distance_to(p) < 115: e.take(int(Game.weapons.nova.damage), p, 200, "nova")
+	for e in foes(): if e.position.distance_to(p) < 115: e.take(Game.spell_damage("nova"), p, 200, "nova")
 	for q in ents.get_children(): if q is Shot and not q.mine: q.queue_free()
 
 func _reveal(cond: String) -> void:

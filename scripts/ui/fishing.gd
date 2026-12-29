@@ -11,7 +11,7 @@ var bar := 0.5
 var vel := 0.0
 var prog := 0.3
 
-func start() -> void: open = true; visible = true; st = "wait"; t = 0; bite = randf_range(1.0, 2.8); prog = 0.35; bar = 0.5; fish = 0.5; vel = 0; Sfx.play("dodge")
+func start() -> void: open = true; visible = true; st = "wait"; t = 0; bite = randf_range(1.0, 2.8) * (0.5 if Game.count("gold_rod") > 0 else 1.0); prog = 0.35; bar = 0.5; fish = 0.5; vel = 0; Sfx.play("dodge")
 func _end(ok_: bool) -> void: open = false; visible = false; finished.emit(ok_)
 
 func tick(dt: float) -> void:
