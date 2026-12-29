@@ -1,20 +1,20 @@
-# Entwicklungsstand 0.10.0
+# Entwicklungsstand 0.11.0
 
 „Getestet“ heißt: automatisch geprüft oder am Bild kontrolliert. „Abgenommen“ ist noch nichts, das entscheidet Jan.
 
 | Bereich | Zustand | Umfang |
 |---|---|---|
 | Kampf nach Vorgabe | Getestet | Hieb, Aufladeschlag mit voller Drehung, Wirbel, Schild, Rolle, Rückstoß |
-| Neue Animationen | In Arbeit | nur Kael (23 Bilder je Richtung), übrige Figuren warten auf Jans OK |
+| Neue Animationen | Getestet | alle menschlichen Figuren mit 23 Bildern je Richtung, von Jan freigegeben |
 | Gegner | Getestet | 40 Arten und ein Zahnrad-Hindernis, Schwächen je Element |
 | Minibosse | Getestet | 7 |
-| Hauptbosse | Getestet | Dorngar, Aion, Neryx, Ignar, Kharum, Zephar, Veyra (**7 von 7**), dazu Morvath und Vaelkor, je 3 Phasen und eigene Mechanik |
+| Hauptbosse | Getestet | Dorngar, Aion, Neryx, Ignar, Kharum, Zephar, Veyra (**7 von 7**), Vitra, Nefrun, Grahl, Lunara, Astraios (**5 von 5** optionale), dazu Morvath und Vaelkor, je 3 Phasen und eigene Mechanik |
 | Regionen | Getestet | **9 von 9**. Lumeria besteht bisher nur aus Silberhafen |
 | Hauptdungeons | Getestet | je 10 Räume, **7 von 7**, dazu Morvaths Festung mit 10 Räumen |
-| Optionale Dungeons | Geplant | 0 von 5 |
+| Optionale Dungeons | Getestet | **5 von 5**, je 5 bis 6 Räume mit eigenem Rätsel, Endgegner, Magieflasche und Schatzkammer |
 | Hauptgeschichte | Getestet | Kapitel 1 bis 8, Ende A und B. **Geheimes Ende fehlt** |
 | Nebenquests | In Arbeit | 21 von 30 |
-| Zauber | Getestet | dazu Lichtstrahl und Erdspalte; ihre Fundorte in optionalen Dungeons folgen mit 0.11.0 |
+| Zauber | Getestet | dazu Lichtstrahl und Erdspalte |
 | Werkzeuge und Fernwaffen | Getestet | dazu Bögen, Armbrust, Wurfmesser, Pfeilarten, Pulver, Laterne, weitere Bomben |
 | Ausrüstung | Getestet | 160 Items insgesamt, jedes mit Bild, Text und Fundort |
 | Ausrüstung an der Figur sichtbar | Getestet | Rüstung, Klinge, Schild, Gezeitenstiefel, Windmantel |
@@ -38,8 +38,8 @@
 | Linux-Build | Getestet | startet bis ins Hauptmenü |
 
 ## Letzter Testlauf
-- `--test`: 253 Prüfungen, 0 Fehler.
-- `--k2` bis `--k8`: jedes Kapitel einzeln durchgespielt, 0 Fehler. Der Lauf am Stück (`--bot`) ist für diese Version noch nicht abgeschlossen.
+- `--test`: 254 Prüfungen, 0 Fehler.
+- `--k2` bis `--k8`: jedes Kapitel einzeln durchgespielt, 0 Fehler. `--o1` bis `--o5`: jeder optionale Dungeon einzeln, 0 Fehler. Der Lauf am Stück (`--bot`) ist für diese Version noch nicht abgeschlossen.
 - `--glatt` mit `--fixed-fps 144` speichert jedes gezeichnete Bild, um die Laufruhe zu messen.
 
 ## Entscheidungen
@@ -53,9 +53,13 @@
 - Nach einem Ende geht das Spiel in Hainfurt weiter, mit allen Fähigkeiten, auch nach „Das Opfer“. Am Herz der Schöpfung kann man danach auch das andere Ende wählen.
 - Morvath parieren: Wer den schweren Hieb mit dem Schild abfängt, macht ihn verwundbar. Vaelkor: alle gefallenen Sterne einsammeln.
 
+## Behoben in 0.11.0
+- Druckplatten, Bodenknöpfe und Angelstellen lagen unter dem Boden und waren unsichtbar.
+- Laufbänder zeigen jetzt in ihre Laufrichtung.
+
 ## Offen
 - Balancing braucht echte Spieler.
 - Leistung mit Lichteffekten ist auf echter Grafikkarte nicht gemessen.
 
 ## Nächster Schritt
-0.11.0: fünf optionale Dungeons. Danach 1.0.0: geheimes Ende, restliche Nebenquests und Minispiele, Feinschliff nach Jans Rückmeldung.
+1.0.0: geheimes Ende, restliche Nebenquests und Minispiele, Feinschliff nach Jans Rückmeldung.

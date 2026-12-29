@@ -19,7 +19,7 @@ func _init(t: String, tl: Vector2i, k := "", a := []) -> void:
 	position = Vector2(tl) * 16 + Vector2(8, 16)
 
 func make(tex: String, hf := 1, vf := 1, off := Vector2.ZERO) -> void:
-	if Game.is_figure(tex): hf = 9
+	if Game.is_figure(tex): hf = 23; vf = 3
 	spr = Sprite2D.new()
 	spr.texture = Game.tex("sprites/" + tex)
 	spr.hframes = hf; spr.vframes = vf
@@ -45,6 +45,14 @@ func _ready() -> void:
 		"crack": make("crack", 2); spr.frame = 1 if world.indoor else 0
 		"iceblock": make("iceblock")
 		"peg", "post", "cactus", "target": make(type)
+		"cave": make(key); world.light(position + Vector2(0, -12), Color(0.7, 0.75, 1), 0.5, self)
+		"vault": make("vault", 2); on = Game.flag("chest_" + key); spr.frame = int(on)
+		"lens": make("lens")
+		"prism": make("prism", 2); on = Game.flag("solved_" + world.id) ; spr.frame = int(key)
+		"goal": make("goal", 2)
+		"moon": make("moonstone", 2)
+		"moonwall": make("moonwall", 4); solid = false; z_index = -1
+		"glass": make("glass")
 		"core": make("core", 3); world.light(position + Vector2(0, -22), Color(1, 0.6, 0.8), 0.32, self)
 		"veil": make("veil", 3)
 		"ship": make("ship"); solid = false
@@ -72,7 +80,7 @@ func _ready() -> void:
 			add_child(f)
 			world.light(position + Vector2(0, -8), Color(1, 0.72, 0.4), 1.0, self)
 	if type == "house": position.y = (tile.y + 3) * 16; spr.offset.y = -spr.texture.get_height() + 2
-	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass"] and not hidden_: world.cast(spr, position)
+	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass", "cave", "vault"] and not hidden_: world.cast(spr, position)
 
 func light_up(v: bool) -> void:
 	on = v
@@ -80,7 +88,7 @@ func light_up(v: bool) -> void:
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or (type == "chest" and not on and not hidden_)
+func can_talk() -> bool: return type in ["core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass"] or (type in ["chest", "vault"] and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	anim += dt
@@ -104,9 +112,8 @@ func tick(dt: float) -> void:
 			else:
 				var p: Vector2 = world.player.position - position
 				face = Actor.four(p) if p.length() < 40 else Vector2.DOWN
-				spr.frame_coords = Vector2i(0, 1 if face.y < 0 else (0 if face.y > 0 else 2))
+				spr.frame_coords = Vector2i(22 if fmod(anim, 3.7) < 0.13 else (21 if fmod(anim, 1.7) < 0.75 else 0), 1 if face.y < 0 else (0 if face.y > 0 else 2))
 				spr.scale.x = -1 if face.x < 0 else 1
-				spr.scale.y = 1.0 + 0.02 * sin(anim * 2.4)
 		"block": if slide != Vector2.ZERO:
 			var s := slide.limit_length(40 * dt)
 			slide -= s

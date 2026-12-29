@@ -581,7 +581,12 @@ func _visual() -> void:
 			spr.frame = 0 if st in ["wind", "slam", "stun", "rest"] else 1 + int(anim * (10 if st == "charge" else 5)) % 2
 			spr.rotation = sin(anim * 12) * 0.05 if st == "stun" else 0.0
 		_:
-			spr.frame_coords = Vector2i(walk_frame(anim * (d.speed + 14)) if st in ["idle", "chase", "keep"] and wander + aim != Vector2.ZERO else (1 if st in ["swing", "wind"] else 0), dir_row())
+			var c := 21 if fmod(anim, 1.6) < 0.7 else 0
+			if flash > 0 or st in ["stun", "dizzy"]: c = 16
+			elif st == "wind": c = 9 if d.ai in ["sword", "guard"] else (15 if d.ai == "mage" else 14)
+			elif st == "swing": c = 9 + int(clampf(1 - tm / 0.16, 0, 0.99) * 5)
+			elif st in ["idle", "chase", "keep"] and wander + aim != Vector2.ZERO: c = walk_frame(anim * (d.speed + 14))
+			spr.frame_coords = Vector2i(c, dir_row())
 			spr.scale.x = -1 if face.x < 0 else 1
 	if shield_spr:
 		shield_spr.visible = not st in ["stun", "rest", "swing"]
@@ -594,10 +599,14 @@ func _draw() -> void:
 	super()
 	draw_set_transform(Vector2.ZERO)
 	if d.ai in ["sword", "guard"] and st in ["wind", "swing"]:
-		var a := face.angle() + (-1.4 if st == "wind" else lerpf(1.2, -1.4, clampf(tm / 0.16, 0, 1)))
-		var c := Vector2(0, -8)
-		draw_line(c + Vector2.from_angle(a) * 5, c + Vector2.from_angle(a) * 19, Color(0.1, 0.07, 0.15), 4)
-		draw_line(c + Vector2.from_angle(a) * 5, c + Vector2.from_angle(a) * 18, Color(0.8, 0.85, 0.92), 2)
+		var k := 0.0 if st == "wind" else clampf(1 - tm / 0.16, 0, 1)
+		var a := face.angle() + lerpf(-1.9, 1.45, k) * (-1 if face.x < 0 else 1)      # gleiche Winkel wie im Figurenblatt
+		var v := Vector2.from_angle(a)
+		var c := Vector2(v.x * 8.4, -9 + v.y * 6.6)
+		if st == "swing": draw_arc(Vector2(0, -9), 19, face.angle() - 1.9 * (-1 if face.x < 0 else 1), a, 14, Color(1, 1, 1, 0.35), 3)
+		draw_line(c - v * 2, c + v * 14, Color(0.1, 0.07, 0.15), 4)
+		draw_line(c + v, c + v * 13, Color(0.72, 0.78, 0.88), 2)
+		draw_line(c + v.orthogonal() * 2.5, c - v.orthogonal() * 2.5, Color(0.6, 0.42, 0.2), 2)
 	was_dizzy = st in ["stun", "dizzy"]
 	if was_dizzy:
 		for i in 3:

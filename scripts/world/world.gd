@@ -43,6 +43,8 @@ var archery := {}              # Bogenschießen: {t, hits}
 var wave_n := 0                # Arena-Welle
 var fire_t := 0.0             # Restzeit für das Feuerschalen-Rätsel
 var shad: CanvasGroup
+var full := true              # Mondphase im Raum: Kacheln M sind bei Vollmond fest, N bei Neumond
+var beam: Line2D              # Lichtstrahl des Prismenrätsels
 var touched := false          # wurde Kael in diesem Raum getroffen?
 var fxl: LightFx
 var torches: Array[PointLight2D] = []
@@ -64,15 +66,15 @@ func load_map(i: String, pos: Vector2) -> void:
 	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; archery = {}; wave_n = 0; slow_t = 0; fire_t = 0
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
-	freeze = 0; shake_ = 0; touched = false
+	freeze = 0; shake_ = 0; touched = false; full = true; beam = null
 	age = 0; solved = Game.flag("solved_" + id); arena = false; boss = null; push_t = 0
 	Game.s.map = id; Game.s.pos = [pos.x, pos.y]; Game.s.visited[id] = true
 	mod = CanvasModulate.new(); add_child(mod)
 	var g := Sprite2D.new()
-	g.texture = Game.tex("maps/" + id); g.centered = false; add_child(g)
+	g.texture = Game.tex("maps/" + id); g.centered = false; g.z_index = -5; add_child(g)      # Druckplatten und Knöpfe liegen bei -1 darüber
 	water = null
 	if ResourceLoader.exists("res://assets/maps/%s_w.png" % id):
-		water = Sprite2D.new(); water.texture = Game.tex("maps/%s_w" % id); water.centered = false; add_child(water)
+		water = Sprite2D.new(); water.texture = Game.tex("maps/%s_w" % id); water.centered = false; water.z_index = -5; add_child(water)
 	floor_ = Node2D.new(); add_child(floor_)
 	torches.clear(); shad = null; fxl = null
 	if fancy: shad = CanvasGroup.new(); add_child(shad)
@@ -83,9 +85,9 @@ func load_map(i: String, pos: Vector2) -> void:
 	player = Player.new(); player.world = self; player.position = pos; ents.add_child(player)
 	for y in size.y:
 		for x in size.x:
-			var ty: String = {"T": "tree", "B": "barrel", "L": "lamp", "F": "fence", "b": "bush", ",": "grass", "X": "crack", "I": "iceblock", "P": "peg", "o": "post", "c": "cactus", "v": "veil"}.get(tiles[y][x], "")
+			var ty: String = {"T": "tree", "B": "barrel", "L": "lamp", "F": "fence", "b": "bush", ",": "grass", "X": "crack", "I": "iceblock", "P": "peg", "o": "post", "c": "cactus", "v": "veil", "M": "moonwall", "N": "moonwall"}.get(tiles[y][x], "")
 			if ty in ["crack", "iceblock", "peg"] and Game.flag("crack_%s_%d_%d" % [id, x, y]): continue
-			if ty != "": add_prop(Prop.new(ty, Vector2i(x, y)))
+			if ty != "": add_prop(Prop.new(ty, Vector2i(x, y), tiles[y][x] if ty == "moonwall" else ""))
 	if indoor:
 		for x in [4, 14]: add_prop(Prop.new("torch", Vector2i(x, 0)))
 		light(player.position, Color(0.8, 0.85, 1), 0.45, player)
@@ -97,7 +99,9 @@ func load_map(i: String, pos: Vector2) -> void:
 	for e in m.ent: _spawn_ent(e)
 	for dr in m.get("doors", {}): _make_gate(dr, m.doors[dr])
 	if solved: _apply_solved(true)
-	if m.has("waves") and not arena: arena = true; update_gates(); _next_wave()
+	_moon_walls()
+	if props.any(func(p): return p.type == "lens"): _beam()
+	if m.has("waves") and not arena and not Game.flag("waves_" + id): arena = true; update_gates(); _next_wave()
 	_light_color()
 	cam = _cam_target()
 	_apply_cam()
@@ -197,6 +201,7 @@ func blocked(tl: Vector2i, kind: int) -> bool:
 		return c in SOLID
 	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or Game.count("tide_boots") > 0)): return solids.has(tl) and kind != 3
 	if c in ["I", "P", "o", "c"]: return solids.has(tl)
+	if c == "M" or c == "N": return (c == "M") == full or solids.has(tl)
 	if c == "v": return kind < 2 and not (kind == 0 and player and player.shade > 0)
 	if c in ["l", "g"] and (kind >= 2 or kind == 0 and player and player.airborne()): return false
 	if c in "bLFB" and kind >= 2: return false
@@ -226,7 +231,7 @@ func hook_hit(p: Vector2) -> String:
 	var tl := Vector2i(floori(p.x / 16), floori(p.y / 16))
 	var o = solids.get(tl)
 	if o and o.type in ["post", "chest", "sign"]: return "pull"
-	if o and o.type in ["block", "peg", "npc", "crystal", "brazier", "shrine", "crack", "iceblock", "barrier"]:
+	if o and o.type in ["block", "peg", "npc", "crystal", "brazier", "shrine", "crack", "iceblock", "barrier", "vault", "lens", "prism", "goal", "moon", "glass", "cave"]:
 		if o.type == "crystal": hit_crystal(o)
 		return "stop"
 	return "stop" if blocked(tl, 3) or not bounds().has_point(p) else ""
@@ -401,6 +406,15 @@ func interact() -> void:
 	if p == null: return
 	match p.type:
 		"chest": _open_chest(p)
+		"vault":
+			if Game.take("vault_key"): _open_chest(p)
+			else: Sfx.play("no"); talk.emit("", ["vault_locked"], [])
+		"cave":
+			if Game.check(p.args[0]): Sfx.play("door"); talk.emit("", [], ["goto:%s:%d:%d" % p.args[2]])
+			else: Sfx.play("no"); talk.emit("", [p.args[1]], [])
+		"prism": turn_prism(p)
+		"moon": turn_moon(p)
+		"glass": if race.is_empty() and not solved: talk.emit("", ["trial_time"], ["race"])
 		"sign": Sfx.play("ok"); talk.emit("", [p.key], [])
 		"shrine":
 			if not Game.s.visited.has("shrine_" + id): Game.stat("shrine")
@@ -547,6 +561,7 @@ func _ignite(p: Prop) -> void:
 	if p.on or solved: return
 	p.light_up(true)
 	Sfx.play("charge", 0)
+	if boss is Boss: return      # im Bosskampf zählt der Gegner selbst
 	if fire_t <= 0: fire_t = float(m.get("fire_time", 9))
 	if props.all(func(q): return q.type != "brazier" or q.on): solve()
 
@@ -597,6 +612,8 @@ func enemy_died(e) -> void:
 func _next_wave() -> void:
 	if wave_n >= m.waves.size():
 		arena = false; update_gates(); Sfx.jingle("j_victory")
+		if m.has("once"):
+			Game.set_flag("waves_" + id); _reveal("clear"); talk.emit("", ["trial_won"], ["give:%s:1" % m.prize]); return
 		talk.emit("", ["arena_won"], (["give:%s:1" % m.prize, "flag:arena_won"] if not Game.flag("arena_won") else []) + ["coins:30"])
 		return
 	var i := 0
@@ -618,6 +635,7 @@ func _race(dt: float) -> void:
 		race.i += 1; Sfx.play("save", 0); fx("ring", player.position)
 		if race.i >= m.race.points.size():
 			var f: String = "race_" + id
+			if m.race.has("solve"): solve()
 			talk.emit("", ["race_won"], (["give:%s:1" % m.race.prize, "flag:" + f] if not Game.flag(f) else []) + ["coins:25"])
 			race = {}
 			return
@@ -687,6 +705,50 @@ func _plates() -> void:
 		c += int(down)
 	if n > 0 and c == n and not solved: solve()
 
+# Mondphase: schaltet die Säulen im Raum um
+func turn_moon(p: Prop) -> void:
+	for q in props: if q.type == "moonwall":
+		var r := Rect2(Vector2(q.tile) * 16, Vector2(16, 16))
+		if solids.has(q.tile) or r.intersects(Rect2(player.position - Vector2(5, 7), Vector2(10, 7))): Sfx.play("no"); Game.toast.emit(Game.t("moon_block")); return
+	full = not full
+	Sfx.play("magic"); fx("ring", p.position)
+	_moon_walls()
+func _moon_walls() -> void:
+	for q in props:
+		if q.type == "moon": q.spr.frame = int(full)
+		if q.type == "moonwall":
+			var up: bool = (q.key == "M") == full
+			q.spr.frame = (0 if q.key == "M" else 2) + int(not up); q.z_index = 0 if up else -1
+			for e in foes(): if up and e.kind == 1 and Rect2(Vector2(q.tile) * 16, Vector2(16, 16)).grow(5).has_point(e.position): e.position = near_free(e.position)
+
+# Lichtstrahl: von der Linse über gedrehte Prismen zum Kristall
+func turn_prism(p: Prop) -> void:
+	if solved: return
+	p.key = "0" if p.key == "1" else "1"; p.spr.frame = int(p.key)
+	Sfx.play("push"); _beam()
+func _beam() -> void:
+	if beam: beam.queue_free()
+	beam = Line2D.new(); beam.width = 3; beam.default_color = Color(1, 0.94, 0.6, 0.85); beam.begin_cap_mode = Line2D.LINE_CAP_ROUND; over.add_child(beam)
+	var ls: Prop = props.filter(func(p): return p.type == "lens")[0]
+	var d: Vector2i = {"r": Vector2i.RIGHT, "u": Vector2i.UP, "d": Vector2i.DOWN, "l": Vector2i.LEFT}[ls.key]
+	var q: Vector2i = ls.tile
+	var hit := false
+	beam.add_point(Vector2(q) * 16 + Vector2(8, -1))
+	if solved: for p in props: if p.type == "prism" and Game.s.stat.has("prism_%s_%d_%d" % [id, p.tile.x, p.tile.y]): p.key = str(int(Game.s.stat["prism_%s_%d_%d" % [id, p.tile.x, p.tile.y]])); p.spr.frame = int(p.key)
+	for i in 80:
+		q += d
+		var o = solids.get(q)
+		if o and o.type == "prism":
+			beam.add_point(Vector2(q) * 16 + Vector2(8, -1))
+			d = Vector2i(-d.y, -d.x) if o.key == "0" else Vector2i(d.y, d.x)      # 0 = /, 1 = \
+		elif o and o.type == "goal": hit = true; o.spr.frame = 1; break
+		elif blocked(q, 3) and not (o and o.type == "chest"): q -= d; break
+	beam.add_point(Vector2(q) * 16 + Vector2(8, -1))
+	for p in props: if p.type == "goal" and not hit: p.spr.frame = 0
+	if hit and not solved:
+		for p in props: if p.type == "prism": Game.s.stat["prism_%s_%d_%d" % [id, p.tile.x, p.tile.y]] = int(p.key)
+		solve()
+
 func solve() -> void:
 	solved = true
 	Game.set_flag("solved_" + id)
@@ -705,6 +767,7 @@ func _apply_solved(quiet: bool) -> void:
 		for p in props:
 			if p.type == "crystal": p.on = true; p.spr.frame_coords.x = 1
 			if p.type == "brazier": p.light_up(true)
+			if p.type == "chest" and p.hidden_ and m.has("once"): p.hidden_ = false; p.visible = true; p.solid = true
 			if p.type == "button": p.on = true; p.spr.frame = 1
 			if p.type == "chest" and p.hidden_ and p.args[2] in ["switch", "order"]: p.hidden_ = false; p.visible = true; p.solid = true
 	_reveal("switch"); _reveal("order")

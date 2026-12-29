@@ -35,6 +35,7 @@ func run() -> void:
 	for q in ["4", "5", "6", "7", "8"]: if a.has("--k" + q):
 		start_at(int(q)); call("chapter" + q)
 		if a.has("--weiter"): for z in range(int(q) + 1, 9): if has_method("chapter%d" % z): call("chapter%d" % z)
+	for q in range(1, 6): if a.has("--o%d" % q): start_at(8); Game.s.visited["shrine_oase"] = true; Game.s.flags["boss_zephar"] = true; call("opt%d" % q)
 	if a.has("--shots"): await shots()
 	if a.has("--shots2"): await shots2()
 	if a.has("--shots3"): await shots3()
@@ -244,10 +245,15 @@ func walk(to: Vector2i, limit := 3600) -> bool:
 		else: path_step(to)
 	return false
 
+## Gegner hinter Wänden nicht angreifen
+func age_ok(e) -> bool:
+	grid(); var t := Vector2i(floori(e.position.x / 16), floori((e.position.y - 4) / 16))
+	return not astar.is_in_boundsv(t) or not astar.is_point_solid(t) and astar.get_id_path(ptile(), t).is_empty()
 func nearest():
 	var b = null
 	for e in W.foes():
 		if e.d.ai in ["naga", "worm"] or (W.tile_at(Vector2i(floori(e.position.x / 16), floori((e.position.y - 3) / 16))) in ["~", "g", "l"]): continue
+		if W.indoor and e.position.distance_to(W.player.position) < 90 and not W.arena and age_ok(e): continue
 		if b == null or e.position.distance_to(W.player.position) < b.position.distance_to(W.player.position): b = e
 	return b
 
@@ -407,6 +413,7 @@ func playthrough() -> void:
 	chapter4()
 	chapter5()
 	chapter6(); chapter7(); chapter8()
+	opt1(); opt2(); opt3(); opt4(); opt5()
 	var st := Game.s.duplicate(true)
 	ok(Game.load_game(Game.slot) and Game.quest("main6") == "done" and st.inv.keys().all(func(k): return Game.count(k) == int(st.inv[k])), "Endstand gespeichert und gleich geladen")
 	print("Spielzeit des Bots: %s h, Notheilungen: %d, Tode: 0 (Notheilung verhindert)" % [Game.time_text(frames / 60.0), topups])
@@ -949,6 +956,7 @@ func items_test() -> void:
 	M.enter("arena", Vector2(160, 100)); var g := W.spawn("golem", Vector2(200, 60)); ok(g.hp == 27, "Neues Spiel +: stärkere Gegner")
 	M.enter("t_mini", Vector2(160, 130)); Game.set_flag("mini_t_mini"); W.load_map("t_mini", Vector2(160, 130)); W._reveal("mini"); var c1: int = Game.s.coins; for q in W.props: if q.key == "c_bow": W._open_chest(q)
 	ok(Game.s.coins == c1 + 50 and Game.flag("chest_c_bow"), "doppeltes Einzelstück wird zu Münzen")
+	arena_("t_west"); ok(W.get_children().all(func(q): return not (q is Sprite2D) or q.z_index < -1), "Druckplatten liegen über dem Boden")
 	Game.new_state()
 
 func veyra_step(b, p: Player) -> void:
@@ -1215,6 +1223,12 @@ func shots3() -> void:
 	for q in ["ignar", "kharum"]: Game.s.flags.erase("boss_" + q)
 	for i in ["firerobe", "wind_cloak", "gust", "hook", "hammer", "star_sword", "ring_life", "curry", "spice", "feather", "seal_fire", "seal_earth"]: Game.give(i)
 	Game.s.armor = "firerobe"; Game.s.clock = 10.0
+	for q in [["n1", "frostpfad", 648, 126], ["n2", "sahran", 616, 156], ["n3", "aschenlande", 696, 184], ["n4", "mondhain", 296, 92], ["n5", "himmel", 584, 316], ["n6", "k_prism", 270, 92], ["n7", "k_lake", 40, 92], ["n8", "g_maze", 30, 92], ["n9", "n_belt", 270, 92], ["o1", "b_phase", 270, 92], ["o2", "b_tide", 40, 92], ["o3", "y_riddle", 160, 140], ["o4", "y_leap", 160, 146], ["o5", "y_time", 150, 124], ["o6", "g_hall", 160, 130], ["q1", "t_west", 270, 92], ["q2", "p_pegs", 270, 92]]: await scene(q[0], q[1], Vector2(q[2], q[3]), Vector2.UP, 30)
+	await boss_shot("p1", "k_boss", Vector2(110, 140), func(b): return b.st == "laser" and b.n == 1, 12)
+	await boss_shot("p2", "g_boss", Vector2(110, 140), func(b): return b.st == "scythe", 10)
+	await boss_shot("p3", "n_boss", Vector2(110, 140), func(b): return b.st == "gape", 20)
+	await boss_shot("p4", "b_boss", Vector2(160, 140), func(b): return b.st == "stand", 30)
+	await boss_shot("p5", "y_boss", Vector2(110, 140), func(b): return b.st == "frost", 20)
 	await scene("d1_asche", "aschenlande", Vector2(330, 150), Vector2.LEFT)
 	await scene("d2_glutheim", "glutheim", Vector2(280, 190), Vector2.UP)
 	M.enter("f_gap", Vector2(280, 92), Vector2.LEFT); step(20); Game.s.item = "hook"; tap("item"); step(17); M.hud.area_t = 0; step(); await snap("d3_haken")
@@ -1261,3 +1275,144 @@ func shots3() -> void:
 	M.menu.push("map"); Game.s.map = "himmel"
 	for k in Game.maps: if Game.maps[k].has("wpos"): Game.s.visited[k] = true
 	step(3); await snap("f6_karte")
+
+# ------------------------------------------------------------------ Optionale Dungeons (0.11.0)
+func shove(at: Vector2i, dr: String, times := 1) -> void:
+	var v: Vector2i = {"left": Vector2i.LEFT, "right": Vector2i.RIGHT, "up": Vector2i.UP, "down": Vector2i.DOWN}[dr]
+	for i in times: walk(at - v + v * i); step(4); step(28, [dr]); step(40)
+func into(map: String, look: String, room_: String) -> void:
+	M._cmd("travel:" + map, 0); step(40); clear_room(); use(ent("cave", look)); step(60); ok(W.id == room_, "%s betreten" % Game.t(W.m.area))
+	clear_room()
+func turn(at: Vector2i) -> void:
+	for p in W.props: if p.type == "prism" and p.tile == at: use(at)
+## In Reihe oder Spalte mit dem Ziel gehen, hinsehen, Gegenstand benutzen
+func aim(b, item: String, p: Player, away := 46.0) -> void:
+	var d: Vector2 = b.hurt_rect().get_center() + Vector2(0, 7) - p.position
+	if absf(d.x) > 7: step(1, keys_to(Vector2(d.x, 0), 4)); return
+	if d.length() < away and p.position.y < 140: step(1, ["down"]); return
+	p.face = Vector2.UP if d.y < 0 else Vector2.DOWN; Game.s.item = item; Game.s.mp = maxf(Game.s.mp, 6); tap("item"); step(16)
+func vitra_step(b, p: Player) -> void:
+	if b.st == "stun": strike_at(b, p)
+	else: aim(b, "lightbow", p)
+func astraios_step(b, p: Player) -> void:
+	if b.st == "stun": strike_at(b, p)
+	else: aim(b, {"fire": "frost", "frost": "fire", "shadow": "lightbow"}[b.aura], p)
+func nefrun_step(b, p: Player) -> void:
+	if b.st == "stun": strike_at(b, p); return
+	var q = null
+	for c in b.bowls(): if not c.on and (q == null or c.position.distance_to(p.position) < q.position.distance_to(p.position)): q = c
+	if q == null: step(); return
+	var t: Vector2 = q.position + Vector2(14 if q.position.x < 160 else -14, -2) - p.position
+	if t.length() > 6: step(1, keys_to(t, 3)); return
+	p.face = Vector2.LEFT if q.position.x < 160 else Vector2.RIGHT; Game.s.item = "fire"; Game.s.mp = maxf(Game.s.mp, 6); tap("item"); step(16)
+func grahl_step(b, p: Player) -> void:
+	if b.st == "stun": strike_at(b, p); return
+	if b.st == "gape":
+		var d: Vector2 = b.position - p.position
+		if d.length() > 30: step(1, keys_to(d, 4))
+		else: p.face = Actor.four(d); Game.s.item = "earth"; Game.s.mp = maxf(Game.s.mp, 6); tap("item"); step(20)
+	elif b.st in ["under", "warn"]: step(1, ["right"] if int(b.anim) % 4 < 2 else ["left"])
+	else: step(1, keys_to(-(b.position - p.position), 6) if b.position.distance_to(p.position) < 40 else [])
+func lunara_step(b, p: Player) -> void:
+	if b.st == "stun":
+		var d: Vector2 = b.at[b.real] + Vector2(0, -6) - p.position
+		if d.length() > 24: step(1, keys_to(d, 4))
+		elif Actor.four(d) != p.face: step(1, keys_to(Actor.four(d) * 9))
+		else: tap("attack")
+		return
+	var d: Vector2 = b.at[b.real] + Vector2(0, -6) - p.position
+	if b.st == "stand":
+		if d.length() > 24: step(1, keys_to(d, 4))
+		elif Actor.four(d) != p.face: step(1, keys_to(Actor.four(d) * 9))
+		else: tap("attack")
+	else: step(1, keys_to(Vector2(160, 104) - p.position, 5))
+func out_(map: String) -> void:
+	for i in 14:
+		if W.id == map: break
+		clear_room(); if W.m.has("doors"): leave("s", W.m.doors.s[0])
+	ok(W.id == map, "zurück in " + map)
+func finish(i: int, b: String) -> void:
+	ok(Game.flag("boss_" + b), Game.t("b_" + b) + " besiegt"); step(90)
+func vault_(i: int) -> void:
+	var c0 := Game.count("artifact"); use(ent("vault", "o%d_vault" % i)); ok(Game.count("artifact") == c0 + 1, "Schatzkammer %d geöffnet" % i)
+
+func opt1() -> void:
+	into("frostpfad", "cave_ice", "k_entry"); use(ent("vault", "o1_vault")); leave("n", "k_hall"); clear_room(); leave("w", "k_prism"); clear_room()
+	for t in [Vector2i(9, 2), Vector2i(9, 8), Vector2i(16, 8), Vector2i(16, 4)]: turn(t)
+	ok(W.solved, "Prismenrätsel"); use(ent("chest", "o1_ray")); use(ent("chest", "o1_key")); ok(Game.count("ray") == 1 and Game.count("vault_key") == 1, "Lichtstrahl und Schlüssel")
+	leave("e", "k_hall"); clear_room(); vault_(1); leave("e", "k_lake"); clear_room(); step(30)
+	for i in 4: if not W.solved:
+		if i > 0: leave("w", "k_hall"); leave("e", "k_lake")
+		shove(Vector2i(6, 3), "right"); step(40); shove(Vector2i(13, 3), "down"); step(60)
+		print("    Block: ", W.props.filter(func(q): return q.type == "block").map(func(q): return q.tile))
+	ok(W.solved, "Eisblock"); for x in ["o1_big", "o1_flask", "o1_shard"]: use(ent("chest", x))
+	ok(Game.count("mana_flask") >= 1 and Game.count("big_key") == 1, "Magieflasche und Großer Schlüssel"); leave("w", "k_hall"); clear_room(); leave("n", "k_boss"); boss_loop(vitra_step); finish(1, "vitra"); out_("frostpfad")
+func opt2() -> void:
+	M._cmd("travel:sahran", 0); step(40); clear_room(); for x in ["frag1", "frag2"]: use(ent("chest", x))
+	leave("e", "oase"); use(ent("chest", "frag3")); ok(Game.count("ruin_key") == 1, "Ruinenschlüssel aus drei Teilen")
+	into("sahran", "cave_tomb", "g_entry"); leave("n", "g_hall"); clear_room(); leave("w", "g_weight"); clear_room()
+	for i in 3: if not W.solved:
+		if i > 0: leave("e", "g_hall"); leave("w", "g_weight")
+		shove(Vector2i(7, 3), "down"); shove(Vector2i(7, 4), "right", 6); shove(Vector2i(13, 4), "up")
+		shove(Vector2i(7, 7), "up"); shove(Vector2i(7, 6), "right", 6); shove(Vector2i(13, 6), "down")
+	ok(W.solved, "Gewichte der Könige"); use(ent("chest", "o2_blade")); use(ent("chest", "o2_big")); leave("e", "g_hall"); clear_room(); leave("e", "g_maze"); clear_room()
+	for x in ["o2_shard", "o2_key", "o2_flask"]: use(ent("chest", x))
+	ok(Game.count("vault_key") == 1, "dunkles Labyrinth"); leave("w", "g_hall"); clear_room(); vault_(2); leave("n", "g_boss"); boss_loop(nefrun_step); finish(2, "nefrun"); out_("sahran")
+func opt3() -> void:
+	M.enter("hainfurt", Vector2(270, 200)); talk_to("torben"); ok(Game.count("old_seal") == 1, "Torben gibt das Siegel")
+	Game.s.visited["shrine_aschenlande"] = true; into("aschenlande", "cave_mine", "n_entry"); leave("n", "n_hall"); clear_room(); leave("w", "n_belt"); clear_room()
+	for i in 4: if not W.solved:
+		if i > 0: leave("e", "n_hall"); leave("w", "n_belt")
+		shove(Vector2i(11, 6), "up", 4); shove(Vector2i(8, 4), "down", 4)
+	ok(W.solved, "Förderbänder"); for x in ["o3_key", "o3_shard", "o3_ore"]: use(ent("chest", x))
+	leave("e", "n_hall"); clear_room(); vault_(3); leave("e", "n_crack"); clear_room(); use(ent("chest", "o3_bomb")); cast("bomb", Vector2i(5, 5), Vector2.RIGHT); step(20, ["left"]); step(120)
+	clear_room(); use(ent("chest", "o3_earth")); ok(Game.count("earth") == 1, "Erdspalte gefunden")
+	for y in [3, 7]: Game.s.mp = 20.0; cast("earth", Vector2i(9, y), Vector2.RIGHT); step(60)
+	use(ent("chest", "o3_big")); use(ent("chest", "o3_flask")); ok(Game.count("big_key") == 1, "Pflöcke mit der Erdspalte"); leave("w", "n_hall"); clear_room(); leave("n", "n_boss"); boss_loop(grahl_step); finish(3, "grahl"); out_("aschenlande")
+func moon_to(want: bool, then: Vector2i) -> void:
+	for i in 8:
+		if W.full != want:
+			var ms := W.props.filter(func(p): return p.type == "moon"); ms.sort_custom(func(a, b): return a.position.distance_to(W.player.position) < b.position.distance_to(W.player.position))
+			for p in ms: if W.full != want: use(p.tile)
+		if walk(then, 700) and W.full == want: return
+	print("    Mondphase klemmt bei ", ptile(), " voll ", W.full)
+func opt4() -> void:
+	into("mondhain", "cave_well", "b_entry"); leave("n", "b_hall"); clear_room(); leave("w", "b_phase")
+	moon_to(false, Vector2i(12, 5)); moon_to(true, Vector2i(8, 5)); moon_to(false, Vector2i(4, 5))
+	ok(ptile().x < 10, "Mondphasen"); for x in ["o4_cloak", "o4_key"]: use(ent("chest", x))
+	ok(Game.count("light_cloak") == 1 and Game.count("vault_key") == 1, "Lichtmantel")
+	moon_to(false, Vector2i(8, 5)); moon_to(true, Vector2i(12, 5)); moon_to(false, Vector2i(16, 5))
+	leave("e", "b_hall"); clear_room(); vault_(4); leave("e", "b_tide")
+	for i in 3: if not W.solved:
+		if i > 0: leave("w", "b_hall"); leave("e", "b_tide")
+		moon_to(false, Vector2i(4, 3)); shove(Vector2i(6, 3), "right", 6); moon_to(true, Vector2i(4, 5)); clear_room(); shove(Vector2i(6, 7), "right", 6)
+		print("    Blöcke ", W.props.filter(func(q): return q.type == "block").map(func(q): return q.tile), W.full, ptile())
+	ok(W.solved, "Blöcke bei Voll- und Neumond"); clear_room()
+	for x in ["o4_big", "o4_flask", "o4_shard"]:
+		if not use(ent("chest", x)): print("    unerreichbar: ", x, " voll: ", W.full, " bei ", ptile())
+	ok(Game.count("big_key") == 1, "Großer Schlüssel"); leave("w", "b_hall"); clear_room(); leave("n", "b_boss"); boss_loop(lunara_step); finish(4, "lunara"); out_("mondhain")
+func opt5() -> void:
+	Game.s.visited["shrine_himmel"] = true; into("himmel", "cave_tower", "y_entry"); leave("n", "y_fight")
+	for i in 30000: if not W.arena and not M.dialog.open: break
+	for i in 20000:
+		if Game.flag("waves_y_fight"): break
+		if M.dialog.open: tap("interact"); continue
+		care(); var e = nearest(); if e: fight_step(e)
+		else: step()
+	step(20); while M.dialog.open: tap("interact")
+	ok(Game.flag("waves_y_fight") and Game.count("ess_time") > 0, "Prüfung des Kampfes"); use(ent("chest", "o5_flask")); leave("n", "y_riddle")
+	for t in [[Vector2i(5, 7), "0"], [Vector2i(5, 3), "0"], [Vector2i(10, 3), "1"], [Vector2i(10, 7), "1"], [Vector2i(15, 7), "0"], [Vector2i(15, 3), "0"]]:
+		for p in W.props: if p.type == "prism" and p.tile == t[0] and p.key != t[1]: use(t[0])
+	ok(W.solved, "Prüfung des Rätsels"); use(ent("chest", "o5_key")); leave("n", "y_leap")
+	for i in 8: if ptile().y > 5: leap(Vector2i(10, 8), "up", 13)
+	clear_room()
+	for i in 8: if ptile().y > 2: leap(Vector2i(10, 4), "up", 13)
+	ok(ptile().y < 3, "Prüfung des Sprungs"); leave("n", "y_time"); use(ent("glass", "")); step(4); while M.dialog.open: tap("interact")
+	ok(not W.race.is_empty(), "Sanduhr läuft")
+	for g in W.m.race.points: walk(Vector2i(g[0], g[1]), 900)
+	step(10); while M.dialog.open: tap("interact")
+	print("    Restzeit: ", W.race); ok(W.solved, "Prüfung der Zeit"); leave("n", "y_boss"); boss_loop(astraios_step); finish(5, "astraios"); ok(Game.count("star_robe") == 1, "Sternenrobe")
+	leave("s", "y_time"); leave("s", "y_leap")
+	for i in 8: if ptile().y < 3: leap(Vector2i(10, 2), "down", 13)
+	for i in 8: if ptile().y < 7: leap(Vector2i(10, 5), "down", 13)
+	out_("y_entry"); vault_(5); out_("himmel")

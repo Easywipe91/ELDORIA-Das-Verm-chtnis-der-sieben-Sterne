@@ -275,6 +275,7 @@ EN=({
  "pirate":{"hp":24,"speed":38,"damage":2,"ai":"sword","sight":115,"drop":"iron","chance":0.4,"human":True},
  "shadeguard":{"hp":40,"speed":32,"damage":2,"ai":"guard","sight":120,"drop":"iron","chance":0.6,"human":True,"guard":True,"weak":"light"},
  "shademage":{"hp":28,"speed":22,"damage":2,"ai":"mage","sight":145,"drop":"mana_s","chance":0.7,"human":True,"shot":"soul","weak":"light"},
+ "vitra":{"hp":110,"speed":0,"damage":2,"ai":"boss","sight":400},"nefrun":{"hp":190,"speed":0,"damage":2,"ai":"boss","sight":400},"grahl":{"hp":170,"speed":0,"damage":2,"ai":"boss","sight":400},"lunara":{"hp":230,"speed":0,"damage":2,"ai":"boss","sight":400},"astraios":{"hp":260,"speed":0,"damage":2,"ai":"boss","sight":400},
  "morvath":{"hp":360,"speed":0,"damage":2,"ai":"boss","sight":400},"vaelkor":{"hp":460,"speed":0,"damage":2,"ai":"boss","sight":400},
  "eater":{"hp":140,"speed":28,"damage":2,"ai":"eater","sight":400,"mini":True,"sheet":["eater",3,18,22,38]},
  "veyra":{"hp":210,"speed":0,"damage":2,"ai":"boss","sight":400},
@@ -291,7 +292,7 @@ N={
 "rurik":{"look":"rurik","rules":[
  {"if":["quest:main=0"],"say":["rurik1","rurik2"],"do":["give:sword:1","give:shield:1","quest:main:1"]},
  {"if":["quest:main=1"],"say":["rurik2"]},{"say":["rurik3"]}]},
-"torben":{"look":"torben","rules":[{"if":["flag:boss_dorngar"],"say":["torben2"],"do":["shop:torben"]},{"say":["torben1"],"do":["shop:torben"]}]},
+"torben":{"look":"torben","rules":[{"if":["quest:main4=done","!has:old_seal:1"],"say":["torben_seal"],"do":["give:old_seal:1","shop:torben"]},{"if":["flag:boss_dorngar"],"say":["torben2"],"do":["shop:torben"]},{"say":["torben1"],"do":["shop:torben"]}]},
 "brom":{"look":"brom","rules":[{"say":["brom1"],"do":["shop:brom"]}]},
 "greta":{"look":"greta","rules":[
  {"if":["quest:herbs=none"],"say":["greta1"],"do":["quest:herbs:0"]},
@@ -721,6 +722,7 @@ room("m_core",[2,0],[],[["boss","vaelkor",10,4]],{"s":["m_throne","open"],"n":["
 DUN={"area":"r_herz","theme":"temple","pal":"storm","music":"ending","spike":"soulspike","dark":"c8b8d8","beam":"ffd0f0","torch":0.8,"amb":"amb_cave"}
 room("herz",None,C,[["core","",10,4],["npc","mira_h",5,6],["npc","arvand_h",3,4],["npc","elenya_h",13,5],["npc","elira_h",15,7]],{"s":["m_core","open"]})
 del M["herz"]["cell"]
+exec(open("tools/inhalt_dungeons.py").read())
 for k in M: M[k].setdefault("start",[9,7] if k in("c_shell","p_wall","f_lock","s_bridge","v_bridge","m_veil","herz") else [7,7] if k=="w_order" else [6,6] if k in("w_hall","w_boss") else [9,3] if k=="w_plate" else [10,7] if k in("w_bridge","c_ice") else [6,8] if k in("f_order","s_crys","v_push") else [6,5] if k in("m_lava","v_veil","v_lights","v_mini","w_mini","c_fire","f_mini","f_belt","p_sand","p_pegs","p_dark","s_mini","s_wind") else [10,4])
 # Sammelstücke auf freie, erreichbare Felder verteilen (fester Zufall, damit Spielstände passen)
 import random
@@ -751,7 +753,7 @@ ERR=[]
 SOL="THFBL~#XbIlgPoc"
 for k,m in M.items():
     t=m["tiles"];W,H=len(t[0]),len(t);seen={tuple(m["start"])};st=list(seen)
-    sol={(e[2],e[3]) for e in m["ent"] if e[0] in("sign","chest","npc","shrine","crystal","brazier","core")}
+    sol={(e[2],e[3]) for e in m["ent"] if e[0] in("sign","chest","npc","shrine","crystal","brazier","core","vault","cave","lens","prism","goal","moon","glass")}
     while st:
         x,y=st.pop()
         for d in((1,0),(-1,0),(0,1),(0,-1)):

@@ -770,6 +770,41 @@
    0.6
   ]
  },
+ "vitra": {
+  "hp": 110,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
+ "nefrun": {
+  "hp": 190,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
+ "grahl": {
+  "hp": 170,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
+ "lunara": {
+  "hp": 230,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
+ "astraios": {
+  "hp": 260,
+  "speed": 0,
+  "damage": 2,
+  "ai": "boss",
+  "sight": 400
+ },
  "morvath": {
   "hp": 360,
   "speed": 0,

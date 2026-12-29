@@ -8,7 +8,7 @@ X={
 "heart_fruit":["Herzfrucht","Heart Fruit","Heilt 3 Herzen.","Heals 3 hearts.","consumable",5,0,10,0,"heal:6",{},"wisperwald, forest"],
 "mana_l":["Große Manaportion","Large Mana Potion","Füllt die Magie ganz auf.","Fully restores magic.","consumable",3,55,22,1,"mana:99",{},"greta, chests"],
 "star_dust":["Sternenstaub","Stardust","5 Magie. Zutat für Elixiere.","5 magic. Used for elixirs.","material",99,0,15,1,"mana:5",{},"secrets, chests"],
-"mana_flask":["Magieflasche","Magic Flask","Jede Flasche: 5 mehr Magie.","Each flask: 5 more magic.","upgrade",4,0,0,1,"",{},"optional dungeons"],
+"mana_flask":["Magieflasche","Magic Flask","Jede Flasche: 5 mehr Magie.","Each flask: 5 more magic.","upgrade",6,0,0,1,"",{},"optional dungeons"],
 # Verbrauch und Wurf
 "bomb2":["Große Bombe","Big Bomb","Mehr Wucht, größerer Radius.","More power, wider blast.","consumable",10,0,8,1,"bomb:big",{},"varek"],
 "bomb_remote":["Fernzünder","Remote Fuse","Bombe legen, nochmal drücken: zünden.","Drop a bomb, press again to detonate.","tool",1,0,0,1,"bomb:remote",{},"varek"],
@@ -85,7 +85,7 @@ X={
 "star_meal":["Sternenmahl","Star Meal","Alle Herzen, 120 s viel Kraft.","All hearts, 120 s of great power.","consumable",2,90,35,1,"food:atk:3:120:99",{},"samira"],
 "frost_berries":["Frostbeeren","Frost Berries","1 Herz, 90 s Schutz vor Frost und Feuer.","1 heart, 90 s of frost and fire resistance.","consumable",3,14,5,0,"food:warm:1:90:2",{},"hilda"],
 # Schlüssel
-"vault_key":["Schatzkammer-Schlüssel","Vault Key","Für eine versiegelte Truhe.","For a sealed chest.","quest",3,0,0,1,"",{},"optional dungeons"],
+"vault_key":["Schatzkammer-Schlüssel","Vault Key","Für eine versiegelte Truhe.","For a sealed chest.","quest",5,0,0,1,"",{},"optional dungeons"],
 "village_key":["Dorf-Schlüssel","Village Key","Öffnet Linas altes Haus in Hainfurt.","Opens Lina's old house in Hainfurt.","quest",1,0,0,0,"",{},"lina"],
 "key_frag":["Schlüssel-Fragment","Key Fragment","Drei ergeben den Ruinenschlüssel.","Three form the ruin key.","quest",3,0,0,0,"",{},"sahran, oase"],
 "ruin_key":["Ruinenschlüssel","Ruin Key","Öffnet das Grabmal der Könige.","Opens the Tomb of Kings.","quest",1,0,0,1,"",{},"3 fragments"],

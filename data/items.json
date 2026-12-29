@@ -825,7 +825,7 @@
  },
  "mana_flask": {
   "category": "upgrade",
-  "stack": 4,
+  "stack": 6,
   "buy": 0,
   "sell": 0,
   "rarity": 1,
@@ -1559,7 +1559,7 @@
  },
  "vault_key": {
   "category": "quest",
-  "stack": 3,
+  "stack": 5,
   "buy": 0,
   "sell": 0,
   "rarity": 1,

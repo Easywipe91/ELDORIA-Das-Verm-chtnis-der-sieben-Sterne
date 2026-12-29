@@ -473,6 +473,7 @@ func _world_map(cur: String) -> void:
 		for e in m.ent:
 			var p: Vector2 = r.position + Vector2(e[2], e[3]) * sc
 			if e[0] == "house": draw_rect(Rect2(p, Vector2(5, 3)), Color("b05840"))
+			if e[0] == "cave": icon(p - Vector2(4, 5), "vault_key", 0.5)
 			if e[0] == "shrine": draw_circle(p + Vector2(1, 1), 1.5, Color("a0f0ff"))
 		for w in m.get("warp", {}): var p: PackedStringArray = w.split(","); icon(r.position + Vector2(int(p[0]), int(p[1])) * sc - Vector2(4, 5), "seal_light", 0.5)
 		if k == cur and fmod(t, 0.7) < 0.45: draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 3, Color("f04050")); draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 1.5, Color.WHITE)

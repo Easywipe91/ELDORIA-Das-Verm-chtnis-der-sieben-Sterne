@@ -6,7 +6,8 @@ M=json.load(open("data/maps.json"));T=16
 GR={"mystic":ramp("20305c","2c4470","345c80","487c94"),"coast":ramp("48884c","60a458","84bc68","acd484"),"void":ramp("1c1430","281c40","342650","483868"),"village":ramp("3c7c44","4c944c","5ca854","74bc60"),"forest":ramp("28604c","347450","428858","5ca064"),"lake":ramp("2c7464","3c8c70","54a47c","78c48c"),"snow":ramp("a8c4dc","c8dcec","e0eef8","ffffff"),"ash":ramp("3c3038","4c3c44","5c4a50","74606a"),"desert":ramp("bc9050","cca462","d8b478","e8cc94"),"sky":ramp("48905c","60ac68","7cc47c","a8e098")}
 PAS={"mystic":ramp("40386c","645c94","7c74ac","a49ccc"),"coast":ramp("b08c58","e0c890","f0dcac","fff0cc"),"void":ramp("30203c","503858","684a6c","8c6888"),"ash":ramp("5c4844","786058","90786c","ac9484"),"desert":ramp("a87840","dcbc80","e8cc98","f4e0b4"),"sky":ramp("848ca4","a4acc4","b8c0d4","d4dcec"),"snow":ramp("6c80a0","8ca0bc","a8bcd0","c8d8e4"),"lake":ramp("a88c58","ccb078","e4cc94","f8e8bc")}
 PA0=ramp("946840","b48854","cca468","e0c088")
-DUNP={"soul":(ramp("14102c","282050","443878","6858a0","988cc8","d0c8f0"),ramp("2c2850","383464","444076","58548c"),ramp("4c2c78","7048a0","a47cd0")),"fort":(ramp("100a14","241824","40283c","644058","8c6478","c0a0a8"),ramp("281c28","342634","403040","524050"),ramp("581828","882438","c04450")),"forge":(ramp("180c10","301c20","503030","784840","a06c54","d0a07c"),ramp("34282c","44343a","524046","645054"),ramp("2c1c1c","3c2624","4c302c")),"pyramid":(ramp("38240c","5c4020","8c6838","b89054","d8b878","f8e4ac"),ramp("8c6c44","9c7c50","ac8c5c","c4a474"),ramp("a87c3c","c89c54","e4c080")),"storm":(ramp("202848","384468","5c6c98","8c9cc4","b8c8e4","ecf4ff"),ramp("50608c","60719c","7084ac","88a0c4"),ramp("4c9c94","74c4b4","b4ecdc")),
+DUNP={"crystal":(ramp("181440","30286c","504c9c","7c80cc","a8b8f0","e4f0ff"),ramp("343c70","404a84","4e5c98","6878b8"),ramp("5838a0","8460d8","c0a0ff")),"tomb":(ramp("18101c","302434","4c3c4c","705c64","98848c","c8b8b0"),ramp("342c3c","403848","4c4454","5c5464"),ramp("3c3458","54488c","7c70c0")),
+"mine":(ramp("181014","34262a","54403c","786058","a08478","ccb09c"),ramp("3c3234","4a3e3c","584a44","6a5a50"),ramp("6c4c14","a87820","e0b848")),"moon":(ramp("141c44","283468","445494","6c80c0","a0b4e8","e0ecff"),ramp("303c70","3c4a82","4a5c96","6076b4"),ramp("2c6c94","4ca0c0","98dcec")),"star":(ramp("201c40","3c3868","605c94","908cc0","c4c0e8","f8f4ff"),ramp("44406c","504c7c","605c8c","7874a4"),ramp("a07c28","d8b040","f8e090")),"soul":(ramp("14102c","282050","443878","6858a0","988cc8","d0c8f0"),ramp("2c2850","383464","444076","58548c"),ramp("4c2c78","7048a0","a47cd0")),"fort":(ramp("100a14","241824","40283c","644058","8c6478","c0a0a8"),ramp("281c28","342634","403040","524050"),ramp("581828","882438","c04450")),"forge":(ramp("180c10","301c20","503030","784840","a06c54","d0a07c"),ramp("34282c","44343a","524046","645054"),ramp("2c1c1c","3c2624","4c302c")),"pyramid":(ramp("38240c","5c4020","8c6838","b89054","d8b878","f8e4ac"),ramp("8c6c44","9c7c50","ac8c5c","c4a474"),ramp("a87c3c","c89c54","e4c080")),"storm":(ramp("202848","384468","5c6c98","8c9cc4","b8c8e4","ecf4ff"),ramp("50608c","60719c","7084ac","88a0c4"),ramp("4c9c94","74c4b4","b4ecdc")),
 "forest":(ramp("181828","2a2c44","40465f","5c6680","7c889c","a4b0b8"),ramp("343850","444a62","525a72","626c82"),ramp("24483c","356848","508850")),
 "chrono":(ramp("1c1828","342c44","5c4c50","8c7458","b89c68","e4cc90"),ramp("2c3c5c","3c5070","4c6484","5c7898"),ramp("3c6488","5488ac","84b4cc")),
 "water":(ramp("10202c","183848","285868","3c7c84","60a4a0","a0d4c0"),ramp("1c404c","28545c","34686c","447c7c"),ramp("1c5848","2c7858","4ca070"))}
@@ -119,7 +120,7 @@ def bake(k,m):
         cx,cy=w//2,h//2 # Bodenmosaik
         yy,xx=np.mgrid[0:h,0:w];dd=np.hypot(xx-cx+.5,(yy-cy+.5));an=np.arctan2(yy-cy+.5,xx-cx+.5)
         R=46 if k[2:] in("boss","mini") else 27
-        ring=(abs(dd-R)<1.6);a[ring]=SW[5];a[abs(dd-R-3)<1]=FLR[0];st=(dd<R*.8)&(dd<R*.34+R*.46*abs(((an*7/(2*np.pi))%1)-.5)*2);a[st]=hexc({"chrono":"b08c4c","water":"4ca8a0","forge":"b85028","pyramid":"5888a8","storm":"90a4cc","soul":"8060c0","fort":"8c2c40"}.get(m.get("pal"),"6a7ca4") if k!="t_boss" else "7c5470");a[st&(dd<R*.2)]=hexc({"chrono":"f0dc9c","water":"b0f0dc","forge":"ffc060","pyramid":"f8d868","storm":"d8e4f8","soul":"e0c8ff","fort":"f0a060"}.get(m.get("pal"),"a8bcd8") if k!="t_boss" else "c08890")
+        ring=(abs(dd-R)<1.6);a[ring]=SW[5];a[abs(dd-R-3)<1]=FLR[0];st=(dd<R*.8)&(dd<R*.34+R*.46*abs(((an*7/(2*np.pi))%1)-.5)*2);a[st]=hexc({"crystal":"8c70e0","tomb":"705090","mine":"a87830","moon":"88a8e8","star":"d0a840","chrono":"b08c4c","water":"4ca8a0","forge":"b85028","pyramid":"5888a8","storm":"90a4cc","soul":"8060c0","fort":"8c2c40"}.get(m.get("pal"),"6a7ca4") if k!="t_boss" else "7c5470");a[st&(dd<R*.2)]=hexc({"crystal":"e0d0ff","tomb":"b8a0d8","mine":"f0c860","moon":"f0f8ff","star":"fff0b0","chrono":"f0dc9c","water":"b0f0dc","forge":"ffc060","pyramid":"f8d868","storm":"d8e4f8","soul":"e0c8ff","fort":"f0a060"}.get(m.get("pal"),"a8bcd8") if k!="t_boss" else "c08890")
         mo=(vnoise(h,w,24,rng)*.7+vnoise(h,w,5,rng)*.3+(rng.random((h,w))-.5)*.12)>.68;a[mo]=MOS[1];mo2=mo&(rng.random((h,w))<.2);a[mo2]=MOS[2]
         for LQ,WA_ in(("~",WA),("l",LAV)):
             wm=up(LQ)
@@ -143,13 +144,14 @@ def bake(k,m):
             for q in range(9): e=gm&np.roll(~gm,q+1,0)&(yy>q);f2=e&~(np.roll(~gm,q,0)) if q else e;a[f2]=SW[max(0,4-q//2)]
             a[(~gm)&np.roll(gm,-1,0)&(yy<h-1)]=SW[5]
         for z in m.get("wind",[]):   # Laufband / Windgitter
-            if m["pal"]!="forge": continue
+            if m["pal"] not in("forge","mine"): continue
             x0,y0,b_,h_=(int(v)*T for v in z[:4])
             for y in range(y0,y0+h_):
                 for x in range(x0,x0+b_):
                     if up("#")[y,x]: continue
-                    k_=(x+abs((y%16)-8)*1)%16;a[y,x]=SW[2] if k_>2 else SW[4]
-                    if y%16 in(0,15): a[y,x]=SW[1]
+                    up_=abs(z[5])>abs(z[4]);u,v=((y if z[5]>0 else -y),x) if up_ else ((x if z[4]>0 else -x),y)
+                    k_=(u+abs((v%16)-8))%16;a[y,x]=SW[2] if k_>2 else SW[4]
+                    if v%16 in(0,15): a[y,x]=SW[1]
     isw=np.isin(g,list("#"));
     face=lambda x,y:y+1<H and not isw[y+1,x]
     for y in range(H):

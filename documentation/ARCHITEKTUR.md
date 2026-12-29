@@ -18,3 +18,7 @@
 ## Kacheln in den Karten
 `.` Boden, `:` Weg, `#` Mauer, `T` Baum/Rand, `~` Wasser, `l` Lava, `g` Abgrund, `i` Eis, `s` Treibsand, `I` Eisblock, `X` Riss, `P` Pflock, `o` Hakenpfosten, `c` Kaktus, `,` Gras.
 Zusätzliche Kartenfelder: `wind` (Schubzonen), `waves` (Arena), `race` (Rennen), `portals`, `spike` (Aussehen der Bodenangriffe), `dark`, `beam`, `torch` (Licht).
+
+## Optionale Dungeons
+Räume und Texte stehen in `tools/inhalt_dungeons.py`, Bilder in `tools/gen_dungeons.py`, Endgegner in `scripts/combat/` (vitra, nefrun, grahl, lunara, astraios).
+Neue Objekte: `cave` (Eingang mit Bedingung), `vault` (braucht `vault_key`), `lens`/`prism`/`goal` (Lichtstrahl), `moon` mit den Kacheln `M`/`N` (Mondphasen), `glass` (Zeitprüfung).

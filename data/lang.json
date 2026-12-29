@@ -3806,5 +3806,165 @@
  "st_shots": [
   "Schritte in km",
   "Kilometers walked"
+ ],
+ "r_crys": [
+  "Höhle der Kristalle",
+  "Crystal Cave"
+ ],
+ "r_tomb": [
+  "Grabmal der Könige",
+  "Tomb of Kings"
+ ],
+ "r_mine": [
+  "Vergessene Mine",
+  "Forgotten Mine"
+ ],
+ "r_well": [
+  "Mondbrunnen",
+  "Moonwell"
+ ],
+ "r_tower": [
+  "Turm der Prüfungen",
+  "Tower of Trials"
+ ],
+ "b_vitra": [
+  "Vitra, das Herz im Kristall",
+  "Vitra, Heart in Crystal"
+ ],
+ "b_nefrun": [
+  "Nefrun, der vergessene König",
+  "Nefrun, the Forgotten King"
+ ],
+ "b_grahl": [
+  "Grahl, der Minenschlund",
+  "Grahl, Maw of the Mine"
+ ],
+ "b_lunara": [
+  "Lunara, das Spiegelbild",
+  "Lunara, the Reflection"
+ ],
+ "b_astraios": [
+  "Astraios, der Prüfer",
+  "Astraios, the Examiner"
+ ],
+ "intro_vitra": [
+  "Ein Herz aus Kristall schlägt im Eis. Nur Licht zerspringt die Splitter, die es schützen!",
+  "A heart of crystal beats in the ice. Only light shatters the shards that guard it!"
+ ],
+ "intro_nefrun": [
+  "Nefrun: „Wer nannte einst meinen Namen?“ In der Finsternis ist er unberührbar. Entzünde die Schalen!",
+  "Nefrun: 'Who once spoke my name?' In darkness he cannot be touched. Light the braziers!"
+ ],
+ "intro_grahl": [
+  "Der Boden bebt. Reißt der Schlund sein Maul auf, wirf ihm eine Bombe hinein! Auch bebende Erde schmeckt ihm nicht.",
+  "The ground shakes. When the maw opens wide, feed it a bomb! Quaking earth upsets it too."
+ ],
+ "intro_lunara": [
+  "Lunara: „Welche von uns ist wahr?“ Achte darauf, wer einen Schatten wirft!",
+  "Lunara: 'Which of us is real?' Watch for the one who casts a shadow!"
+ ],
+ "intro_astraios": [
+  "Astraios: „Zeig, was du gelernt hast.“ Brich Feuer mit Frost, Frost mit Feuer und Schatten mit Licht!",
+  "Astraios: 'Show what you have learned.' Break fire with frost, frost with fire, and shadow with light!"
+ ],
+ "vitra_done": [
+  "Das Kristallherz zerfällt in tausend Farben. Tief im Eis klingt ein Kinderlied nach.",
+  "The crystal heart breaks into a thousand colors. Deep in the ice, a children's song lingers."
+ ],
+ "nefrun_done": [
+  "Nefrun: „Nefrun … ja. So hieß ich. Danke, dass du es laut gesagt hast.“",
+  "Nefrun: 'Nefrun … yes. That was my name. Thank you for saying it aloud.'"
+ ],
+ "grahl_done": [
+  "Der Schlund sinkt in den Stein zurück. Zwischen seinen Zähnen funkelt Sternenerz.",
+  "The maw sinks back into the rock. Star ore glitters between its teeth."
+ ],
+ "lunara_done": [
+  "Lunara: „Du hast hingesehen, statt zu raten.“ Der Brunnen leuchtet wieder klar.",
+  "Lunara: 'You looked instead of guessing.' The well shines clear again."
+ ],
+ "astraios_done": [
+  "Astraios: „Bestanden. Trag die Robe derer, die vor dir kamen. Und trag sie besser.“",
+  "Astraios: 'You passed. Wear the robe of those who came before you. And wear it better.'"
+ ],
+ "cave_k": [
+  "Eine dicke Eiswand. Dahinter glitzert etwas. Solange die Zeit hier gefroren ist, taut sie nicht.",
+  "A thick wall of ice. Something glitters behind it. It won't thaw while time is frozen here."
+ ],
+ "cave_g": [
+  "Ein Grabtor mit einem dreiteiligen Schloss. Die Bruchstücke des Schlüssels liegen wohl in der Wüste und in der Oase.",
+  "A tomb gate with a three-part lock. The pieces of its key must lie in the desert and the oasis."
+ ],
+ "cave_n": [
+  "Ein versiegelter Stollen. Hier fehlt das Siegel der Minengilde. Vielleicht weiß ein Händler mehr.",
+  "A sealed mine shaft. The miners' guild seal is missing. Perhaps a merchant knows more."
+ ],
+ "cave_b": [
+  "Ein alter Brunnen. Das Wasser ist trüb vor Kummer. Erst müssen die Seelen im Tempel Ruhe finden.",
+  "An old well. Its water is clouded with sorrow. The souls in the temple must find rest first."
+ ],
+ "cave_y": [
+  "Ein Turm ohne Tür. „Komm wieder, wenn der Sturm sich gelegt hat“, steht im Stein.",
+  "A tower without a door. 'Return when the storm has calmed' is carved in the stone."
+ ],
+ "sign_prism": [
+  "Licht folgt den Prismen. Dreh sie, bis der Strahl den Kristall trifft.",
+  "Light follows the prisms. Turn them until the beam reaches the crystal."
+ ],
+ "sign_maze": [
+  "Hier unten hilft eine Laterne. Torben verkauft welche.",
+  "A lantern helps down here. Torben sells them."
+ ],
+ "sign_belt": [
+  "Die Bänder laufen noch. Schieb die Blöcke auf die Platten.",
+  "The belts still run. Push the blocks onto the plates."
+ ],
+ "sign_crack": [
+  "Vorsicht, brüchiger Stein! Sprengen erlaubt.",
+  "Beware, brittle rock! Blasting permitted."
+ ],
+ "sign_moon": [
+  "Mal steht der Mond voll, mal gar nicht. Berühre den Mondstein.",
+  "Sometimes the moon is full, sometimes gone. Touch the moonstone."
+ ],
+ "sign_tower": [
+  "Vier Prüfungen: Kampf, Rätsel, Sprung, Zeit. Und dann ich.",
+  "Four trials: battle, riddle, leap, time. And then me."
+ ],
+ "vault_locked": [
+  "Eine versiegelte Truhe. Der Schatzkammer-Schlüssel muss hier irgendwo sein.",
+  "A sealed chest. The vault key must be somewhere in here."
+ ],
+ "moon_block": [
+  "Der Mondstein flackert. Etwas steht im Weg.",
+  "The moonstone flickers. Something is in the way."
+ ],
+ "trial_time": [
+  "Die Sanduhr läuft! Berühre alle Sterne, bevor sie leer ist.",
+  "The hourglass is running! Touch every star before it runs out."
+ ],
+ "trial_won": [
+  "Prüfung bestanden.",
+  "Trial passed."
+ ],
+ "torben_seal": [
+  "Das hier lag bei einer Lieferung aus den Aschenlanden. Ein Siegel der Minengilde. Nimm du es, mir bringt es nur Ärger.",
+  "This came with a delivery from the Ashlands. A seal of the miners' guild. You take it, it only brings me trouble."
+ ],
+ "learn_ray": [
+  "Lichtstrahl: durchdringt alles in einer Linie, weckt Kristalle.",
+  "Light ray: pierces everything in a line, wakes crystals."
+ ],
+ "learn_earth": [
+  "Erdspalte: ein laufender Riss. Zerstört Risswände und Pflöcke.",
+  "Earth rift: a running crack. Destroys brittle walls and pegs."
+ ],
+ "learn_light_cloak": [
+  "Lichtmantel: Ausweichen blendet Gegner in der Nähe.",
+  "Cloak of Light: dodging dazzles nearby foes."
+ ],
+ "learn_broken_blade": [
+  "Zerbrochene Klinge: jeder Treffer gibt Magie zurück.",
+  "Broken Blade: every hit restores magic."
  ]
 }

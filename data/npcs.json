@@ -36,6 +36,19 @@
   "rules": [
    {
     "if": [
+     "quest:main4=done",
+     "!has:old_seal:1"
+    ],
+    "say": [
+     "torben_seal"
+    ],
+    "do": [
+     "give:old_seal:1",
+     "shop:torben"
+    ]
+   },
+   {
+    "if": [
      "flag:boss_dorngar"
     ],
     "say": [

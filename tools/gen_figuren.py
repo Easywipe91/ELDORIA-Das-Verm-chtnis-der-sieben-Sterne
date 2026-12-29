@@ -13,40 +13,6 @@ def P(hair,cloth,scarf,skin=("a85c48","dc9468","fcc898"),pants=("40385c","645c88
     p={str(i+1):h(v) for i,v in enumerate(hair)};p.update({str(i+5):h(v) for i,v in enumerate(cloth)})
     p.update(r=h(scarf[0]),R=h(scarf[1]),q=h(scarf[2]),a=h(skin[0]),b=h(skin[1]),c=h(skin[2]),P=h(pants[0]),p=h(pants[1]),K=h(boot[0]),k=h(boot[1]),j=h(boot[2]),e=h(eye),w=h("fffaf0"),L=h(belt[1]),l=h(belt[0]),g=h("ffdc60"))
     p.update(M=h("ff4848"),n=h("14101f"));return p
-def fig(name,p,d=None,u=None,s=None):
-    out=[]
-    for T,L,ov in((D,LF,d),(U,LF,u),(R,LS,s)):
-        rows=list(T)
-        for y,r in (ov or {}).items(): assert len(r)==18,(name,y,r);rows[y]="".join(c if o=="_" else o for o,c in zip(r,rows[y]))
-        fr=[]
-        for f in range(9): # 0 = Stand, 1-8 = Laufzyklus
-            b=asc(rows,p,18);ph=(f-1)/8*2*np.pi;c=new(22,28);bob=0
-            if f: bob=[0,-1,-1,0,0,-1,-1,0][f-1]
-            g=asc(L[0],p,18)
-            if T is not R:
-                for x0,x1,o in((0,9,0),(9,18,np.pi)):
-                    h=max(0,int(round(2.2*np.sin(ph+o)))) if f else 0
-                    q=g[:,x0:x1];paste(c,q,2+x0,24-h)
-                    sw=int(round(1.4*np.sin(ph+o))) if f else 0  # Arm gegenläufig zum Bein
-                    if sw:
-                        a0,a1=(0,3) if x0==0 else (15,18)
-                        k=b[13:18,a0:a1].copy();b[13:18,a0:a1]=0
-                        b[13+sw:18+sw,a0:a1]=np.where(k[...,3:]>0,k,b[13+sw:18+sw,a0:a1])
-            elif not f: paste(c,g,2,24)
-            else:
-                leg=asc([".ppP..","kkkkK.","jkkkkK"],p,6)
-                for o,dark in((np.pi,.66),(0,1)): # hinteres Bein dunkler
-                    x=int(round(4.2*np.cos(ph+o)));h=max(0,int(round(2.4*-np.sin(ph+o))))
-                    q=leg.copy();q[...,:3]=(q[...,:3]*dark).astype(np.uint8);paste(c,q,8+x,24-h)
-                for x in range(7,15): # Hüfte schließt die Lücke
-                    if c[24,x,3]==0: c[24,x]=p["P"]
-            paste(c,b,2,4+bob)
-            if bob:
-                for x in range(22):
-                    if c[23,x,3]==0 and c[24,x,3]: c[23,x]=c[24,x]
-            fr.append(outline(c))
-        out.append(np.concatenate(fr,1))
-    save(np.concatenate(out,0),S+name+".png")
 # --- Kael: eigenes Blatt, 32x32 je Bild, Arme und Beine mit Gelenken.
 # Spalten: 0 Stand, 1-8 Lauf, 9-13 Hieb (Winkel von hinten nach vorn), 14 Schild, 15 Hochhalten, 16 Treffer, 17-20 Rolle, 21 Atmen, 22 Blinzeln
 KN=23;SW0,SW1=-1.9,1.45      # Hiebwinkel, gleich in player.gd
@@ -70,6 +36,7 @@ def sleg(c,hx,hy,th,kb,p,dark,gy=30):
     rect(c,x-1,y-2,3,3,f(p["k"]));rect(c,x-1,y-2,1,3,f(p["j"]))
     if lift: rect(c,x-2,y-1,2,3,f(p["K"]))
     else: rect(c,x-1,y,5,2,f(p["k"]));rect(c,x-1,y+1,5,1,f(p["K"]));rect(c,x+2,y,1,1,f(p["j"]))
+LK=[]
 def kael(name,p,d=None,u=None,sd=None):
     out=[];CL=[p["5"],p["6"],p["7"]];HD_=[p["a"],p["b"],p["c"]]
     for ri,(T,ov) in enumerate(((D,d),(U,u),(R,sd))):
@@ -79,6 +46,15 @@ def kael(name,p,d=None,u=None,sd=None):
         full=asc(rows,p,18);head=full[:12].copy();tors=full[12:20].copy()
         if ri<2: # Arme aus der Vorlage lösen
             tors[2:7,0:3]=0;tors[2:7,15:18]=0;tors[1:3,0:1]=0;tors[1:3,17:18]=0
+        # langes Haar über den Schultern liegt vor den Armen
+        lock=None
+        if ri<2 and ov:
+            lock=np.zeros_like(tors)
+            for y,q in ov.items():
+                if y>=12:
+                    for x,ch in enumerate(q):
+                        if ch in "1234" and (x<5 or x>12 or ri==1): lock[y-12,x]=p[ch]
+            if not lock[...,3].any(): lock=None
         scarf=None
         if ri==2: scarf=np.zeros_like(tors);m=np.zeros((8,18),bool);m[0:4,0:5]=True;scarf[m]=tors[m];tors[m]=0
         def body(c,bx=0,by=0,hx=0,hy=0,tail=0,blink=False,hd=None):
@@ -93,6 +69,7 @@ def kael(name,p,d=None,u=None,sd=None):
                     for x in range(18):
                         if tuple(h[y,x][:3]) in(tuple(p["e"][:3]),tuple(p["w"][:3])): h[y,x]=p["c"] if y<9 else p["a"]
             paste(c,h,7+bx+hx,8+by+hy)
+            if lock is not None: LK.append((lock,7+bx,20+by))
         def legs_f(c,l,r,sp=0,bx=0): # vorn/hinten: Fuß heben (l, r) und spreizen
             for x0,lift,sg in((9,l,-1),(17,r,1)):
                 x=x0+sg*sp+bx;h=int(round(lift))
@@ -106,7 +83,7 @@ def kael(name,p,d=None,u=None,sd=None):
                 limb(c,x0+bx,21.4+by,hx,hy,CL,HD_)
         fr=[]
         for f in range(KN):
-            c=new(32,32)
+            c=new(32,32);LK.clear()
             if f in(0,21,22): # Stand, Atmen, Blinzeln
                 b=int(f==21)
                 if ri<2: legs_f(c,0,0);arms_f(c,0,0,0,b);body(c,0,b,0,0,blink=f==22)
@@ -163,6 +140,7 @@ def kael(name,p,d=None,u=None,sd=None):
                 if ri==2: b=np.rot90(b,-q)
                 elif q in(1,3): b=b[::-1]
                 paste(c,b,7,13)
+            for q in LK: paste(c,*q)
             fr.append(outline(c))
         out.append(np.concatenate(fr,1))
     save(np.concatenate(out,0),S+name+".png")
@@ -219,6 +197,7 @@ for r,e in((("5c3418","946034","cc9c60"),"e0c890"),(("505c74","8494ac","d0dce8")
         fr.append(outline(c))
     W.append(np.concatenate(fr,1))
 save(np.concatenate(W,0),S+"worn.png")
+def fig(name,p,d=None,u=None,s=None): kael(name,p,d,u,s)
 BD={9:"___b__________b___",10:"__233cc22cc332____"[:18],11:"___2333443332_____",12:"____23344332______",13:"_____233332_______",14:"_______22_________"}
 BS={9:"________3cc_______",10:"_______23322______",11:"_______234432_____",12:"_______23432______",13:"________232_______"}
 fig("rurik",P(("605c70","9490a4","c8c8d4","f8f8fc"),("384454","607488","98b0bc"),("2c5434","50904c","90c470")),BD,None,BS)
@@ -239,7 +218,7 @@ SD={5:".1234444333333321.",6:".1233333333333321.",7:".12nnn3333nnn3321.",8:".12n
 for y in range(5): SD[y]=["....22222222......","...2334433332.....","..233443333332....".replace("....","..",1)+"","..23443333333332..",".1234433333333321."][y].ljust(18,".")[:18]
 SS=dict(SD);SS.update({7:".1233333333nnn31..",8:".1233333333nMn31..",9:"..123333333nnn1...",10:"...1223333333n1...",11:"......12n3n3n1....",13:"......333333......",14:".....13n33n33.....",15:".....133nn33333...",16:"......1333331.....",17:".......1331.......",18:"......133331......",19:"......1.33.1......"})
 SU=dict(SD);SU.update({7:".1233333333333321.",8:".1233333333333321.",9:"..12233333333221..",11:".....12222221....."})
-fig("skeleton",P(("8c7c70","bcb09c","ece4cc","ffffff"),("8c7c70","bcb09c","ece4cc"),("8c7c70","bcb09c","ece4cc"),pants=("8c7c70","d8ccb4"),boot=("8c7c70","d8ccb4","fffcec")),SD,SU,SS)
+fig("skeleton",P(skin=("8c7c70","bcb09c","ece4cc"),hair=("8c7c70","bcb09c","ece4cc","ffffff"),cloth=("8c7c70","bcb09c","ece4cc"),scarf=("8c7c70","bcb09c","ece4cc"),pants=("8c7c70","d8ccb4"),boot=("8c7c70","d8ccb4","fffcec")),SD,SU,SS)
 AP={14:"____ggwwwwww_____".ljust(18,"_"),15:"_____wwwwwwww_____",16:"_____wwwwwwww_____",18:"____wwwwwwwwww____",19:"____wwwwwwwwww____"}
 AP[14]="______wwwwww______"
 fig("torben",P(("54280c","8c5020","c07c38","f0b468"),("70440c","b07c24","e4b84c"),("4c2468","804ca4","b484d4")),AP)
@@ -308,6 +287,9 @@ mage("wraith",("38285c","6448a0","9474d0","c4a8f4"),("38285c","6448a0","9474d0")
 fig("soulknight",P(("343058","605c90","a09ccc","e0dcff"),("40346c","6c5ca0","a090d4"),("5c2048","983c78","d880b8"),skin=("2c2840","54507c","8c88b4"),pants=("343058","605c90"),boot=("343058","605c90","a09ccc"))|{"M":hexc("ff80d0")},HD,HU,HS)
 fig("shadeguard",P(("3c2030","703c54","a86480","e8a4b8"),("3c2438","643c58","90587c"),("701020","b82840","f86070"),skin=("3c2030","703c54","a86480"),pants=("3c2030","643c58"),boot=("3c2030","703c54","a86480"))|{"M":hexc("ffb030")},HD,HU,HS)
 mage("shademage",("240810","581020","982838","e06060"),("240810","581020","982838"),("a87c28","e8c048","fff4a0"),"ffe060")
-C=new(22*9,28*9);rect(C,0,0,22*9,28*9,(92,150,88,255))
-for i,n in enumerate(("kael","lina","skeleton")): paste(C,np.array(Image.open(S+n+".png")),0,i*84)
-Image.fromarray(C).resize((C.shape[1]*6,C.shape[0]*6),0).save("/tmp/fig.png")
+NM=("lina","brom","skeleton","guard","mage","eldrin","torben","pirate","archer","mummy")
+C=new(32*12,32*10);rect(C,0,0,32*12,320,(92,150,88,255))
+for i,n in enumerate(NM):
+    a=np.array(Image.open(S+n+".png"))
+    for j,(r_,c_) in enumerate(((0,0),(0,3),(0,7),(1,0),(1,3),(2,0),(2,2),(2,5),(0,11),(2,11),(0,15),(2,16))): paste(C,a[r_*32:r_*32+32,c_*32:c_*32+32],j*32,i*32)
+Image.fromarray(C).resize((384*4,320*4),0).save("/tmp/fig.png")
