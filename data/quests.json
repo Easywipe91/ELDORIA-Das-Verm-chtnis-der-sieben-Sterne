@@ -26,47 +26,11 @@
  "flowers": {
   "stages": 1,
   "need": {
-   "moonflower": 4
-  }
- },
- "hunt": {
-  "stages": 1
- },
- "ring": {
-  "stages": 1,
-  "need": {
-   "lost_ring": 1
+   "moonflower": 3
   }
  },
  "letter": {
   "stages": 2
- },
- "pirates": {
-  "stages": 1
- },
- "sail": {
-  "stages": 1,
-  "need": {
-   "pearl": 3
-  }
- },
- "ember": {
-  "stages": 1,
-  "need": {
-   "ember_ore": 3
-  }
- },
- "tools": {
-  "stages": 1,
-  "need": {
-   "tools": 1
-  }
- },
- "scrolls": {
-  "stages": 1,
-  "need": {
-   "scroll": 2
-  }
  },
  "spice": {
   "stages": 1,
@@ -74,25 +38,10 @@
    "spice": 3
   }
  },
- "sandpest": {
-  "stages": 1
- },
  "feathers": {
   "stages": 1,
   "need": {
-   "feather": 4
-  }
- },
- "ice": {
-  "stages": 1,
-  "need": {
-   "ice_crystal": 3
-  }
- },
- "sled": {
-  "stages": 1,
-  "need": {
-   "sled": 1
+   "feather": 3
   }
  },
  "melody": {
@@ -104,29 +53,11 @@
  "shells": {
   "stages": 1,
   "need": {
-   "shell": 4
-  }
- },
- "fish": {
-  "stages": 1,
-  "need": {
-   "fish": 3
-  }
- },
- "pest": {
-  "stages": 1
- },
- "herbs": {
-  "stages": 1,
-  "need": {
-   "slime": 3
+   "shell": 3
   }
  },
  "dog": {
   "stages": 2
- },
- "wager": {
-  "stages": 1
  },
  "merchant": {
   "stages": 3

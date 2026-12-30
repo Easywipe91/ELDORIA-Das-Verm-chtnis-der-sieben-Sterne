@@ -22,7 +22,7 @@ func _init(ty: String, p: Vector2) -> void:
 		vz = 70; vel = Vector2.from_angle(randf() * TAU) * 22
 	elif ty == "bomb": _mk("icons", Game.icons.size()); spr.frame = Game.icons.bomb; spr.offset.y = -6
 	elif ty == "thorn": _mk(skin, 3); spr.offset.y = -13
-	elif ty == "glut": z_index = -1
+	elif ty == "glut" or ty == "ripple": z_index = -1
 	elif ty == "strike": z_index = 6
 
 func _mk(n: String, hf: int) -> void:
@@ -38,6 +38,9 @@ func tick(dt: float) -> void:
 	elif type == "ring":
 		queue_redraw()
 		if t > 0.35: queue_free()
+	elif type == "ripple":
+		queue_redraw()
+		if t > 0.9: queue_free()
 	elif type == "burst":
 		queue_redraw()
 		if t > 0.38: queue_free()
@@ -112,6 +115,12 @@ func _draw() -> void:
 	if type == "ring":
 		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.6))
 		draw_arc(Vector2.ZERO, 10 + t * 75, 0, TAU, 32, Color(1, 0.9, 0.7, 1 - t * 2.8), 3)
+	elif type == "ripple":      # leuchtender Ring unter den Gezeitenstiefeln
+		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.5))
+		for i in 2:
+			var u := t / 0.9 - i * 0.22
+			if u > 0: draw_arc(Vector2.ZERO, 4 + u * 13, 0, TAU, 28, Color(0.6, 1, 0.98, (1 - u) * 0.85), 1.4)
+		draw_circle(Vector2.ZERO, 6, Color(0.5, 0.95, 1, 0.28 * (1 - t / 0.9)))
 	elif type == "wave":
 		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.74))
 		draw_arc(Vector2.ZERO, t * vel.x, 0, TAU, 48, Color(0.3, 0.6, 1, 0.5), 8)

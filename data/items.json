@@ -67,7 +67,7 @@
   "stats": {},
   "rarity": 1,
   "use": "heal:99",
-  "source": "greta, torben"
+  "source": "Händler"
  },
  "mana_s": {
   "category": "consumable",
@@ -76,18 +76,8 @@
   "sell": 10,
   "stats": {},
   "rarity": 0,
-  "use": "mana:10",
+  "use": "mana:12",
   "source": "torben, drops"
- },
- "slime": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 4,
-  "stats": {},
-  "rarity": 0,
-  "use": "",
-  "source": "slime"
  },
  "iron": {
   "category": "material",
@@ -97,7 +87,7 @@
   "stats": {},
   "rarity": 0,
   "use": "",
-  "source": "chests, drops, torben"
+  "source": "Gegner, Kett"
  },
  "iron_shield": {
   "category": "shield",
@@ -121,26 +111,6 @@
   "use": "shade",
   "source": "v_mini"
  },
- "shadow": {
-  "category": "spell",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {},
-  "rarity": 1,
-  "use": "cast",
-  "source": "elun"
- },
- "nova": {
-  "category": "spell",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {},
-  "rarity": 2,
-  "use": "cast",
-  "source": "selene"
- },
  "mirror_shield": {
   "category": "shield",
   "stack": 1,
@@ -153,18 +123,6 @@
   "rarity": 2,
   "use": "",
   "source": "kett"
- },
- "moon_blade": {
-  "category": "weapon",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {
-   "mp": 0.4
-  },
-  "rarity": 2,
-  "use": "",
-  "source": "orwin"
  },
  "star_blade": {
   "category": "weapon",
@@ -181,16 +139,6 @@
  "moonflower": {
   "category": "quest",
   "stack": 9,
-  "buy": 0,
-  "sell": 0,
-  "stats": {},
-  "rarity": 0,
-  "use": "",
-  "source": "wisperwald"
- },
- "lost_ring": {
-  "category": "quest",
-  "stack": 1,
   "buy": 0,
   "sell": 0,
   "stats": {},
@@ -217,16 +165,6 @@
   "rarity": 2,
   "use": "",
   "source": "veyra"
- },
- "steel_sword": {
-  "category": "weapon",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {},
-  "rarity": 1,
-  "use": "",
-  "source": "borin"
  },
  "leather": {
   "category": "armor",
@@ -264,30 +202,6 @@
   "rarity": 1,
   "use": "",
   "source": "sella"
- },
- "ring_def": {
-  "category": "ring",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {
-   "def": 0.15
-  },
-  "rarity": 1,
-  "use": "",
-  "source": "edda"
- },
- "ring_spd": {
-  "category": "ring",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {
-   "spd": 0.12
-  },
-  "rarity": 1,
-  "use": "",
-  "source": "c_clock"
  },
  "fire": {
   "category": "spell",
@@ -331,63 +245,13 @@
  },
  "soup": {
   "category": "consumable",
-  "stack": 3,
-  "buy": 15,
-  "sell": 5,
-  "stats": {},
-  "rarity": 0,
-  "use": "food:def:0.25:60:4",
-  "source": "hilda"
- },
- "berries": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 12,
-  "sell": 4,
-  "stats": {},
-  "rarity": 0,
-  "use": "food:spd:0.18:45:2",
-  "source": "hilda"
- },
- "fish_fried": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 0,
+  "stack": 5,
+  "buy": 25,
   "sell": 8,
   "stats": {},
   "rarity": 0,
-  "use": "food:atk:1:60:4",
-  "source": "orlan"
- },
- "fish": {
-  "category": "material",
-  "stack": 20,
-  "buy": 0,
-  "sell": 6,
-  "stats": {},
-  "rarity": 0,
-  "use": "",
-  "source": "fishing"
- },
- "pearl": {
-  "category": "material",
-  "stack": 20,
-  "buy": 0,
-  "sell": 40,
-  "stats": {},
-  "rarity": 1,
-  "use": "",
-  "source": "fishing, aqualis"
- },
- "ice_crystal": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 6,
-  "stats": {},
-  "rarity": 0,
-  "use": "",
-  "source": "ice enemies"
+  "use": "food:atk:2:90:6",
+  "source": "samira, greta"
  },
  "shell": {
   "category": "quest",
@@ -398,16 +262,6 @@
   "rarity": 0,
   "use": "",
   "source": "aqualis"
- },
- "sled": {
-  "category": "quest",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {},
-  "rarity": 0,
-  "use": "",
-  "source": "frostpfad"
  },
  "note": {
   "category": "quest",
@@ -439,16 +293,6 @@
   "use": "hammer",
   "source": "p_mini"
  },
- "gust": {
-  "category": "spell",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {},
-  "rarity": 1,
-  "use": "cast",
-  "source": "aeris"
- },
  "wind_cloak": {
   "category": "boots",
   "stack": 1,
@@ -475,25 +319,12 @@
   "buy": 0,
   "sell": 0,
   "stats": {
-   "def": 0.4,
+   "def": 0.45,
    "warm": 1
   },
   "rarity": 1,
   "use": "",
   "source": "ignar"
- },
- "skyplate": {
-  "category": "armor",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {
-   "def": 0.5,
-   "warm": 1
-  },
-  "rarity": 2,
-  "use": "",
-  "source": "talia"
  },
  "ring_life": {
   "category": "ring",
@@ -507,30 +338,6 @@
   "use": "",
   "source": "arena"
  },
- "ring_luck": {
-  "category": "ring",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {
-   "luck": 1
-  },
-  "rarity": 1,
-  "use": "",
-  "source": "zahra"
- },
- "ring_mage": {
-  "category": "ring",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {
-   "mp": 0.8
-  },
-  "rarity": 1,
-  "use": "",
-  "source": "talia"
- },
  "star_sword": {
   "category": "weapon",
   "stack": 1,
@@ -540,16 +347,6 @@
   "rarity": 2,
   "use": "",
   "source": "cirrus"
- },
- "ember_ore": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 7,
-  "stats": {},
-  "rarity": 0,
-  "use": "",
-  "source": "fire enemies"
  },
  "spice": {
   "category": "quest",
@@ -570,46 +367,6 @@
   "rarity": 0,
   "use": "",
   "source": "himmel"
- },
- "scroll": {
-  "category": "quest",
-  "stack": 2,
-  "buy": 0,
-  "sell": 0,
-  "stats": {},
-  "rarity": 0,
-  "use": "",
-  "source": "sahran"
- },
- "tools": {
-  "category": "quest",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "stats": {},
-  "rarity": 0,
-  "use": "",
-  "source": "asche"
- },
- "curry": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 25,
-  "sell": 8,
-  "stats": {},
-  "rarity": 0,
-  "use": "food:atk:2:60:6",
-  "source": "samira"
- },
- "cloudcake": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 25,
-  "sell": 8,
-  "stats": {},
-  "rarity": 0,
-  "use": "food:spd:0.2:60:6",
-  "source": "aeris"
  },
  "seal_fire": {
   "category": "quest",
@@ -753,75 +510,15 @@
   "use": "",
   "source": "start"
  },
- "potion_m": {
-  "category": "consumable",
-  "stack": 5,
-  "buy": 35,
-  "sell": 15,
-  "rarity": 0,
-  "use": "heal:10",
-  "stats": {},
-  "source": "greta, chests"
- },
- "elixir": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 120,
-  "sell": 50,
-  "rarity": 1,
-  "use": "full",
-  "stats": {},
-  "source": "nara, chests"
- },
- "life_elixir": {
-  "category": "consumable",
-  "stack": 2,
-  "buy": 0,
-  "sell": 60,
-  "rarity": 1,
-  "use": "food:def:0.35:90:99",
-  "stats": {},
-  "source": "chests"
- },
  "revive": {
   "category": "consumable",
-  "stack": 2,
+  "stack": 3,
   "buy": 0,
   "sell": 80,
   "rarity": 2,
   "use": "",
   "stats": {},
   "source": "chests"
- },
- "heart_fruit": {
-  "category": "consumable",
-  "stack": 5,
-  "buy": 0,
-  "sell": 10,
-  "rarity": 0,
-  "use": "heal:6",
-  "stats": {},
-  "source": "wisperwald, forest"
- },
- "mana_l": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 55,
-  "sell": 22,
-  "rarity": 1,
-  "use": "mana:99",
-  "stats": {},
-  "source": "greta, chests"
- },
- "star_dust": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 15,
-  "rarity": 1,
-  "use": "mana:5",
-  "stats": {},
-  "source": "secrets, chests"
  },
  "mana_flask": {
   "category": "upgrade",
@@ -833,36 +530,6 @@
   "stats": {},
   "source": "optional dungeons"
  },
- "bomb2": {
-  "category": "consumable",
-  "stack": 10,
-  "buy": 0,
-  "sell": 8,
-  "rarity": 1,
-  "use": "bomb:big",
-  "stats": {},
-  "source": "varek"
- },
- "bomb_remote": {
-  "category": "tool",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "bomb:remote",
-  "stats": {},
-  "source": "varek"
- },
- "smoke": {
-  "category": "consumable",
-  "stack": 5,
-  "buy": 18,
-  "sell": 7,
-  "rarity": 0,
-  "use": "smoke",
-  "stats": {},
-  "source": "kett"
- },
  "knife": {
   "category": "consumable",
   "stack": 20,
@@ -872,56 +539,6 @@
   "use": "throw:knife",
   "stats": {},
   "source": "torben, kett"
- },
- "seed": {
-  "category": "consumable",
-  "stack": 5,
-  "buy": 30,
-  "sell": 10,
-  "rarity": 0,
-  "use": "seed",
-  "stats": {},
-  "source": "nara"
- },
- "fire_powder": {
-  "category": "consumable",
-  "stack": 10,
-  "buy": 10,
-  "sell": 4,
-  "rarity": 0,
-  "use": "powder:fire",
-  "stats": {},
-  "source": "nym"
- },
- "frost_powder": {
-  "category": "consumable",
-  "stack": 10,
-  "buy": 10,
-  "sell": 4,
-  "rarity": 0,
-  "use": "powder:frost",
-  "stats": {},
-  "source": "nym"
- },
- "light_orb": {
-  "category": "consumable",
-  "stack": 10,
-  "buy": 12,
-  "sell": 4,
-  "rarity": 0,
-  "use": "throw:lorb",
-  "stats": {},
-  "source": "nara"
- },
- "star_torch": {
-  "category": "consumable",
-  "stack": 5,
-  "buy": 15,
-  "sell": 6,
-  "rarity": 0,
-  "use": "torch",
-  "stats": {},
-  "source": "nym"
  },
  "arrow": {
   "category": "consumable",
@@ -954,15 +571,13 @@
   "source": "borin"
  },
  "broken_blade": {
-  "category": "weapon",
+  "category": "quest",
   "stack": 1,
   "buy": 0,
   "sell": 0,
   "rarity": 1,
   "use": "",
-  "stats": {
-   "leech": 1
-  },
+  "stats": {},
   "source": "grabmal"
  },
  "sun_blade": {
@@ -977,26 +592,6 @@
   },
   "source": "varek"
  },
- "bow": {
-  "category": "tool",
-  "stack": 1,
-  "buy": 60,
-  "sell": 0,
-  "rarity": 0,
-  "use": "shot:arrow",
-  "stats": {},
-  "source": "torben"
- },
- "bow2": {
-  "category": "tool",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "shot:arrow",
-  "stats": {},
-  "source": "varek"
- },
  "star_bow": {
   "category": "tool",
   "stack": 1,
@@ -1005,43 +600,6 @@
   "rarity": 2,
   "use": "shot:sarrow",
   "stats": {},
-  "source": "cirrus"
- },
- "crossbow": {
-  "category": "tool",
-  "stack": 1,
-  "buy": 300,
-  "sell": 0,
-  "rarity": 2,
-  "use": "crossbow",
-  "stats": {},
-  "source": "jafar"
- },
- "steel_shield": {
-  "category": "shield",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {
-   "magic": 1,
-   "stab": 0.7
-  },
-  "source": "borin"
- },
- "star_shield": {
-  "category": "shield",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 2,
-  "use": "",
-  "stats": {
-   "magic": 1,
-   "stab": 0.7,
-   "star": 1
-  },
   "source": "cirrus"
  },
  "lantern": {
@@ -1062,7 +620,7 @@
   "rarity": 1,
   "use": "",
   "stats": {},
-  "source": "orwin"
+  "source": "Orwin"
  },
  "rod": {
   "category": "tool",
@@ -1115,47 +673,6 @@
    "def": 0.05
   },
   "source": "start"
- },
- "ranger": {
-  "category": "armor",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {
-   "def": 0.25,
-   "spd": 0.1
-  },
-  "source": "borin"
- },
- "star_armor": {
-  "category": "armor",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 2,
-  "use": "",
-  "stats": {
-   "def": 0.55,
-   "warm": 1,
-   "mp": 0.4
-  },
-  "source": "cirrus"
- },
- "shadow_armor": {
-  "category": "armor",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 2,
-  "use": "",
-  "stats": {
-   "def": 0.4,
-   "warm": 1,
-   "atk": 2
-  },
-  "source": "orwin"
  },
  "star_robe": {
   "category": "armor",
@@ -1226,43 +743,6 @@
   },
   "source": "malik"
  },
- "ring_time": {
-  "category": "ring",
-  "stack": 1,
-  "buy": 350,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {
-   "time": 1
-  },
-  "source": "kett"
- },
- "amu_life": {
-  "category": "amulet",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {
-   "regen": 0.05,
-   "heal": 1
-  },
-  "source": "mordain"
- },
- "amu_guard": {
-  "category": "amulet",
-  "stack": 1,
-  "buy": 160,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {
-   "def": 0.15
-  },
-  "source": "samira"
- },
  "amu_wise": {
   "category": "amulet",
   "stack": 1,
@@ -1273,7 +753,7 @@
   "stats": {
    "wise": 1
   },
-  "source": "jafar"
+  "source": "Talia, Himmelsinseln"
  },
  "amu_soul": {
   "category": "amulet",
@@ -1297,26 +777,6 @@
   "stats": {},
   "source": "brom"
  },
- "whet2": {
-  "category": "upgrade",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 2,
-  "use": "",
-  "stats": {},
-  "source": "varek"
- },
- "hilt": {
-  "category": "upgrade",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "varek"
- },
  "long": {
   "category": "upgrade",
   "stack": 1,
@@ -1325,17 +785,7 @@
   "rarity": 2,
   "use": "",
   "stats": {},
-  "source": "cirrus"
- },
- "string": {
-  "category": "upgrade",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "varek"
+  "source": "Grabmal der Könige"
  },
  "quiver": {
   "category": "upgrade",
@@ -1357,26 +807,6 @@
   "stats": {},
   "source": "brom"
  },
- "powder": {
-  "category": "upgrade",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "varek"
- },
- "rim": {
-  "category": "upgrade",
-  "stack": 1,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "brom"
- },
  "steel": {
   "category": "material",
   "stack": 99,
@@ -1385,7 +815,7 @@
   "rarity": 0,
   "use": "",
   "stats": {},
-  "source": "brom"
+  "source": "Brom"
  },
  "star_ore": {
   "category": "material",
@@ -1395,7 +825,7 @@
   "rarity": 1,
   "use": "",
   "stats": {},
-  "source": "mine, chests"
+  "source": "Truhen, Mine"
  },
  "magic_crystal": {
   "category": "material",
@@ -1405,77 +835,7 @@
   "rarity": 0,
   "use": "",
   "stats": {},
-  "source": "mages"
- },
- "elem_crystal": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 20,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "kristallhöhle"
- },
- "ess_light": {
-  "category": "material",
-  "stack": 9,
-  "buy": 0,
-  "sell": 30,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "mondbrunnen, light foes"
- },
- "ess_shadow": {
-  "category": "material",
-  "stack": 9,
-  "buy": 0,
-  "sell": 30,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "shadow foes"
- },
- "ess_time": {
-  "category": "material",
-  "stack": 9,
-  "buy": 0,
-  "sell": 30,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "turm, clockmen"
- },
- "flint": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 5,
-  "rarity": 0,
-  "use": "",
-  "stats": {},
-  "source": "golems, scorpions"
- },
- "old_wood": {
-  "category": "material",
-  "stack": 99,
-  "buy": 8,
-  "sell": 3,
-  "rarity": 0,
-  "use": "",
-  "stats": {},
-  "source": "forest, torben"
- },
- "tooth": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 5,
-  "rarity": 0,
-  "use": "",
-  "stats": {},
-  "source": "bats, skeletons"
+  "source": "Gegner, Truhen"
  },
  "hide": {
   "category": "material",
@@ -1485,17 +845,7 @@
   "rarity": 0,
   "use": "",
   "stats": {},
-  "source": "wolves"
- },
- "shadow_dust": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 9,
-  "rarity": 0,
-  "use": "",
-  "stats": {},
-  "source": "shadow foes"
+  "source": "Wölfe, Käfer"
  },
  "herb": {
   "category": "material",
@@ -1505,57 +855,7 @@
   "rarity": 0,
   "use": "",
   "stats": {},
-  "source": "grass"
- },
- "gem": {
-  "category": "material",
-  "stack": 99,
-  "buy": 0,
-  "sell": 55,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "chests, treasure"
- },
- "tea": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 14,
-  "sell": 5,
-  "rarity": 0,
-  "use": "food:mp:1.2:90:2",
-  "stats": {},
-  "source": "greta"
- },
- "heart_bread": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 32,
-  "sell": 12,
-  "rarity": 0,
-  "use": "food:def:0.15:45:10",
-  "stats": {},
-  "source": "hilda"
- },
- "star_meal": {
-  "category": "consumable",
-  "stack": 2,
-  "buy": 90,
-  "sell": 35,
-  "rarity": 1,
-  "use": "food:atk:3:120:99",
-  "stats": {},
-  "source": "samira"
- },
- "frost_berries": {
-  "category": "consumable",
-  "stack": 3,
-  "buy": 14,
-  "sell": 5,
-  "rarity": 0,
-  "use": "food:warm:1:90:2",
-  "stats": {},
-  "source": "hilda"
+  "source": "Gras, Gegner"
  },
  "vault_key": {
   "category": "quest",
@@ -1687,55 +987,15 @@
   "stats": {},
   "source": "eldrin"
  },
- "crystal_shard": {
-  "category": "collectible",
-  "stack": 99,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 0,
-  "use": "",
-  "stats": {},
-  "source": "world"
- },
  "old_coin": {
   "category": "collectible",
-  "stack": 99,
+  "stack": 20,
   "buy": 0,
   "sell": 0,
   "rarity": 0,
   "use": "",
   "stats": {},
   "source": "world, bandits"
- },
- "lost_page": {
-  "category": "collectible",
-  "stack": 7,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 1,
-  "use": "",
-  "stats": {},
-  "source": "world"
- },
- "rare_flower": {
-  "category": "collectible",
-  "stack": 99,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 0,
-  "use": "",
-  "stats": {},
-  "source": "world"
- },
- "fossil": {
-  "category": "collectible",
-  "stack": 99,
-  "buy": 0,
-  "sell": 0,
-  "rarity": 0,
-  "use": "",
-  "stats": {},
-  "source": "world"
  },
  "artifact": {
   "category": "collectible",

@@ -110,7 +110,6 @@ func _draw() -> void:
 	if Game.set_.fps: text(Vector2(0, Game.view.y - 4), "%d FPS" % Engine.get_frames_per_second(), GOLD, 10, HORIZONTAL_ALIGNMENT_RIGHT, Game.view.x - 4)
 	draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if world.fire_t > 0 and not world.solved: center(40, "%d" % ceilf(world.fire_t), Color("ff9850"), 19)
-	if not world.archery.is_empty(): center(38, "%.1f" % maxf(0, world.archery.t), GOLD, 19); center(50, "%d/%d" % [world.archery.hits, world.m.archery.need])
 	if not world.race.is_empty():
 		center(38, "%.1f" % world.race.t, GOLD, 19)
 		center(50, "%d/%d" % [world.race.i, world.m.race.points.size()])

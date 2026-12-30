@@ -1,0 +1,282 @@
+{
+ "slime": {
+  "to": "herb",
+  "coins": 4
+ },
+ "fish": {
+  "to": "",
+  "coins": 6
+ },
+ "pearl": {
+  "to": "",
+  "coins": 40
+ },
+ "gem": {
+  "to": "",
+  "coins": 55
+ },
+ "ice_crystal": {
+  "to": "magic_crystal",
+  "coins": 6
+ },
+ "ember_ore": {
+  "to": "magic_crystal",
+  "coins": 7
+ },
+ "elem_crystal": {
+  "to": "magic_crystal",
+  "coins": 20
+ },
+ "ess_light": {
+  "to": "magic_crystal",
+  "coins": 30
+ },
+ "ess_shadow": {
+  "to": "magic_crystal",
+  "coins": 30
+ },
+ "ess_time": {
+  "to": "magic_crystal",
+  "coins": 30
+ },
+ "star_dust": {
+  "to": "magic_crystal",
+  "coins": 15
+ },
+ "shadow_dust": {
+  "to": "magic_crystal",
+  "coins": 9
+ },
+ "flint": {
+  "to": "iron",
+  "coins": 5
+ },
+ "tooth": {
+  "to": "hide",
+  "coins": 5
+ },
+ "old_wood": {
+  "to": "",
+  "coins": 3
+ },
+ "potion_m": {
+  "to": "potion_s",
+  "coins": 15
+ },
+ "elixir": {
+  "to": "potion_l",
+  "coins": 50
+ },
+ "life_elixir": {
+  "to": "potion_l",
+  "coins": 60
+ },
+ "heart_fruit": {
+  "to": "potion_s",
+  "coins": 10
+ },
+ "mana_l": {
+  "to": "mana_s",
+  "coins": 22
+ },
+ "bomb2": {
+  "to": "bomb",
+  "coins": 8
+ },
+ "smoke": {
+  "to": "",
+  "coins": 7
+ },
+ "seed": {
+  "to": "",
+  "coins": 10
+ },
+ "fire_powder": {
+  "to": "",
+  "coins": 4
+ },
+ "frost_powder": {
+  "to": "",
+  "coins": 4
+ },
+ "light_orb": {
+  "to": "",
+  "coins": 4
+ },
+ "star_torch": {
+  "to": "",
+  "coins": 6
+ },
+ "tea": {
+  "to": "soup",
+  "coins": 5
+ },
+ "heart_bread": {
+  "to": "soup",
+  "coins": 12
+ },
+ "star_meal": {
+  "to": "soup",
+  "coins": 35
+ },
+ "frost_berries": {
+  "to": "soup",
+  "coins": 5
+ },
+ "berries": {
+  "to": "soup",
+  "coins": 4
+ },
+ "fish_fried": {
+  "to": "soup",
+  "coins": 8
+ },
+ "curry": {
+  "to": "soup",
+  "coins": 8
+ },
+ "cloudcake": {
+  "to": "soup",
+  "coins": 8
+ },
+ "steel_sword": {
+  "to": "iron_sword",
+  "coins": 120
+ },
+ "moon_blade": {
+  "to": "star_sword",
+  "coins": 120
+ },
+ "steel_shield": {
+  "to": "iron_shield",
+  "coins": 100
+ },
+ "star_shield": {
+  "to": "mirror_shield",
+  "coins": 100
+ },
+ "ranger": {
+  "to": "frostcoat",
+  "coins": 120
+ },
+ "skyplate": {
+  "to": "firerobe",
+  "coins": 120
+ },
+ "star_armor": {
+  "to": "firerobe",
+  "coins": 120
+ },
+ "shadow_armor": {
+  "to": "firerobe",
+  "coins": 120
+ },
+ "ring_def": {
+  "to": "",
+  "coins": 120
+ },
+ "ring_spd": {
+  "to": "",
+  "coins": 120
+ },
+ "ring_luck": {
+  "to": "",
+  "coins": 120
+ },
+ "ring_mage": {
+  "to": "",
+  "coins": 120
+ },
+ "ring_time": {
+  "to": "",
+  "coins": 120
+ },
+ "amu_life": {
+  "to": "",
+  "coins": 120
+ },
+ "amu_guard": {
+  "to": "",
+  "coins": 120
+ },
+ "gust": {
+  "to": "",
+  "coins": 120
+ },
+ "shadow": {
+  "to": "",
+  "coins": 120
+ },
+ "nova": {
+  "to": "",
+  "coins": 120
+ },
+ "whet2": {
+  "to": "",
+  "coins": 110
+ },
+ "hilt": {
+  "to": "",
+  "coins": 110
+ },
+ "string": {
+  "to": "",
+  "coins": 110
+ },
+ "powder": {
+  "to": "",
+  "coins": 110
+ },
+ "rim": {
+  "to": "",
+  "coins": 110
+ },
+ "bow": {
+  "to": "",
+  "coins": 80
+ },
+ "bow2": {
+  "to": "",
+  "coins": 80
+ },
+ "crossbow": {
+  "to": "",
+  "coins": 80
+ },
+ "bomb_remote": {
+  "to": "",
+  "coins": 80
+ },
+ "crystal_shard": {
+  "to": "",
+  "coins": 15
+ },
+ "lost_page": {
+  "to": "",
+  "coins": 15
+ },
+ "rare_flower": {
+  "to": "",
+  "coins": 15
+ },
+ "fossil": {
+  "to": "",
+  "coins": 15
+ },
+ "lost_ring": {
+  "to": "",
+  "coins": 0
+ },
+ "sled": {
+  "to": "",
+  "coins": 0
+ },
+ "tools": {
+  "to": "",
+  "coins": 0
+ },
+ "scroll": {
+  "to": "",
+  "coins": 0
+ }
+}

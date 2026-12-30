@@ -1,7 +1,7 @@
 class_name Menu extends UiBase
 ## Alle Menüs. Listenbasiert, vollständig mit Tastatur und Controller bedienbar.
 signal command(c: String, arg: int)
-const DOCS := ["dmap", "compass", "scroll", "lost_page", "letter", "note", "spin_scroll"]
+const DOCS := ["dmap", "compass", "letter", "note", "spin_scroll"]
 ## Inventarbereiche: [Name, Kategorien, Symbol]
 const TABS := [["tab_all", [], "coin"], ["tab_1", ["weapon", "shield"], "sword"], ["tab_2", ["armor", "ring", "amulet", "boots", "upgrade"], "leather"], ["tab_3", ["tool", "spell"], "lightbow"], ["tab_4", ["consumable"], "potion_s"], ["tab_5", ["material"], "iron"], ["tab_6", ["quest"], "key"], ["tab_7", ["collectible"], "star_shard"], ["tab_8", ["doc"], "scroll"]]
 const CATS := ["weapon", "shield", "armor", "ring", "amulet", "boots", "tool", "spell", "upgrade", "consumable", "material", "quest", "collectible"]
@@ -401,7 +401,7 @@ func _inv(r: Array) -> void:
 	draw_texture_rect_region(Game.tex("sprites/" + Game.kael()), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 11) % 8) * 32 + 5, 4, 22, 28))
 	text(Vector2(248, 46), "HP %d/%d" % [Game.s.hp, Game.s.max_hp], Color("ff9098")); text(Vector2(248, 57), "MP %d" % Game.s.max_mp, Color("90c0ff"))
 	icon(Vector2(246, 60), "coin", 0.75); text(Vector2(259, 70), str(int(Game.s.coins)))
-	icon(Vector2(209, 82), "sword", 0.75); text(Vector2(223, 92), str(int(st[0][1]) + int(Game.gear("atk")) + int(Game.s.inv.has("whet1")) + 2 * int(Game.s.inv.has("whet2"))), INK); icon(Vector2(246, 82), "shield", 0.75); text(Vector2(260, 92), "%d%%" % roundi(Game.gear("def") * 100), INK)
+	icon(Vector2(209, 82), "sword", 0.75); text(Vector2(223, 92), str(int(st[0][1]) + int(Game.gear("atk")) + 2 * int(Game.s.inv.has("whet1"))), INK); icon(Vector2(246, 82), "shield", 0.75); text(Vector2(260, 92), "%d%%" % roundi(Game.gear("def") * 100), INK)
 	if r.size() > 0:
 		var k: String = r[tp.i][4]
 		var it: Dictionary = Game.items[k]

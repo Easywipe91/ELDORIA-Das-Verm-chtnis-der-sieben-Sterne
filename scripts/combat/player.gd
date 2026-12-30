@@ -21,15 +21,15 @@ var item_cd := 0.0
 var push_t := 0.0
 var blade: Sprite2D
 var trail: Node2D
-const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword", "moon_blade", "star_blade", "broken_blade", "sun_blade"]
+const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword", "moon_blade", "star_blade", "broken_blade", "sun_blade"]      # Reihenfolge der Bilder
 const COLS := 23                   # Spalten im Kael-Blatt, siehe gen_figuren.py
 const SW0 := -1.9                  # Hiebwinkel: hinten
 const SW1 := 1.45                  # Hiebwinkel: vorn
 var combo := 0                     # abwechselnd von links und von rechts
 var slash_t := 9.0                 # Zeit seit dem Hieb, Schweif klingt nach
 var bump := 0.0                    # Schild federt nach einem Block
+var rip := 0.0
 var hidden_t := 0.0                # Rauch: Gegner sehen Kael nicht
-var torch_t := 0.0                 # Sternenfackel
 var lamp_l: PointLight2D
 var hold_t := 0.0
 var worn: Sprite2D
@@ -68,7 +68,7 @@ func _init() -> void:
 
 func w() -> Dictionary: return Game.weapons.get(Game.s.weapon, {})
 func has(k: String) -> bool: return Game.s.inv.has(k)
-func charge_need() -> float: return w().get("charge", 9.0) * (0.75 if has("hilt") else 1.0)
+func charge_need() -> float: return w().get("charge", 9.0)
 func set_state(n: S) -> void: state = n; t = 0.0
 
 func tick(dt: float) -> void:
@@ -80,7 +80,7 @@ func tick(dt: float) -> void:
 	Game.s.mp = minf(Game.s.max_mp, Game.s.mp + dt * (0.6 + Game.gear("mp")) * Game.s.max_mp / 20.0)
 	Game.tick_buffs(dt)
 	chill = maxf(0, chill - dt)
-	hidden_t = maxf(0, hidden_t - dt); torch_t = maxf(0, torch_t - dt)
+	hidden_t = maxf(0, hidden_t - dt)
 	_lamp()
 	shade = maxf(0, shade - dt)
 	_ground()
@@ -108,9 +108,9 @@ func tick(dt: float) -> void:
 
 ## Laterne und Sternenfackel vergrößern Kaels Lichtkreis.
 func _lamp() -> void:
-	var on: bool = torch_t > 0 or Game.s.lamp and has("lantern")
+	var on: bool = Game.s.lamp and has("lantern")
 	if on and lamp_l == null: lamp_l = world.light(position + Vector2(0, -10), Color(1, 0.8, 0.5), 0.9, self); lamp_l.texture_scale = 1.5 if World.fancy else 0.9; lamp_l.color = Color(1, 0.8, 0.5)
-	if lamp_l: lamp_l.enabled = on; lamp_l.energy = (1.25 if torch_t > 0 else 0.95) * (1.0 if world.indoor else clampf(world.dark, 0.05, 1))
+	if lamp_l: lamp_l.enabled = on; lamp_l.energy = 0.95 * (1.0 if world.indoor else clampf(world.dark, 0.05, 1))
 
 func _steer(dt: float, speed: float) -> Vector2:
 	var v := Controls.vec()
@@ -121,6 +121,9 @@ func _steer(dt: float, speed: float) -> Vector2:
 		if blocked and v != Vector2.ZERO: _assist(v, dt)
 		walk += vel.length() * dt; Game.s.stat["walk"] = float(Game.s.stat.get("walk", 0)) + vel.length() * dt
 		if fmod(walk, 26) < vel.length() * dt: Sfx.play("step_" + world.ground(position), 0.08)
+	if world.ice.is_empty() and has("tide_boots") and state != S.DEAD and world.ground(position) == "wasser":      # Gezeitenstiefel tragen übers Wasser: Ringe unter den Füßen
+		rip -= dt * (2.4 if vel != Vector2.ZERO else 1.0)
+		if rip <= 0: rip = 0.42; world.fx("ripple", position + Vector2(0, -1)); if vel != Vector2.ZERO: for i in 2: world.fx("drop", position + Vector2(randf_range(-5, 5), -2))
 	return v
 
 ## Hilft um Ecken und in Türen, wie bei klassischen Adventures.
@@ -171,7 +174,7 @@ func _swing(m: String) -> void:
 	if m == "spin": Game.stat("spin")
 	if m == "charged" and Game.s.weapon == "sun_blade": world.shoot("sarrow", position + Vector2(0, -7) + face * 10, face * 230, damage(), true)
 
-func swing_time() -> float: return 0.62 if mode == "spin" else 0.36 if mode == "charged" else w().time * (0.85 if has("hilt") else 1.0) * (1.25 if mode == "charged" else 1.0)
+func swing_time() -> float: return 0.62 if mode == "spin" else 0.36 if mode == "charged" else w().time * (1.25 if mode == "charged" else 1.0)
 func active() -> Array: return [0.03, 0.56] if mode == "spin" else [0.03, 0.29] if mode == "charged" else (w().active if mode == "slash" else [w().active[0] * 1.25, w().active[1] * 1.25])
 ## Fortschritt des Hiebs 0..1. Treffer und Klingenbild benutzen denselben Wert.
 func swing_k() -> float: return clampf((t - active()[0]) / (active()[1] - active()[0]), 0, 1)
@@ -188,7 +191,7 @@ func hit_rect() -> Rect2:
 	var sz := Vector2(r + 4, wd * 1.5) if face.x != 0 else Vector2(wd * 1.5, r + 4)
 	return Rect2(m - sz / 2, sz)
 
-func damage() -> int: return int(roundf((w().damage + Game.gear("atk") + (1 if has("whet1") else 0) + (2 if has("whet2") else 0)) * (1.0 if mode == "slash" else w().charge_mult if mode == "charged" else w().spin_mult)))
+func damage() -> int: return int(roundf((w().damage + Game.gear("atk") + (2 if has("whet1") else 0)) * (1.0 if mode == "slash" else w().charge_mult if mode == "charged" else w().spin_mult)))
 
 func _attack(dt: float) -> void:
 	if mode == "spin":          # der Wirbel läuft mit und trifft je Umdrehung einmal
@@ -245,7 +248,6 @@ func _use_item() -> void:
 			if Game.s.mp < co: Sfx.play("no"); Game.toast.emit(Game.t("no_magic")); return
 			Game.s.mp -= co
 			item_cd = 0.4
-			if id == "nova": world.nova(position); return
 			if id == "ray": world.ray(position + Vector2(0, -7) + face * 8, face); return
 			if id == "chrono": world.slow_t = sp.time; Sfx.play("charge", 0); world.fx("ring", position)
 			else: Sfx.play("feuer" if id.begins_with("fire") else "magic"); world.shoot(id, position + Vector2(0, -7) + face * 8, face * sp.speed, Game.spell_damage(id), true)
@@ -258,58 +260,26 @@ func _use_item() -> void:
 		"hammer": vel = Vector2.ZERO; struck = []; set_state(S.HAMMER)
 		"bomb":
 			if Game.take("bomb"): item_cd = 0.4; world.drop_bomb(position + face * 12)
-		"bomb:big":
-			if Game.take("bomb2"): item_cd = 0.4; world.drop_bomb(position + face * 12, "big")
-		"bomb:remote":
-			var b: Array = world.ents.get_children().filter(func(f): return f is Fx and f.type == "bomb" and f.mode == "remote")
-			item_cd = 0.3
-			if not b.is_empty(): b[0].t = 9.0
-			elif Game.take("bomb"): world.drop_bomb(position + face * 12, "remote")
-			else: Sfx.play("no")
-		"smoke":
-			if Game.take("smoke"):
-				item_cd = 0.4; hidden_t = 5; Sfx.play("dodge")
-				for i in 6: world.fx("poof", position + Vector2.from_angle(i) * 16)
-		"seed":
-			if Game.take("seed"): item_cd = 0.4; world.fx("sprout", position + face * 14); Sfx.play("grass")
-		"torch":
-			if Game.take("star_torch"): item_cd = 0.4; torch_t = 60; Sfx.play("charge", 0)
 		"lantern":
 			item_cd = 0.3
 			if not world.light_hit(Rect2(position + Vector2(-5, -14) + face * 12, Vector2(10, 12)), "fire"): Game.s.lamp = not Game.s.lamp; Sfx.play("ok")
-		"crossbow":
-			var x := maxf(1, 4 - Game.gear("wise"))
-			if Game.s.mp < x: Sfx.play("no"); Game.toast.emit(Game.t("no_magic")); return
-			Game.s.mp -= x; item_cd = 0.45; Sfx.play("bow")
-			for i in [-1, 0, 1]: world.shoot("sarrow", position + Vector2(0, -7) + face * 8, face.rotated(i * 0.2) * Game.weapons.crossbow.speed, int(Game.weapons.crossbow.damage), true)
 		_:
 			var u: PackedStringArray = Game.items[id].use.split(":")
 			if u[0] == "throw":
 				if Game.take(id): item_cd = 0.28; Sfx.play("arrow"); world.shoot(u[1], position + Vector2(0, -7) + face * 8, face * Game.weapons[u[1]].speed, int(Game.weapons[u[1]].damage), true)
 				return
-			if u[0] == "powder":
-				if Game.take(id): _powder(u[1])
-				return
 			if u[0] == "shot": _shoot_bow(id, u[1]); return
 			if Game.use_item(id): Sfx.play("heal"); item_cd = 0.3; world.fx("spark", position + Vector2(0, -12))
 			else: Sfx.play("no")
 
-func _powder(el: String) -> void:
-	item_cd = 0.35; Sfx.play("magic")
-	var r := Rect2(position + Vector2(-15, -22) + face * 18, Vector2(30, 30))
-	for i in 4: world.fx("poof", r.get_center() + Vector2(randf_range(-10, 10), randf_range(-8, 8))).modulate = Color(1, 0.55, 0.2) if el == "fire" else Color(0.6, 0.9, 1)
-	world.light_hit(r, el)
-	if el == "frost": for q in [Vector2.ZERO, face * 16]: world.freeze_water(Vector2i(((position + face * 14 + q + Vector2(0, -3)) / 16).floor()))
-	for e in world.foes(): if r.intersects(e.hurt_rect()): e.take(6, position, 60, el)
-
 ## Bogen: der gewählte oder, bei Spezialpfeilen, der beste vorhandene
 func _shoot_bow(id: String, shot: String) -> void:
-	var bw: String = id if id in ["bow", "bow2", "star_bow"] else ("star_bow" if has("star_bow") else ("bow2" if has("bow2") else "bow"))
+	var bw: String = "star_bow" if has("star_bow") else "lightbow"
 	if not has(bw): Sfx.play("no"); Game.toast.emit(Game.t("no_bow")); return
 	if not Game.take(id if id.begins_with("arrow") else "arrow"): Sfx.play("no"); Game.toast.emit(Game.t("no_arrows")); return
 	var bd: Dictionary = Game.weapons[bw]
-	item_cd = bd.cd * (0.75 if has("string") else 1.0); Sfx.play("bow")
-	world.shoot(shot, position + Vector2(0, -7) + face * 8, face * bd.speed, int(bd.damage) + (2 if has("string") else 0), true)
+	item_cd = bd.cd; Sfx.play("bow")
+	world.shoot(shot, position + Vector2(0, -7) + face * 8, face * bd.speed, int(bd.damage), true)
 
 ## Greifhaken: zieht Kael zu Pfosten und Truhen, Gegner werden betäubt, Funde geholt.
 func _hook(dt: float) -> void:
@@ -348,10 +318,10 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	if invulnerable() or shade > 0 and opts.get("shot", false): return ""
 	var d := position - from
 	d = d.normalized() if d.length() > 0.1 else -face
-	if state == S.BLOCK and opts.get("block", true) and face.dot(-d) > (-0.3 if has("rim") else 0.05) and (not opts.get("magic", false) or int(Game.items[Game.s.shield].stats.get("magic", 0)) > 0):
+	if state == S.BLOCK and opts.get("block", true) and face.dot(-d) > 0.05 and (not opts.get("magic", false) or int(Game.items[Game.s.shield].stats.get("magic", 0)) > 0):
 		Sfx.play("block")
 		var sg: Dictionary = Game.items[Game.s.shield].stats
-		knock = d * 90 * (1 - float(sg.get("stab", 0))) * (0.6 if has("rim") else 1.0)
+		knock = d * 90 * (1 - float(sg.get("stab", 0)))
 		if sg.has("star"): Game.s.mp = minf(Game.s.max_mp, Game.s.mp + 2)
 		Game.stat("block"); bump = 0.14
 		inv = 0.15
@@ -496,7 +466,7 @@ func _draw_slash() -> void:
 	if mode != "slash": k0 = maxf(0, k - (0.24 if mode == "spin" else 0.5))
 	else: k0 = lerpf(k0, k, 1 - fade)
 	var r: float = w().reach + (4.0 if has("long") else 0.0) + 11 + (w().charge_reach if mode == "charged" else 0.0)
-	var col: Color = {"sun_blade": Color(1, 0.8, 0.45), "moon_blade": Color(0.8, 0.8, 1), "star_blade": Color(1, 0.95, 0.65), "star_sword": Color(0.95, 0.8, 1)}.get(Game.s.weapon, Color(0.92, 0.97, 1))
+	var col: Color = {"sun_blade": Color(1, 0.8, 0.45), "star_blade": Color(1, 0.95, 0.65), "star_sword": Color(0.95, 0.8, 1)}.get(Game.s.weapon, Color(0.92, 0.97, 1))
 	if mode != "slash": col = col.lerp(Color(0.5, 0.85, 1), 0.6)
 	var c := Vector2(0, -13)
 	var n := 14 if mode == "slash" else 26

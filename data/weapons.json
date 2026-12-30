@@ -1,20 +1,4 @@
 {
- "broken_blade": {
-  "damage": 3,
-  "reach": 10,
-  "width": 14,
-  "time": 0.17,
-  "active": [
-   0.02,
-   0.12
-  ],
-  "recover": 0.03,
-  "knock": 90,
-  "charge": 0.5,
-  "charge_mult": 2.0,
-  "charge_reach": 5,
-  "spin_mult": 2.0
- },
  "sun_blade": {
   "damage": 9,
   "reach": 18,
@@ -31,33 +15,14 @@
   "charge_reach": 9,
   "spin_mult": 2.2
  },
- "bow": {
-  "damage": 3,
-  "speed": 190,
-  "cd": 0.42
- },
- "bow2": {
-  "damage": 5,
-  "speed": 215,
-  "cd": 0.32
- },
  "star_bow": {
   "damage": 8,
   "speed": 240,
   "cd": 0.3
  },
- "crossbow": {
-  "damage": 4,
-  "mana": 4,
-  "speed": 220
- },
  "knife": {
   "damage": 4,
   "speed": 210
- },
- "lorb": {
-  "damage": 3,
-  "speed": 130
  },
  "ray": {
   "damage": 9,
@@ -86,7 +51,7 @@
   "spin_mult": 2.0
  },
  "iron_sword": {
-  "damage": 3,
+  "damage": 4,
   "reach": 15,
   "width": 15,
   "time": 0.22,
@@ -101,24 +66,8 @@
   "charge_reach": 7,
   "spin_mult": 2.0
  },
- "steel_sword": {
-  "damage": 4,
-  "reach": 16,
-  "width": 15,
-  "time": 0.2,
-  "active": [
-   0.03,
-   0.14
-  ],
-  "recover": 0.04,
-  "knock": 140,
-  "charge": 0.6,
-  "charge_mult": 2.0,
-  "charge_reach": 8,
-  "spin_mult": 2.0
- },
  "star_sword": {
-  "damage": 6,
+  "damage": 7,
   "reach": 18,
   "width": 16,
   "time": 0.19,
@@ -131,22 +80,6 @@
   "charge": 0.55,
   "charge_mult": 2.0,
   "charge_reach": 9,
-  "spin_mult": 2.0
- },
- "moon_blade": {
-  "damage": 8,
-  "reach": 18,
-  "width": 16,
-  "time": 0.18,
-  "active": [
-   0.03,
-   0.13
-  ],
-  "recover": 0.04,
-  "knock": 150,
-  "charge": 0.5,
-  "charge_mult": 2.0,
-  "charge_reach": 10,
   "spin_mult": 2.0
  },
  "star_blade": {
@@ -204,6 +137,7 @@
  "lightbow": {
   "damage": 3,
   "mana": 2,
-  "speed": 190
+  "speed": 190,
+  "cd": 0.32
  }
 }

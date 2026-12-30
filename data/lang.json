@@ -344,8 +344,8 @@
   "Wonderful! A large potion and coins for you."
  ],
  "greta_after": [
-  "Ruh dich aus. So – wieder ganz gesund.",
-  "Rest a moment. There – good as new."
+  "Ruh dich aus. So, wieder ganz gesund. Bring mir Kräuter, dann braue ich dir was.",
+  "Rest a little. There, healthy again. Bring me herbs and I'll brew you something."
  ],
  "oskar1": [
   "Mein Hund Flocke ist in den Wald gerannt! Findest du ihn?",
@@ -381,7 +381,7 @@
  ],
  "fynn_after": [
   "Wenn ich groß bin, werde ich wie du.",
-  "When I grow up I'll be like you."
+  "When I grow up, I'll be like you."
  ],
  "lina1": [
   "Man sagt, im Tempel seien Wände hohl. Bomben gibt's bei Torben.",
@@ -820,8 +820,8 @@
   "Your father would be proud of you, Kael."
  ],
  "hilda1": [
-  "Komm rein in die Wärme! Meine Suppe schützt auch im Kampf.",
-  "Come into the warmth! My soup protects you in battle too."
+  "Komm rein in die Wärme! So, wieder ganz gesund.",
+  "Come in where it's warm! There, healthy again."
  ],
  "nils1": [
   "Vorsicht vor den Eisgolems. Feuer mögen sie gar nicht.",
@@ -832,8 +832,8 @@
   "The village clock is ticking again!"
  ],
  "borin1": [
-  "Borin mein Name. Bring Eiskristalle, dann schmiede ich dir Stahl.",
-  "Borin's the name. Bring ice crystals and I'll forge you steel."
+  "Borin mein Name. Bring Kristalle und Leder, dann friert dir nichts mehr ab.",
+  "Borin's the name. Bring crystals and leather, and nothing will freeze off."
  ],
  "edda1": [
   "Ich erforsche das Eis. Bringst du mir 3 Eiskristalle? Eiswesen lassen sie fallen.",
@@ -864,8 +864,8 @@
   "My sled! Here, I found this heart piece."
  ],
  "timo_after": [
-  "Hui! Noch eine Runde!",
-  "Whee! One more round!"
+  "Ich warte auf Neuschnee. Dann geht's los!",
+  "I'm waiting for fresh snow. Then off I go!"
  ],
  "sella1": [
   "Der Wind hat mir 3 Notenblätter einer alten Melodie gestohlen.",
@@ -932,8 +932,8 @@
   "Peace at last! Here, 80 coins."
  ],
  "nym_after": [
-  "Ware gefällig?",
-  "Care for some goods?"
+  "Leuchtende Quallen nicht schlagen, ja? Die schlagen zurück.",
+  "Don't hit the glowing jellyfish, okay? They hit back."
  ],
  "orlan1": [
   "Angeln beruhigt. Fang 3 Fische an den Blasen im Wasser und zeig sie mir.",
@@ -948,16 +948,16 @@
   "Well caught! 60 coins, and from now on I'll fry your fish."
  ],
  "orlan_after": [
-  "Gebratener Fisch gibt Kraft.",
-  "Fried fish gives strength."
+  "Angeln beruhigt. Und bei Regen beißen sie besser.",
+  "Fishing calms you. And they bite better in the rain."
  ],
  "taria1": [
   "Ich sammle Muscheln. Am Ufer liegen 4 besonders schöne.",
   "I collect shells. There are 4 especially pretty ones along the shore."
  ],
  "taria_wait": [
-  "Hast du alle vier?",
-  "Do you have all four?"
+  "Hast du alle drei?",
+  "Do you have all three?"
  ],
  "taria_done": [
   "Wie sie glänzen! Der Herzsplitter ist für dich.",
@@ -1031,22 +1031,6 @@
   "Kehre zu Seren zurück.",
   "Return to Seren."
  ],
- "q_ice": [
-  "Eisforschung",
-  "Ice Research"
- ],
- "q_ice_0": [
-  "Bring Edda 3 Eiskristalle.",
-  "Bring Edda 3 ice crystals."
- ],
- "q_sled": [
-  "Timos Schlitten",
-  "Timo's Sled"
- ],
- "q_sled_0": [
-  "Finde den Schlitten auf dem gefrorenen See.",
-  "Find the sled on the frozen lake."
- ],
  "q_melody": [
   "Alte Melodie",
   "Old Melody"
@@ -1060,24 +1044,8 @@
   "Shell Hunt"
  ],
  "q_shells_0": [
-  "Finde 4 Muscheln am Ufer.",
-  "Find 4 shells along the shore."
- ],
- "q_fish": [
-  "Petri Heil",
-  "Gone Fishing"
- ],
- "q_fish_0": [
-  "Fange 3 Fische und zeig sie Orlan.",
-  "Catch 3 fish and show them to Orlan."
- ],
- "q_pest": [
-  "Plage am See",
-  "Lake Pests"
- ],
- "q_pest_0": [
-  "Besiege 8 Gegner und sprich mit Nym.",
-  "Defeat 8 enemies and talk to Nym."
+  "Finde 3 Muscheln am Ufer.",
+  "Find 3 shells along the shore."
  ],
  "seren5": [
   "Mira wurde zu den Aschenlanden gebracht, östlich vom Flüsterpfad. Der Weg ist jetzt frei.",
@@ -1252,8 +1220,8 @@
   "Clean work. 140 coins."
  ],
  "vey_after": [
-  "Der Wald gehört wieder den Lebenden.",
-  "The forest belongs to the living again."
+  "Schattenwölfe, überall. Bleib nachts auf dem Weg.",
+  "Shadow wolves everywhere. Keep to the path at night."
  ],
  "elun1": [
   "Ich finde keine Ruhe. Mein Ring liegt noch irgendwo im Westen des Waldes.",
@@ -1268,12 +1236,12 @@
   "My ring … thank you. I will teach you the Shadow Orb."
  ],
  "elun_after": [
-  "Nun kann ich in Frieden ruhen.",
-  "Now I can rest in peace."
+  "Ich gehe hier jeden Abend spazieren. Seit zweihundert Jahren.",
+  "I take a walk here every evening. Have done for two hundred years."
  ],
  "orwin1": [
-  "Orwin, Schmied der Mondklinge. Bring mir Perlen und Münzen, dann erwacht sie für dich.",
-  "Orwin, smith of the Moon Blade. Bring pearls and coins, and she will wake for you."
+  "Orwin. Ich binde Mondlicht in Stein. Kristalle brauche ich dafür, und Geduld.",
+  "Orwin. I bind moonlight into stone. It takes crystals, and patience."
  ],
  "orwin_letter": [
   "Ein Brief von Enna? Sie lebt! Sag ihr, ich komme zum nächsten Vollmond.",
@@ -1324,12 +1292,12 @@
   "You saved the market! Here, 120 coins."
  ],
  "maren_after": [
-  "Frische Ware, frischer Wind!",
-  "Fresh goods, fresh wind!"
+  "Fang des Tages: ein Stiefel. Schon wieder.",
+  "Catch of the day: a boot. Again."
  ],
  "yago1": [
-  "Triff 8 Scheiben in 30 Sekunden mit dem Lichtbogen. Magie geht auf mich. Bereit?",
-  "Hit 8 targets in 30 seconds with the light bow. Magic is on me. Ready?"
+  "Früher standen hier Zielscheiben. Dann kam die Flut. Im Sand liegt bestimmt noch etwas.",
+  "There used to be targets here. Then came the flood. There's surely something left in the sand."
  ],
  "archery_won": [
   "Volltreffer! Was für ein Auge!",
@@ -1380,24 +1348,8 @@
   "Moonflowers"
  ],
  "q_flowers_0": [
-  "Finde 4 Mondblumen im Flüsterwald.",
-  "Find 4 moonflowers in the Whisperwood."
- ],
- "q_hunt": [
-  "Schattenjagd",
-  "Shadow Hunt"
- ],
- "q_hunt_0": [
-  "Besiege 10 Gegner und sprich mit Vey.",
-  "Defeat 10 enemies and talk to Vey."
- ],
- "q_ring": [
-  "Eluns Ring",
-  "Elun's Ring"
- ],
- "q_ring_0": [
-  "Finde Eluns Ring im Westen des Flüsterwalds.",
-  "Find Elun's ring in the west of the Whisperwood."
+  "Finde 3 Mondblumen im Flüsterwald.",
+  "Find 3 moonflowers in the Whisperwood."
  ],
  "q_letter": [
   "Post nach Mondhain",
@@ -1410,22 +1362,6 @@
  "q_letter_1": [
   "Bring Enna die Antwort nach Silberhafen.",
   "Bring Enna the answer in Silver Harbor."
- ],
- "q_pirates": [
-  "Piraten!",
-  "Pirates!"
- ],
- "q_pirates_0": [
-  "Besiege 8 Gegner und sprich mit Maren.",
-  "Defeat 8 enemies and talk to Maren."
- ],
- "q_sail": [
-  "Ein neues Segel",
-  "A New Sail"
- ],
- "q_sail_0": [
-  "Bring Kapitän Doran 3 Perlen.",
-  "Bring Captain Doran 3 pearls."
  ],
  "end_7": [
   "Ende von Kapitel 7",
@@ -1936,8 +1872,8 @@
   "My tools! This heart piece is for you."
  ],
  "pyra_after": [
-  "Endlich wieder schmieden!",
-  "Forging again at last!"
+  "Der Ofen zieht schlecht, seit Ignar tobt.",
+  "The furnace draws badly since Ignar started raging."
  ],
  "rashid1": [
   "Fremder mit dem Stern! Rashid grüßt dich.",
@@ -2000,8 +1936,8 @@
   "Strong! 100 coins for you."
  ],
  "malik_after": [
-  "Die Wachen schlafen wieder ruhig.",
-  "The guards sleep soundly again."
+  "Skorpione, Würmer, Banditen. Geh nie ohne Wasser los.",
+  "Scorpions, worms, bandits. Never set out without water."
  ],
  "zahra1": [
   "Der Wind hat 3 Gewürzbeutel in die Wüste geweht.",
@@ -2012,12 +1948,12 @@
   "Follow your nose!"
  ],
  "zahra_done": [
-  "Mmh, dieser Duft! Der Ring des Glücks gehört dir.",
+  "Mmh, dieser Duft! Der Wiederbelebungskristall gehört dir.",
   "Mmm, that smell! The ring of luck is yours."
  ],
  "zahra_after": [
-  "Mein Curry gibt Kraft und wärmt.",
-  "My curry gives strength."
+  "Mein Curry weckt Tote auf. Fast.",
+  "My curry wakes the dead. Almost."
  ],
  "keno1": [
   "Wettrennen! Lauf zu allen Sternen, bevor die Zeit abläuft. Los!",
@@ -2060,8 +1996,8 @@
   "The wind knows your name, Kael."
  ],
  "cirrus1": [
-  "Vier Sternensplitter, und ich schmiede dir das Sternenschwert.",
-  "Four star shards and I'll forge you the star sword."
+  "Sternensplitter singen, wenn man sie schmiedet. Bring mir vier, und ich zeige es dir.",
+  "Star shards sing when you forge them. Bring me four and I'll show you."
  ],
  "talia1": [
   "Zephars Sturm hat 4 goldene Federn verstreut. Hilfst du mir?",
@@ -2072,7 +2008,7 @@
   "Some lie on small islands. You'd need wings for that, or a cloak."
  ],
  "talia_done": [
-  "Wunderschön! Der Ring der Magie ist für dich.",
+  "Wunderschön! Dieses Amulett der Weisheit ist für dich.",
   "Beautiful! The ring of magic is for you."
  ],
  "talia_after": [
@@ -2084,8 +2020,8 @@
   "The leap trial! Glide across all the stars. Ready? Go!"
  ],
  "boreas0": [
-  "Komm wieder, wenn du gleiten kannst.",
-  "Come back when you can glide."
+  "Drüben auf der kleinen Insel glitzert etwas. Ohne Mantel kommst du da nicht hin.",
+  "Something glitters on the little island over there. You won't reach it without a cloak."
  ],
  "sign_ash": [
   "Norden: Schmiede des Feuers. Osten: Glutheim.",
@@ -2167,30 +2103,6 @@
   "Kehre zu Aeris zurück.",
   "Return to Aeris."
  ],
- "q_ember": [
-  "Glutsteine",
-  "Ember Stones"
- ],
- "q_ember_0": [
-  "Bring Asha 3 Glutsteine.",
-  "Bring Asha 3 ember stones."
- ],
- "q_tools": [
-  "Verlorenes Werkzeug",
-  "Lost Tools"
- ],
- "q_tools_0": [
-  "Finde Pyras Werkzeug in den Aschenlanden.",
-  "Find Pyra's tools in the Ashlands."
- ],
- "q_scrolls": [
-  "Verlorene Schriftrollen",
-  "Lost Scrolls"
- ],
- "q_scrolls_0": [
-  "Finde 2 Schriftrollen in der Wüste.",
-  "Find 2 scrolls in the desert."
- ],
  "q_spice": [
   "Duft der Wüste",
   "Scent of the Desert"
@@ -2199,21 +2111,13 @@
   "Finde 3 Gewürzbeutel.",
   "Find 3 spice pouches."
  ],
- "q_sandpest": [
-  "Wüstenplage",
-  "Desert Plague"
- ],
- "q_sandpest_0": [
-  "Besiege 10 Gegner und sprich mit Malik.",
-  "Defeat 10 enemies and talk to Malik."
- ],
  "q_feathers": [
   "Goldene Federn",
   "Golden Feathers"
  ],
  "q_feathers_0": [
-  "Finde 4 goldene Federn auf den Himmelsinseln.",
-  "Find 4 golden feathers on the Sky Islands."
+  "Finde 3 goldene Federn auf den Himmelsinseln.",
+  "Find 3 golden feathers on the Sky Islands."
  ],
  "end_4": [
   "Ende von Kapitel 4",
@@ -2283,14 +2187,6 @@
   "Kehre nach Hainfurt zurück und suche Elira.",
   "Return to Hainfurt and find Elira."
  ],
- "q_herbs": [
-  "Gretas Rezept",
-  "Greta's Recipe"
- ],
- "q_herbs_0": [
-  "Sammle 3 Schleimessenzen für Greta.",
-  "Collect 3 slime essences for Greta."
- ],
  "q_dog": [
   "Verlorener Hund",
   "Lost Dog"
@@ -2302,14 +2198,6 @@
  "q_dog_1": [
   "Sag Oskar Bescheid.",
   "Tell Oskar."
- ],
- "q_wager": [
-  "Fynns Wette",
-  "Fynn's Wager"
- ],
- "q_wager_0": [
-  "Besiege 6 Gegner und sprich mit Fynn.",
-  "Defeat 6 enemies and talk to Fynn."
  ],
  "i_sword": [
   "Holzschwert",
@@ -2368,20 +2256,12 @@
   "Restores all hearts."
  ],
  "i_mana_s": [
-  "Kleine Manaportion",
-  "Small Mana"
+  "Manatrank",
+  "Mana Potion"
  ],
  "id_mana_s": [
-  "Füllt 10 Magie.",
-  "Restores 10 magic."
- ],
- "i_slime": [
-  "Schleimessenz",
-  "Slime Essence"
- ],
- "id_slime": [
-  "Wabbelig.",
-  "Wobbly."
+  "Füllt 12 Magie auf.",
+  "Restores 12 magic."
  ],
  "i_iron": [
   "Eisen",
@@ -2407,22 +2287,6 @@
   "3 Sekunden Schatten: durch Schleier und Geschosse gehen (4 Magie).",
   "3 seconds of shadow: walk through veils and projectiles (4 magic)."
  ],
- "i_shadow": [
-  "Schattenkugel",
-  "Shadow Orb"
- ],
- "id_shadow": [
-  "Sucht sich ihr Ziel selbst (4 Magie).",
-  "Seeks its own target (4 magic)."
- ],
- "i_nova": [
-  "Sternenexplosion",
-  "Star Nova"
- ],
- "id_nova": [
-  "Trifft alle Gegner ringsum (9 Magie).",
-  "Hits all foes around you (9 magic)."
- ],
  "i_mirror_shield": [
   "Spiegelschild",
   "Mirror Shield"
@@ -2430,14 +2294,6 @@
  "id_mirror_shield": [
   "Wirft Geschosse zurück.",
   "Throws projectiles back."
- ],
- "i_moon_blade": [
-  "Mondklinge",
-  "Moon Blade"
- ],
- "id_moon_blade": [
-  "Stark, Magie füllt sich schneller.",
-  "Strong, magic refills faster."
  ],
  "i_star_blade": [
   "Sternenklinge",
@@ -2455,14 +2311,6 @@
   "Nara sucht sie.",
   "Nara is looking for them."
  ],
- "i_lost_ring": [
-  "Silberring",
-  "Silver Ring"
- ],
- "id_lost_ring": [
-  "Gehört Elun.",
-  "Belongs to Elun."
- ],
  "i_letter": [
   "Ennas Brief",
   "Enna's Letter"
@@ -2478,14 +2326,6 @@
  "id_seal_shadow": [
   "Das siebte Siegel.",
   "The seventh seal."
- ],
- "i_steel_sword": [
-  "Stahlschwert",
-  "Steel Sword"
- ],
- "id_steel_sword": [
-  "Scharf und schnell.",
-  "Sharp and fast."
  ],
  "i_leather": [
   "Ledergewand",
@@ -2510,22 +2350,6 @@
  "id_ring_str": [
   "+1 Schaden.",
   "+1 damage."
- ],
- "i_ring_def": [
-  "Ring der Verteidigung",
-  "Ring of Defense"
- ],
- "id_ring_def": [
-  "Fängt mehr Schaden ab.",
-  "Absorbs more damage."
- ],
- "i_ring_spd": [
-  "Ring der Geschwindigkeit",
-  "Ring of Speed"
- ],
- "id_ring_spd": [
-  "Du läufst schneller.",
-  "You run faster."
  ],
  "i_fire": [
   "Feuerstoß",
@@ -2560,52 +2384,12 @@
   "You can walk on water."
  ],
  "i_soup": [
-  "Pilzsuppe",
-  "Mushroom Soup"
+  "Eintopf",
+  "Hearty Stew"
  ],
  "id_soup": [
-  "2 Herzen, 60 s mehr Schutz.",
-  "2 hearts, 60 s more defense."
- ],
- "i_berries": [
-  "Beerenmix",
-  "Berry Mix"
- ],
- "id_berries": [
-  "1 Herz, 45 s schneller.",
-  "1 heart, 45 s faster."
- ],
- "i_fish_fried": [
-  "Gebratener Fisch",
-  "Fried Fish"
- ],
- "id_fish_fried": [
-  "2 Herzen, 60 s mehr Kraft.",
-  "2 hearts, 60 s more power."
- ],
- "i_fish": [
-  "Fisch",
-  "Fish"
- ],
- "id_fish": [
-  "Frisch aus dem Wasser.",
-  "Fresh from the water."
- ],
- "i_pearl": [
-  "Perle",
-  "Pearl"
- ],
- "id_pearl": [
-  "Wertvoll.",
-  "Precious."
- ],
- "i_ice_crystal": [
-  "Eiskristall",
-  "Ice Crystal"
- ],
- "id_ice_crystal": [
-  "Schmilzt nie.",
-  "Never melts."
+  "3 Herzen, 90 s mehr Kraft.",
+  "3 hearts, 90 s of extra strength."
  ],
  "i_shell": [
   "Muschel",
@@ -2614,14 +2398,6 @@
  "id_shell": [
   "Taria sucht sie.",
   "Taria is looking for them."
- ],
- "i_sled": [
-  "Schlitten",
-  "Sled"
- ],
- "id_sled": [
-  "Gehört Timo.",
-  "Belongs to Timo."
  ],
  "i_note": [
   "Notenblatt",
@@ -2647,14 +2423,6 @@
   "Pflöcke, Knöpfe, rissige Wände.",
   "Pegs, buttons, cracked walls."
  ],
- "i_gust": [
-  "Windstoß",
-  "Gust"
- ],
- "id_gust": [
-  "Bläst Gegner und Geschosse weg (2 Magie).",
-  "Blows away foes and projectiles (2 magic)."
- ],
  "i_wind_cloak": [
   "Windmantel",
   "Wind Cloak"
@@ -2676,16 +2444,8 @@
   "Fire Robe"
  ],
  "id_firerobe": [
-  "Fängt 40 % ab. Warm.",
-  "Absorbs 40 %. Warm."
- ],
- "i_skyplate": [
-  "Himmelsrüstung",
-  "Sky Armor"
- ],
- "id_skyplate": [
-  "Fängt die Hälfte der Treffer ab.",
-  "Absorbs half of all damage."
+  "Fängt 45 % ab. Warm.",
+  "Absorbs 45 %. Warm."
  ],
  "i_ring_life": [
   "Ring der Lebensenergie",
@@ -2695,22 +2455,6 @@
   "Heilt langsam.",
   "Heals slowly."
  ],
- "i_ring_luck": [
-  "Ring des Glücks",
-  "Ring of Luck"
- ],
- "id_ring_luck": [
-  "Gegner lassen mehr fallen.",
-  "Foes drop more."
- ],
- "i_ring_mage": [
-  "Ring der Magie",
-  "Ring of Magic"
- ],
- "id_ring_mage": [
-  "Magie kehrt schneller zurück.",
-  "Magic returns faster."
- ],
  "i_star_sword": [
   "Sternenschwert",
   "Star Sword"
@@ -2718,14 +2462,6 @@
  "id_star_sword": [
   "Geschmiedet aus Sternensplittern.",
   "Forged from star shards."
- ],
- "i_ember_ore": [
-  "Glutstein",
-  "Ember Stone"
- ],
- "id_ember_ore": [
-  "Noch warm.",
-  "Still warm."
  ],
  "i_spice": [
   "Gewürzbeutel",
@@ -2742,38 +2478,6 @@
  "id_feather": [
   "Federleicht.",
   "Light as itself."
- ],
- "i_scroll": [
-  "Schriftrolle",
-  "Scroll"
- ],
- "id_scroll": [
-  "Von Vaelkor ist die Rede.",
-  "It speaks of Vaelkor."
- ],
- "i_tools": [
-  "Werkzeug",
-  "Tools"
- ],
- "id_tools": [
-  "Gehört Pyra.",
-  "Belongs to Pyra."
- ],
- "i_curry": [
-  "Scharfes Wüstenessen",
-  "Spicy Desert Dish"
- ],
- "id_curry": [
-  "3 Herzen, 60 s mehr Kraft.",
-  "3 hearts, 60 s more power."
- ],
- "i_cloudcake": [
-  "Wolkenkuchen",
-  "Cloud Cake"
- ],
- "id_cloudcake": [
-  "3 Herzen, 60 s schneller.",
-  "3 hearts, 60 s faster."
  ],
  "i_seal_fire": [
   "Siegel des Feuers",
@@ -2887,30 +2591,6 @@
   "Warm wie eine Hand. Magie kehrt etwas schneller zurück.",
   "Warm as a hand. Magic returns a little faster."
  ],
- "i_potion_m": [
-  "Mittlerer Heiltrank",
-  "Medium Potion"
- ],
- "id_potion_m": [
-  "Heilt 5 Herzen.",
-  "Heals 5 hearts."
- ],
- "i_elixir": [
-  "Sternenelixier",
-  "Star Elixir"
- ],
- "id_elixir": [
-  "Füllt Herzen und Magie ganz auf.",
-  "Fully restores hearts and magic."
- ],
- "i_life_elixir": [
-  "Lebenselixier",
-  "Elixir of Life"
- ],
- "id_life_elixir": [
-  "Alle Herzen und 90 s Schutz.",
-  "All hearts and 90 s of defense."
- ],
  "i_revive": [
   "Wiederbelebungskristall",
   "Revival Crystal"
@@ -2918,30 +2598,6 @@
  "id_revive": [
   "Rettet dich einmal von selbst.",
   "Saves you once, on its own."
- ],
- "i_heart_fruit": [
-  "Herzfrucht",
-  "Heart Fruit"
- ],
- "id_heart_fruit": [
-  "Heilt 3 Herzen.",
-  "Heals 3 hearts."
- ],
- "i_mana_l": [
-  "Große Manaportion",
-  "Large Mana Potion"
- ],
- "id_mana_l": [
-  "Füllt die Magie ganz auf.",
-  "Fully restores magic."
- ],
- "i_star_dust": [
-  "Sternenstaub",
-  "Stardust"
- ],
- "id_star_dust": [
-  "5 Magie. Zutat für Elixiere.",
-  "5 magic. Used for elixirs."
  ],
  "i_mana_flask": [
   "Magieflasche",
@@ -2951,30 +2607,6 @@
   "Jede Flasche: 5 mehr Magie.",
   "Each flask: 5 more magic."
  ],
- "i_bomb2": [
-  "Große Bombe",
-  "Big Bomb"
- ],
- "id_bomb2": [
-  "Mehr Wucht, größerer Radius.",
-  "More power, wider blast."
- ],
- "i_bomb_remote": [
-  "Fernzünder",
-  "Remote Fuse"
- ],
- "id_bomb_remote": [
-  "Bombe legen, nochmal drücken: zünden.",
-  "Drop a bomb, press again to detonate."
- ],
- "i_smoke": [
-  "Rauchbombe",
-  "Smoke Bomb"
- ],
- "id_smoke": [
-  "Gegner verlieren dich 5 s aus den Augen.",
-  "Foes lose sight of you for 5 s."
- ],
  "i_knife": [
   "Wurfmesser",
   "Throwing Knife"
@@ -2983,77 +2615,37 @@
   "Fliegt weit, trifft auch Kristalle.",
   "Flies far, hits crystals too."
  ],
- "i_seed": [
-  "Magische Saat",
-  "Magic Seed"
- ],
- "id_seed": [
-  "Eine Blüte voller Herzen.",
-  "A blossom full of hearts."
- ],
- "i_fire_powder": [
-  "Feuerpulver",
-  "Fire Powder"
- ],
- "id_fire_powder": [
-  "Flammenstoß ohne Magie.",
-  "Burst of flame without magic."
- ],
- "i_frost_powder": [
-  "Frostpulver",
-  "Frost Powder"
- ],
- "id_frost_powder": [
-  "Friert ein, ohne Magie.",
-  "Freezes without magic."
- ],
- "i_light_orb": [
-  "Lichtkugel",
-  "Light Orb"
- ],
- "id_light_orb": [
-  "Wurfkugel. Lässt Kristalle leuchten.",
-  "Throwable. Makes crystals glow."
- ],
- "i_star_torch": [
-  "Sternenfackel",
-  "Star Torch"
- ],
- "id_star_torch": [
-  "60 s helles Licht.",
-  "60 s of bright light."
- ],
  "i_arrow": [
   "Pfeile",
   "Arrows"
  ],
  "id_arrow": [
-  "Für Bogen und Sternenbogen.",
-  "For bow and star bow."
+  "Für den Sternenbogen.",
+  "For the star bow."
  ],
  "i_arrow_fire": [
   "Feuerpfeile",
   "Fire Arrows"
  ],
  "id_arrow_fire": [
-  "Entzünden und schmelzen. Brauchen einen Bogen.",
-  "Ignite and melt. Need a bow."
+  "Entzünden und schmelzen. Für jeden Bogen.",
+  "Ignite and melt. For any bow."
  ],
  "i_arrow_frost": [
   "Frostpfeile",
   "Frost Arrows"
  ],
  "id_arrow_frost": [
-  "Frieren Gegner ein. Brauchen einen Bogen.",
-  "Freeze foes. Need a bow."
+  "Frieren Gegner ein. Für jeden Bogen.",
+  "Freeze foes. For any bow."
  ],
  "i_broken_blade": [
   "Zerbrochene Klinge",
   "Broken Blade"
  ],
  "id_broken_blade": [
-  "Kurz, aber jeder Treffer gibt Magie zurück.",
-  "Short, but every hit restores magic."
+  "Varek in Glutheim sucht sie.",
+  "Varek in Glutheim is looking for it."
  ],
  "i_sun_blade": [
   "Sonnenklinge",
@@ -3063,22 +2655,6 @@
   "Aufgeladen schießt sie einen Lichtbogen. Stark gegen Schatten.",
   "Charged, it fires an arc of light. Strong against shadow."
  ],
- "i_bow": [
-  "Einfacher Bogen",
-  "Simple Bow"
- ],
- "id_bow": [
-  "Verschießt Pfeile.",
-  "Shoots arrows."
- ],
- "i_bow2": [
-  "Verbesserter Bogen",
-  "Improved Bow"
- ],
- "id_bow2": [
-  "Stärker und schneller.",
-  "Stronger and faster."
- ],
  "i_star_bow": [
   "Sternenbogen",
   "Star Bow"
@@ -3086,30 +2662,6 @@
  "id_star_bow": [
   "Pfeile aus Licht durchschlagen Gegner.",
   "Arrows of light pierce foes."
- ],
- "i_crossbow": [
-  "Magische Armbrust",
-  "Magic Crossbow"
- ],
- "id_crossbow": [
-  "Drei Bolzen auf einmal (4 Magie).",
-  "Three bolts at once (4 magic)."
- ],
- "i_steel_shield": [
-  "Stahlschild",
-  "Steel Shield"
- ],
- "id_steel_shield": [
-  "Kaum Rückstoß, hält auch Magie ab.",
-  "Barely any knockback, stops magic too."
- ],
- "i_star_shield": [
-  "Sternenschild",
-  "Star Shield"
- ],
- "id_star_shield": [
-  "Jeder Block gibt Magie. Dämpft Feuer und Frost.",
-  "Every block restores magic. Dampens fire and frost."
  ],
  "i_lantern": [
   "Laterne",
@@ -3167,30 +2719,6 @@
   "Bequem und geflickt.",
   "Comfortable and patched."
  ],
- "i_ranger": [
-  "Waldläufergewand",
-  "Ranger's Garb"
- ],
- "id_ranger": [
-  "Fängt 25 % ab, macht schneller.",
-  "Absorbs 25 %, makes you faster."
- ],
- "i_star_armor": [
-  "Sternenrüstung",
-  "Star Armor"
- ],
- "id_star_armor": [
-  "Fängt 55 % ab, Magie kehrt schneller zurück.",
-  "Absorbs 55 %, magic returns faster."
- ],
- "i_shadow_armor": [
-  "Schattenrüstung",
-  "Shadow Armor"
- ],
- "id_shadow_armor": [
-  "Fängt 40 % ab, 2 mehr Schaden.",
-  "Absorbs 40 %, 2 more damage."
- ],
  "i_star_robe": [
   "Legendäre Sternenrobe",
   "Legendary Star Robe"
@@ -3239,30 +2767,6 @@
   "Gegner sehen dich erst spät.",
   "Foes notice you late."
  ],
- "i_ring_time": [
-  "Ring der Zeit",
-  "Ring of Time"
- ],
- "id_ring_time": [
-  "Nach einem Treffer läuft alles kurz langsamer.",
-  "After a hit, everything slows for a moment."
- ],
- "i_amu_life": [
-  "Amulett des Lebens",
-  "Amulet of Life"
- ],
- "id_amu_life": [
-  "Heilt langsam, Tränke wirken stärker.",
-  "Heals slowly, potions work better."
- ],
- "i_amu_guard": [
-  "Amulett des Schutzes",
-  "Amulet of Protection"
- ],
- "id_amu_guard": [
-  "Fängt 15 % ab.",
-  "Absorbs 15 %."
- ],
  "i_amu_wise": [
   "Amulett der Weisheit",
   "Amulet of Wisdom"
@@ -3280,28 +2784,12 @@
   "Defeated foes restore magic."
  ],
  "i_whet1": [
-  "Schärfung I",
-  "Sharpening I"
+  "Schärfung",
+  "Sharpening"
  ],
  "id_whet1": [
-  "Alle Klingen: 1 mehr Schaden.",
-  "All blades: 1 more damage."
- ],
- "i_whet2": [
-  "Schärfung II",
-  "Sharpening II"
- ],
- "id_whet2": [
-  "Alle Klingen: noch 2 mehr Schaden.",
-  "All blades: 2 more damage still."
- ],
- "i_hilt": [
-  "Leichter Griff",
-  "Light Hilt"
- ],
- "id_hilt": [
-  "Hiebe und Aufladen gehen schneller.",
-  "Faster swings and charging."
+  "Alle Klingen: 2 mehr Schaden.",
+  "All blades: 2 more damage."
  ],
  "i_long": [
   "Sternenschneide",
@@ -3310,14 +2798,6 @@
  "id_long": [
   "Klingen reichen weiter.",
   "Blades reach further."
- ],
- "i_string": [
-  "Neue Sehne",
-  "New String"
- ],
- "id_string": [
-  "Bögen: 2 mehr Schaden, schneller.",
-  "Bows: 2 more damage, faster."
  ],
  "i_quiver": [
   "Großer Köcher",
@@ -3334,22 +2814,6 @@
  "id_bombbag": [
   "Doppelt so viele Bomben.",
   "Twice as many bombs."
- ],
- "i_powder": [
-  "Feines Pulver",
-  "Fine Powder"
- ],
- "id_powder": [
-  "Bomben: größer und stärker.",
-  "Bombs: bigger and stronger."
- ],
- "i_rim": [
-  "Schildrand",
-  "Shield Rim"
- ],
- "id_rim": [
-  "Schilde: weniger Rückstoß, breiterer Schutz.",
-  "Shields: less knockback, wider guard."
  ],
  "i_steel": [
   "Stahl",
@@ -3368,84 +2832,20 @@
   "Fallen from the sky."
  ],
  "i_magic_crystal": [
-  "Magiekristall",
-  "Magic Crystal"
+  "Kristall",
+  "Crystal"
  ],
  "id_magic_crystal": [
-  "Summt leise.",
-  "Hums softly."
- ],
- "i_elem_crystal": [
-  "Elementarkristall",
-  "Elemental Crystal"
- ],
- "id_elem_crystal": [
-  "Feuer, Frost und Blitz in einem Stein.",
-  "Fire, frost and lightning in one stone."
- ],
- "i_ess_light": [
-  "Lichtessenz",
-  "Light Essence"
- ],
- "id_ess_light": [
-  "Wärmt ohne zu brennen.",
-  "Warms without burning."
- ],
- "i_ess_shadow": [
-  "Schattenessenz",
-  "Shadow Essence"
- ],
- "id_ess_shadow": [
-  "Kälter als Nacht.",
-  "Colder than night."
- ],
- "i_ess_time": [
-  "Zeitessenz",
-  "Time Essence"
- ],
- "id_ess_time": [
-  "Tickt.",
-  "Ticks."
- ],
- "i_flint": [
-  "Feuerstein",
-  "Flint"
- ],
- "id_flint": [
-  "Schlägt Funken.",
-  "Strikes sparks."
- ],
- "i_old_wood": [
-  "Altes Holz",
-  "Old Wood"
- ],
- "id_old_wood": [
-  "Hart wie Stein.",
-  "Hard as stone."
- ],
- "i_tooth": [
-  "Monsterzahn",
-  "Monster Tooth"
- ],
- "id_tooth": [
-  "Spitz.",
-  "Pointy."
+  "Summt leise. Zutat für Magie, Frost und Glut.",
+  "Hums softly. Used for magic, frost and fire."
  ],
  "i_hide": [
-  "Monsterhaut",
-  "Monster Hide"
+  "Leder",
+  "Leather"
  ],
  "id_hide": [
   "Zäh und warm.",
   "Tough and warm."
- ],
- "i_shadow_dust": [
-  "Schattenstaub",
-  "Shadow Dust"
- ],
- "id_shadow_dust": [
-  "Rinnt durch die Finger nach oben.",
-  "Trickles upward through your fingers."
  ],
  "i_herb": [
   "Kräuter",
@@ -3454,46 +2854,6 @@
  "id_herb": [
   "Greta erkennt sie am Geruch.",
   "Greta knows them by smell."
- ],
- "i_gem": [
-  "Edelstein",
-  "Gem"
- ],
- "id_gem": [
-  "Funkelt in jeder Farbe.",
-  "Sparkles in every color."
- ],
- "i_tea": [
-  "Kräutertee",
-  "Herbal Tea"
- ],
- "id_tea": [
-  "1 Herz, 90 s Magie schneller.",
-  "1 heart, 90 s faster magic."
- ],
- "i_heart_bread": [
-  "Herzbrot",
-  "Heart Bread"
- ],
- "id_heart_bread": [
-  "5 Herzen, 45 s Schutz.",
-  "5 hearts, 45 s of defense."
- ],
- "i_star_meal": [
-  "Sternenmahl",
-  "Star Meal"
- ],
- "id_star_meal": [
-  "Alle Herzen, 120 s viel Kraft.",
-  "All hearts, 120 s of great power."
- ],
- "i_frost_berries": [
-  "Frostbeeren",
-  "Frost Berries"
- ],
- "id_frost_berries": [
-  "1 Herz, 90 s Schutz vor Frost und Feuer.",
-  "1 heart, 90 s of frost and fire resistance."
  ],
  "i_vault_key": [
   "Schatzkammer-Schlüssel",
@@ -3599,45 +2959,13 @@
   "Der Schlüssel zur Sternenschmiede.",
   "The key to the Star Forge."
  ],
- "i_crystal_shard": [
-  "Kristallscherbe",
-  "Crystal Shard"
- ],
- "id_crystal_shard": [
-  "Mordain tauscht sie.",
-  "Mordain trades for them."
- ],
  "i_old_coin": [
   "Alte Münze",
   "Old Coin"
  ],
  "id_old_coin": [
-  "Geprägt vor Arvands Zeit.",
-  "Minted before Arvand's time."
- ],
- "i_lost_page": [
-  "Verlorene Schriftrolle",
-  "Lost Scroll"
- ],
- "id_lost_page": [
-  "Ein Blatt aus der Chronik der Sternenmagier.",
-  "A leaf from the star mages' chronicle."
- ],
- "i_rare_flower": [
-  "Seltene Blume",
-  "Rare Flower"
- ],
- "id_rare_flower": [
-  "Riecht nach Regen.",
-  "Smells of rain."
- ],
- "i_fossil": [
-  "Fossil",
-  "Fossil"
- ],
- "id_fossil": [
-  "Ein Tier, das niemand mehr kennt.",
-  "A creature no one remembers."
+  "Geprägt vor Arvands Zeit. Mordain gibt viel dafür.",
+  "Minted before Arvand's time. Mordain pays well for them."
  ],
  "i_artifact": [
   "Geheimes Artefakt",
@@ -4072,8 +3400,8 @@
   "Mordain, rarities of all kinds. I'll find my own way home. Tell Torben he still owes me twelve coins."
  ],
  "mordain1": [
-  "Ich nehme keine Münzen. Bring mir Dinge mit Geschichte.",
-  "I don't take coins. Bring me things with a story."
+  "Ich nehme keine Münzen. Außer sehr alte. In jeder Gegend liegt eine.",
+  "I don't take coins. Except very old ones. There's one in every region."
  ],
  "trade": [
   "Tausch",
@@ -4308,8 +3636,8 @@
   "Bring Varek the broken blade from the Tomb of Kings."
  ],
  "q_smith_1": [
-  "Bring Varek 3 Sternenerz, 1 Elementarkristall und 1 Lichtessenz.",
-  "Bring Varek 3 star ore, 1 elemental crystal and 1 light essence."
+  "Bring Varek 3 Sternenerz und 2 Kristalle.",
+  "Bring Varek 3 star ore and 2 crystals."
  ],
  "varek_s1": [
   "Mein Meister schmiedete eine Klinge aus Sonnenlicht. Sie zerbrach mit dem letzten König.",
@@ -4324,12 +3652,12 @@
   "There she is. Look, she's still warm."
  ],
  "varek_s4": [
-  "Ich brauche 3 Sternenerz, einen Elementarkristall und eine Lichtessenz.",
-  "I need 3 star ore, an elemental crystal and a light essence."
+  "Ich brauche 3 Sternenerz und 2 Kristalle.",
+  "I need 3 star ore and 2 crystals."
  ],
  "varek_sw": [
-  "Sternenerz dreimal, Elementarkristall, Lichtessenz. Der Ofen ist heiß.",
-  "Star ore three times, elemental crystal, light essence. The furnace is hot."
+  "Sternenerz dreimal, Kristall zweimal. Der Ofen ist heiß.",
+  "Star ore three times, crystal twice. The furnace is hot."
  ],
  "varek_s5": [
   "Halt sie hoch. So. Jetzt kann ich in Ruhe alt werden.",
@@ -7406,5 +6734,13 @@
  "look_cactus": [
   "Aua. Wie erwartet.",
   "Ouch. As expected."
+ ],
+ "i_coin": [
+  "Münzen",
+  "Coins"
+ ],
+ "fish_sold": [
+  "Fisch gefangen: +%d Münzen",
+  "Fish caught: +%d coins"
  ]
 }

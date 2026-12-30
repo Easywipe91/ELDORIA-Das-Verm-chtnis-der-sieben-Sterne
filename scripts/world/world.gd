@@ -7,6 +7,7 @@ signal quick
 signal tip(key: String)
 signal bark(who: String, key: String)
 signal goal(key: String)
+const RESERVE := 0.7      # Lichter dürfen im Zwischenbild heller als Weiß werden, light_fx holt sie weich zurück
 const SOLID := "THBLFb#~Ilgv"
 const OPP := {"n": Vector2(0, -1), "s": Vector2(0, 1), "w": Vector2(-1, 0), "e": Vector2(1, 0)}
 var id := ""
@@ -42,7 +43,6 @@ var ice := {}                 # gefrorenes Wasser: Kachel -> [Restzeit, Sprite]
 var slow_t := 0.0             # Zeitverlangsamung
 var gale := Vector2.ZERO      # Sturm im Bosskampf
 var race := {}                 # laufendes Rennen: {t, i}
-var archery := {}              # Bogenschießen: {t, hits}
 var wave_n := 0                # Arena-Welle
 var fire_t := 0.0             # Restzeit für das Feuerschalen-Rätsel
 var shad: CanvasGroup
@@ -78,7 +78,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	props.clear(); solids.clear(); cover.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
 	if i != id: lost_i = 0
-	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; archery = {}; hunt = {}; talking = null; mate = null; dim = 1.0; wave_n = 0; slow_t = 0; fire_t = 0
+	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; hunt = {}; talking = null; mate = null; dim = 1.0; wave_n = 0; slow_t = 0; fire_t = 0
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
 	freeze = 0; shake_ = 0; touched = false; full = true; beam = null
@@ -90,6 +90,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	water = null
 	if ResourceLoader.exists("res://assets/maps/%s_w.png" % id):
 		water = Sprite2D.new(); water.texture = Game.tex("maps/%s_w" % id); water.centered = false; water.z_index = -5; add_child(water)
+	if fancy: _wellen()
 	floor_ = Node2D.new(); add_child(floor_)
 	torches.clear(); shad = null; fxl = null
 	if fancy: shad = CanvasGroup.new(); add_child(shad)
@@ -158,7 +159,7 @@ func _spawn_ent(e: Array) -> void:
 		"clue": if Game.check(e[5]): add_prop(Prop.new("clue", tl, e[1], e.slice(4)))
 		"portal": if Game.check(e[4]): add_prop(Prop.new("portal", tl, e[1]))
 		"barrier": if not Game.check(e[1]): add_prop(Prop.new("barrier", tl, e[4], [e[5] if e.size() > 5 else "barrier", e[1]]))
-		"pick": if not Game.flag("pick_" + e[1]): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
+		"pick": if not Game.flag("pick_" + e[1]) and (e.size() < 7 or Game.check(e[6])): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
 		_: add_prop(Prop.new(e[0], tl, e[1], e.slice(4)))
 
 func add_prop(p: Prop) -> void:
@@ -179,7 +180,7 @@ func spawn(i: String, p: Vector2) -> Enemy:
 
 func light(p: Vector2, c: Color, en: float, parent: Node2D, night := false) -> PointLight2D:
 	var l := PointLight2D.new()
-	l.texture = Game.tex("sprites/light"); l.texture_scale = 0.5; l.color = c; l.energy = en
+	l.texture = Game.tex("sprites/light"); l.texture_scale = 0.5; l.color = c; l.energy = en * (RESERVE if fancy else 1.0)
 	l.position = p - parent.position
 	if fancy:
 		l.texture = Game.tex("sprites/light"); l.texture_scale = 0.72
@@ -461,7 +462,7 @@ func tick(dt: float) -> void:
 		for e in n.get_children(): if e is Fx or e is Prop or e is Weather: e.tick(dt)
 	if fxl: fxl.tick(dt)
 	_ice(dt)
-	if not still: _race(dt); _archery(dt); _hunt(dt)
+	if not still: _race(dt); _hunt(dt)
 	if not still and boss is Boss and arena: replay_t += dt
 	_plates()
 	wt += dt
@@ -490,16 +491,17 @@ func _light_color() -> void:
 		elif n > 0: c = Color.WHITE.lerp(Color(0.4, 0.46, 0.8), n)
 		dark = n
 		shad.self_modulate = Color(1, 1, 1, 0.42 * (1 - n * 0.75) if not indoor else 0.3)
-		for i in torches.size(): torches[i].energy = float(m.get("torch", 1.45)) + 0.15 * sin(wt * 11 + i * 2) + 0.12 * sin(wt * 23 + i)
+		for i in torches.size(): torches[i].energy = (float(m.get("torch", 1.45)) + 0.15 * sin(wt * 11 + i * 2) + 0.12 * sin(wt * 23 + i)) * RESERVE
 		for a in ents.get_children():
 			if a is Actor and a.spr and not a is Shot:
 				if a.cast_ == null: a.cast_ = cast(a.spr, a.position)
 				a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); if a.cast_.transform.x.x != a.spr.scale.x: a.cast_.transform.x = Vector2(a.spr.scale.x, 0); a.cast_.reset_physics_interpolation()
-			if a is Prop and a.type == "shrine": for q in a.get_children(): if q is PointLight2D: q.energy = 0.2 + n * 0.22
+			if a is Prop and a.type == "shrine": for q in a.get_children(): if q is PointLight2D: q.energy = (0.2 + n * 0.22) * RESERVE
 		for q in shad.get_children(): if q.has_meta("o") and not is_instance_valid(q.get_meta("o")): q.queue_free()
 	if slow_t > 0: c = c.lerp(Color(0.6, 0.75, 1.1), 0.5)
+	if fancy: c = Color(c.r * RESERVE, c.g * RESERVE, c.b * RESERVE)
 	mod.color = c
-	for l in night_lights: l.enabled = n > 0.15; l.energy = n * (1.1 if fancy else 0.95)
+	for l in night_lights: l.enabled = n > 0.15; l.energy = n * (1.1 * RESERVE if fancy else 0.95)
 
 func _cam_target() -> Vector2:
 	var b := Vector2(size) * 16
@@ -642,6 +644,8 @@ func _try_gate(dr: String) -> void:
 
 func _open_chest(p: Prop) -> void:
 	var it: String = p.args[0]
+	if it == "coin":
+		Game.give(it, int(p.args[1])); Game.set_flag("chest_" + p.key); p.on = true; p.spr.frame = 1; Sfx.play("chest"); Sfx.jingle("j_item"); player.hold_up(it); Game.toast.emit("+%d" % p.args[1]); return
 	if int(Game.items[it].stack) == 1 and Game.count(it) > 0:     # schon vorhanden (Neues Spiel +): Münzen statt Gegenstand
 		Game.s.coins = int(Game.s.coins) + 50; Game.set_flag("chest_" + p.key); p.on = true; p.spr.frame = 1; Sfx.play("chest"); Game.toast.emit("+50"); return
 	if not Game.room_for(it, int(p.args[1])): Sfx.play("no"); talk.emit("", ["full"], []); return
@@ -683,9 +687,9 @@ func refresh() -> void:
 	if cine == null: refresh_npcs()
 	if story and Game.flag_n != story_n:      # Hinweise erscheinen oder verschwinden mit der Geschichte
 		story_n = Game.flag_n
-		for e in m.ent: if e[0] in ["clue", "portal"]:
+		for e in m.ent: if e[0] in ["clue", "portal"] or e[0] == "pick" and e.size() > 6 and not Game.flag("pick_" + e[1]):
 			var had := props.filter(func(q): return q.type == e[0] and q.key == e[1])
-			var on := Game.check(e[5] if e[0] == "clue" else e[4])
+			var on := Game.check(e[5] if e[0] == "clue" else e[6] if e[0] == "pick" else e[4])
 			if on and had.is_empty(): _spawn_ent(e)
 			elif not on and not had.is_empty(): solids.erase(had[0].tile); props.erase(had[0]); had[0].queue_free()
 	tick_goal()
@@ -795,7 +799,6 @@ func light_hit(r: Rect2, how := "light") -> bool:
 			if p.type == "brazier": _ignite(p)
 			else: _clear_tile(p); Sfx.play("grass")
 			return true
-		if p.type == "target" and how in ["light", "arrow", "fire", "frost", "knife"] and r.grow(4).intersects(Rect2(p.position + Vector2(-8, -20), Vector2(16, 20))) and not archery.is_empty(): archery.hits += 1; Sfx.play("coin"); _target(); return true
 		if p.type == "crystal" and r.grow(3).intersects(Rect2(p.position + Vector2(-7, -24), Vector2(14, 24))): hit_crystal(p); return true
 	return false
 
@@ -827,9 +830,7 @@ func thorn(p: Vector2, delay := 0.62) -> void:
 func wave(p: Vector2, sp: float) -> void: fx("wave", p).vel = Vector2(sp, 0)
 
 func drop(i: String, p: Vector2) -> void: fx(i, p)
-func drop_bomb(p: Vector2, mode := "") -> void:
-	var b := fx("bomb", p); b.mode = mode; Sfx.play("lunte")
-	if mode == "big": b.spr.scale = Vector2(1.35, 1.35)
+func drop_bomb(p: Vector2) -> void: fx("bomb", p); Sfx.play("lunte")
 
 func ghost(p: Player) -> void:
 	var f := Fx.new("ghost", p.position); f.world = self
@@ -837,9 +838,8 @@ func ghost(p: Player) -> void:
 	f.add_child(s); over.add_child(f)
 
 func explode(p: Vector2, big := false) -> void:
-	var fine: bool = Game.s.inv.has("powder")
-	var rad := (46.0 if big else 30.0) + (8 if fine else 0)
-	var dm := (10 if big else 4) + (4 if fine else 0)
+	var rad := (46.0 if big else 30.0)
+	var dm := (10 if big else 4)
 	Game.stat("bomb")
 	if big: for i in 5: fx("boom", p + Vector2.from_angle(i * TAU / 5) * 22)
 	fx("boom", p + Vector2(0, -6)); Sfx.play("boom"); shake(6)
@@ -946,38 +946,6 @@ func _race(dt: float) -> void:
 			return
 	if race.t <= 0: race = {}; Sfx.play("no"); talk.emit("", ["race_lost"], [])
 
-func start_archery() -> void:
-	archery = {"t": float(m.archery.time), "hits": 0, "was": Game.s.item}
-	Game.s.item = "lightbow"
-	Sfx.jingle("j_secret")
-	_target()
-
-func _target() -> void:
-	for p in props.duplicate(): if p.type == "target": solids.erase(p.tile); props.erase(p); fx("poof", p.position + Vector2(0, -10)); p.queue_free()
-	if archery.is_empty(): return
-	var g: Array = m.archery.points[randi() % m.archery.points.size()]
-	add_prop(Prop.new("target", Vector2i(g[0], g[1])))
-
-func _archery(dt: float) -> void:
-	if archery.is_empty(): return
-	Game.s.mp = float(Game.s.max_mp)
-	archery.t -= dt
-	var won: bool = archery.hits >= int(m.archery.need)
-	if not won and archery.t > 0: return
-	if Game.count(archery.was) > 0: Game.s.item = archery.was
-	archery = {}
-	_target()
-	if won: talk.emit("", ["archery_won"], (["give:%s:1" % m.archery.prize, "flag:archery"] if not Game.flag("archery") else []) + ["coins:30"])
-	else: Sfx.play("no"); talk.emit("", ["race_lost"], [])
-
-## Sternenexplosion
-func nova(p: Vector2) -> void:
-	Sfx.play("boom"); shake(8); freeze = 0.06
-	for i in 3: fx("ring", p).t = -i * 0.07
-	for i in 10: fx("spark", p + Vector2.from_angle(i * TAU / 10) * 60 + Vector2(0, -8))
-	for e in foes(): if e.position.distance_to(p) < 115: e.take(Game.spell_damage("nova"), p, 200, "nova")
-	for q in ents.get_children(): if q is Shot and not q.mine: q.queue_free()
-
 func _reveal(cond: String) -> void:
 	for p in props: if p.type == "chest" and p.hidden_ and p.args[2] == cond: p.appear(); Sfx.jingle("j_secret")
 
@@ -1078,3 +1046,31 @@ func _apply_solved(quiet: bool) -> void:
 			if p.type == "chest" and p.hidden_ and p.args[2] in ["switch", "order"]: p.hidden_ = false; p.visible = true; p.solid = true
 	_reveal("switch"); _reveal("order")
 	for p in props: if p.type == "chest" and not p.hidden_: solids[p.tile] = p
+
+
+# --- Wasser und Wind auf der Grafikkarte -------------------------------------------------------
+const WELLEN := """shader_type canvas_item; render_mode blend_add; uniform sampler2D zufall : filter_nearest, repeat_enable; varying vec2 w;
+void vertex(){ w=VERTEX; }
+float h(vec2 p){ return texelFetch(zufall, ivec2(p) & ivec2(63), 0).r; }
+float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+void fragment(){ vec2 p=floor(w); vec2 q=p/vec2(15.0,8.0); q+=vec2(n(p/22.0+TIME*0.22),n(p/19.0-TIME*0.19))*2.4;
+	float a=abs(n(q+vec2(TIME*0.3,0.0))-0.5), b=abs(n(q*1.7-vec2(TIME*0.24,TIME*0.12))-0.5);
+	float k=smoothstep(0.07,0.0,a)*0.75+smoothstep(0.05,0.0,b)*0.4; COLOR=vec4(COLOR.rgb,k*COLOR.a); }"""
+func _wellen() -> void:
+	var fl := []
+	for y in size.y: for x in size.x: if tiles[y][x] == "~" or theme == "ash" and tiles[y][x] == "l": fl.append(Rect2(x * 16, y * 16, 16, 16))
+	if fl.is_empty(): return
+	var q := Node2D.new(); q.z_index = -5; var sm := ShaderMaterial.new(); sm.shader = Shader.new(); sm.shader.code = WELLEN
+	var im := Image.create(64, 64, false, Image.FORMAT_L8); var rn := RandomNumberGenerator.new(); rn.seed = 11
+	for y in 64: for x in 64: im.set_pixel(x, y, Color.from_hsv(0, 0, rn.randf()))
+	sm.set_shader_parameter("zufall", ImageTexture.create_from_image(im)); q.material = sm
+	var c := Color(1.0, 0.55, 0.15, 0.4) if theme == "ash" else Color(0.65, 0.9, 1.0, 0.25)
+	q.draw.connect(func(): for r in fl: q.draw_rect(r, c))
+	add_child(q)
+const WIND := """shader_type canvas_item; uniform float stark = 1.0;
+void vertex(){ vec2 o=(MODEL_MATRIX*vec4(0.0,0.0,0.0,1.0)).xy; float b=sin(TIME*0.9-o.x*0.018+o.y*0.007)*0.5+0.5; float s=sin(TIME*2.1+o.x*0.21+o.y*0.13);
+	VERTEX.x+=(1.0-UV.y)*(b*1.5+s*0.55*(0.4+b))*stark; }"""
+static var _wind: Shader
+static func wind(st: float) -> ShaderMaterial:
+	if _wind == null: _wind = Shader.new(); _wind.code = WIND
+	var sm := ShaderMaterial.new(); sm.shader = _wind; sm.set_shader_parameter("stark", st); return sm

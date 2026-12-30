@@ -219,22 +219,6 @@
     10
    ],
    [
-    "pick",
-    "x_hainfurt_old_coin0",
-    3,
-    16,
-    "old_coin",
-    1
-   ],
-   [
-    "pick",
-    "x_hainfurt_herb0",
-    4,
-    10,
-    "herb",
-    1
-   ],
-   [
     "npc",
     "rurik_p",
     13,
@@ -681,46 +665,6 @@
     15
    ],
    [
-    "pick",
-    "x_forest_old_wood0",
-    24,
-    21,
-    "old_wood",
-    1
-   ],
-   [
-    "pick",
-    "x_forest_old_wood1",
-    16,
-    19,
-    "old_wood",
-    1
-   ],
-   [
-    "pick",
-    "x_forest_rare_flower0",
-    24,
-    8,
-    "rare_flower",
-    1
-   ],
-   [
-    "pick",
-    "x_forest_lost_page0",
-    10,
-    22,
-    "lost_page",
-    1
-   ],
-   [
-    "pick",
-    "x_forest_herb0",
-    30,
-    19,
-    "herb",
-    1
-   ],
-   [
     "barrier",
     "flag:wurzel|flag:boss_dorngar|quest:main=done",
     34,
@@ -822,6 +766,14 @@
     11,
     1,
     4
+   ],
+   [
+    "pick",
+    "coin_forest",
+    10,
+    22,
+    "old_coin",
+    1
    ]
   ],
   "amb": "amb_wald"
@@ -1641,10 +1593,10 @@
    ],
    [
     "pick",
-    "sled",
+    "hp_sled",
     38,
     21,
-    "sled",
+    "heart_piece",
     1
    ],
    [
@@ -1653,7 +1605,8 @@
     7,
     10,
     "note",
-    1
+    1,
+    "quest:melody=0"
    ],
    [
     "pick",
@@ -1661,7 +1614,8 @@
     27,
     15,
     "note",
-    1
+    1,
+    "quest:melody=0"
    ],
    [
     "chest",
@@ -1703,8 +1657,8 @@
     "dig2",
     15,
     18,
-    "life_elixir",
-    1
+    "star_ore",
+    2
    ],
    [
     "pick",
@@ -1712,38 +1666,15 @@
     37,
     19,
     "medallion",
-    1
+    1,
+    "quest:love=0"
    ],
    [
     "pick",
-    "x_frostpfad_fossil0",
-    15,
-    7,
-    "fossil",
-    1
-   ],
-   [
-    "pick",
-    "x_frostpfad_crystal_shard0",
-    41,
-    17,
-    "crystal_shard",
-    1
-   ],
-   [
-    "pick",
-    "x_frostpfad_old_coin0",
+    "coin_frostpfad",
     39,
     8,
     "old_coin",
-    1
-   ],
-   [
-    "pick",
-    "x_frostpfad_old_wood0",
-    35,
-    16,
-    "old_wood",
     1
    ]
   ]
@@ -1915,7 +1846,8 @@
     31,
     8,
     "note",
-    1
+    1,
+    "quest:melody=0"
    ],
    [
     "chest",
@@ -1930,14 +1862,6 @@
     "maga",
     19,
     18
-   ],
-   [
-    "pick",
-    "x_winterfels_old_coin0",
-    13,
-    18,
-    "old_coin",
-    1
    ]
   ],
   "inside": {
@@ -2507,7 +2431,7 @@
     "c2_ring",
     3,
     2,
-    "ring_spd",
+    "star_ore",
     1
    ],
    [
@@ -2840,7 +2764,8 @@
     6,
     14,
     "shell",
-    1
+    1,
+    "quest:shells=0"
    ],
    [
     "pick",
@@ -2848,7 +2773,8 @@
     15,
     25,
     "shell",
-    1
+    1,
+    "quest:shells=0"
    ],
    [
     "pick",
@@ -2856,23 +2782,16 @@
     40,
     20,
     "shell",
-    1
-   ],
-   [
-    "pick",
-    "shell4",
-    44,
-    28,
-    "shell",
-    1
+    1,
+    "quest:shells=0"
    ],
    [
     "chest",
     "c3_i1",
     14,
     15,
-    "pearl",
-    1
+    "coin",
+    50
    ],
    [
     "chest",
@@ -2969,40 +2888,8 @@
     "dig1",
     12,
     24,
-    "gem",
-    1
-   ],
-   [
-    "pick",
-    "x_aqualis_rare_flower0",
-    2,
-    10,
-    "rare_flower",
-    1
-   ],
-   [
-    "pick",
-    "x_aqualis_lost_page0",
-    36,
-    23,
-    "lost_page",
-    1
-   ],
-   [
-    "pick",
-    "x_aqualis_old_coin0",
-    44,
-    4,
-    "old_coin",
-    1
-   ],
-   [
-    "pick",
-    "x_aqualis_old_wood0",
-    37,
-    11,
-    "old_wood",
-    1
+    "coin",
+    80
    ],
    [
     "enemy",
@@ -3021,6 +2908,14 @@
     "puffer",
     20,
     29
+   ],
+   [
+    "pick",
+    "coin_aqualis",
+    44,
+    4,
+    "old_coin",
+    1
    ]
   ],
   "inside": {
@@ -3841,10 +3736,10 @@
    ],
    [
     "pick",
-    "tools",
+    "hp_tools",
     11,
     24,
-    "tools",
+    "heart_piece",
     1
    ],
    [
@@ -3936,38 +3831,15 @@
     19,
     8,
     "broken_amulet",
-    1
+    1,
+    "quest:merchant=0"
    ],
    [
     "pick",
-    "x_aschenlande_fossil0",
+    "coin_aschenlande",
     44,
     21,
-    "fossil",
-    1
-   ],
-   [
-    "pick",
-    "x_aschenlande_crystal_shard0",
-    18,
-    18,
-    "crystal_shard",
-    1
-   ],
-   [
-    "pick",
-    "x_aschenlande_lost_page0",
-    40,
-    17,
-    "lost_page",
-    1
-   ],
-   [
-    "pick",
-    "x_aschenlande_flint0",
-    31,
-    17,
-    "flint",
+    "old_coin",
     1
    ]
   ]
@@ -4092,21 +3964,14 @@
     3,
     20,
     "old_map",
-    1
+    1,
+    "quest:treasure=0"
    ],
    [
     "mirror",
     "",
     12,
     16
-   ],
-   [
-    "pick",
-    "x_glutheim_old_coin0",
-    5,
-    20,
-    "old_coin",
-    1
    ]
   ],
   "area": "r_glutheim",
@@ -5060,27 +4925,12 @@
    ],
    [
     "pick",
-    "scroll1",
-    5,
-    11,
-    "scroll",
-    1
-   ],
-   [
-    "pick",
-    "scroll2",
-    42,
-    25,
-    "scroll",
-    1
-   ],
-   [
-    "pick",
     "spice1",
     17,
     4,
     "spice",
-    1
+    1,
+    "quest:spice=0"
    ],
    [
     "pick",
@@ -5088,7 +4938,8 @@
     36,
     7,
     "spice",
-    1
+    1,
+    "quest:spice=0"
    ],
    [
     "pick",
@@ -5096,7 +4947,8 @@
     8,
     26,
     "spice",
-    1
+    1,
+    "quest:spice=0"
    ],
    [
     "chest",
@@ -5224,46 +5076,6 @@
     18
    ],
    [
-    "pick",
-    "x_sahran_fossil0",
-    13,
-    18,
-    "fossil",
-    1
-   ],
-   [
-    "pick",
-    "x_sahran_fossil1",
-    32,
-    21,
-    "fossil",
-    1
-   ],
-   [
-    "pick",
-    "x_sahran_old_coin0",
-    18,
-    7,
-    "old_coin",
-    1
-   ],
-   [
-    "pick",
-    "x_sahran_old_coin1",
-    31,
-    6,
-    "old_coin",
-    1
-   ],
-   [
-    "pick",
-    "x_sahran_lost_page0",
-    27,
-    20,
-    "lost_page",
-    1
-   ],
-   [
     "enemy",
     "kaktusling",
     30,
@@ -5280,6 +5092,14 @@
     "echse",
     34,
     16
+   ],
+   [
+    "pick",
+    "coin_sahran",
+    31,
+    6,
+    "old_coin",
+    1
    ]
   ]
  },
@@ -5417,15 +5237,8 @@
     29,
     20,
     "old_map",
-    1
-   ],
-   [
-    "pick",
-    "x_oase_rare_flower0",
-    2,
-    4,
-    "rare_flower",
-    1
+    1,
+    "quest:treasure=0"
    ]
   ],
   "area": "r_oase",
@@ -6275,7 +6088,8 @@
     10,
     21,
     "feather",
-    1
+    1,
+    "quest:feathers=0"
    ],
    [
     "pick",
@@ -6283,7 +6097,8 @@
     41,
     9,
     "feather",
-    1
+    1,
+    "quest:feathers=0"
    ],
    [
     "pick",
@@ -6291,14 +6106,15 @@
     18,
     5,
     "feather",
-    1
+    1,
+    "quest:feathers=0"
    ],
    [
     "pick",
-    "feather4",
+    "hp_glide",
     20,
     18,
-    "feather",
+    "heart_piece",
     1
    ],
    [
@@ -6314,8 +6130,8 @@
     "c6_a2",
     45,
     24,
-    "pearl",
-    2
+    "coin",
+    100
    ],
    [
     "chest",
@@ -6391,38 +6207,22 @@
     "dig4",
     41,
     12,
-    "gem",
-    2
+    "coin",
+    160
    ],
    [
     "pick",
-    "x_himmel_rare_flower0",
-    10,
-    8,
-    "rare_flower",
-    1
-   ],
-   [
-    "pick",
-    "x_himmel_lost_page0",
+    "coin_himmel",
     20,
     10,
-    "lost_page",
+    "old_coin",
     1
    ],
    [
     "pick",
-    "x_himmel_crystal_shard0",
+    "ore_himmel",
     15,
     20,
-    "crystal_shard",
-    1
-   ],
-   [
-    "pick",
-    "x_himmel_star_ore0",
-    26,
-    12,
     "star_ore",
     1
    ]
@@ -6549,15 +6349,8 @@
     29,
     20,
     "old_map",
-    1
-   ],
-   [
-    "pick",
-    "x_aerion_old_coin0",
-    10,
-    18,
-    "old_coin",
-    1
+    1,
+    "quest:treasure=0"
    ]
   ],
   "area": "r_aerion",
@@ -6583,36 +6376,6 @@
    16,
    21
   ],
-  "race": {
-   "time": 26,
-   "points": [
-    [
-     6,
-     14
-    ],
-    [
-     2,
-     18
-    ],
-    [
-     7,
-     21
-    ],
-    [
-     11,
-     18
-    ],
-    [
-     24,
-     14
-    ],
-    [
-     16,
-     4
-    ]
-   ],
-   "prize": "heart_piece"
-  },
   "inside": {
    "7,7": [
     "h_aeri_22",
@@ -7471,7 +7234,8 @@
     5,
     7,
     "moonflower",
-    1
+    1,
+    "quest:flowers=0"
    ],
    [
     "pick",
@@ -7479,7 +7243,8 @@
     25,
     26,
     "moonflower",
-    1
+    1,
+    "quest:flowers=0"
    ],
    [
     "pick",
@@ -7487,23 +7252,8 @@
     42,
     10,
     "moonflower",
-    1
-   ],
-   [
-    "pick",
-    "flower4",
-    33,
-    24,
-    "moonflower",
-    1
-   ],
-   [
-    "pick",
-    "ring",
-    4,
-    19,
-    "lost_ring",
-    1
+    1,
+    "quest:flowers=0"
    ],
    [
     "chest",
@@ -7518,8 +7268,8 @@
     "c7_a2",
     18,
     27,
-    "pearl",
-    2
+    "coin",
+    100
    ],
    [
     "chest",
@@ -7593,42 +7343,10 @@
    ],
    [
     "pick",
-    "x_wisperwald_rare_flower0",
-    7,
-    20,
-    "rare_flower",
-    1
-   ],
-   [
-    "pick",
-    "x_wisperwald_lost_page0",
+    "coin_wisperwald",
     22,
     18,
-    "lost_page",
-    1
-   ],
-   [
-    "pick",
-    "x_wisperwald_crystal_shard0",
-    18,
-    24,
-    "crystal_shard",
-    1
-   ],
-   [
-    "pick",
-    "x_wisperwald_heart_fruit0",
-    11,
-    5,
-    "heart_fruit",
-    1
-   ],
-   [
-    "pick",
-    "x_wisperwald_heart_fruit1",
-    17,
-    16,
-    "heart_fruit",
+    "old_coin",
     1
    ]
   ]
@@ -7773,14 +7491,6 @@
     ]
    ],
    [
-    "pick",
-    "x_mondhain_rare_flower0",
-    2,
-    6,
-    "rare_flower",
-    1
-   ],
-   [
     "portal",
     "shadow",
     27,
@@ -7917,45 +7627,6 @@
    34,
    14
   ],
-  "archery": {
-   "time": 30,
-   "need": 8,
-   "prize": "heart_piece",
-   "points": [
-    [
-     22,
-     27
-    ],
-    [
-     25,
-     27
-    ],
-    [
-     28,
-     27
-    ],
-    [
-     24,
-     29
-    ],
-    [
-     27,
-     30
-    ],
-    [
-     30,
-     28
-    ],
-    [
-     21,
-     30
-    ],
-    [
-     30,
-     30
-    ]
-   ]
-  },
   "ent": [
    [
     "house",
@@ -8060,16 +7731,16 @@
     "c7_s2",
     32,
     33,
-    "pearl",
-    2
+    "coin",
+    100
    ],
    [
     "chest",
     "c7_s3",
     7,
     31,
-    "pearl",
-    1
+    "coin",
+    50
    ],
    [
     "enemy",
@@ -8131,7 +7802,8 @@
     32,
     24,
     "old_map",
-    1
+    1,
+    "quest:treasure=0"
    ],
    [
     "npc",
@@ -8140,48 +7812,32 @@
     27
    ],
    [
-    "pick",
-    "x_silberhafen_fossil0",
-    10,
-    28,
-    "fossil",
-    1
-   ],
-   [
-    "pick",
-    "x_silberhafen_old_coin0",
-    28,
-    18,
-    "old_coin",
-    1
-   ],
-   [
-    "pick",
-    "x_silberhafen_old_coin1",
-    28,
-    8,
-    "old_coin",
-    1
-   ],
-   [
-    "pick",
-    "x_silberhafen_crystal_shard0",
-    7,
-    5,
-    "crystal_shard",
-    1
-   ],
-   [
     "enemy",
     "puffer",
     21,
     33
+   ],
+   [
+    "pick",
+    "hp_archery",
+    24,
+    27,
+    "heart_piece",
+    1
+   ],
+   [
+    "pick",
+    "coin_silberhafen",
+    7,
+    5,
+    "old_coin",
+    1
    ]
   ],
   "hunt": {
    "time": 60,
    "need": 4,
-   "prize": "gem"
+   "prize": "star_ore"
   },
   "inside": {
    "12,7": [
@@ -9102,8 +8758,8 @@
     "c8_a2",
     31,
     9,
-    "pearl",
-    2
+    "coin",
+    100
    ],
    [
     "chest",
@@ -9144,30 +8800,6 @@
     18
    ],
    [
-    "pick",
-    "x_schatten_lost_page0",
-    12,
-    7,
-    "lost_page",
-    1
-   ],
-   [
-    "pick",
-    "x_schatten_crystal_shard0",
-    19,
-    27,
-    "crystal_shard",
-    1
-   ],
-   [
-    "pick",
-    "x_schatten_star_ore0",
-    27,
-    16,
-    "star_ore",
-    1
-   ],
-   [
     "enemy",
     "augenranke",
     7,
@@ -9205,6 +8837,22 @@
     16,
     1,
     4
+   ],
+   [
+    "pick",
+    "coin_schatten",
+    12,
+    7,
+    "old_coin",
+    1
+   ],
+   [
+    "pick",
+    "ore_schatten",
+    19,
+    27,
+    "star_ore",
+    1
    ]
   ]
  },
@@ -10367,10 +10015,9 @@
   ],
   "boss_music": "b_vitra",
   "victory": [
-   "give:elem_crystal:3",
-   "give:star_dust:3",
+   "give:magic_crystal:5",
    "coins:90",
-   "victory:elem_crystal"
+   "victory:magic_crystal"
   ],
   "victory_say": [
    "vitra_done"
@@ -10765,10 +10412,9 @@
   ],
   "boss_music": "b_nefrun",
   "victory": [
-   "give:gem:2",
-   "give:amu_guard:1",
-   "coins:150",
-   "victory:gem"
+   "give:long:1",
+   "coins:250",
+   "victory:long"
   ],
   "victory_say": [
    "nefrun_done"
@@ -11167,8 +10813,7 @@
   "boss_music": "b_grahl",
   "victory": [
    "give:star_ore:4",
-   "give:gem:1",
-   "coins:140",
+   "coins:220",
    "victory:star_ore"
   ],
   "victory_say": [
@@ -11582,10 +11227,10 @@
   ],
   "boss_music": "b_lunara",
   "victory": [
-   "give:ess_light:3",
-   "give:elixir:1",
+   "give:star_ore:2",
+   "give:potion_l:1",
    "coins:180",
-   "victory:ess_light"
+   "victory:star_ore"
   ],
   "victory_say": [
    "lunara_done"
@@ -11729,7 +11374,7 @@
     "skyguard"
    ]
   ],
-  "prize": "ess_time",
+  "prize": "star_ore",
   "once": true,
   "start": [
    9,
@@ -11900,7 +11545,7 @@
     "o5_pot",
     17,
     2,
-    "elixir",
+    "potion_l",
     1
    ]
   ],
@@ -12001,7 +11646,7 @@
     ]
    ],
    "solve": true,
-   "prize": "star_dust"
+   "prize": "magic_crystal"
   },
   "start": [
    8,
@@ -12052,8 +11697,7 @@
   "boss_music": "b_astraios",
   "victory": [
    "give:star_robe:1",
-   "give:ess_time:2",
-   "coins:220",
+   "coins:300",
    "victory:star_robe"
   ],
   "victory_say": [
@@ -13082,8 +12726,8 @@
     "ad1",
     30,
     30,
-    "gem",
-    1
+    "coin",
+    80
    ],
    [
     "chest",
@@ -13468,7 +13112,7 @@
     "st1",
     14,
     24,
-    "ice_crystal",
+    "magic_crystal",
     3
    ],
    [
@@ -13476,8 +13120,8 @@
     "st2",
     41,
     18,
-    "gem",
-    1
+    "coin",
+    80
    ]
   ],
   "exits": {
@@ -13684,16 +13328,16 @@
     "sf1",
     30,
     5,
-    "gem",
-    1
+    "coin",
+    80
    ],
    [
     "chest",
     "sf2",
     27,
     21,
-    "pearl",
-    1
+    "coin",
+    50
    ]
   ],
   "exits": {
@@ -13964,16 +13608,16 @@
     "aa1",
     28,
     22,
-    "pearl",
-    2
+    "coin",
+    100
    ],
    [
     "chest",
     "aa2",
     4,
     8,
-    "gem",
-    1
+    "coin",
+    80
    ],
    [
     "cave",
@@ -14206,8 +13850,8 @@
     "as2",
     51,
     11,
-    "flint",
-    3
+    "coin",
+    60
    ]
   ],
   "exits": {
@@ -14844,16 +14488,16 @@
     "du1",
     12,
     28,
-    "old_coin",
-    2
+    "coin",
+    60
    ],
    [
     "chest",
     "du2",
     54,
     14,
-    "gem",
-    1
+    "coin",
+    80
    ]
   ],
   "exits": {
@@ -15083,8 +14727,8 @@
     "ma1",
     40,
     17,
-    "gem",
-    1
+    "coin",
+    80
    ],
    [
     "chest",
@@ -15298,15 +14942,15 @@
     "ws1",
     5,
     30,
-    "gem",
-    1
+    "coin",
+    80
    ],
    [
     "chest",
     "ws2",
     24,
     20,
-    "mana_l",
+    "star_ore",
     1
    ]
   ],
@@ -15482,15 +15126,15 @@
     "sw1",
     35,
     9,
-    "star_dust",
-    2
+    "magic_crystal",
+    3
    ],
    [
     "chest",
     "sw2",
     30,
     20,
-    "cloudcake",
+    "soup",
     2
    ]
   ],
@@ -16014,16 +15658,16 @@
     "li1",
     21,
     24,
-    "star_dust",
-    2
+    "magic_crystal",
+    3
    ],
    [
     "chest",
     "li2",
     35,
     6,
-    "gem",
-    1
+    "coin",
+    80
    ]
   ],
   "exits": {
@@ -16174,16 +15818,16 @@
     "kl1",
     17,
     5,
-    "pearl",
-    2
+    "coin",
+    100
    ],
    [
     "chest",
     "kl2",
     5,
     10,
-    "gem",
-    1
+    "coin",
+    80
    ],
    [
     "cave",
@@ -16709,8 +16353,8 @@
     "hm1",
     10,
     3,
-    "pearl",
-    3,
+    "coin",
+    150,
     "clear"
    ],
    [
@@ -16875,7 +16519,7 @@
     "hs1",
     10,
     3,
-    "gem",
+    "star_ore",
     2,
     "clear"
    ],
@@ -17027,8 +16671,8 @@
     "hr1",
     10,
     3,
-    "star_dust",
-    3,
+    "star_ore",
+    2,
     "clear"
    ],
    [
@@ -17802,7 +17446,7 @@
      "z458"
     ],
     [
-     "give:heart_bread:1",
+     "give:soup:1",
      "stat:haus"
     ]
    ]
@@ -17933,7 +17577,7 @@
      "z459"
     ],
     [
-     "give:heart_bread:1",
+     "give:soup:1",
      "stat:haus"
     ]
    ]
@@ -19062,7 +18706,7 @@
      "z468"
     ],
     [
-     "give:heart_bread:1",
+     "give:soup:1",
      "stat:haus"
     ]
    ]
@@ -20082,7 +19726,7 @@
      "z476"
     ],
     [
-     "give:heart_bread:1",
+     "give:soup:1",
      "stat:haus"
     ]
    ]
@@ -21080,7 +20724,7 @@
      "z484"
     ],
     [
-     "give:heart_bread:1",
+     "give:soup:1",
      "stat:haus"
     ]
    ]

@@ -5,7 +5,7 @@
   "damage": 1,
   "ai": "hop",
   "sight": 80,
-  "drop": "slime",
+  "drop": "herb",
   "chance": 0.7
  },
  "wolf": {
@@ -31,7 +31,7 @@
   "chance": 0.2,
   "flying": true,
   "drop2": [
-   "tooth",
+   "hide",
    0.25
   ]
  },
@@ -44,7 +44,7 @@
   "drop": "iron",
   "chance": 0.4,
   "drop2": [
-   "tooth",
+   "hide",
    0.3
   ]
  },
@@ -93,7 +93,7 @@
   "damage": 1,
   "ai": "hop",
   "sight": 85,
-  "drop": "ice_crystal",
+  "drop": "magic_crystal",
   "chance": 0.5,
   "sheet": [
    "iceslime",
@@ -112,7 +112,7 @@
   "damage": 1,
   "ai": "lunge",
   "sight": 95,
-  "drop": "ice_crystal",
+  "drop": "magic_crystal",
   "chance": 0.35,
   "sheet": [
    "snowwolf",
@@ -133,7 +133,7 @@
   "damage": 2,
   "ai": "golem",
   "sight": 100,
-  "drop": "ice_crystal",
+  "drop": "magic_crystal",
   "chance": 1.0,
   "sheet": [
    "golem",
@@ -146,7 +146,7 @@
   "weak": "fire",
   "immune": "frost",
   "drop2": [
-   "flint",
+   "iron",
    0.6
   ]
  },
@@ -175,7 +175,7 @@
   "drop": "iron",
   "chance": 0.7,
   "drop2": [
-   "ess_time",
+   "magic_crystal",
    0.1
   ]
  },
@@ -267,11 +267,7 @@
   "ai": "sword",
   "sight": 110,
   "drop": "iron",
-  "chance": 0.4,
-  "drop2": [
-   "old_coin",
-   0.12
-  ]
+  "chance": 0.4
  },
  "crabking": {
   "hp": 60,
@@ -294,7 +290,7 @@
   "damage": 1,
   "ai": "hop",
   "sight": 90,
-  "drop": "ember_ore",
+  "drop": "magic_crystal",
   "chance": 0.5,
   "like": "iceslime",
   "sheet": [
@@ -313,7 +309,7 @@
   "damage": 1,
   "ai": "flutter",
   "sight": 110,
-  "drop": "ember_ore",
+  "drop": "magic_crystal",
   "chance": 0.3,
   "like": "bat",
   "sheet": [
@@ -333,7 +329,7 @@
   "damage": 2,
   "ai": "golem",
   "sight": 105,
-  "drop": "ember_ore",
+  "drop": "magic_crystal",
   "chance": 1.0,
   "like": "golem",
   "sheet": [
@@ -356,7 +352,7 @@
   "damage": 1,
   "ai": "naga",
   "sight": 130,
-  "drop": "ember_ore",
+  "drop": "magic_crystal",
   "chance": 0.5,
   "like": "naga",
   "sheet": [
@@ -419,11 +415,7 @@
    16
   ],
   "shot": "seed",
-  "weak": "hammer",
-  "drop2": [
-   "flint",
-   0.35
-  ]
+  "weak": "hammer"
  },
  "scarab": {
   "hp": 8,
@@ -441,11 +433,7 @@
    6,
    10
   ],
-  "weak": "hammer",
-  "drop2": [
-   "flint",
-   0.25
-  ]
+  "weak": "hammer"
  },
  "worm": {
   "hp": 18,
@@ -474,7 +462,7 @@
   "human": true,
   "weak": "fire",
   "drop2": [
-   "tooth",
+   "hide",
    0.35
   ]
  },
@@ -486,11 +474,7 @@
   "sight": 120,
   "drop": "iron",
   "chance": 0.5,
-  "human": true,
-  "drop2": [
-   "old_coin",
-   0.15
-  ]
+  "human": true
  },
  "scorpking": {
   "hp": 100,
@@ -559,7 +543,7 @@
   ],
   "flying": true,
   "drop2": [
-   "ess_light",
+   "magic_crystal",
    0.12
   ]
  },
@@ -649,7 +633,7 @@
   "flying": true,
   "weak": "light",
   "drop2": [
-   "shadow_dust",
+   "magic_crystal",
    0.35
   ]
  },
@@ -687,7 +671,7 @@
   "shot": "soul",
   "weak": "light",
   "drop2": [
-   "shadow_dust",
+   "magic_crystal",
    0.5
   ]
  },
@@ -712,7 +696,7 @@
   "damage": 1,
   "ai": "harpy",
   "sight": 110,
-  "drop": "fish",
+  "drop": "herb",
   "chance": 0.4,
   "like": "harpy",
   "sheet": [
@@ -732,11 +716,7 @@
   "sight": 115,
   "drop": "iron",
   "chance": 0.4,
-  "human": true,
-  "drop2": [
-   "old_coin",
-   0.15
-  ]
+  "human": true
  },
  "shadeguard": {
   "hp": 40,
@@ -750,7 +730,7 @@
   "guard": true,
   "weak": "light",
   "drop2": [
-   "ess_shadow",
+   "magic_crystal",
    0.12
   ]
  },
@@ -766,7 +746,7 @@
   "shot": "soul",
   "weak": "light",
   "drop2": [
-   "shadow_dust",
+   "magic_crystal",
    0.6
   ]
  },
@@ -906,7 +886,7 @@
   "damage": 2,
   "ai": "roll",
   "sight": 105,
-  "drop": "ember_ore",
+  "drop": "magic_crystal",
   "chance": 0.9,
   "sheet": [
    "glutkroete",
@@ -998,11 +978,7 @@
    18
   ],
   "wild": true,
-  "weak": "fire",
-  "drop2": [
-   "old_wood",
-   0.3
-  ]
+  "weak": "fire"
  },
  "kroete": {
   "hp": 8,
@@ -1010,7 +986,7 @@
   "damage": 1,
   "ai": "toad",
   "sight": 110,
-  "drop": "slime",
+  "drop": "herb",
   "chance": 0.6,
   "sheet": [
    "kroete",
@@ -1040,11 +1016,7 @@
    12,
    17
   ],
-  "wild": true,
-  "drop2": [
-   "tooth",
-   0.4
-  ]
+  "wild": true
  },
  "kobold": {
   "hp": 8,
@@ -1052,7 +1024,7 @@
   "damage": 1,
   "ai": "thrower",
   "sight": 120,
-  "drop": "ice_crystal",
+  "drop": "magic_crystal",
   "chance": 0.5,
   "sheet": [
    "kobold",
@@ -1072,7 +1044,7 @@
   "damage": 2,
   "ai": "slide",
   "sight": 110,
-  "drop": "ice_crystal",
+  "drop": "magic_crystal",
   "chance": 0.8,
   "sheet": [
    "walross",
@@ -1113,7 +1085,7 @@
   "damage": 1,
   "ai": "snail",
   "sight": 100,
-  "drop": "ember_ore",
+  "drop": "magic_crystal",
   "chance": 0.6,
   "sheet": [
    "glutschnecke",
@@ -1126,7 +1098,7 @@
   "weak": "frost",
   "immune": "fire",
   "drop2": [
-   "flint",
+   "iron",
    0.3
   ]
  },
@@ -1136,7 +1108,7 @@
   "damage": 1,
   "ai": "bomber",
   "sight": 130,
-  "drop": "ember_ore",
+  "drop": "magic_crystal",
   "chance": 0.3,
   "sheet": [
    "aschekraehe",
@@ -1168,7 +1140,7 @@
   "flying": true,
   "strike": "bolt",
   "drop2": [
-   "ess_light",
+   "magic_crystal",
    0.12
   ]
  },
@@ -1178,7 +1150,7 @@
   "damage": 1,
   "ai": "spark",
   "sight": 120,
-  "drop": "flint",
+  "drop": "iron",
   "chance": 0.4,
   "sheet": [
    "funke",
@@ -1220,7 +1192,7 @@
   "damage": 1,
   "ai": "thief",
   "sight": 120,
-  "drop": "flint",
+  "drop": "iron",
   "chance": 0.5,
   "sheet": [
    "echse",
@@ -1249,7 +1221,7 @@
   "wild": true,
   "weak": "fire",
   "drop2": [
-   "flint",
+   "iron",
    0.3
   ]
  },
@@ -1290,7 +1262,7 @@
   "flying": true,
   "weak": "light",
   "drop2": [
-   "shadow_dust",
+   "magic_crystal",
    0.2
   ]
  },
@@ -1334,7 +1306,7 @@
   "wild": true,
   "weak": "light",
   "drop2": [
-   "shadow_dust",
+   "magic_crystal",
    0.5
   ]
  },
@@ -1357,7 +1329,7 @@
   "flying": true,
   "weak": "light",
   "drop2": [
-   "shadow_dust",
+   "magic_crystal",
    0.5
   ]
  },
@@ -1386,7 +1358,7 @@
   "damage": 2,
   "ai": "sword",
   "sight": 400,
-  "drop": "ess_shadow",
+  "drop": "magic_crystal",
   "chance": 1,
   "human": true,
   "weak": "light"

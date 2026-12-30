@@ -179,7 +179,6 @@ func _after_talk(acts: Array) -> void:
 			"shop": menu.push("shop", {"id": p[1]})
 			"shrine": menu.push("shrine")
 			"fish": fishing.start()
-			"archery": world.start_archery()
 			"choice": menu.push("choice")
 			"hunt": world.start_hunt()
 			"mirror": menu.push("mirror")
@@ -200,6 +199,5 @@ func _after_talk(acts: Array) -> void:
 func _fished(success: bool) -> void:
 	if not success: Game.toast.emit(Game.t("fish_lost")); return
 	Game.stat("fish")
-	var it := "pearl" if randf() < (0.35 if Game.count("gold_rod") > 0 else 0.15) else "fish"
-	if Game.give(it): Game.toast.emit("%s: %s" % [Game.t("got"), Game.t("i_" + it)]); world.player.hold_up(it)
-	else: Game.toast.emit(Game.t("full"))
+	var c := 40 if randf() < (0.35 if Game.count("gold_rod") > 0 else 0.15) else 10      # selten ein Prachtfisch
+	Game.give("coin", c); Game.toast.emit(Game.t("fish_sold") % c); world.player.hold_up("coin")

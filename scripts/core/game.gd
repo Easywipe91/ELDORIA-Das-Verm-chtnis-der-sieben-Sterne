@@ -14,6 +14,7 @@ var npcs := {}
 var shops := {}
 var icons := {}
 var secrets := {}
+var swap := {}                   # gestrichene Gegenstände: Ersatz und Münzwert für alte Spielstände
 var raining := false
 var view := Vector2(320, 180)    # sichtbarer Ausschnitt in Spielpixeln, im Breitbild größer
 var s := {}                      # aktueller Spielstand
@@ -29,7 +30,7 @@ var flag_n := 0                 # zählt jede Änderung, damit Karten nur dann n
 const sheets := {"bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
 
 func _ready() -> void:
-	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps"]:
+	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap"]:
 		set(n, JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % n)))
 	if not OS.get_locale_language() == "de": set_.lang = 1
 	load_settings()
@@ -128,8 +129,8 @@ func equipped(id: String) -> bool: return id in [s.weapon, s.shield, s.item, s.a
 
 ## Fassungsvermögen: Stapelgröße, durch Köcher und Bombentasche verdoppelt.
 func cap(id: String) -> int:
-	return int(items[id].stack) * (2 if id.begins_with("arrow") and s.inv.has("quiver") or id in ["bomb", "bomb2"] and s.inv.has("bombbag") else 1)
-func room_for(id: String, n := 1) -> bool: return count(id) + n <= cap(id)
+	return int(items[id].stack) * (2 if id.begins_with("arrow") and s.inv.has("quiver") or id == "bomb" and s.inv.has("bombbag") else 1)
+func room_for(id: String, n := 1) -> bool: return id == "coin" or count(id) + n <= cap(id)
 
 ## Zähler für Statistik und versteckte Aufgaben.
 func stat(k: String, v := 1.0) -> void:
@@ -137,7 +138,7 @@ func stat(k: String, v := 1.0) -> void:
 	for q in secrets:
 		if secrets[q][0] == k and s.stat[k] >= secrets[q][1] and not s.secret.has(q):
 			s.secret[q] = true
-			s.coins = int(s.coins) + 40; give("star_dust", 1)
+			s.coins = int(s.coins) + 40; give("magic_crystal", 1)
 			toast.emit(t("secret_found")); toast.emit(t("s_" + q)); Sfx.jingle("j_secret")
 
 func spell_cost(id: String) -> float: return maxf(1, float(weapons[id].mana) - (1 if s.inv.has("focus") else 0) - gear("wise"))
@@ -145,6 +146,7 @@ func spell_damage(id: String) -> int: return int(ceilf(weapons[id].damage * (1.3
 
 ## Gibt false zurück, wenn der Stapel voll ist. Es geht dann nichts verloren.
 func give(id: String, n := 1) -> bool:
+	if id == "coin": s.coins = int(s.coins) + n; return true
 	if not room_for(id, n): return false
 	bag(id)[id] = count(id) + n
 	s.seen[id] = true
@@ -344,8 +346,43 @@ func migrate(d: Dictionary, _from: int) -> Dictionary:
 		for z in [["main", "wurzel", -1], ["main2", "lawine", 1], ["main3", "liora_da", 1], ["main6", "k6_flug", 1], ["main7", "nebel_frei", 1], ["main8", "k8_flucht", 1]]:
 			var q := int(base.quests.get(z[0], 0))
 			if base.quests.has(z[0]) and (q == -1 or z[2] > 0 and q >= z[2]): base.flags[z[1]] = true
+	_swap_old(base)
 	for k in base.inv: base.seen[k] = true
 	return base
+
+## Seit 1.3.0 gibt es weniger Gegenstände und Nebenquests. Altes wird umgetauscht, was nicht mehr passt, wird zu Münzen.
+const PAID := {"tools": "pick_hp_tools", "sled": "pick_hp_sled"}      # Herzsplitter, die es früher für diese Quests gab
+func _swap_old(b: Dictionary) -> void:
+	for f in [["archery", "pick_hp_archery"], ["race_aerion", "pick_hp_glide"]]: if b.flags.has(f[0]): b.flags[f[1]] = true; b.flags.erase(f[0])
+	for q in b.quests.keys():
+		if quests.has(q): continue
+		if PAID.has(q) and int(b.quests[q]) < 0: b.flags[PAID[q]] = true
+		b.quests.erase(q)
+	var into := func(id: String) -> String: return str(swap[id].to) if swap.has(id) else id
+	for id in b.inv.keys():
+		if not swap.has(id): continue
+		var to: String = swap[id].to; var have := int(b.inv[id]); var rest := have
+		b.inv.erase(id)
+		if to != "":
+			var lim := int(items[to].stack) * (2 if to == "bomb" and b.inv.has("bombbag") else 1)
+			rest = maxi(0, int(b.inv.get(to, 0)) + have - lim)
+			b.inv[to] = int(b.inv.get(to, 0)) + have - rest
+		b.coins = int(b.coins) + rest * int(swap[id].coins)
+	for k in ["weapon", "shield", "armor", "ring", "amu", "item"]:
+		b[k] = into.call(str(b[k]))
+		if b[k] != "" and not b.inv.has(b[k]): b[k] = ""
+	if b.weapon == "" or not weapons.has(b.weapon):
+		b.weapon = ""
+		for k in b.inv: if weapons.has(k) and weapons[k].has("reach") and (b.weapon == "" or weapons[k].damage > weapons[b.weapon].damage): b.weapon = k
+	if b.armor == "": b.armor = "clothes"
+	if b.shield == "":
+		for k in b.inv: if items.has(k) and items[k].category == "shield" and (b.shield == "" or items[k].rarity >= items[b.shield].rarity): b.shield = k
+	if b.amu == "" and b.inv.has("amulet"): b.amu = "amulet"
+	b.fav = b.fav.map(into).filter(func(k): return k != "" and items.has(k) and items[k].use != "")
+	var fav := []
+	for k in b.fav: if not k in fav: fav.append(k)
+	b.fav = fav
+	for k in b.seen.keys(): if swap.has(k): b.seen.erase(k); if into.call(k) != "": b.seen[into.call(k)] = true
 
 # --- Wetter ---------------------------------------------------------------------------
 ## Wechselt alle zweieinhalb Minuten. Je Landschaft andere Möglichkeiten: "", rain, storm, fog, sand, blizzard

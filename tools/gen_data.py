@@ -755,6 +755,7 @@ for k,l in SCATTER.items():
             p=R.choice(q);used.append(p);M[k]["ent"].append(["pick","x_%s_%s%d"%(k,it,i),p[0],p[1],it,1])
 exec(open("tools/inhalt_reise.py").read())
 exec(open("tools/inhalt_umsehen.py").read());L.update(LOOK)
+exec(open("tools/inhalt_schlank.py").read())
 dump("maps",M)
 # Texte zuletzt: alle Schlüssel vorhanden
 dump("lang",L)

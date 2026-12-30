@@ -85,7 +85,7 @@
     "do": [
      "take:broken_amulet:1",
      "coins:150",
-     "give:gem:1",
+     "coins:120",
      "quest:merchant:done"
     ]
    },
@@ -156,40 +156,6 @@
  "greta": {
   "look": "greta",
   "rules": [
-   {
-    "if": [
-     "quest:herbs=none"
-    ],
-    "say": [
-     "greta1"
-    ],
-    "do": [
-     "quest:herbs:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:herbs=0",
-     "has:slime:3"
-    ],
-    "say": [
-     "greta_done"
-    ],
-    "do": [
-     "take:slime:3",
-     "give:potion_l:1",
-     "coins:25",
-     "quest:herbs:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:herbs=0"
-    ],
-    "say": [
-     "greta_wait"
-    ]
-   },
    {
     "if": [
      "rain"
@@ -265,39 +231,6 @@
  "fynn": {
   "look": "fynn",
   "rules": [
-   {
-    "if": [
-     "quest:wager=none"
-    ],
-    "say": [
-     "fynn1"
-    ],
-    "do": [
-     "mark:wager_kills",
-     "quest:wager:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:wager=0",
-     "kills:wager_kills:6"
-    ],
-    "say": [
-     "fynn_done"
-    ],
-    "do": [
-     "coins:40",
-     "quest:wager:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:wager=0"
-    ],
-    "say": [
-     "fynn_wait"
-    ]
-   },
    {
     "say": [
      "fynn_after"
@@ -669,7 +602,7 @@
     "do": [
      "take:reply:1",
      "give:heart_piece:1",
-     "give:star_meal:1",
+     "give:soup:1",
      "quest:love:done"
     ]
    },
@@ -681,8 +614,7 @@
      "hilda_l7"
     ],
     "do": [
-     "heal",
-     "shop:hilda"
+     "heal"
     ]
    },
    {
@@ -693,8 +625,7 @@
      "hilda_l8"
     ],
     "do": [
-     "heal",
-     "shop:hilda"
+     "heal"
     ]
    },
    {
@@ -702,8 +633,7 @@
      "hilda1"
     ],
     "do": [
-     "heal",
-     "shop:hilda"
+     "heal"
     ]
    }
   ]
@@ -744,7 +674,7 @@
     ],
     "do": [
      "give:heart_piece:1",
-     "give:frost_berries:2",
+     "give:soup:2",
      "coins:80",
      "quest:kids:done"
     ]
@@ -958,48 +888,10 @@
   "look": "nym",
   "rules": [
    {
-    "if": [
-     "quest:pest=none"
-    ],
-    "say": [
-     "nym1"
-    ],
-    "do": [
-     "mark:pest_kills",
-     "quest:pest:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:pest=0",
-     "kills:pest_kills:8"
-    ],
-    "say": [
-     "nym_done"
-    ],
-    "do": [
-     "coins:80",
-     "quest:pest:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:pest=0"
-    ],
-    "say": [
-     "nym_wait"
-    ],
-    "do": [
-     "shop:nym"
-    ]
-   },
-   {
     "say": [
      "nym_after"
     ],
-    "do": [
-     "shop:nym"
-    ]
+    "do": []
    }
   ],
   "walk": 1
@@ -1064,16 +956,14 @@
     "if": [
      "quest:smith=1",
      "has:star_ore:3",
-     "has:elem_crystal:1",
-     "has:ess_light:1"
+     "has:magic_crystal:2"
     ],
     "say": [
      "varek_s5"
     ],
     "do": [
      "take:star_ore:3",
-     "take:elem_crystal:1",
-     "take:ess_light:1",
+     "take:magic_crystal:2",
      "give:sun_blade:1",
      "quest:smith:done"
     ]
@@ -1276,9 +1166,7 @@
     "say": [
      "aeris_wait"
     ],
-    "do": [
-     "shop:aeris"
-    ]
+    "do": []
    },
    {
     "if": [
@@ -1301,17 +1189,13 @@
     "say": [
      "aeris7"
     ],
-    "do": [
-     "shop:aeris"
-    ]
+    "do": []
    },
    {
     "say": [
      "aeris6"
     ],
-    "do": [
-     "shop:aeris"
-    ]
+    "do": []
    }
   ]
  },
@@ -1360,17 +1244,6 @@
   "look": "boreas",
   "rules": [
    {
-    "if": [
-     "has:wind_cloak:1"
-    ],
-    "say": [
-     "boreas1"
-    ],
-    "do": [
-     "race"
-    ]
-   },
-   {
     "say": [
      "boreas0"
     ]
@@ -1407,7 +1280,6 @@
   "rules": [
    {
     "if": [
-     "quest:sandpest=done",
      "quest:main6=done",
      "quest:curse=none"
     ],
@@ -1428,42 +1300,8 @@
      "malik_c3"
     ],
     "do": [
-     "coins:160",
-     "give:gem:1",
+     "coins:280",
      "quest:curse:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:sandpest=none"
-    ],
-    "say": [
-     "malik1"
-    ],
-    "do": [
-     "mark:sand_kills",
-     "quest:sandpest:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:sandpest=0",
-     "kills:sand_kills:10"
-    ],
-    "say": [
-     "malik_done"
-    ],
-    "do": [
-     "coins:100",
-     "quest:sandpest:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:sandpest=0"
-    ],
-    "say": [
-     "malik_wait"
     ]
    },
    {
@@ -1478,40 +1316,6 @@
   "look": "asha",
   "rules": [
    {
-    "if": [
-     "quest:ember=none"
-    ],
-    "say": [
-     "asha1"
-    ],
-    "do": [
-     "quest:ember:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:ember=0",
-     "has:ember_ore:3"
-    ],
-    "say": [
-     "asha_done"
-    ],
-    "do": [
-     "take:ember_ore:3",
-     "give:potion_l:1",
-     "coins:70",
-     "quest:ember:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:ember=0"
-    ],
-    "say": [
-     "asha_wait"
-    ]
-   },
-   {
     "say": [
      "asha_after"
     ],
@@ -1523,39 +1327,6 @@
  "pyra": {
   "look": "pyra",
   "rules": [
-   {
-    "if": [
-     "quest:tools=none"
-    ],
-    "say": [
-     "pyra1"
-    ],
-    "do": [
-     "quest:tools:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:tools=0",
-     "has:tools:1"
-    ],
-    "say": [
-     "pyra_done"
-    ],
-    "do": [
-     "take:tools:1",
-     "give:heart_piece:1",
-     "quest:tools:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:tools=0"
-    ],
-    "say": [
-     "pyra_wait"
-    ]
-   },
    {
     "say": [
      "pyra_after"
@@ -1569,45 +1340,10 @@
   "look": "jafar",
   "rules": [
    {
-    "if": [
-     "quest:scrolls=none"
-    ],
-    "say": [
-     "jafar1"
-    ],
-    "do": [
-     "quest:scrolls:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:scrolls=0",
-     "has:scroll:2"
-    ],
-    "say": [
-     "jafar_done"
-    ],
-    "do": [
-     "take:scroll:2",
-     "coins:120",
-     "quest:scrolls:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:scrolls=0"
-    ],
-    "say": [
-     "jafar_wait"
-    ]
-   },
-   {
     "say": [
      "jafar_after"
     ],
-    "do": [
-     "shop:jafar"
-    ]
+    "do": []
    }
   ],
   "walk": 1
@@ -1636,7 +1372,7 @@
     ],
     "do": [
      "take:spice:3",
-     "give:ring_luck:1",
+     "give:revive:1",
      "coins:30",
      "quest:spice:done"
     ]
@@ -1647,7 +1383,8 @@
     ],
     "say": [
      "zahra_wait"
-    ]
+    ],
+    "do": []
    },
    {
     "say": [
@@ -1675,14 +1412,14 @@
    {
     "if": [
      "quest:feathers=0",
-     "has:feather:4"
+     "has:feather:3"
     ],
     "say": [
      "talia_done"
     ],
     "do": [
-     "take:feather:4",
-     "give:ring_mage:1",
+     "take:feather:3",
+     "give:amu_wise:1",
      "coins:50",
      "quest:feathers:done"
     ]
@@ -1699,9 +1436,7 @@
     "say": [
      "talia_after"
     ],
-    "do": [
-     "shop:talia"
-    ]
+    "do": []
    }
   ],
   "walk": 1
@@ -1709,40 +1444,6 @@
  "edda": {
   "look": "edda",
   "rules": [
-   {
-    "if": [
-     "quest:ice=none"
-    ],
-    "say": [
-     "edda1"
-    ],
-    "do": [
-     "quest:ice:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:ice=0",
-     "has:ice_crystal:3"
-    ],
-    "say": [
-     "edda_done"
-    ],
-    "do": [
-     "take:ice_crystal:3",
-     "give:ring_def:1",
-     "coins:30",
-     "quest:ice:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:ice=0"
-    ],
-    "say": [
-     "edda_wait"
-    ]
-   },
    {
     "say": [
      "edda_after"
@@ -1763,39 +1464,6 @@
      "z170"
     ],
     "do": []
-   },
-   {
-    "if": [
-     "quest:sled=none"
-    ],
-    "say": [
-     "timo1"
-    ],
-    "do": [
-     "quest:sled:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:sled=0",
-     "has:sled:1"
-    ],
-    "say": [
-     "timo_done"
-    ],
-    "do": [
-     "take:sled:1",
-     "give:heart_piece:1",
-     "quest:sled:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:sled=0"
-    ],
-    "say": [
-     "timo_wait"
-    ]
    },
    {
     "say": [
@@ -1884,13 +1552,13 @@
    {
     "if": [
      "quest:shells=0",
-     "has:shell:4"
+     "has:shell:3"
     ],
     "say": [
      "taria_done"
     ],
     "do": [
-     "take:shell:4",
+     "take:shell:3",
      "give:heart_piece:1",
      "quest:shells:done"
     ]
@@ -1917,47 +1585,13 @@
   "rules": [
    {
     "if": [
-     "quest:fish=none"
-    ],
-    "say": [
-     "orlan1"
-    ],
-    "do": [
-     "quest:fish:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:fish=0",
-     "has:fish:3"
-    ],
-    "say": [
-     "orlan_done"
-    ],
-    "do": [
-     "take:fish:3",
-     "coins:60",
-     "quest:fish:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:fish=0"
-    ],
-    "say": [
-     "orlan_wait"
-    ]
-   },
-   {
-    "if": [
      "quest:goldrod=none"
     ],
     "say": [
      "orlan_g1"
     ],
     "do": [
-     "quest:goldrod:0",
-     "shop:orlan"
+     "quest:goldrod:0"
     ]
    },
    {
@@ -1980,17 +1614,13 @@
     "say": [
      "orlan_gw"
     ],
-    "do": [
-     "shop:orlan"
-    ]
+    "do": []
    },
    {
     "say": [
      "orlan_after"
     ],
-    "do": [
-     "shop:orlan"
-    ]
+    "do": []
    }
   ],
   "walk": 1
@@ -2053,7 +1683,8 @@
     ],
     "say": [
      "selene_wait"
-    ]
+    ],
+    "do": []
    },
    {
     "if": [
@@ -2064,7 +1695,7 @@
      "selene5"
     ],
     "do": [
-     "give:nova:1",
+     "give:star_ore:2",
      "quest:main7:done",
      "quest:main8:0",
      "ending:end_7"
@@ -2076,51 +1707,20 @@
     ],
     "say": [
      "selene7"
-    ]
+    ],
+    "do": []
    },
    {
     "say": [
      "selene6"
-    ]
+    ],
+    "do": []
    }
   ]
  },
  "vey": {
   "look": "vey",
   "rules": [
-   {
-    "if": [
-     "quest:hunt=none"
-    ],
-    "say": [
-     "vey1"
-    ],
-    "do": [
-     "mark:hunt_kills",
-     "quest:hunt:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:hunt=0",
-     "kills:hunt_kills:10"
-    ],
-    "say": [
-     "vey_done"
-    ],
-    "do": [
-     "coins:140",
-     "quest:hunt:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:hunt=0"
-    ],
-    "say": [
-     "vey_wait"
-    ]
-   },
    {
     "say": [
      "vey_after"
@@ -2135,55 +1735,18 @@
   "rules": [
    {
     "if": [
-     "quest:pirates=none"
-    ],
-    "say": [
-     "maren1"
-    ],
-    "do": [
-     "mark:pirate_kills",
-     "quest:pirates:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:pirates=0",
-     "kills:pirate_kills:8"
-    ],
-    "say": [
-     "maren_done"
-    ],
-    "do": [
-     "coins:120",
-     "quest:pirates:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:pirates=0"
-    ],
-    "say": [
-     "maren_wait"
-    ]
-   },
-   {
-    "if": [
      "rain"
     ],
     "say": [
      "maren_x"
     ],
-    "do": [
-     "shop:maren"
-    ]
+    "do": []
    },
    {
     "say": [
      "maren_after"
     ],
-    "do": [
-     "shop:maren"
-    ]
+    "do": []
    }
   ],
   "walk": 1
@@ -2205,13 +1768,13 @@
    {
     "if": [
      "quest:flowers=0",
-     "has:moonflower:4"
+     "has:moonflower:3"
     ],
     "say": [
      "nara_done"
     ],
     "do": [
-     "take:moonflower:4",
+     "take:moonflower:3",
      "give:heart_piece:1",
      "quest:flowers:done"
     ]
@@ -2228,9 +1791,7 @@
     "say": [
      "nara_after"
     ],
-    "do": [
-     "shop:nara"
-    ]
+    "do": []
    }
   ],
   "walk": 1
@@ -2238,39 +1799,6 @@
  "elun": {
   "look": "elun",
   "rules": [
-   {
-    "if": [
-     "quest:ring=none"
-    ],
-    "say": [
-     "elun1"
-    ],
-    "do": [
-     "quest:ring:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:ring=0",
-     "has:lost_ring:1"
-    ],
-    "say": [
-     "elun_done"
-    ],
-    "do": [
-     "take:lost_ring:1",
-     "give:shadow:1",
-     "quest:ring:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:ring=0"
-    ],
-    "say": [
-     "elun_wait"
-    ]
-   },
    {
     "say": [
      "elun_after"
@@ -2296,39 +1824,6 @@
      "take:medallion:1",
      "give:reply:1",
      "quest:love:2"
-    ]
-   },
-   {
-    "if": [
-     "quest:sail=none"
-    ],
-    "say": [
-     "doran1"
-    ],
-    "do": [
-     "quest:sail:0"
-    ]
-   },
-   {
-    "if": [
-     "quest:sail=0",
-     "has:pearl:3"
-    ],
-    "say": [
-     "doran_done"
-    ],
-    "do": [
-     "take:pearl:3",
-     "coins:260",
-     "quest:sail:done"
-    ]
-   },
-   {
-    "if": [
-     "quest:sail=0"
-    ],
-    "say": [
-     "doran_wait"
     ]
    },
    {
@@ -2443,9 +1938,7 @@
     "say": [
      "yago1"
     ],
-    "do": [
-     "archery"
-    ]
+    "do": []
    }
   ],
   "walk": 1
@@ -3079,7 +2572,7 @@
     "do": [
      "flag:m_lohn",
      "coins:20",
-     "give:heart_bread:1"
+     "give:soup:1"
     ]
    },
    {
@@ -3463,7 +2956,7 @@
     ],
     "do": [
      "flag:k5_halima",
-     "give:curry:1",
+     "give:soup:1",
      "give:potion_l:1",
      "guest:liora"
     ]

@@ -99,6 +99,7 @@ func _ready() -> void:
 			add_child(f)
 			world.light(position + Vector2(0, -8), Color(1, 0.72, 0.4), 1.0, self)
 	if type == "house": position.y = (tile.y + 3) * 16; spr.offset.y = -spr.texture.get_height() + 2
+	if World.fancy and not world.indoor and type in ["tree", "bush", "grass"]: spr.material = World.wind({"tree": 1.5, "bush": 0.7, "grass": 1.6}[type])
 	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass", "cave", "vault"] and not hidden_: sh = world.cast(spr, position)
 
 ## Glitzern auf Dingen, die es noch zu untersuchen gibt

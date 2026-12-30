@@ -1,4 +1,13 @@
-# Entwicklungsstand 1.2.0
+# Entwicklungsstand 1.3.0
+
+**1.3.0:** Aufgeräumt und neue Lichtstimmung.
+- 97 statt 167 Gegenstände, 16 statt 30 Nebenquests, 10 statt 18 Läden. Materialien: Eisen, Stahl, Sternenerz, Kristall, Kraut, Leder. Alles Weitere in `tools/inhalt_schlank.py`.
+- Lose Funde nur noch 15 in der ganzen Welt, davon neun alte Münzen (eine je Region, reichen genau für alles bei Mordain). Quest-Dinge erscheinen erst, wenn jemand darum bittet.
+- Alte Spielstände werden beim Laden umgetauscht (`data/swap.json`, `Game._swap_old`): Ersatz oder Münzen. Die Herzsplitter gestrichener Quests liegen in der Welt, die Gesamtzahl bleibt gleich.
+- Farbstimmung je Landschaft, Tempel, Tageszeit, Regen, Bosskampf und bei wenig Leben (`LightFx.LOOKS`), weiches Tone Mapping, Dunst, Hitzeflimmern, Lichtreflexe auf Wasser und Lava aus Rauschen, Wind in Bäumen, Büschen und Gras per Vertex-Shader. Alles hängt am Schalter „Licht“.
+- Kein GPU-Instancing: höchstens 250 Zeichenaufrufe je Bild in vier gemessenen Gebieten, der Aufwand brächte nichts. Kein HDRI, das gibt es in 2D nicht; Licht und Schatten werden je Region gefärbt.
+- Gezeitenstiefel: leuchtende Ringe und Spritzer beim Laufen übers Wasser.
+- Gestrichen: Bogenschießen und das Wettrennen in Aerion. Erdspalte bleibt, weil ein Rätsel in der Mine sie braucht.
 
 **1.2.0:**
 - Alle kurzen Geräusche neu (`tools/gen_sfx.py`): gemurmelte Stimmen je Figur statt Schrittgeräusch beim Text (abschaltbar), Schritte je Untergrund, mehrere Fassungen je Klang.
@@ -29,10 +38,10 @@
 | Hauptdungeons | Getestet | 7 von 7 mit je 10 Räumen, dazu Morvaths Festung |
 | Optionale Dungeons | Getestet | 5 von 5 |
 | Hauptgeschichte | Getestet | 8 Kapitel mit Vorspiel und 42 Szenen, Ende A, Ende B und geheimes Ende C |
-| Nebenquests | Getestet | 30 von 30, davon 7 mehrstufig, eine mit zwei Ausgängen |
+| Nebenquests | Getestet | 16 von 16, davon 7 mehrstufig, eine mit zwei Ausgängen |
 | Schatzsuchen, versteckte Aufgaben | Getestet | 5 Schatzkarten, 10 Aufgaben |
-| Minispiele | Getestet | 7 von 7: Angeln, Bogenschießen, Wettrennen, Sprungprüfung, Arena, Schatzsuche, Zeitprüfung (Spiegel der Erinnerung) |
-| Items | Getestet | 167, jedes mit Bild, Text und erreichbarem Fundort |
+| Minispiele | Getestet | Angeln, Wettrennen, Arena, Schatzsuche, dazu der Spiegel der Erinnerung |
+| Items | Getestet | 97, jedes mit Bild, Text und erreichbarem Fundort |
 | Zauber, Werkzeuge, Verbesserungen, Schmieden, Handel | Getestet | dazu Tauschhandel bei Mordain |
 | Begleiter | Getestet | Liora wirft Messer, Elira heilt, Flocke holt Beute |
 | Tagesabläufe | Getestet | 26 Figuren gehen tagsüber umher und nachts nach Hause |
@@ -46,12 +55,12 @@
 | Controller | Implementiert | Eingaben simuliert, **kein echtes Gerät getestet** |
 | Windows-Build | Implementiert | gebaut, **von Claude nicht auf Windows gestartet** |
 
-## Letzter Testlauf (1.2.0)
-- `--test`: 291 Prüfungen, 0 Fehler.
-- `--objekte`: alle 189 Karten, 982 Objekte ansprechbar (auch die, die erst durch die Geschichte erscheinen), kein Weg versperrt, keine neue Lücke.
-- `--reise`: ganze Geschichte in zwei Teilen (Kapitel 1 bis 4, 5 bis 8), jeweils ohne Fehler nach Korrektur der Wegsuche des Testspielers.
-- `--bot`: alles am Stück mit drei Enden, 225 Prüfungen, 1 Fehler, 2:15 h Spielzeit. Der Fehler lag am Testspieler (Geist drängt ihn auf der Schleierbrücke zurück, nächster Versuch gelang). 41 Notheilungen, über die Schwierigkeit sagt der Lauf deshalb wenig.
-- `--q`: 48 Prüfungen, 0 Fehler.
+## Letzter Testlauf (1.3.0)
+- `--test`: 282 Prüfungen, 0 Fehler, dazu neu der Umtausch alter Spielstände.
+- `--objekte`: 982 Objekte ansprechbar, kein Weg versperrt, keine neue Lücke.
+- `--reise`: ganze Geschichte in zwei Teilen ohne Fehler. `--q`: 48 Prüfungen, 0 Fehler.
+- `--bot`: alles am Stück mit drei Enden, 219 Prüfungen, 3 Fehler, alle am Testspieler: eine Münze im ersten Anlauf verfehlt (Kapitel 2 danach einzeln in Ordnung), Schleierbrücke wie bisher erst im zweiten Versuch, eine Prüfung fragte noch nach einem gestrichenen Gegenstand (korrigiert, `--o5` ohne Fehler). 49 Notheilungen (1.2.0: 41).
+- Bildrate auf einer echten Grafikkarte nicht gemessen.
 
 ## Nach Jans Rückmeldung geändert
 - Intro mit richtigen Szenen, ruhige Überblendung ins Spiel, kein schwarzer Rand im Vollbild.
