@@ -125,7 +125,7 @@ func box() -> Rect2:
 	if spr == null or type in WHOLE or not solid and type != "clue": return _box
 	var k: String = spr.texture.resource_path
 	if not foot.has(k):
-		var im: Image = spr.texture.get_image(); if im.is_compressed(): im.decompress()
+		var im: Image = (load(spr.texture.get_meta("base")) if spr.texture.has_meta("base") else spr.texture).get_image(); if im.is_compressed(): im.decompress()
 		var w := im.get_width() / spr.hframes; var h := im.get_height() / spr.vframes; var y1 := -1; var l := w; var r := 0
 		for y in range(h - 1, -1, -1):
 			if y1 >= 0 and y < y1 - 5: break

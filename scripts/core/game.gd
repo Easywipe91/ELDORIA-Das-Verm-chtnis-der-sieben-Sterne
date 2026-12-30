@@ -62,7 +62,11 @@ const FIG := 31      # Bilder je Richtung, siehe gen_figuren.py
 func is_figure(n: String) -> bool: return tex("sprites/" + n).get_size() == Vector2(FIG * 32, 96)
 
 func tex(n: String) -> Texture2D:
-	if not _tex.has(n): _tex[n] = load("res://assets/%s.png" % n)
+	if not _tex.has(n):
+		var hd := "res://assets/hd/%s.png" % n
+		if ResourceLoader.exists(hd):      # doppelt so fein gezeichnet, zählt aber überall mit den alten Maßen
+			var im: Image = load(hd).get_image(); var tx := ImageTexture.create_from_image(im); tx.set_size_override(im.get_size() / 2); tx.set_meta("base", "res://assets/%s.png" % n); _tex[n] = tx
+		else: _tex[n] = load("res://assets/%s.png" % n)
 	return _tex[n]
 
 # --- Spielstand -------------------------------------------------------------
