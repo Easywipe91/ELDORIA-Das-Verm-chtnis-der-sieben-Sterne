@@ -1,4 +1,10 @@
-# Entwicklungsstand 1.3.5
+# Entwicklungsstand 1.4.0
+
+**1.4.0:** Übergänge geglättet, roter Faden sichtbar.
+- Endet eine Szene im Schwarzen, bleibt es schwarz, bis die nächste Karte steht. Beginnt eine Szene im Schwarzen, startet sie, bevor man die Karte sieht. Nach dem Laden springt die Blende nicht mehr.
+- Nach Szenen gleitet die Kamera zu Kael zurück, Figuren blenden über, Filmbalken fahren ein und aus. `--reise` sucht jetzt Bild für Bild nach Sprüngen.
+- Entführung: Kael fliegt im Bogen, bleibt liegen und wacht danach im Bett auf.
+- Miras roter Faden (`scripts/world/faden.gd`) spannt sich in den Szenen und blitzt beim Spielen auf dem Weg zum nächsten Ziel auf. Abschaltbar in den Einstellungen, nicht in Dungeons und nicht im Nebelrätsel.
 
 **1.3.5:** Katze (sitzt jetzt auch), Ziege und Kamel neu gezeichnet. Tiere lassen sich mit der Aktionstaste streicheln, auch Flocke; Katze, Huhn, Ente, Schaf und Ziege laufen danach eine Weile mit. Flocke schickt man jetzt bei Oskar nach Hause. Jan meldet konstante 240 Bilder pro Sekunde.
 

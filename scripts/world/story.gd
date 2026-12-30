@@ -17,7 +17,21 @@ func setup(w: World) -> void:
 	if w.m.has("chase"):
 		wall = Node2D.new(); wall.z_index = 12; wall.draw.connect(_draw_wall); w.over.add_child(wall)
 
-func busy() -> bool: return not ride.is_empty() or front >= 0 or not fight.is_empty()
+## Beginnt hier eine Szene im Dunkeln, läuft sie sofort an, damit man die Karte nicht vorher aufblitzen sieht.
+func dark_start() -> void:
+	if world.arena: return
+	for k in list:
+		var s: Dictionary = Game.scenes[k]
+		if s.has("cmd") and s.cmd[0][0] == "fade" and s.cmd[0][1] == 1 and not Game.flag("sc_" + k) and (not s.has("area") or inside(s.area, world.player.position)) and Game.all_true(s.get("if", [])):
+			world.play_scene(k); world.cine.black = 1.0; world.cine.black_to = 1.0; return
+
+var satz := {}                # Sprung vom Floß ans Ufer
+func _satz(dt: float) -> void:
+	satz.t += dt / 0.3; var u := minf(1, satz.t); var p := world.player
+	p.position = satz.a.lerp(satz.b, u); p.z = sin(u * PI) * 9; p.vel = Vector2.ZERO
+	if u >= 1: p.z = 0; satz = {}
+
+func busy() -> bool: return not satz.is_empty() or not ride.is_empty() or front >= 0 or not fight.is_empty()
 
 func inside(a: Array, p: Vector2) -> bool: return Rect2(a[0] * 16, a[1] * 16, a[2] * 16, a[3] * 16).has_point(p + Vector2(0, -3))
 
@@ -35,7 +49,8 @@ func tick(dt: float) -> void:
 	if world.m.has("herd"): _herd()
 	if fight.is_empty() and world.m.has("defend"):      # unterbrochener Kampf (Tod, Verlassen der Karte) beginnt von vorn
 		for k in world.m.defend: if not Game.flag("def_" + k) and Game.all_true(world.m.defend[k]["if"]): start_fight(k); break
-	if not ride.is_empty(): _ride(dt)
+	if not satz.is_empty(): _satz(dt)
+	elif not ride.is_empty(): _ride(dt)
 	if world.m.has("chase"): _chase(dt)
 	if not fight.is_empty(): _fight()
 
@@ -66,7 +81,7 @@ func start_ride(q: Prop) -> void:
 	if q.position.distance_to(pts[0]) > q.position.distance_to(pts[-1]): pts.reverse()
 	ride = {"i": 1, "pts": pts, "node": q, "spawn": q.args[1] if q.args.size() > 1 and not Game.flag("raft_" + q.key) else {}}
 	world.solids.erase(q.tile)
-	world.player.position = q.position + Vector2(0, -2); world.player.vel = Vector2.ZERO; Sfx.play("splash")
+	satz = {"a": world.player.position, "b": q.position + Vector2(0, -2), "t": 0.0}; world.player.vel = Vector2.ZERO; Sfx.play("splash")
 func raft_rect() -> Rect2: return Rect2(ride.node.position - Vector2(16, 18), Vector2(32, 22))
 func _ride(dt: float) -> void:
 	var q: Prop = ride.node
@@ -87,7 +102,7 @@ func _ride(dt: float) -> void:
 			Game.set_flag("raft_" + q.key)
 			q.tile = Vector2i(((q.position + Vector2(0, -4)) / 16).floor()); world.solids[q.tile] = q
 			ride = {}
-			p.position = world.near_shore(q.position); Sfx.play("splash")
+			satz = {"a": p.position, "b": world.near_shore(q.position), "t": 0.0}; Sfx.play("splash")
 
 # --- Flucht vor Lava, Lawine oder Schatten
 func _chase(dt: float) -> void:

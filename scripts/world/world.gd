@@ -1,5 +1,6 @@
 class_name World extends Node2D
 ## Eine geladene Karte: Kacheln, Objekte, Kämpfer, Türen, Rätsel, Licht.
+signal dark_left(a: float)
 signal leave(map: String, pos: Vector2, dir: Vector2)
 signal talk(npc: String, lines: Array, actions: Array)
 signal died
@@ -61,6 +62,8 @@ var fxl: LightFx
 var torches: Array[PointLight2D] = []
 var story: Story
 var cine: Cine
+var faden: Faden
+var glide := Vector2.ZERO      # Kamera gleitet nach Szenen sanft zu Kael zurück, statt zu springen
 
 ## Geworfener Schatten: gekippte schwarze Kopie des Sprites. Die Gruppe verhindert doppelte Dunkelheit.
 func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
@@ -119,6 +122,7 @@ func load_map(i: String, pos: Vector2) -> void:
 					var o := LightOccluder2D.new(); o.occluder = OccluderPolygon2D.new()
 					o.occluder.polygon = PackedVector2Array([Vector2(2, 8), Vector2(14, 8), Vector2(14, 14), Vector2(2, 14)]); o.position = Vector2(x, y) * 16; add_child(o)
 	story = Story.new(); add_child(story); story.setup(self)
+	faden = Faden.new(self); over.add_child(faden); glide = Vector2.ZERO
 	for e in m.ent: _spawn_ent(e)
 	sync_mate()
 	for dr in m.get("doors", {}): _make_gate(dr, m.doors[dr])
@@ -468,6 +472,8 @@ func tick(dt: float) -> void:
 	wt += dt
 	if water: water.visible = fmod(wt, 1.1) < 0.55
 	_light_color()
+	glide *= exp(-dt * 5.0); if glide.length() < 0.3: glide = Vector2.ZERO
+	faden.tick(dt)
 	cam = _cam_target()   # direkt folgen, sonst zittert die Figur um einen Pixel
 	_apply_cam()
 	_check_exit()
@@ -495,7 +501,7 @@ func _light_color() -> void:
 		for a in ents.get_children():
 			if a is Actor and a.spr and not a is Shot:
 				if a.cast_ == null: a.cast_ = cast(a.spr, a.position)
-				a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); if a.cast_.transform.x.x != a.spr.scale.x: a.cast_.transform.x = Vector2(a.spr.scale.x, 0); a.cast_.reset_physics_interpolation()
+				a.cast_.visible = a.visible and a.spr.visible; a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); if a.cast_.transform.x.x != a.spr.scale.x: a.cast_.transform.x = Vector2(a.spr.scale.x, 0); a.cast_.reset_physics_interpolation()
 			if a is Prop and a.type == "shrine": for q in a.get_children(): if q is PointLight2D: q.energy = (0.2 + n * 0.22) * RESERVE
 		for q in shad.get_children(): if q.has_meta("o") and not is_instance_valid(q.get_meta("o")): q.queue_free()
 	if slow_t > 0: c = c.lerp(Color(0.6, 0.75, 1.1), 0.5)
@@ -510,7 +516,7 @@ func _cam_target() -> Vector2:
 	var v := Game.view
 	c.x = clampf(c.x, 0, b.x - v.x) if b.x > v.x else (b.x - v.x) / 2
 	c.y = clampf(c.y, 0, b.y - v.y) if b.y > v.y else (b.y - v.y) / 2
-	return c
+	return c + glide
 
 func _apply_cam() -> void:
 	var o := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_ if shake_ > 0 and Game.set_.shake else Vector2.ZERO
@@ -738,7 +744,16 @@ func tick_goal() -> void:
 func play_scene(k: String) -> void:
 	if cine: return
 	Controls.rumble(0, 0, 0)
-	cine = Cine.new(); add_child(cine); cine.start(self, k)
+	glide = Vector2.ZERO; cine = Cine.new(); add_child(cine); cine.start(self, k)
+
+## Kamera von ihrer jetzigen Stelle aus weich zum neuen Ziel führen
+func glide_from(old: Vector2) -> void:
+	glide = Vector2.ZERO; glide = old - _cam_target()
+	if glide.length() > 400: glide = Vector2.ZERO
+
+## Figur löst sich an der alten Stelle auf und erscheint an der neuen
+func blend_out(n: Node2D) -> void: n.create_tween().tween_property(n, "modulate:a", 0.0, 0.35); n.get_tree().create_timer(0.4).timeout.connect(func(): if is_instance_valid(n): n.queue_free())
+func blend_in(n: Node2D) -> void: n.modulate.a = 0.0; n.create_tween().tween_property(n, "modulate:a", 1.0, 0.35)
 
 func cine_tick(dt: float) -> void:
 	cine.tick(dt)
@@ -748,6 +763,7 @@ func cine_tick(dt: float) -> void:
 func cine_breathe(dt: float) -> void:
 	age += dt; wt += dt
 	cine.fades(dt)
+	faden.tick(dt)
 	for e in ents.get_children(): if not e.is_queued_for_deletion() and (e is Puppet or e is Fx or e is Critter or e is Prop): e.tick(dt)
 	for n in [floor_, over]: for e in n.get_children(): if e is Fx or e is Weather: e.tick(dt)
 	if fxl: fxl.tick(dt)

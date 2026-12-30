@@ -64,7 +64,29 @@ func step(k := 1, keys := []) -> void:
 		Controls.bot = {}
 		for x in keys: Controls.bot[x] = true
 		M.step(DT); frames += 1
+		if story_mode: _glitch()
 		if W.cine and not in_cine: run_cine()
+
+## Sucht sichtbare Sprünge: Kamera, Kael, Dunkelheit oder Karte wechseln von einem Bild zum nächsten, ohne dass es schwarz oder weiß ist.
+var gl := {}
+var gl_seen := {}
+func _glitch() -> void:
+	if not M.playing or not W.player or M.menu.open(): gl = {}; return
+	var c: Cine = W.cine
+	var k: Node2D = c.puppets.kael if c and c.puppets.has("kael") else W.player
+	var n := {"map": W.id, "dunkel": maxf(maxf(M.fade.color.a, M.hold), maxf(c.black, minf(1, c.white)) if c else 0.0), "cam": W.cam, "kael": k.position, "szene": c.id if c else "", "bild": k.spr.frame_coords}
+	if not gl.is_empty():
+		var d: float = minf(n.dunkel, gl.dunkel); var w := []
+		if n.map != gl.map and n.dunkel < 0.97: w.append("Kartenwechsel sichtbar (%.2f)" % d)
+		if n.map == gl.map:
+			if gl.dunkel - n.dunkel > 0.25: w.append("Schwarz bricht ab (%.2f auf %.2f)" % [gl.dunkel, n.dunkel])
+			if n.dunkel - gl.dunkel > 0.35 and not (c and c.white > 0.9): w.append("plötzlich schwarz")
+			if d < 0.9 and n.cam.distance_to(gl.cam) > 9 and W.glide.length() < 40: w.append("Kamera springt %d" % n.cam.distance_to(gl.cam))
+			if d < 0.9 and n.kael.distance_to(gl.kael) > 9: w.append("Kael springt %d" % n.kael.distance_to(gl.kael))
+		for x in w:
+			var q := "%s | %s | Szene %s -> %s" % [x.split(" (")[0].rstrip("0123456789"), n.map, gl.szene, n.szene]
+			if not gl_seen.has(q): gl_seen[q] = 1; print("    SPRUNG ", x, " in ", n.map, ", Szene '", gl.szene, "' -> '", n.szene, "'")
+	gl = n
 
 var in_cine := false
 var scenes_seen := {}
@@ -146,6 +168,8 @@ func systems() -> void:
 	var bp := arena_(); Game.give("shield"); step(5); var bilder_ := {}
 	for i in 90: step(1, ["shield", "right" if i < 45 else "left"]); if i > 8: bilder_[W.player.spr.frame_coords.x] = 1
 	ok(bilder_.keys().filter(func(q): return q > 22).size() == 8, "mit erhobenem Schild laufen die Beine (%s)" % [bilder_.keys()]); step(20, ["shield"]); ok(bp.spr.frame_coords.x == 14, "Schild im Stand")
+	arena_("hainfurt", Vector2(380, 180)); Game.s.quests["main"] = 0; W.faden.zeig(); ok(W.faden.pts.size() > 5, "roter Faden führt zu Rurik")
+	Game.s.quests["main"] = 1; W.faden.t = 99; W.faden.tick(0.1); W.faden.zeig(); ok(W.faden.pts.size() > 5 and W.faden.ziel().x > 500, "roter Faden führt zum Ausgang nach Mühlbach")
 	print("Umtausch alter Spielstände")
 	Game.new_state(); var alt: Dictionary = Game.s.duplicate(true)
 	alt.inv = {"sword": 1, "moon_blade": 1, "star_shield": 1, "shadow_armor": 1, "ring_time": 1, "amu_guard": 1, "amulet": 1, "clothes": 1, "boots": 1, "bomb": 8, "bomb2": 5, "elixir": 2, "bow2": 1, "slime": 30, "pearl": 3, "star_ore": 4, "sled": 1, "nova": 1}
@@ -1678,10 +1702,11 @@ func bilder() -> void:
 		Game.s.quests = {"main": -1}
 		for x in a[4].split(",", false):
 			if x.begins_with("wetter:"): Game.force_weather = x.substr(7)
-			elif x == "leer": pass
+			elif x == "leer" or x.begins_with("szene:"): pass
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
 			else: Game.act(x)
 		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
+		for x in a[4].split(",", false): if x.begins_with("szene:"): M._after_talk(["scene:" + x.substr(6)])
 		var k := 0
 		M.hud.visible = not "leer" in a[4]; W.player.scale = Vector2.ONE * (0.001 if "leer" in a[4] else 1.0)
 		for n_ in a[5].split(","):
@@ -1690,7 +1715,7 @@ func bilder() -> void:
 					var li := Line2D.new(); var b: Rect2 = o.box(); li.points = PackedVector2Array([b.position, Vector2(b.end.x, b.position.y), b.end, Vector2(b.position.x, b.end.y), b.position]); li.width = 1; li.default_color = Color.RED; li.z_index = 50; W.over.add_child(li)
 				continue
 			if n_.begins_with("menu"): M.menu.show_menu(n_.substr(4)) if M.menu.has_method("show_menu") else M.menu.push(n_.substr(4)); step(20); await snap("%s_%d" % [a[0], k], true); k += 1; continue
-			for i in int(n_.split("+")[0]): step(1, Array(n_.split("+").slice(1)) + (["interact"] if M.dialog.open and i % 90 == 89 else []))
+			for i in int(n_.split("+")[0]): step(1, Array(n_.split("+").slice(1)) + (["interact"] if M.dialog.open and frames % 60 == 0 else []))
 			await snap("%s_%d" % [a[0], k], true); k += 1
 		print("    %s: %d Zeichenaufrufe, %d Objekte" % [a[1], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME)])
 
@@ -1767,6 +1792,7 @@ func reise_test() -> void:
 	ok(Game.quest("main8") == "1", "Kapitel 8: Elira vor der Festung")
 	var miss := Game.scenes.keys().filter(func(k): return Game.scenes[k].has("cmd") and not Game.flag("sc_" + k))
 	if ab < 2: ok(miss.is_empty(), "alle Szenen gespielt, fehlt: %s" % [miss])
+	ok(gl_seen.is_empty(), "keine sichtbaren Sprünge (%d)" % gl_seen.size())
 	print("    Spielzeit der Geschichte ohne Dungeons: ", Game.time_text(frames / 60.0))
 
 func neu_test() -> void:

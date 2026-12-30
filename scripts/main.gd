@@ -27,6 +27,7 @@ func _ready() -> void:
 	fade = ColorRect.new(); fade.color = Color(0.02, 0.01, 0.06, 0); fade.size = Vector2(320, 180); fade.mouse_filter = Control.MOUSE_FILTER_IGNORE; l.add_child(fade)
 	world.leave.connect(_leave)
 	world.talk.connect(func(n, a, b): dialog.start(n, a, b))
+	world.dark_left.connect(keep_dark)
 	world.quick.connect(func(): if not Game.usable().is_empty(): menu.push("quick"))
 	world.tip.connect(func(k): hud.tip = Game.t(k); hud.tip_t = 7.0)
 	world.bark.connect(func(n, k): hud.bark = [n, k, 5.5])
@@ -63,11 +64,15 @@ func step(dt: float) -> void:
 	tt += dt
 	if not playing: world.position = Vector2((Game.view.x - 576) / 2 + sin(tt * 0.07) * maxf(0, (576 - Game.view.x) / 2 - 8), (Game.view.y - 400) / 2 + cos(tt * 0.05) * maxf(0, (400 - Game.view.y) / 2 - 8)).round()
 	if fade_dir != 0:
-		fade_t += dt * fade_dir / fade_len
+		if fresh > 0: fresh -= 1
+		else: fade_t += minf(dt, 0.034) * fade_dir / fade_len
 		fade.color.a = clampf(fade_t, 0, 1)
-		if fade_dir > 0 and fade_t >= 1: fade_dir = -1; fade_cb.call()
+		if fade_dir > 0 and fade_t >= 1: fade_dir = -1; fade_len = maxf(0.28, fade_len); fresh = 2; fade_cb.call(); fade.color.a = 1.0
 		elif fade_dir < 0 and fade_t <= 0: fade_dir = 0
 		if fade_dir > 0: return
+	elif hold > 0:      # Szene endete dunkel, ohne die Karte zu wechseln: weich aufblenden
+		fade.color.a = hold; hold = maxf(0, hold - minf(dt, 0.034) / 0.7)
+		if hold <= 0: fade.color.a = 0
 	if playing: hud.tick(dt)
 	if over_t >= 0:
 		over_t -= dt
@@ -87,6 +92,11 @@ func step(dt: float) -> void:
 		if Controls.just("map"): menu.push("map"); return
 	world.tick(dt)
 
+## Ein Bildwechsel beginnt dort, wo das Schwarz schon ist
+var hold := 0.0
+var fresh := 0            # Bilder nach dem Laden: Zeit nicht weiterlaufen lassen, sonst springt die Blende
+func keep_dark(a: float) -> void: hold = a; if a > 0: fade.color.a = maxf(fade.color.a, a)
+
 func _layout() -> void:
 	var o := ((Game.view - Vector2(320, 180)) / 2).floor()
 	menu.position = o
@@ -97,7 +107,7 @@ func _layout() -> void:
 func do_fade(cb: Callable, len_ := 0.16) -> void:
 	if fade_dir > 0: return
 	fade_len = len_
-	fade_dir = 1; fade_t = 0; fade_cb = cb
+	fade_dir = 1; fade_t = hold; hold = 0; fade.color.a = fade_t; fade_cb = cb
 
 func _leave(m: String, pos: Vector2, dir: Vector2) -> void:
 	do_fade(_arrive.bind(m, pos, dir))
@@ -116,6 +126,7 @@ func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
 	world.load_map(m, pos)
 	world.player.face = dir
 	hud.bark = []
+	world.story.dark_start()
 	hud.show_area(Game.maps[m].area)
 	if world.arena and world.boss:
 		hud.ghost_hp = world.boss.hp

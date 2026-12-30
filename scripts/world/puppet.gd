@@ -14,6 +14,25 @@ var emote := ""
 var emote_t := 0.0
 var look := ""
 var src: Prop = null
+var flug := -1.0             # Zeit im Wegschleudern
+var from := Vector2.ZERO
+var liegt := false
+var satz := false            # kleiner Satz statt Sturz
+var kopf: Sprite2D = null    # im Bett sieht man nur den Kopf
+const FLUG := 0.62
+
+func fling(p: Vector2) -> void: from = position; goal = p; flug = 0.0; going = true; pose = 16; way.clear(); face = four(from - p, face); z_index = 0
+func hop_to(p: Vector2) -> void: fling(p); satz = true; flug = FLUG * 0.4; from = position
+func lie(on: bool) -> void:
+	liegt = on; pose = 22 if on else -1
+	spr.rotation = (PI / 2 * (1 if spr.scale.x > 0 else -1)) if on else 0.0
+	if not on: spr.position = Vector2.ZERO
+func bed(on: bool) -> void:
+	spr.visible = not on; shadow = 0 if on else 7
+	if kopf: kopf.queue_free(); kopf = null
+	if on:
+		kopf = Sprite2D.new(); kopf.texture = spr.texture; kopf.region_enabled = true; kopf.region_rect = Rect2(22 * 32, 0, 32, 16); kopf.position = Vector2(0, -39); add_child(kopf); z_index = 2
+	else: z_index = 0
 
 func _init(l: String) -> void:
 	look = l; kind = 3
@@ -33,6 +52,18 @@ func tick(dt: float) -> void:
 	base_tick(dt)
 	an += dt; emote_t = maxf(0, emote_t - dt); hop = maxf(0, hop - dt)
 	z = sin(hop / 0.36 * PI) * 9 if hop > 0 else 0.0
+	if flug >= 0:
+		flug += dt; var u := minf(1, flug / FLUG)
+		if satz:
+			u = clampf((flug / FLUG - 0.4) / 0.6, 0, 1); position = from.lerp(goal, u); z = sin(u * PI) * 9; spr.frame_coords = Vector2i(3, dir_row()); spr.scale.x = -1 if face.x < 0 else 1
+			if u >= 1: flug = -1; going = false; satz = false; z = 0; pose = -1
+			queue_redraw(); return
+		position = from.lerp(goal, 1 - pow(1 - u, 1.6)); z = sin(u * PI) * 26
+		spr.rotation = u * TAU * 1.25 * (-1 if goal.x < from.x else 1); spr.frame_coords = Vector2i(16, dir_row())
+		if u >= 1:
+			flug = -1; going = false; z = 0; lie(true); world.shake(5); Sfx.play("hit")
+			for i in 4: world.fx("poof", position + Vector2(randf_range(-12, 12), randf_range(-3, 3)))
+		queue_redraw(); return
 	if going:
 		var d := goal - position
 		if d.length() > 1: face = four(d, face)

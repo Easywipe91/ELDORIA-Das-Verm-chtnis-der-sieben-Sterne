@@ -17,6 +17,7 @@ var white := 0.0
 var mode := ""                # worauf gewartet wird
 var over := false
 var hidden := []
+var age := 0.0                # für die Filmbalken
 var star := -1.0              # fallender Stern
 
 static func at(x: float, y: float) -> Vector2: return Vector2(x * 16 + 8, y * 16 + 14)
@@ -44,7 +45,7 @@ func put(n: String, p: Puppet) -> Puppet:
 func spot(a) -> Vector2: return who(a).position + Vector2(0, -8) if a is String else at(a[0], a[1])
 
 func fades(dt: float) -> void:
-	white = maxf(0, white - dt * 1.4)
+	white = maxf(0, white - dt * 1.4); age += dt
 	if star >= 0: star += dt
 	black = move_toward(black, black_to, dt / black_sp)
 
@@ -79,6 +80,19 @@ func _do(c: Array, fast: bool) -> void:
 		"join": if not fast: mode = "walk"
 		"face": var p := who(c[1]); p.face = Puppet.DIR[c[2]] if Puppet.DIR.has(c[2]) else Actor.four(who(c[2]).position - p.position)
 		"pose": who(c[1]).pose = int(c[2])
+		"fling":      # wird weggeschleudert, überschlägt sich und bleibt liegen
+			var p := who(c[1])
+			if fast: p.position = at(c[2], c[3]); p.lie(true)
+			else: p.fling(at(c[2], c[3])); mode = "walk"
+		"lie": who(c[1]).lie(bool(c[2]))
+		"bed": var p := who(c[1]); p.position = at(c[2], c[3]); p.bed(true)
+		"unbed":
+			var p := who(c[1]); p.bed(false)
+			if fast: p.position = at(c[2], c[3])
+			else: p.hop_to(at(c[2], c[3])); mode = "walk"
+		"faden":
+			var pt := func(v): return who(v) if v is String else at(v[0], v[1]) + Vector2(0, -11)
+			if not fast: world.faden.spann(pt.call(c[1]), pt.call(c[2]), c[3] if c.size() > 3 else 3.0, c[4] if c.size() > 4 else 1.5)
 		"jump": who(c[1]).jump()
 		"emote": var p := who(c[1]); p.emote = c[2]; p.emote_t = 1.4; Sfx.play("ui"); if not fast: mode = "wait"; t = 0.7
 		"del":
@@ -116,16 +130,23 @@ func finish() -> void:
 	if over: return
 	over = true
 	Game.set_flag("sc_" + id)
+	var old := world.cam; var dunkel := black > 0.97
+	world.dark_left.emit(black)      # Schwarz bleibt stehen, bis der Kartenwechsel oder das Aufblenden übernimmt
 	if puppets.has("kael"):
 		var p: Puppet = puppets.kael
 		world.player.position = p.position if world.free_at(p.position, 5, 7, 1) or not world.story.ride.is_empty() else world.near_free(p.position)
 		world.player.face = p.face; world.player.visible = true
 	if world.mate: if puppets.has(world.mate.id): world.mate.position = puppets[world.mate.id].position; world.mate.trail.clear(); world.mate.visible = true
 	for n in puppets:
-		if is_instance_valid(puppets[n].src) and puppets[n].src != null: puppets[n].src.visible = true
-		puppets[n].queue_free()
+		var p: Puppet = puppets[n]; var q = p.src if is_instance_valid(p.src) else null
+		if q: q.visible = true
+		if dunkel or n == "kael" or p.gone or world.mate and n == world.mate.id or q and q.position.distance_to(p.position) < 5: p.queue_free()
+		else:
+			world.blend_out(p)
+			if q: world.blend_in(q)
 	for e in hidden: if is_instance_valid(e): e.visible = true
 	world.cine = null
+	if not dunkel: world.glide_from(old)
 	world.refresh_npcs()
 	world.reset_physics_interpolation()
 	var after: Array = Game.scenes[id].get("after", [])

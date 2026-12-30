@@ -25,7 +25,8 @@ func tick(dt: float) -> void:
 	tip_t = maxf(0, tip_t - dt) if world.arena else 0.0
 	if not bark.is_empty(): bark[2] -= dt; if bark[2] <= 0: bark = []
 	if not goal.is_empty() and not world.cine: goal[1] -= dt; if goal[1] <= 0: goal = []
-	for h in parts: h.visible = world.cine == null
+	bars = move_toward(bars, 1.0 if world.cine else 0.0, minf(dt, 0.05) * 3.5)      # Filmbalken fahren ein und aus
+	for h in parts: h.visible = world.cine == null and bars < 0.5; h.modulate.a = 1 - bars * 2
 	if world.boss: ghost_hp = lerpf(ghost_hp, world.boss.hp, dt * 4)
 	queue_redraw()
 	for h in parts: h.world = world; h.queue_redraw(); h.modulate.a = move_toward(h.modulate.a, 0.28 if _covers(h.part) else 1.0, dt * 5)
@@ -35,6 +36,11 @@ func _covers(k: String) -> bool:
 	var pad := maxf(0, floorf((Game.view.x - 460) / 2))
 	var r := Rect2(pad, 0, 100 if Game.s.max_hp > 14 else 74, 36) if k == "left" else Rect2(Game.view.x - pad - 44, 0, 44, 36)
 	return world.watched.any(func(w): return r.intersects(Rect2(w + world.position - Vector2(8, 18), Vector2(16, 18))))
+
+var bars := 0.0
+func _bars() -> void:
+	var v := Game.view; var h := 14 * bars * (2 - bars)
+	if h > 0.2: draw_rect(Rect2(0, 0, v.x, h), Color("070514")); draw_rect(Rect2(0, v.y - h, v.x, h), Color("070514"))
 
 func _cinema() -> void:
 	var c := world.cine
@@ -46,7 +52,7 @@ func _cinema() -> void:
 		draw_circle(p, 7, Color(0.8, 0.95, 1, 0.5)); draw_circle(p, 4, Color.WHITE)
 	if c.black > 0: draw_rect(Rect2(Vector2.ZERO, v), Color(0.02, 0.01, 0.06, c.black))
 	if c.white > 0: draw_rect(Rect2(Vector2.ZERO, v), Color(1, 1, 0.95, minf(1, c.white)))
-	draw_rect(Rect2(0, 0, v.x, 14), Color("070514")); draw_rect(Rect2(0, v.y - 14, v.x, 14), Color("070514"))
+	_bars()
 	var tw := width(Game.t("skip")) + width(Controls.glyph("pause")) + 14; var w := glyph(Vector2(v.x - tw, 1), "pause"); text(Vector2(v.x - tw + w + 2, 10), Game.t("skip"), DIM)
 
 func _talkers() -> void:
@@ -103,6 +109,7 @@ func _draw() -> void:
 	if part == "left": _left(); return
 	if part == "item": _item(); return
 	if world.cine: _cinema(); return
+	_bars()
 	var s := Game.s
 	var ox := Game.view.x - 320
 	var oy := Game.view.y - 180
