@@ -76,7 +76,7 @@ func rows() -> Array:
 		"settings":
 			var s := Game.set_
 			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["voices", "set:voice", onoff(s.voice)], ["fullscreen", "set:full", onoff(s.full)], ["smooth", "set:smooth", onoff(s.smooth)], ["fps", "set:fps", onoff(s.fps)],
-				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["sens", "set:sens", bar(s.sens)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["wide", "set:wide", onoff(s.wide)], ["light", "set:light", onoff(s.light)], ["thread", "set:thread", onoff(s.thread)], ["bigtext", "set:bigtext", onoff(s.bigtext)]] + ([["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])]] if in_game else [])
+				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["sens", "set:sens", bar(s.sens)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["wide", "set:wide", onoff(s.wide)], ["light", "set:light", onoff(s.light)], ["thread", "set:thread", Game.t(["off", "thread_on", "thread_key"][int(s.thread)])], ["bigtext", "set:bigtext", onoff(s.bigtext)]] + ([["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])]] if in_game else [])
 		"controls":
 			var r := []
 			for a in Controls.REBIND: r.append(["act_" + a, "bind:" + a])
@@ -211,6 +211,7 @@ func _change(k: String, d: int) -> void:
 		"lang": s.lang = 1 - int(s.lang)
 		"music", "sfx", "amb": s[k] = clampi(int(s[k]) + d, 0, 10); Sfx.volumes()
 		"deadzone": s.deadzone = 1 + posmod(int(s.deadzone) - 1 + d, 8); Controls.apply()
+		"thread": s.thread = posmod(int(s.thread) + d, 3)
 		"sens": s.sens = 1 + posmod(int(s.sens) - 1 + d, 10)
 		"diff": Game.s.diff = posmod(int(Game.s.diff) + d, 3)
 		"full", "smooth": s[k] = not s[k]; Game.apply_display()
@@ -339,7 +340,7 @@ func _slide(s: Array) -> void:
 		var big_: bool = q[0] in ["CORE", "SHIP", "dog", "MORVATH"]
 		var tx := Game.tex("sprites/" + (q[0].to_lower() if q[0] != "kael" else Game.kael()))
 		var sz: Vector2 = Vector2(tx.get_width() / {"CORE": 3, "SHIP": 1, "dog": 2, "MORVATH": 4}[q[0]], tx.get_height()) if big_ else Vector2(32, 32)
-		var fr := Vector2((1 + int(t * 9) % 8 if q[4] else 0), q[3]) if not big_ else Vector2.ZERO
+		var fr := Vector2((1 + int(t * 8) % 8 if q[4] else 0), q[3]) if not big_ else Vector2.ZERO
 		if q[4]: p.x -= minf(t, 14) * 3
 		things.append([p.y + o.y, tx, Rect2((p - Vector2(sz.x / 2, sz.y)).round(), Vector2(-sz.x if q[4] else sz.x, sz.y)), Rect2(Vector2.ZERO, sz) if big_ else Rect2(fr * 32, sz)])   # Gehende laufen nach links
 	things.sort_custom(func(a, b): return a[0] < b[0])
@@ -399,7 +400,7 @@ func _inv(r: Array) -> void:
 		if i == tp.i and r.size() > 0: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
 	panel(Rect2(204, 30, 96, 68))
 	var st := [["damage", str(int(Game.weapons[Game.s.weapon].damage)) if Game.s.weapon != "" else "-"], ["time", Game.time_text(Game.s.time)]]
-	draw_texture_rect_region(Game.tex("sprites/" + Game.kael()), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 11) % 8) * 32 + 3.5, 0, 25, 31.2))
+	draw_texture_rect_region(Game.tex("sprites/" + Game.kael()), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 8) % 8) * 32 + 3.5, 0, 25, 31.2))
 	text(Vector2(248, 46), "HP %d/%d" % [Game.s.hp, Game.s.max_hp], Color("ff9098")); text(Vector2(248, 57), "MP %d" % Game.s.max_mp, Color("90c0ff"))
 	icon(Vector2(246, 60), "coin", 0.75); text(Vector2(259, 70), str(int(Game.s.coins)))
 	icon(Vector2(209, 82), "sword", 0.75); text(Vector2(223, 92), str(int(st[0][1]) + int(Game.gear("atk")) + 2 * int(Game.s.inv.has("whet1"))), INK); icon(Vector2(246, 82), "shield", 0.75); text(Vector2(260, 92), "%d%%" % roundi(Game.gear("def") * 100), INK)

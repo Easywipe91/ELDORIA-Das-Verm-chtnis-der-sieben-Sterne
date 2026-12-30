@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dcsieetr1v5rv"
+path="res://.godot/imported/kael_rennen.png-b9a94e09e19bc656d98aae3d12ef8d5e.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/kael_rennen.png"
+dest_files=["res://.godot/imported/kael_rennen.png-b9a94e09e19bc656d98aae3d12ef8d5e.image"]
+
+[params]
+

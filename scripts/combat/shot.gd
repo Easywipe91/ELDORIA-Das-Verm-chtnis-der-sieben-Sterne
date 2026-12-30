@@ -9,16 +9,20 @@ var v := Vector2.ZERO
 var dmg := 1
 var mine := false
 var life := 2.6
+var schein: PointLight2D
 
 func _init(i: String, p: Vector2, vel: Vector2, dm: int, own: bool) -> void:
 	id = i; v = vel; dmg = dm; mine = own
 	kind = 3; hw = 2; bh = 4; shadow = 0
 	position = p + Vector2(0, 7)
 	z = 7
-	make_sprite("proj", 20)
+	var pf: int = {"light": 0, "sarrow": 1, "frost": 2}.get(i, -1)      # eigene, bewegte Bilder mit Lichtschein
+	if pf >= 0: make_sprite("lichtpfeil", 4, 3)
+	else: make_sprite("proj", 20)
 	spr.centered = true
 	spr.offset = Vector2.ZERO
-	spr.frame = FR[i]
+	if pf >= 0: spr.frame_coords = Vector2i(0, pf)
+	else: spr.frame = FR[i]
 	if i == "time": hw = 4; spr.scale = Vector2(1.5, 1.5)
 	if i == "earth": spr.visible = false; life = 0.75
 	if i in ["arrow", "light", "frost", "knife", "farrow", "iarrow", "sarrow"]: spr.rotation = vel.angle()
@@ -38,6 +42,9 @@ func rect() -> Rect2: return Rect2(position.x - 3, position.y - z - 3, 6, 6)
 
 func tick(dt: float) -> void:
 	life -= dt
+	if spr.vframes == 3:
+		spr.frame_coords.x = int(life * 16) % 4
+		if schein == null: schein = world.light(Vector2(0, -z), Color(1, 0.85, 0.45) if id == "sarrow" else Color(0.45, 0.8, 1), 0.55, self)
 	if id in ["orb", "time", "seed"]: spr.rotation += dt * 6
 	if id == "shadow" and mine:      # sucht den nächsten Gegner
 		var best = null

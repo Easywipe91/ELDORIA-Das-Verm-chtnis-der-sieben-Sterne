@@ -112,7 +112,7 @@ def bake(k):
         for y in range(H):
             for x in range(W):
                 c=g[y,x]
-                if c in"TbBLFc":
+                if c in"TbLFc":      # Fässer nicht: sie lassen sich zerschlagen, ihren Schatten zeichnet prop.gd
                     R=22 if c=="T" else 13;X0,X1=max(0,x*T-14),min(w,x*T+T+14);Y0,Y1=y*T+14,min(h,y*T+46);mm=((xx[Y0:Y1,X0:X1]-x*T-15.5)/R)**2+((yy[Y0:Y1,X0:X1]-y*T-28)/(8.4 if R>13 else 5.4))**2;s=a[Y0:Y1,X0:X1,:3];s[mm<1]=(s[mm<1]*np.array([.64,.68,.78])).astype(np.uint8);q=(mm>=1)&(mm<1.4);s[q]=(s[q]*.86).astype(np.uint8)
     else:
         Z=rng.random((H*2+2,W*2+2));ty,tx=yy//32,xx//32;t_=Z[ty,tx];gr=Z[ty+H,tx]<.2;fy,fx=yy%32,xx%32;v=.42+(t_-.5)*.13+(vnoise(h,w,60,rng)-.5)*.16

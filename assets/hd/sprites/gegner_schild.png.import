@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://rjshk8m8ew63"
+path="res://.godot/imported/gegner_schild.png-4b4071be09369507d2a16422518fa67f.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/gegner_schild.png"
+dest_files=["res://.godot/imported/gegner_schild.png-4b4071be09369507d2a16422518fa67f.image"]
+
+[params]
+

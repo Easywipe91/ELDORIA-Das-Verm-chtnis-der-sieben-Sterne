@@ -20,18 +20,19 @@ var view := Vector2(320, 180)    # sichtbarer Ausschnitt in Spielpixeln, im Brei
 var s := {}                      # aktueller Spielstand
 var slot := 1
 var save_dir := "user://"
-var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "thread": true, "wide": true, "bigtext": false, "voice": true, "smooth": true, "fps": false, "sens": 5, "full": false, "binds": {}}
+var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "thread": 1, "wide": true, "bigtext": false, "voice": true, "smooth": true, "fps": false, "sens": 5, "full": false, "binds": {}}
 var _tex := {}
 
 var scenes := {}
 var steps := {}
 var foot := {}                   # Breite der Standflächen je Bild
+var hand: Array = []             # Handpositionen je Blickrichtung und Bild
 var flag_n := 0                 # zählt jede Änderung, damit Karten nur dann nachsehen
 ## Bildzahl mehrteiliger Weltobjekte
 const sheets := {"bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
 
 func _ready() -> void:
-	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap", "foot"]:
+	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap", "foot", "hand"]:
 		set(n, JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % n)))
 	if not OS.get_locale_language() == "de": set_.lang = 1
 	load_settings()
@@ -299,6 +300,7 @@ func check(c: String) -> bool:
 		"has": return count(p[1]) >= int(p[2])
 		"kills": return int(s.kills) - int(s.marks.get(p[1], 0)) >= int(p[2])
 		"night": return is_night()
+		"fit": return s.hp >= s.max_hp and s.mp >= s.max_mp * 0.5
 		"lost": return int(s.marks.get("lost", 0)) == int(p[1])
 		"rain": return raining
 		"stat": return float(s.stat.get(p[1], 0)) >= float(p[2])
@@ -515,6 +517,7 @@ func load_settings() -> void:
 	if FileAccess.file_exists("user://settings.json"):
 		var d = JSON.parse_string(FileAccess.get_file_as_string("user://settings.json"))
 		if d is Dictionary: set_.merge(d, true)
+	set_.thread = int(set_.thread)      # 0 aus, 1 immer, 2 auf Knopfdruck; bis 2.0.2 nur an oder aus
 
 func time_text(sec: float) -> String: return "%d:%02d" % [int(sec) / 3600, int(sec) / 60 % 60]
 func is_night() -> bool: return s.clock < 5.5 or s.clock > 20.0

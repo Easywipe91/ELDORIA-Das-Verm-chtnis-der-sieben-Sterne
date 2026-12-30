@@ -158,23 +158,33 @@
   "rules": [
    {
     "if": [
-     "rain"
+     "rain",
+     "fit"
     ],
     "say": [
      "greta_x"
     ],
     "do": [
-     "heal",
+     "shop:greta"
+    ]
+   },
+   {
+    "if": [
+     "fit"
+    ],
+    "say": [
+     "rast_fit_greta"
+    ],
+    "do": [
      "shop:greta"
     ]
    },
    {
     "say": [
-     "greta_after"
+     "rast_ein_greta"
     ],
     "do": [
-     "heal",
-     "shop:greta"
+     "rast:greta"
     ]
    }
   ],
@@ -619,32 +629,39 @@
    },
    {
     "if": [
-     "flag:love_sold"
+     "flag:love_sold",
+     "fit"
     ],
     "say": [
      "hilda_l7"
     ],
-    "do": [
-     "heal"
-    ]
+    "do": []
    },
    {
     "if": [
-     "quest:love=done"
+     "quest:love=done",
+     "fit"
     ],
     "say": [
      "hilda_l8"
     ],
-    "do": [
-     "heal"
-    ]
+    "do": []
+   },
+   {
+    "if": [
+     "fit"
+    ],
+    "say": [
+     "rast_fit_hilda"
+    ],
+    "do": []
    },
    {
     "say": [
-     "hilda1"
+     "rast_ein_hilda"
     ],
     "do": [
-     "heal"
+     "rast:hilda"
     ]
    }
   ]
@@ -1227,12 +1244,22 @@
   "look": "samira",
   "rules": [
    {
+    "if": [
+     "fit"
+    ],
     "say": [
      "samira1"
     ],
     "do": [
-     "heal",
      "shop:samira"
+    ]
+   },
+   {
+    "say": [
+     "rast_ein_samira"
+    ],
+    "do": [
+     "rast:samira"
     ]
    }
   ]
@@ -2084,11 +2111,20 @@
   ],
   "rules": [
    {
+    "if": [
+     "fit"
+    ],
     "say": [
-     "mira_z1"
+     "rast_fit_mira_z"
+    ],
+    "do": []
+   },
+   {
+    "say": [
+     "rast_ein_mira_z"
     ],
     "do": [
-     "heal"
+     "rast:mira_z"
     ]
    }
   ]
@@ -2238,7 +2274,7 @@
   ]
  },
  "pip": {
-  "look": "pip",
+  "look": "finn",
   "rules": [
    {
     "if": [],
@@ -2722,14 +2758,28 @@
     ],
     "do": []
    }
+  ],
+  "show": [
+   "!flag:lawine|quest:main2=0&!flag:sc_k2_huette"
   ]
  },
  "gerlind_i": {
   "look": "gerlind",
   "rules": [
    {
+    "if": [
+     "quest:main2=0",
+     "!flag:sc_k2_huette"
+    ],
+    "say": [
+     "z141"
+    ],
+    "do": []
+   },
+   {
     "if": [],
     "say": [
+     "z140",
      "z141"
     ],
     "do": []
@@ -2740,7 +2790,7 @@
   ]
  },
  "still1": {
-  "look": "lumi",
+  "look": "ida",
   "rules": [
    {
     "if": [
@@ -2764,7 +2814,7 @@
   ]
  },
  "still2": {
-  "look": "pip",
+  "look": "lasse",
   "rules": [
    {
     "if": [
@@ -2788,7 +2838,7 @@
   ]
  },
  "still3": {
-  "look": "hilda",
+  "look": "berta",
   "rules": [
    {
     "if": [
@@ -2812,7 +2862,7 @@
   ]
  },
  "still4": {
-  "look": "borin",
+  "look": "ulf",
   "rules": [
    {
     "if": [
@@ -2934,7 +2984,7 @@
   ]
  },
  "alt_f": {
-  "look": "orwin",
+  "look": "friedl",
   "rules": [
    {
     "if": [],
@@ -3054,7 +3104,7 @@
   ]
  },
  "fiete": {
-  "look": "orlan",
+  "look": "fiete",
   "rules": [
    {
     "if": [],

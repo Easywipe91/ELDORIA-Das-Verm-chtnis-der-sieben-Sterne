@@ -429,6 +429,8 @@ def regal_(n,gl):
                 else: F=[RO,["142c5c","24508c","4080c0","88b8e8"],["0c3c30","1c6040","3c8c58","78bc80"],GO,["2c1854","502c84","7c4cb4","ac7cdc"],["d0c0a0","f0e8d0"]][int(R.integers(6))];w=R.uniform(2,3.2);h=R.uniform(6,8.6);z.R(x,y,w,h,F,rund=.7,schatten=.15);z.D([(x+.5,y+h*.75),(x+w-.5,y+h*.75)],.5,["ffe8a0"]);x+=w+.15+(R.random()<.12)*2
         z.R(-17,36.4,34,2.6,HO,rund=1,ton=.08)
 regal_("regal",False);regal_("regal2",True)
+@wesen("tisch_leer",44,31,1)
+def tisch_leer(z,i): [z.R(x-1.8,0,3.6,14,BK,rund=1.3) for x in(-17,17)];bretter(z,-20.6,12.6,41.2,4,HO,1,-.1);bretter(z,-20.6,16,41.2,11.6,HO,4,.1)
 @wesen("tisch",44,31,1)
 def tisch(z,i): [z.R(x-1.8,0,3.6,14,BK,rund=1.3) for x in(-17,17)];bretter(z,-20.6,12.6,41.2,4,HO,1,-.1);bretter(z,-20.6,16,41.2,11.6,HO,4,.1);z.E(-8,22.6,5,2.7,["b8a888","f0e8d0","ffffff"],rund=1);z.E(-8,23.4,3,1.7,["a06028","dca050","ffe0a0"],rund=1.2);z.E(4,22.6,1.7,1.3,SN);z.L([(4,22),(4,25.4)],3.2,["8c3c28","c86840","f0a070"],rund=1.5);z.L([(10,20),(15,24)],[1,.6],ST);z.E(12.6,20.4,1.7,1.5,RO,rund=1)
 @wesen("stuhl",18,23,1)
@@ -490,12 +492,6 @@ def klingen(z,i,rows):
     L=(17,18,20,21,20.4,22,9,22)[i];K=[["70441c","b07838","e4b46c"],["5c6c90","a8b8d0","f0f6ff","ffffff"],["2c70b0","78c4f0","e4faff","ffffff"],["7030b0","d090f8","fff0ff","ffffff"],["4c5cb0","a8b8f8","f0f4ff","ffffff"],["b07810","ffd048","fffbd0","ffffff"],["5c6c90","a8b8d0","f0f6ff","ffffff"],["d05010","ffa028","fff0a0","ffffff"]][i];G=[HO,GO,["1c4c90","4888d8","a8d4ff"],GO,["4048a0","8090e8","d0d8ff"],["3c80c0","88d0ff","e0f8ff"],HO,FE][i];y=1.5;x0=-7.4
     z.A([(x0,y-1.35),(x0+L*.86,y-1.25),(x0+L,y),(x0+L*.86,y+1.25),(x0,y+1.35)],K,rund=1.1,ton=.12);z.D([(x0+1,y),(x0+L*.8,y)],.4,K,-.32);z.L([(-12.2,y),(-7.6,y)],1.7,LE_,rund=.7);z.R(-8.1,y-3,1.7,6,G,rund=.7);z.E(-12.2,y,.8,1.1,G,rund=.6)
 LE_=R5("4c2814","84502c","b87c48")
-@wesen("worn",32,32,30,rows=5)
-def getragen(z,i,rows):
-    a=np.array(Image.open("assets/sprites/worn.png").convert("RGBA"))[...,3]>0;r,c=divmod(i,6);q=a[r*32:r*32+32,c*32:c*32+32];ys,xs=np.where(q);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;cx=(x0+x1)/2-16;b=(x1-x0)/2-.4;u=30-y1+.4;o=30-y0-.4;h=o-u
-    F,R_,W=[(HO,["3c2814","6c4820","a87c44"],ST),(ST,GO,GO),(["5878c0","a8d0f8","f0f8ff","ffffff"],["7c50b8","c898f0","f4d8ff"],["d090f0","ffffff"]),(["2c5078","5890c0","b0dcf8","ffffff"],["88a8c8","d8ecfc","ffffff"],["d8ecfc","ffffff"]),(["1c2c78","3c58c0","88a8ff","ffffff"],GO,GO)][r];S=lambda k:[(cx-b*k,o-(1-k)*h*.45),(cx,o+.2-(1-k)*h*.45),(cx+b*k,o-(1-k)*h*.45),(cx+b*.94*k,u+h*.42),(cx+b*.5*k,u+h*.14+(1-k)*3),(cx,u+(1-k)*4),(cx-b*.5*k,u+h*.14+(1-k)*3),(cx-b*.94*k,u+h*.42)]
-    z.A(S(1),R_,rund=.9);z.A(S(.78),F,rund=2);z.L([(cx,o-1.2),(cx,u+1.6)],min(1.5,b*.5),W,rund=.5,schatten=.15)
-    if b>4: z.L([(cx-b*.72,u+h*.62),(cx+b*.72,u+h*.62)],1.4,W,rund=.5,schatten=.15);z.E(cx,u+h*.62,1.3,1.3,W if r!=1 else RO,rund=.8)
 def zeichne2(n):
     kw=ALLE[n][4];a=zeichne(n)
     if "rows" in kw: cw,ch,k=ALLE[n][:3];r=kw["rows"];s=k//r*cw*2;a=np.concatenate([a[:,q*s:(q+1)*s] for q in range(r)],0)

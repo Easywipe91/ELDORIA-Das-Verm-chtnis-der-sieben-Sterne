@@ -197,6 +197,8 @@ func _after_talk(acts: Array) -> void:
 			"end": _cmd(a, 0)
 			"race": world.start_race()
 			"scene": world.play_scene(p[1])
+			"rast": _rast(p[1])
+			"heim": do_fade(func(): enter(heim[0], heim[1], heim[2]); Game.save_game(), 0.4)
 			"defend": world.story.start_fight(p[1])
 			"goto": _leave(p[1], Vector2(int(p[2]) * 16 + 8, int(p[3]) * 16 + 12), Vector2.UP if p.size() < 5 else Puppet.DIR[p[4]])
 			"portal": var d: Array = Game.maps[world.id].portals[p[1]]; Sfx.play("magic"); _leave(d[0], Vector2(d[1] * 16 + 8, d[2] * 16 + 12), Vector2.DOWN)
@@ -207,6 +209,18 @@ func _after_talk(acts: Array) -> void:
 	# Nach Quest- und Geschenkgesprächen sofort sichern (nicht in der Arena)
 	if acts.any(func(a): return a.begins_with("quest:") or a.begins_with("give:")) and not world.m.has("waves"): Game.save_game()
 	if acts.has("give:sword:1"): Sfx.jingle("j_item")
+
+## Rast: hinein ins Haus, kleine Szene, danach zurück an dieselbe Stelle
+var heim := []
+func _rast(wirt: String) -> void:
+	if wirt != "" and Game.check("fit"): return
+	heim = [world.id, world.player.position, world.player.face]
+	do_fade(func():
+		var o: Array = Rast.ORT[wirt]; var nacht := Game.is_night()
+		if wirt == "" or nacht and not o[3].is_empty(): world.rast()
+		enter(o[0], Vector2(9 * 16 + 8, 7 * 16 + 12), Vector2.UP); hud.area_t = 0.0
+		for q in world.props: if q.type == "npc" and q.key == wirt: q.visible = false
+		world.play_scene("rast", Rast.befehle(wirt, nacht)), 0.5)
 
 func _fished(success: bool) -> void:
 	if not success: Game.toast.emit(Game.t("fish_lost")); return

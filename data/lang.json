@@ -144,8 +144,8 @@
   "Interact"
  ],
  "act_dodge": [
-  "Ausweichen",
-  "Dodge"
+  "Rolle, halten: Rennen",
+  "Roll, hold: run"
  ],
  "act_item": [
   "Item nutzen",
@@ -472,8 +472,8 @@
   "Nobody answers."
  ],
  "hint_controls": [
-  "Bewegen, Schwert, Ausweichen – Tasten siehe Pause > Steuerung.",
-  "Move, sword, dodge – see Pause > Controls for buttons."
+  "Ausweichen gedrückt halten: rennen. Alle Tasten: Pause > Steuerung.",
+  "Hold dodge to run. All buttons: Pause > Controls."
  ],
  "forged": [
   "Brom schwingt den Hammer. Fertig!",
@@ -608,8 +608,8 @@
   "You"
  ],
  "home_rest": [
-  "Zuhause. Kael ruht sich aus.",
-  "Home. Kael takes a rest."
+  "Zuhause. Kael legt sich hin und schläft sich aus.",
+  "Home. Kael lies down and sleeps it off."
  ],
  "wrong": [
   "Die Kristalle verlöschen.",
@@ -3024,8 +3024,20 @@
   "Warmth"
  ],
  "thread": [
-  "Roter Faden zeigt den Weg",
-  "Red thread shows the way"
+  "Roter Faden",
+  "Red thread"
+ ],
+ "thread_on": [
+  "immer",
+  "always"
+ ],
+ "thread_key": [
+  "auf Knopfdruck",
+  "on button press"
+ ],
+ "act_guide": [
+  "Roter Faden",
+  "Red thread"
  ],
  "voices": [
   "Stimmen beim Sprechen",
@@ -6782,5 +6794,53 @@
  "pet_dog": [
   "Flocke wedelt mit dem ganzen Hund.",
   "Flocke wags her entire body."
+ ],
+ "rast_hilda": [
+  "So, wieder ganz gesund. Und die Schüssel ist leer, sehr gut.",
+  "There, healthy again. And the bowl is empty, very good."
+ ],
+ "rast_ein_hilda": [
+  "Du bist ja ganz durchgefroren! Komm rein in die Wärme.",
+  "You're frozen through! Come in where it's warm."
+ ],
+ "rast_fit_hilda": [
+  "Rote Wangen, warme Hände. Dir fehlt nichts. Wenn doch, steht die Suppe auf dem Herd.",
+  "Rosy cheeks, warm hands. Nothing wrong with you. If there ever is, the soup's on the stove."
+ ],
+ "rast_greta": [
+  "So, wieder ganz gesund. Bring mir Kräuter, dann braue ich dir was.",
+  "There, healthy again. Bring me herbs and I'll brew you something."
+ ],
+ "rast_ein_greta": [
+  "Du siehst mitgenommen aus. Setz dich, ich hab Kräutersuppe auf dem Herd.",
+  "You look worn out. Sit down, I've got herb soup on the stove."
+ ],
+ "rast_fit_greta": [
+  "Gesund wie ein Pferd. Bring mir Kräuter, dann braue ich dir was.",
+  "Healthy as a horse. Bring me herbs and I'll brew you something."
+ ],
+ "rast_samira": [
+  "Linsen, Kümmel, ein Hauch Feuer. Das weckt Tote auf. Frag Kharum.",
+  "Lentils, cumin, a touch of fire. It wakes the dead. Ask Kharum."
+ ],
+ "rast_ein_samira": [
+  "Bei der Sonne, du kannst ja kaum stehen! Erst isst du, dann reden wir übers Geschäft.",
+  "By the sun, you can barely stand! First you eat, then we talk business."
+ ],
+ "rast_mira_z": [
+  "Genau wie früher. Nur die Stiefel sind größer.",
+  "Just like the old days. Only the boots are bigger."
+ ],
+ "rast_ein_mira_z": [
+  "Die Suppe steht auf dem Herd. Helden müssen auch essen.",
+  "Soup's on the stove. Heroes need to eat, too."
+ ],
+ "rast_fit_mira_z": [
+  "Satt und gesund? Dann darfst du abtrocknen.",
+  "Fed and healthy? Then you can dry the dishes."
+ ],
+ "rast_morgen": [
+  "Guten Morgen! Du hast geschlafen wie ein Stein.",
+  "Good morning! You slept like a log."
  ]
 }

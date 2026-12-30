@@ -31,13 +31,22 @@ func tick(dt: float) -> void:
 		var p := _at(a); var q := _at(b); pts = PackedVector2Array(); var n := maxi(6, int(p.distance_to(q) / 5))
 		for i in n + 1: var u := float(i) / n; pts.append(p.lerp(q, u) + Vector2(0, sin(u * PI) * minf(16, p.distance_to(q) * 0.12)))
 		queue_redraw(); return
+	if not world.cine and Controls.just("guide"): frag()
 	if t < len_: queue_redraw(); return
 	if not pts.is_empty(): pts = PackedVector2Array(); queue_redraw()
-	if world.cine or not Game.set_.get("thread", true): return
+	if world.cine or int(Game.set_.thread) != 1: return
 	pause -= dt
 	still = still + dt if world.player.vel.length() < 5 else 0.0
 	if pause > 0 and not (still > 2.5 and pause < 6): return
 	pause = 11.0; still = -6.0
+	zeig()
+
+## Auf Knopfdruck: Ziel nennen und den Faden zeigen
+func frag() -> void:
+	if int(Game.set_.thread) == 0 or not Game.flag("pro_done") or world.arena: return
+	var g := Game.goal()
+	if g.is_empty(): return
+	world.goal.emit(g.t); Sfx.play("magic"); pause = 11.0
 	zeig()
 
 ## Weg zum Ziel der Geschichte suchen und aufblitzen lassen

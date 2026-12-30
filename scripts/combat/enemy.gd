@@ -17,6 +17,16 @@ var bounces := 0
 var was_dizzy := false
 var bare := false
 var shield_spr: Sprite2D
+var waffe: Sprite2D
+var waffen_nr := -1
+const WAFFE := {"skeleton": 0, "guard": 1, "raider": 2, "pirate": 2, "bandit": 2, "clockman": 3, "skyguard": 4, "soulknight": 5, "shadeguard": 5, "shadeling": 5, "wache": 5, "schattenkael": 6, "schatten": 6,
+	"mummy": 7, "mage": 8, "frostmage": 9, "firemage": 10, "windmage": 11, "wraith": 12, "shademage": 12, "archer": 13}      # Zeile im Waffenblatt
+const SCHILD := {"clockman": 1, "skyguard": 2, "soulknight": 3, "shadeguard": 4, "shadeling": 4}
+static func waffe_neu(nr: int) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = Game.tex("sprites/waffen"); s.vframes = 18; s.frame = nr; s.centered = false; s.offset = Vector2(-12, -8)
+	s.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	return s
 
 func setup(i: String) -> void:
 	id = i
@@ -31,10 +41,13 @@ func setup(i: String) -> void:
 	elif id == "bat": make_sprite("bat", 2)
 	elif id == "wolf": make_sprite("wolf", 3); shadow = 9; hw = 7
 	else: make_sprite("slime", 3)
+	waffen_nr = WAFFE.get(id, -1)
+	if waffen_nr >= 0: waffe = waffe_neu(waffen_nr); add_child(waffe)
 	if id in ["guard", "mini", "clockman"] or d.has("guard"):
 		shield_spr = Sprite2D.new()
 		if id == "mini": shield_spr.texture = Game.tex("sprites/mini_shield")
-		else: shield_spr.texture = Game.tex("sprites/icons"); shield_spr.hframes = Game.icons.size(); shield_spr.frame = Game.icons.iron_shield; shield_spr.scale = Vector2(0.8, 0.8)
+		else: shield_spr.texture = Game.tex("sprites/gegner_schild"); shield_spr.hframes = 4; shield_spr.vframes = 5; shield_spr.frame_coords.y = SCHILD.get(id, 0); shield_spr.centered = false; shield_spr.offset = spr.offset
+		shield_spr.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		add_child(shield_spr)
 
 func hurt_rect() -> Rect2:
@@ -585,17 +598,52 @@ func _visual() -> void:
 		_:
 			var c := 21 if fmod(anim, 1.6) < 0.7 else 0
 			if flash > 0 or st in ["stun", "dizzy"]: c = 16
-			elif st == "wind": c = 9 if d.ai in ["sword", "guard"] else (15 if d.ai == "mage" else 14)
+			elif st == "wind": c = 9 if d.ai in ["sword", "guard"] else (15 if d.ai == "mage" else 11)
 			elif st == "swing": c = 9 + int(clampf(1 - tm / 0.16, 0, 0.99) * 5)
 			elif st in ["idle", "chase", "keep"] and wander + aim != Vector2.ZERO: c = walk_frame(anim * (d.speed + 14))
+			if shield_spr and id != "mini" and not st in ["wind", "swing", "stun", "rest", "dizzy"] and (c < 9 or c == 21): c = c + 22 if c in range(1, 9) else 14      # Schild vor dem Körper
 			spr.frame_coords = Vector2i(c, dir_row())
 			spr.scale.x = -1 if face.x < 0 else 1
-	if shield_spr:
+	if id == "mini" and shield_spr:
 		shield_spr.visible = not st in ["stun", "rest", "swing"]
-		var o := 13.0 if id == "mini" else 7.0
-		shield_spr.position = Vector2(0, -15 if id == "mini" else -8) + face * Vector2(o, o * 0.4)
+		shield_spr.position = Vector2(0, -15) + face * Vector2(13, 5.2)
 		shield_spr.show_behind_parent = face.y < 0
+	elif waffe or shield_spr: _halten(spr.frame_coords.x, spr.frame_coords.y)
 	if d.ai in ["sword", "guard"] or st in ["stun", "dizzy"] or was_dizzy: queue_redraw()
+
+## Waffe und Schild sitzen an der gezeichneten Hand (data/hand.json, erzeugt von tools/stil2/schilde.py).
+func _halten(c: int, row: int) -> void:
+	var s := -1.0 if face.x < 0 else 1.0
+	var h: Array = Game.hand[row][c]
+	var offen := st in ["wind", "swing", "stun", "rest", "dizzy"]
+	var hoehe := -z
+	if waffe:
+		var at := Vector2(h[0] * s, h[1]); var rot := 0.0; var hinten := row != 2
+		var bahn := -1.9      # gleiche Winkel wie im Figurenblatt
+		if waffen_nr >= 13:
+			var zug: bool = st == "wind"
+			waffe.frame = 14 if zug else 13
+			if zug:
+				bahn = face.angle() - 0.225 * s
+				at = Vector2(cos(bahn) * 8.4, -13 + sin(bahn) * 6.6); rot = face.angle(); hinten = row == 1
+			else: at += Vector2([0.8, -0.8, 1.2 * s][row], -2); hinten = false; rot = [0.2, PI - 0.2, 0.15 if s > 0 else PI - 0.15][row]
+		elif waffen_nr >= 8: at += Vector2([1.6, -1.6, 3.0 * s][row], -1.5); hinten = false; rot = -PI / 2 + [0.12, -0.12, 0.1 * s][row]
+		elif st in ["wind", "swing"]:
+			bahn = face.angle() + lerpf(-1.9, 1.45, 0.0 if st == "wind" else clampf(1 - tm / 0.16, 0, 1)) * s
+			at = Vector2(cos(bahn) * 8.4, -13 + sin(bahn) * 6.6); rot = bahn; hinten = sin(bahn) < -0.15 if row != 2 else sin(bahn) < -0.6
+		else:
+			rot = [-0.75, PI + 0.75, -0.5 if s > 0 else PI + 0.5][row]
+			if shield_spr and not offen: at = Vector2([5.0, -5.0, 4.4 * s][row], -10); hinten = row == 1; rot = [-0.95, PI + 0.95, -0.95 if s > 0 else PI + 0.95][row]
+		waffe.position = at + Vector2(0, hoehe); waffe.rotation = rot; waffe.scale.y = -1 if cos(rot) < 0 else 1; waffe.show_behind_parent = hinten
+	if shield_spr:
+		shield_spr.frame_coords.x = 3 if offen else row
+		if offen:      # Deckung offen: der Schild hängt am freien Arm
+			shield_spr.position = Vector2(h[2] * s - 0.8 if row == 0 else (h[2] * s + 0.8 if row == 1 else 3.0 * s), minf(h[3], -7) + 10.5 + hoehe)
+			shield_spr.scale.x = 1.0 if row == 0 else (-1.0 if row == 1 else -s); shield_spr.show_behind_parent = row > 0
+		else:
+			var g := posmod(c - 23, 4)
+			shield_spr.position = Vector2(0, (-0.5 if (g != 0 if row == 2 else g == 2) and c > 22 else 0.0) + hoehe)
+			shield_spr.scale.x = s; shield_spr.show_behind_parent = row == 1
 
 func _draw() -> void:
 	super()
@@ -603,12 +651,7 @@ func _draw() -> void:
 	if d.ai in ["sword", "guard"] and st in ["wind", "swing"]:
 		var k := 0.0 if st == "wind" else clampf(1 - tm / 0.16, 0, 1)
 		var a := face.angle() + lerpf(-1.9, 1.45, k) * (-1 if face.x < 0 else 1)      # gleiche Winkel wie im Figurenblatt
-		var v := Vector2.from_angle(a)
-		var c := Vector2(v.x * 8.4, -13 + v.y * 6.6)
 		if st == "swing": draw_arc(Vector2(0, -13), 19, face.angle() - 1.9 * (-1 if face.x < 0 else 1), a, 14, Color(1, 1, 1, 0.35), 3)
-		draw_line(c - v * 2, c + v * 14, Color(0.1, 0.07, 0.15), 4)
-		draw_line(c + v, c + v * 13, Color(0.72, 0.78, 0.88), 2)
-		draw_line(c + v.orthogonal() * 2.5, c - v.orthogonal() * 2.5, Color(0.6, 0.42, 0.2), 2)
 	was_dizzy = st in ["stun", "dizzy"]
 	if was_dizzy:
 		for i in 3:

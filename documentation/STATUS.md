@@ -1,4 +1,6 @@
-# Entwicklungsstand 2.0.2
+# Entwicklungsstand 2.1.0
+
+**2.1.0:** Neues Gehen für alle Figuren, Kael rennt mit gehaltenem Ausweichen (120 statt 86, ohne Ausdauer). Schilde neu gezeichnet: mittig auf dem Rücken, von der Seite schmal, beim Blocken vor dem Körper. Bewaffnete Gegner tragen ihre Waffe jetzt immer: Schwert, Säbel, Bogen oder Stab hängen an der gezeichneten Hand (`data/hand.json`, `tools/stil2/schilde.py`), Schilde ersetzen das frühere Inventarbild. Lichtpfeil, Goldpfeil und Frostpfeil neu, Bogen und Hammer bei Kael sichtbar. Zerschlagene Fässer geben den Weg frei (vorher blieben Schatten und Sperre, 58 Fässer auf 17 Karten). Niemand steht mehr an zwei Orten (Gerlind, Altair, Lyra), sieben Leute mit geliehenem Aussehen haben ein eigenes; `inhalt_schlank.py` bricht ab, wenn es wieder passiert. Rast statt sofortiger Heilung bei Hilda, Greta, Samira, Mira und im eigenen Bett (`scripts/world/rast.gd`). Herz-Sprechblasen waren leer, weil die Schrift kein Herz kennt. Roter Faden einstellbar: aus, immer oder auf Knopfdruck (H, am Controller linker Stick). Tests: 316 ohne Fehler.
 
 **2.0.2:** Hänger beim Kartenwechsel behoben.
 - Ursache (aus Jans Aufnahme): Nachbearbeitung und Wasserwellen legten je Karte einen neuen Shader an, die Grafikkarte übersetzte ihn beim ersten Zeigen neu. Shader und Materialien sind jetzt statisch, `World._aufwaermen` zeigt sie einmal im Dunkeln.

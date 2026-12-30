@@ -15,11 +15,14 @@ var mode := "slash"                  # slash, charged, spin
 var struck := []                     # pro Hieb nur ein Treffer je Ziel
 var buffer := 0.0
 var walk := 0.0
+var rennt := false             # Ausweichen gehalten: Kael rennt
 var dodge_dir := Vector2.ZERO
 var dodge_cd := 0.0
 var item_cd := 0.0
 var push_t := 0.0
 var blade: Sprite2D
+var geraet: Sprite2D          # Bogen und Hammer in der Hand
+var bogen_t := 0.0
 var trail: Node2D
 const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword", "moon_blade", "star_blade", "broken_blade", "sun_blade"]      # Reihenfolge der Bilder
 const COLS := 31                   # Spalten im Kael-Blatt, siehe gen_figuren.py
@@ -56,6 +59,7 @@ func _init() -> void:
 	blade.centered = false
 	blade.offset = Vector2(-3, -4)
 	blade.visible = false
+	geraet = Enemy.waffe_neu(15); geraet.visible = false; add_child(geraet)
 	add_child(blade)
 	worn = Sprite2D.new()       # Schild: auf dem Rücken, beim Blocken vor dem Körper
 	worn.texture = Game.tex("sprites/worn"); worn.hframes = 6; worn.vframes = 5; worn.centered = false
@@ -142,7 +146,8 @@ func _assist(v: Vector2, dt: float) -> void:
 
 func _move(dt: float) -> void:
 	var charging := charge > 0.0
-	var v := _steer(dt, SPEED * (0.62 if charging else 1.0))
+	rennt = Controls.held("dodge") and not charging and not Controls.held("aim") and world.push_t <= 0.0 and Controls.vec().length() > 0.5
+	var v := _steer(dt, SPEED * (0.62 if charging else (1.4 if rennt else 1.0)))
 	if v != Vector2.ZERO and not charging and not Controls.held("aim"): face = four(v, face)
 	world.try_push(self, v, dt)
 	var full: bool = not w().is_empty() and charge >= charge_need()
@@ -242,6 +247,7 @@ func _use_item() -> void:
 			Game.s.mp -= b.mana
 			item_cd = 0.32
 			Sfx.play("bow")
+			bogen_t = 0.26; geraet.frame = 15
 			world.shoot("light", position + Vector2(0, -7) + face * 8, face * b.speed, int(b.damage), true)
 		"cast":
 			var sp: Dictionary = Game.weapons[id]
@@ -280,6 +286,7 @@ func _shoot_bow(id: String, shot: String) -> void:
 	if not Game.take(id if id.begins_with("arrow") else "arrow"): Sfx.play("no"); Game.toast.emit(Game.t("no_arrows")); return
 	var bd: Dictionary = Game.weapons[bw]
 	item_cd = bd.cd; Sfx.play("bow")
+	bogen_t = 0.26; geraet.frame = 16 if bw == "star_bow" else 15
 	world.shoot(shot, position + Vector2(0, -7) + face * 8, face * bd.speed, int(bd.damage), true)
 
 ## Greifhaken: zieht Kael zu Pfosten und Truhen, Gegner werden betäubt, Funde geholt.
@@ -391,7 +398,7 @@ func _visual() -> void:
 	var lean := 0.0
 	match state:
 		S.MOVE when world.push_t > 0.06: f = 23 + int(t * 9) % 8; lean = float(int(t * 7) % 2)      # stemmt sich gegen den Block
-		S.MOVE: f = 1 + int(walk / 5.2) % 8 if moving else (9 if charge > 0.12 else (22 if fmod(t, 3.4) > 3.28 else (21 if fmod(t, 1.5) > 0.75 else 0)))
+		S.MOVE: f = 1 + int(walk / (10.0 if rennt else 7.6)) % 8 if moving else (9 if charge > 0.12 else (22 if fmod(t, 3.4) > 3.28 else (21 if fmod(t, 1.5) > 0.75 else 0)))
 		S.ATTACK:
 			if mode != "slash": f = 11; dr = four(Vector2.from_angle(swing_angle(swing_v())))
 			else: f = 9 + clampi(roundi(swing_v() * 4), 0, 4)
@@ -401,14 +408,19 @@ func _visual() -> void:
 		S.PET: f = 14; lean = float(int(t * 6) % 2)      # beugt sich vor und streicht übers Fell
 		S.GET: f = 15
 		S.HOOK: f = 11
-		S.HAMMER: f = 9 if t < 0.2 else 12
+		S.HAMMER: f = 9 + roundi(clampf(t / 0.26, 0, 1) * 2.57)
+	bogen_t = maxf(0, bogen_t - 1.0 / 60)
+	var zielt := bogen_t > 0 and state == S.MOVE
+	if zielt: f = 11
 	spr.position.x = face.x * lean; spr.position.y += face.y * lean
-	var trag := state == S.MOVE and moving and charge > 0.12 and not w().is_empty()      # Klinge erhoben: eigene Laufbilder
-	var look := Game.tex("sprites/" + Game.kael() + ("_laden" if trag else ""))
+	var trag := state == S.MOVE and not zielt and moving and charge > 0.12 and not w().is_empty()      # Klinge erhoben: eigene Laufbilder
+	var lauf: bool = state == S.MOVE and not zielt and moving and rennt and not trag and world.push_t <= 0.06
+	var acht: bool = trag or lauf      # Blätter mit nur acht Bildern
+	var look := Game.tex("sprites/" + Game.kael() + ("_laden" if trag else ("_rennen" if lauf else "")))
 	if spr.texture != look:
-		for q in [spr, cast_]: if is_instance_valid(q): q.frame = 0; q.texture = look; q.hframes = 8 if trag else Game.FIG
+		for q in [spr, cast_]: if is_instance_valid(q): q.frame = 0; q.texture = look; q.hframes = 8 if acht else Game.FIG
 	var row := 1 if dr.y < 0 else (0 if dr.y > 0 else 2)
-	spr.frame_coords = Vector2i(f - 1 if trag else f, row)
+	spr.frame_coords = Vector2i(f - 1 if acht else f, row)
 	spr.scale.x = -1 if dr.x < 0 else 1
 	spr.rotation = (PI / 2 if state == S.DEAD else 0.0)
 	visible = state in [S.DEAD, S.HURT, S.ATTACK] or inv <= 0 or fmod(inv, 0.12) < 0.08
@@ -417,11 +429,21 @@ func _visual() -> void:
 	worn.visible = Game.s.shield != "" and not state in [S.DODGE, S.DEAD]
 	worn.frame_coords = Vector2i(row + (3 if blk else 0), {"shield": 0, "mirror_shield": 2, "steel_shield": 3, "star_shield": 4}.get(Game.s.shield, 1))
 	worn.scale.x = spr.scale.x
-	worn.show_behind_parent = row == (1 if blk else 0)
-	worn.position = -dr * bump * 22 + Vector2(0, -float([0, 0, 1, 1][(f - 23) % 4] if row == 2 else [1, 1, 0, 1][(f - 23) % 4]) if f > 22 else 0.0) if blk else Vector2(0, -z + (0 if f < 1 or f > 8 else [0, -1, -2, -1, 0, -1, -2, -1][f - 1] * (1.0 if row == 2 else 0.6)))
+	worn.show_behind_parent = row == 1 if blk else row == 0 or row == 2 and not "_cape" in Game.kael()
+	var auf := 0.0      # Schild wippt mit dem Oberkörper
+	if f in range(1, 9): auf = ([0.0, 1.0, 0.0, -1.0] if lauf else [0.0, 0.5, 0.0, -0.5])[(f - 1) % 4]
+	elif f > 22: auf = -0.5 if ((f - 23) % 4 != 0 if row == 2 else (f - 23) % 4 == 2) else 0.0
+	worn.position = (-dr * bump * 22 if blk else Vector2(dr.x * 0.5 if lauf else 0.0, -z)) + Vector2(0, auf)
 	var full: bool = not w().is_empty() and charge >= charge_need()
 	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
 	# Klinge sitzt in der Hand: gleiche Bahn wie der gezeichnete Arm
+	geraet.visible = zielt or state == S.HAMMER
+	if geraet.visible:
+		var sg := -1.0 if face.x < 0 else 1.0
+		var ga := face.angle() + (-0.225 if zielt else lerpf(-1.9, 0.25, clampf(t / 0.26, 0, 1))) * sg
+		if state == S.HAMMER: geraet.frame = 17
+		geraet.position = Vector2(cos(ga) * 8.4, -13 + sin(ga) * 6.6); geraet.rotation = face.angle() if zielt else ga
+		geraet.show_behind_parent = sin(ga) < -0.15 if dr.y != 0 else sin(ga) < -0.6
 	blade.visible = state == S.ATTACK or charge > 0.12 and state == S.MOVE and not w().is_empty()
 	if blade.visible:
 		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
@@ -440,13 +462,6 @@ func _draw_trail() -> void:
 		var e := hook - position
 		for i in int(o.distance_to(e) / 4): trail.draw_rect(Rect2((o + (e - o).normalized() * i * 4).round() - Vector2(1, 1), Vector2(2, 2)), Color("b0b8c8") if i % 2 else Color("60687c"))
 		trail.draw_circle(e, 3, Color("303848")); trail.draw_circle(e, 2, Color("d8e0ec"))
-	if state == S.HAMMER:
-		var a := face.angle() + lerpf(-1.9, 0.25, clampf(t / 0.26, 0, 1)) * (-1.0 if face.x < 0 else 1.0)
-		var h := Vector2(0, -13)
-		var tip := h + Vector2.from_angle(a) * 17
-		trail.draw_line(h, tip, Color("2c1c18"), 4); trail.draw_line(h, tip, Color("a87040"), 2)
-		var n := Vector2.from_angle(a + PI / 2)
-		trail.draw_line(tip - n * 7, tip + n * 7, Color("20202c"), 9); trail.draw_line(tip - n * 6, tip + n * 6, Color("8c94a8"), 7); trail.draw_line(tip - n * 6 - Vector2.from_angle(a) * 2, tip + n * 6 - Vector2.from_angle(a) * 2, Color("d0d8e4"), 2)
 	if charge > 0.12 and state == S.MOVE and not w().is_empty():      # Licht sammelt sich um die Klinge
 		var u := clampf(charge / charge_need(), 0, 1)
 		var tip: Vector2 = blade.position + Vector2.from_angle(blade.rotation) * (w().reach * 0.6 + 2)

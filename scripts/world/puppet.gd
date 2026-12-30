@@ -8,6 +8,7 @@ var sp := 48.0
 var dist := 0.0
 var an := randf() * 3
 var pose := -1
+var isst := false
 var hop := 0.0
 var gone := false
 var emote := ""
@@ -76,14 +77,20 @@ func tick(dt: float) -> void:
 		spr.frame = int(dist / 5) % 2 if going else (int(an * 3) % 2 if look == "dog" else 0)
 		if face.x != 0 and look == "dog": spr.scale.x = face.x
 	else:
-		var c := walk_frame(dist) if going else (pose if pose >= 0 else (22 if fmod(an, 3.7) < 0.13 else (21 if fmod(an, 1.7) < 0.75 else 0)))
+		var c := walk_frame(dist) if going else (pose if pose >= 0 else ((14 if fmod(an, 0.9) < 0.45 else 0) if isst else (22 if fmod(an, 3.7) < 0.13 else (21 if fmod(an, 1.7) < 0.75 else 0))))
 		spr.frame_coords = Vector2i(c, dir_row()); spr.scale.x = absf(spr.scale.x) * (-1 if face.x < 0 else 1)
 	queue_redraw()
 
 func _draw() -> void:
 	super()
 	draw_set_transform(Vector2.ZERO)
+	if kopf and kopf.visible:      # schläft: kleine z steigen auf
+		for i in 3:
+			var u := fmod(an * 0.4 + i / 3.0, 1.0)
+			draw_string(UiBase.big, Vector2(7 + u * 9 + sin(an * 2 + i) * 1.5, -46 - u * 20), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 9 + int(u * 8), Color(0.85, 0.92, 1, sin(u * PI)))
 	if emote_t > 0:
 		var p := Vector2(0, -37 - z - 3 * minf(1, (1.4 - emote_t) * 6))
 		draw_circle(p, 7.5, Color("0c0a18")); draw_circle(p, 6.5, Color("fff8e8"))
-		draw_string(UiBase.big, p + Vector2(-8, 6), emote, HORIZONTAL_ALIGNMENT_CENTER, 16, 19, Color("c03050") if emote in ["!", "♥"] else Color("302848"))
+		if emote == "♥":      # die Schrift kennt kein Herz
+			draw_texture_rect_region(Game.tex("sprites/hearts"), Rect2(p - Vector2(4.5, 3.6), Vector2(9, 8)), Rect2(18, 0, 9, 8))
+		else: draw_string(UiBase.big, p + Vector2(-8, 6), emote, HORIZONTAL_ALIGNMENT_CENTER, 16, 19, Color("c03050") if emote in ["!", "♥"] else Color("302848"))

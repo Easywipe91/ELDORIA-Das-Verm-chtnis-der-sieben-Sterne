@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://lcdya3pwo370"
+path="res://.godot/imported/berta.png-3e52d6a9dae3be5b226bfb5f34ddff81.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/berta.png"
+dest_files=["res://.godot/imported/berta.png-3e52d6a9dae3be5b226bfb5f34ddff81.image"]
+
+[params]
+

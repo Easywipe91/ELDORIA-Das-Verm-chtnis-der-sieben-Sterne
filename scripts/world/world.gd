@@ -330,6 +330,7 @@ func blocked(tl: Vector2i, kind: int, bare := false) -> bool:
 	if c in "~l" and kind == 0 and story and not story.ride.is_empty(): return false
 	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or Game.count("tide_boots") > 0)): return (not bare and solids.has(tl)) and kind != 3
 	if bare and c in "TBLFb" and solids.has(tl): return gate_at(tl) != ""
+	if c == "B" and not solids.has(tl): c = "."      # zerschlagenes Fass gibt den Weg frei
 	if c in ["I", "P", "o", "c"]: return (not bare and solids.has(tl))
 	if c == "M" or c == "N": return (c == "M") == full or (not bare and solids.has(tl))
 	if c == "v": return kind < 2 and not (kind == 0 and player and player.shade > 0)
@@ -655,7 +656,7 @@ func interact() -> void:
 			var ik := "%d,%d" % [p.tile.x, p.tile.y]
 			if m.get("inside", {}).has(ik) and Game.check(m.inside[ik][1]): Sfx.play("door"); talk.emit("", [], ["goto:%s:9:8" % m.inside[ik][0]]); return
 			if p.key == "house4" and id == "hainfurt" and Game.count("village_key") > 0: Sfx.play("door"); talk.emit("", [], ["goto:haus:9:8"]); return
-			if p.key == "house0" and id == "hainfurt": Game.s.clock = 8.0; rast(); talk.emit("", ["home_rest"], ["heal"])
+			if p.key == "house0" and id == "hainfurt": talk.emit("", ["home_rest"], ["rast:"])
 			else: talk.emit("", ["house_locked"], [])
 		"portal": talk.emit("", [], ["portal:" + p.key])
 		"core": var c := Game.rule_for("forge" if p.key == "forge" else "heart"); Sfx.play("magic"); talk.emit("", c.say, c.get("do", []))
@@ -760,10 +761,10 @@ func tick_goal() -> void:
 	if k != goal_seen and k != "": goal_seen = k; goal.emit(k)
 
 # --- Szenen
-func play_scene(k: String) -> void:
+func play_scene(k: String, liste := []) -> void:
 	if cine: return
 	Controls.rumble(0, 0, 0)
-	glide = Vector2.ZERO; cine = Cine.new(); add_child(cine); cine.start(self, k)
+	glide = Vector2.ZERO; cine = Cine.new(); add_child(cine); cine.start(self, k, liste)
 
 ## Kamera von ihrer jetzigen Stelle aus weich zum neuen Ziel führen
 func glide_from(old: Vector2) -> void:

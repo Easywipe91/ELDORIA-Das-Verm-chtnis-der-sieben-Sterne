@@ -1705,11 +1705,12 @@ func bilder() -> void:
 		Game.s.quests = {"main": -1}
 		for x in a[4].split(",", false):
 			if x.begins_with("wetter:"): Game.force_weather = x.substr(7)
-			elif x == "leer" or x.begins_with("szene:"): pass
+			elif x == "leer" or x.begins_with("szene:") or x.begins_with("rast"): pass
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
 			else: Game.act(x)
 		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
 		for x in a[4].split(",", false): if x.begins_with("szene:"): M._after_talk(["scene:" + x.substr(6)])
+		for x in a[4].split(",", false): if x.begins_with("rast"): Game.s.hp = 3; M._after_talk([x])
 		var k := 0
 		M.hud.visible = not "leer" in a[4]; W.player.scale = Vector2.ONE * (0.001 if "leer" in a[4] else 1.0)
 		for n_ in a[5].split(","):
@@ -1722,7 +1723,18 @@ func bilder() -> void:
 				if dq[1] == "i": M.menu.intro_i = int(dq[2]); M.menu.push("intro")
 				else: M.menu.push("ending", {"e": dq[1], "p": int(dq[2])})
 				M.menu.t = float(dq[3]) if dq.size() > 3 else 3.0; step(2); await snap("%s_%02d" % [a[0], k], true); k += 1; continue
-			if n_.begins_with("menu"): M.menu.show_menu(n_.substr(4)) if M.menu.has_method("show_menu") else M.menu.push(n_.substr(4)); step(20); await snap("%s_%d" % [a[0], k], true); k += 1; continue
+			if n_.begins_with("waffen."):      # Haltungsprobe: jede Zeile eine Figur, Blick runter, hoch, rechts, links; Stand, Gang, Ausholen, Hieb, Betäubt
+				for e_ in W.foes(): e_.position = Vector2(-900, -900)
+				var o_: Vector2 = W.player.position - Vector2(150, 62); var z_ := 0
+				for q_ in n_.substr(7).split("+"):
+					var sp_ := 0
+					for f_ in [Vector2.DOWN, Vector2.UP, Vector2.RIGHT, Vector2.LEFT]: for t_ in ["idle", "gang", "wind", "swing", "stun"]:
+						var e: Enemy = W.spawn(q_, o_ + Vector2(sp_ * 30, z_ * 38) if sp_ < 11 else o_ + Vector2((sp_ - 10) * 30 - 15, z_ * 38 + 38)); sp_ += 1
+						e.face = f_; e.st = "chase" if t_ == "gang" else t_; e.aim = f_ if t_ == "gang" else Vector2.ZERO; e.anim = 0.55 if t_ == "gang" else 0.1; e.wander = Vector2.ZERO; e.tm = 0.06; e._visual(); e.reset_physics_interpolation(); e.queue_redraw()
+					z_ += 2
+				await snap("%s_%d" % [a[0], k], true); k += 1; continue
+			if n_.begins_with("menu"): M.menu.show_menu(n_.substr(4)) if M.menu.has_method("show_menu") else M.menu.push(n_.substr(4)); if n_ == "menusettings": M.menu.top().i = 11
+			if n_.begins_with("menu"): step(20); await snap("%s_%d" % [a[0], k], true); k += 1; continue
 			for i in int(n_.split("+")[0]): step(1, Array(n_.split("+").slice(1)) + (["interact"] if M.dialog.open and frames % 60 == 0 else []))
 			await snap("%s_%d" % [a[0], k], true); k += 1
 		print("    %s: %d Zeichenaufrufe, %d Objekte" % [a[1], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME)])
@@ -1866,6 +1878,29 @@ func neu_test() -> void:
 	W.player.position = Vector2(bettn[0].box().position.x - 6, bettn[0].box().get_center().y + 4); W.player.face = Vector2.RIGHT; step(2); var bx := W.player.position.x; step(20, ["right"]); ok(W.player.position.x - bx < 2, "man läuft nicht durchs Bett")
 	tap("interact"); step(3); ok(M.dialog.open and Game.lang.has(M.dialog.lines[0]), "Bett untersuchen"); M.dialog.open = false
 	var nk := W.props.size(); W.smash(kis[0]); step(5); ok(W.props.size() == nk - 1 and not W.solids.has(kis[0].tile if is_instance_valid(kis[0]) else Vector2i(-1, -1)), "Kiste zerschlagen")
+	# 2.1.0: zerschlagenes Fass gibt den Weg frei
+	M.enter("stillstand", Vector2(200, 200)); step(5)
+	var fas := W.props.filter(func(q): return q.type == "barrel")
+	if not fas.is_empty():
+		var ft: Vector2i = fas[0].tile; ok(W.blocked(ft, 0), "Fass versperrt den Weg")
+		W.smash(fas[0]); step(3); ok(not W.blocked(ft, 0) and not W.blocked(ft, 0, true), "zerschlagenes Fass gibt den Weg frei")
+	# niemand ist an zwei Orten zugleich
+	var gz := func() -> int: return int(Game.all_true(Game.npcs.gerlind.get("show", []))) + int(Game.all_true(Game.npcs.gerlind_i.get("show", [])))
+	Game.s.quests["main2"] = 0; Game.set_flag("lawine"); Game.set_flag("sc_k2_huette"); ok(gz.call() == 1, "Gerlind nach der Huettenszene nur einmal da")
+	Game.s.quests["main2"] = 1; ok(gz.call() == 1, "Gerlind spaeter nur einmal da")
+	# Rennen: gehaltenes Ausweichen
+	M.enter("duenenmeer", Vector2(19 * 16, 14 * 16)); step(5); for e_ in W.foes(): e_.position = Vector2(-900, -900)
+	W.player.inv = 9.0; step(30, ["right"]); var v1: float = W.player.vel.length(); step(40, ["right", "dodge"]); ok(W.player.rennt and W.player.vel.length() > v1 * 1.25, "Rennen ist schneller als Gehen (%d zu %d)" % [W.player.vel.length(), v1])
+	step(10, []); ok(not W.player.rennt, "Loslassen beendet das Rennen")
+	# Roter Faden: aus, immer, auf Knopfdruck
+	arena_("hainfurt", Vector2(380, 180)); Game.s.quests["main"] = 0; W.player.inv = 99.0; W.faden.t = 99.0
+	Game.set_.thread = 2; step(900); ok(W.faden.pts.is_empty(), "Faden auf Knopfdruck kommt nicht von selbst"); step(2, ["guide"]); ok(W.faden.pts.size() > 3 and not M.hud.goal.is_empty(), "Taste zeigt Faden und Ziel")
+	step(400); Game.set_.thread = 0; step(2, ["guide"]); ok(W.faden.pts.is_empty(), "Faden ausgeschaltet"); step(5); Game.set_.thread = 1; W.faden.pause = 0.1; step(60); ok(not W.faden.pts.is_empty(), "Faden kommt von selbst")
+	# Rast: Suppe am Tag, Bett in der Nacht, danach dieselbe Stelle
+	for ra in [["winterfels", "hilda", 12.0], ["hainfurt", "greta", 12.0], ["oase", "samira", 12.0], ["winterfels", "hilda", 23.0], ["hainfurt", "", 12.0]]:
+		var rp := Vector2(9 * 16 + 8, 13 * 16); arena_(ra[0], rp); in_cine = true; Game.s.clock = ra[2]; Game.s.hp = 2; step(5); rp = W.player.position; M._after_talk(["rast:" + ra[1]]); var rn := 0; var drin := false
+		while rn < 2400 and (rn < 90 or W.cine or M.fade_dir != 0 or M.dialog.open): step(1, ["interact"] if M.dialog.open and rn % 20 == 0 else []); rn += 1; drin = drin or W.indoor and W.cine != null
+		in_cine = false; ok(drin and W.id == ra[0] and W.player.position.distance_to(rp) < 3 and Game.s.hp == Game.s.max_hp, "Rast bei %s um %d Uhr (%d Bilder, %s)" % [ra[1], ra[2], rn, W.id])
 	for q in Game.maps.values(): for dk in q.ent: if dk[0] == "deco" and dk[1] in Prop.LOOK: if not Game.lang.has("look_" + String(dk[1]).trim_suffix("2").trim_suffix("3")): ok(false, "Text fehlt: " + dk[1])
 	# Verfluchtes Tor
 	arena_("herz", Vector2(160, 40)); ok(W.gates.n.closed and not Game.forge_open(), "Sternenschmiede bleibt ohne Vorarbeit zu")

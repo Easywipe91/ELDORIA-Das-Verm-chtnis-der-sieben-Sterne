@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dftjp2hw52ory"
+path="res://.godot/imported/lichtpfeil.png-8faaff47103e0574134b369a8127b03c.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/lichtpfeil.png"
+dest_files=["res://.godot/imported/lichtpfeil.png-8faaff47103e0574134b369a8127b03c.image"]
+
+[params]
+

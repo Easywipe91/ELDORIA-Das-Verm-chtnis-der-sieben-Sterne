@@ -1,6 +1,6 @@
 # ELDORIA – Das Vermächtnis der sieben Sterne
 
-2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **2.0.2**: neun Regionen mit 17 Zwischengebieten, dreizehn Dungeons, vierzehn Hauptbosse, 16 Nebenquests, drei Enden. Spielzeit und Schwierigkeit sind noch nicht mit echten Spielern erprobt.
+2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **2.1.0**: neun Regionen mit 17 Zwischengebieten, dreizehn Dungeons, vierzehn Hauptbosse, 16 Nebenquests, drei Enden. Spielzeit und Schwierigkeit sind noch nicht mit echten Spielern erprobt.
 Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 
 ## Steuerung
@@ -9,7 +9,8 @@ Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 | Bewegen | WASD / Pfeile | Stick / Steuerkreuz |
 | Schwert (halten = aufladen) | Leertaste | X / Viereck, RT / R2 |
 | Interagieren | E | A / Kreuz |
-| Ausweichen | Shift | B / Kreis |
+| Rolle, gehalten: rennen | Shift | B / Kreis |
+| Roter Faden (Weg zeigen) | H | Linker Stick drücken |
 | Schild | F | RB / R1 |
 | Item nutzen / wechseln | Q / R | Y / Dreieck, LB / L1 |
 | Blickrichtung halten | Strg | LT / L2 |

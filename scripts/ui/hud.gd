@@ -53,6 +53,12 @@ func _cinema() -> void:
 	if c.black > 0: draw_rect(Rect2(Vector2.ZERO, v), Color(0.02, 0.01, 0.06, c.black))
 	if c.white > 0: draw_rect(Rect2(Vector2.ZERO, v), Color(1, 1, 0.95, minf(1, c.white)))
 	_bars()
+	if c.herzen and c.black < 0.9:      # Herzen füllen sich mitten im Bild
+		var n := int(Game.s.max_hp) / 2; var je := mini(n, 10); var x0 := roundf(v.x / 2 - je * 11 / 2.0)
+		for i in n:
+			var neu: float = clampf(c.heil / 0.3, 0, 1) if c.mode == "heilen" and i == int(Game.s.hp) / 2 - 1 else 0.0
+			var g := 1.2 + 0.5 * neu; var m := Vector2(x0 + (i % 10) * 11 + 5.5, 30 + i / 10 * 11)
+			draw_texture_rect_region(Game.tex("sprites/hearts"), Rect2(m - Vector2(4.5, 4) * g, Vector2(9, 8) * g), Rect2(clampi(int(Game.s.hp) - i * 2, 0, 2) * 9, 0, 9, 8), Color(1, 1, 1, 1 - c.black))
 	var tw := width(Game.t("skip")) + width(Controls.glyph("pause")) + 14; var w := glyph(Vector2(v.x - tw, 1), "pause"); text(Vector2(v.x - tw + w + 2, 10), Game.t("skip"), DIM)
 
 func _talkers() -> void:

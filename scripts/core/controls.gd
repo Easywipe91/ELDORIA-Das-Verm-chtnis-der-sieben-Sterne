@@ -6,8 +6,8 @@ const DEF := {
 	"left": [[KEY_A, KEY_LEFT], ["a0-", "b13"]], "right": [[KEY_D, KEY_RIGHT], ["a0+", "b14"]],
 	"attack": [[KEY_SPACE], ["b2", "a5+"]], "interact": [[KEY_E], ["b0"]], "dodge": [[KEY_SHIFT], ["b1"]],
 	"item": [[KEY_Q], ["b3"]], "cycle": [[KEY_R], ["b9"]], "shield": [[KEY_F], ["b10"]], "aim": [[KEY_CTRL], ["a4+"]],
-	"inventory": [[KEY_I], ["b8"]], "map": [[KEY_M], ["b4", "b20"]], "pause": [[KEY_ESCAPE], ["b6"]]}
-const REBIND := ["up", "down", "left", "right", "attack", "interact", "dodge", "item", "cycle", "shield", "aim", "inventory", "map", "pause"]
+	"inventory": [[KEY_I], ["b8"]], "map": [[KEY_M], ["b4", "b20"]], "pause": [[KEY_ESCAPE], ["b6"]], "guide": [[KEY_H], ["b7"]]}
+const REBIND := ["up", "down", "left", "right", "attack", "interact", "dodge", "item", "cycle", "shield", "aim", "inventory", "map", "pause", "guide"]
 var bot := {}                # Testeingaben: {aktion: true}
 var use_bot := false
 var pad := false             # zuletzt benutztes Gerät

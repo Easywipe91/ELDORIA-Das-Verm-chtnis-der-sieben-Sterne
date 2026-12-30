@@ -45,7 +45,7 @@ def zier_stern(s,sw,Sh,tz,v,ww):
     for x,y in((-1.9,-4.4),(2,-4),(-1.4,-1.8)): s.P(x,Sh+y,1,1,"90b0ff")
 F=farben();K=lambda a,f,**o:(a,f,o)
 M_=dict(sw=3.9);W_=dict(sw=3.4,ww=2.5,wimpern=1,ende=0)
-SCHNITT={"rurik":K("tunika","glatt",bart="voll",riemen=1,braue=1),"brom":K("tunika","kahl",bart="lang",schuerze=1,sw=4.4,ww=3.3,braue=1,schal=0),"lina":K("kleid","lang",schuerze=1,puff=1,hemdarm=1,**W_),"oskar":K("tunika","wuschel",weste=1),"fynn":K("tunika","zacken",kind=1),
+SCHNITT={"ida":K("kleid","zopf",kind=1,**W_),"lasse":K("tunika","glatt",kind=1,weste=1),"berta":K("kleid","dutt",schuerze=1,**W_),"ulf":K("tunika","wuschel",bart="schnurr",riemen=1),"fiete":K("tunika","kahl",bart="voll",weste=1),"friedl":K("robe","kahl",bart="lang",braue=1),"finn":K("tunika","wuschel",kind=1,riemen=1),"rurik":K("tunika","glatt",bart="voll",riemen=1,braue=1),"brom":K("tunika","kahl",bart="lang",schuerze=1,sw=4.4,ww=3.3,braue=1,schal=0),"lina":K("kleid","lang",schuerze=1,puff=1,hemdarm=1,**W_),"oskar":K("tunika","wuschel",weste=1),"fynn":K("tunika","zacken",kind=1),
 "torben":K("tunika","glatt",bart="schnurr",schuerze=1,sw=4.2,ww=3.4),"greta":K("kleid","dutt",schuerze=1,**W_),"elira":K("kleid","lang",stern=1,puff=1,band="tuch",umhang=0,**W_),"hilda":K("kleid","zoepfe",schuerze=1,**W_),"nils":K("tunika","wuschel",kind=1),"edda":K("robe","dutt",**W_),"borin":K("tunika","wuschel",bart="lang",weste=1,sw=4.4,ww=3.2),
 "sella":K("kleid","zopf",puff=1,**W_),"timo":K("tunika","wuschel",kind=1),"eldrin":K("robe","glatt",bart="lang",braue=1,hut="spitz"),"liora":K("tunika","zopf",riemen=1,**dict(W_,ende=1)),"seren":K("robe","lang",krone=1,**W_),"nym":K("tunika","zacken",riemen=1),"orlan":K("tunika","glatt",bart="voll",hut="stroh"),"taria":K("kleid","locken",puff=1,**W_),
 "varek":K("tunika","kahl",bart="voll",schuerze=1,sw=4.4,ww=3.2),"asha":K("tunika","zopf",schuerze=1,**W_),"korb":K("tunika","kahl",bart="kurz",riemen=1,sw=4.6,ww=3.3),"pyra":K("tunika","locken",weste=1,**W_),"rashid":K("robe","glatt",bart="voll",hut="turban"),"samira":K("kleid","lang",hut="tuch",**W_),"jafar":K("robe","glatt",bart="lang",hut="turban"),"malik":K("tunika","glatt",hut="turban",riemen=1),"zahra":K("kleid","dutt",schuerze=1,**W_),"keno":K("tunika","wuschel",kind=1),
@@ -76,7 +76,7 @@ def kael(a,tide,cape):
     if z: k["z"]=ramp5(*z)
     return Fig(k,"tunika","zacken",umhang=cape,**o)
 def mach(j):
-    if j[0]=="kael": n="kael"+("_"+j[1] if j[1] else "")+("_tide" if j[2] else "")+("_cape" if j[3] else "");b=blatt(kael(*j[1:]));L=kael(*j[1:]);Image.fromarray(np.concatenate([np.concatenate([L.bild(ri,f) for f in range(31,39)],1) for ri in range(3)],0)).save(AUS+n+"_laden.png",optimize=True)
+    if j[0]=="kael": n="kael"+("_"+j[1] if j[1] else "")+("_tide" if j[2] else "")+("_cape" if j[3] else "");b=blatt(kael(*j[1:]));L=kael(*j[1:]);Image.fromarray(np.concatenate([np.concatenate([L.bild(ri,f) for f in range(31,39)],1) for ri in range(3)],0)).save(AUS+n+"_laden.png",optimize=True);Image.fromarray(np.concatenate([np.concatenate([L.bild(ri,f) for f in range(39,47)],1) for ri in range(3)],0)).save(AUS+n+"_rennen.png",optimize=True)
     else: n=j[1];b=blatt(figur(n))
     Image.fromarray(b).save(AUS+n+".png",optimize=True);return n
 if __name__=="__main__":

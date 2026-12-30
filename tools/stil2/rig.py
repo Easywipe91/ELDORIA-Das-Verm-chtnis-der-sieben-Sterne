@@ -1,11 +1,13 @@
 """Stil 2: Skelett für alle menschlichen Figuren. 31 Bilder je Richtung (vorn, hinten, Seite), 32x32 Spielpixel, doppelt fein.
-Reihenfolge wie gen_figuren.py: 0 Stand, 1-8 Gehen, 9-13 Hieb, 14 Schild, 15 hochhalten, 16 getroffen, 17-20 Rolle, 21 Atmen, 22 Blinzeln, 23-30 Gehen mit Schild."""
+Reihenfolge wie gen_figuren.py: 0 Stand, 1-8 Gehen, 9-13 Hieb, 14 Schild, 15 hochhalten, 16 getroffen, 17-20 Rolle, 21 Atmen, 22 Blinzeln, 23-30 Gehen mit Schild.
+Eigene Blätter nur für Kael: 31-38 Gehen mit erhobener Klinge, 39-46 Rennen."""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import puppe,numpy as np
 from puppe import *
 puppe.W,puppe.H,puppe.S=32,32,8
 import puppe as _p
 SW0,SW1=-1.9,1.45
+GB=[-.05,-.35,.05,.4]*2;RB=[-.1,-.9,.2,1.0]*2      # Auf und Ab beim Gehen und beim Rennen
 sin,cos,pi=np.sin,np.cos,np.pi
 def ramp5(*c):
     """Aus drei oder vier Tönen eine fünfstufige Reihe machen: kühler Schatten, warmes Licht."""
@@ -52,6 +54,7 @@ class Fig:
         s.dy=dy
     # --- Arm: Schulter, Ellbogen, Hand
     def arm(s,sh,el,ha,ton=0.,hand=True):
+        s.haende.append((ha[0]+s.dx,ha[1]+s.dy))      # für die Waffen (data/hand.json)
         if s.art=="knochen": s.E(sh[0],sh[1]-.3,1.1,1,"haut",rund=.8,ton=ton);s.knochen([sh,el,ha],ton);s.E(ha[0],ha[1]-.4,1.05,1.1,"haut",rund=.8,ton=ton+.05);return
         kl="hemd" if s.o.get("hemdarm") else "ruest" if s.art=="ruestung" else "kleid";w=1.0 if s.art!="kleid" else .88
         if s.art=="robe": s.L([sh,el,ha],[2.5,2.9,3.5],"kleid",rund=1.5,ton=ton+.04)
@@ -148,24 +151,27 @@ class Fig:
         (kopf_v,kopf_h,kopf_s)[s.ri](s,zu,weh);s.KINN,s.TOP,s.dy,s.SH=k0,t0,d0,sh
     # --- ein Bild
     def bild(s,ri,f):
-        s.ri=ri;s.z=Puppe();s.dx=s.dy=0.;s.st=[];s.zu=f==22;Sh=s.SH-.75;sw=s.sw
+        s.haende=[];s.ri=ri;s.z=Puppe();s.dx=s.dy=0.;s.st=[];s.zu=f==22;Sh=s.SH-.75;sw=s.sw
         if 17<=f<=20: return s.rolle(ri,f-17)
-        ph=(f-1)/8*2*pi if 1<=f<=8 else (f-31)/8*2*pi if f>=31 else (f-23)/8*2*pi if f>=23 else 0.;geh=1<=f<=8 or f>=23;sc=f==14 or 23<=f<31;la=9<=f<=13 or f>=31      # sc: Schild vorn, la: Klinge in der Hand (ab 31 im Gehen, zum Aufladen)
+        ph=(f-1)/8*2*pi if 1<=f<=8 else (f-39)/8*2*pi if f>=39 else (f-31)/8*2*pi if f>=31 else (f-23)/8*2*pi if f>=23 else 0.;geh=1<=f<=8 or f>=23;sc=f==14 or 23<=f<31;la=9<=f<=13 or 31<=f<39;ruh=1<=f<=8;ren=f>=39;kd=0      # sc: Schild vorn, la: Klinge in der Hand (ab 31 im Gehen, zum Aufladen)
         if ri<2:
-            a=sin(ph) if geh else 0;hoch=.8*(abs(cos(ph))<.6) if geh else (0 if f!=21 else -.35);l,r=max(0,a)*2.7,max(0,-a)*2.7
+            a=sin(ph) if geh else 0;hoch=.8*(abs(cos(ph))<.6) if geh else (0 if f!=21 else -.35);hub=1.7 if ruh else 3.3 if ren else 2.7;l,r=max(0,a)*hub,max(0,-a)*hub
             if f==16 or sc: sp=.45
-            else: sp=0
-            s.dy=hoch-(.6 if sc else 0);k=0 if f>=31 else (f-9)/4;tw=0
+            else: sp=-.15 if ruh else -.35 if ren else 0
+            if ruh: hoch=GB[f-1];kd=-hoch*.2
+            if ren: i_=f-39;hoch=RB[i_];kd=RB[(i_-1)%8]*.35-RB[i_]*.35-.25
+            s.dy=hoch-(.6 if sc else 0);k=0 if f>=31 else (f-9)/4;tw=a*.15 if ruh else a*.45 if ren else 0
             if 9<=f<=13: tw=np.interp(k,[0,1],[1,-1])*.9;s.dy=-(0,.8,.8,.8,0)[f-9]*(1 if ri==0 else -1);sp=.9
             if f==16: s.dy=.6;l=1.6
             s.bein(-1,l,sp);s.bein(1,r,sp);s.dx=tw
             ruhe=lambda sg:((sg*sw,Sh),(sg*(sw+.95),Sh-3.1),(sg*(sw+.75),Sh-6))
             def schw(sg,v):      # v>0 schwingt nach vorn
-                n=v if ri==0 else -v
-                if n>=0: return ((sg*sw,Sh),(sg*(sw+.9-n*.2),Sh-3.2),(sg*(sw+.7-n*1.3),Sh-6.1-n*.3)),1
-                return ((sg*sw,Sh),(sg*(sw+.75),Sh-2.7),(sg*(sw+.3),Sh-5.5+-n*1.5)),(-1 if n<-.3 else 1)
+                n=v if ri==0 else -v;y=Sh+v*.3
+                if ruh: return ((sg*sw,Sh),(sg*(sw+.75),Sh-3.05),(sg*(sw+.4-max(0,n)*.45),Sh-5.9+abs(n)*.35)),(1 if n>=0 else -1)      # Arme hängen locker
+                if n>=0: return ((sg*sw,y),(sg*(sw+.75),y-2.9),(sg*(sw+.3-n*2.3),y-4.6+n*.7)),(2 if n>.4 else 1)      # Rennen: angewinkelt, eng am Körper
+                return ((sg*sw,y),(sg*(sw+.95-n*.2),y-2.6),(sg*(sw+.1),y-4.2+n*.4)),-1
             AR=[]
-            if geh and f<9: AR=[(schw(-1,-a),),(schw(1,a),)];AR=[AR[0][0],AR[1][0]]
+            if ruh or ren: AR=[(schw(-1,-a),),(schw(1,a),)];AR=[AR[0][0],AR[1][0]]
             elif la:
                 w=(pi/2 if ri==0 else -pi/2)+SW0+(SW1-SW0)*k;h=(cos(w)*8.4-tw*0,12-sin(w)*6.6-s.dy);sg=1 if cos(w)>0 else -1;w0=(sg*sw*.9,Sh);fern=sin(w)<-.15
                 m=((w0[0]+h[0])/2+sg*.9,(w0[1]+h[1])/2-.3);AR=[((w0,m,(h[0]-tw,h[1])),-1 if fern else 2),(ruhe(-sg),-1 if ri==1 else 1)]
@@ -177,10 +183,10 @@ class Fig:
             if s.fr in HINTEN and ri==0: HINTEN[s.fr](s,weh=a)
             for q,e in AR:
                 if e==-1: s.arm(*q,ton=-.2 if not(la or 14<=f<=16 or sc) else -.04)
-            s.rumpf(a*.35)
+            s.rumpf(a*(.2 if ruh else .5 if ren else .35))
             for q,e in AR:
                 if e==1: s.arm(*q)
-            s.schal(ph);s.dy+=(-.35 if sc else .25 if f==16 else 0);s.kopf(s.zu,a)
+            s.schal(ph);s.dy+=(-.35 if sc else .25 if f==16 else kd);s.dx=0 if ruh else -a*.25 if ren else s.dx;s.kopf(s.zu,a*(.4 if ruh else 1));s.dx=tw
             n0=len(s.z.l)
             for q,e in AR:
                 if e==2: s.arm(*q)
@@ -188,7 +194,11 @@ class Fig:
             s.dy=(.7*(abs(cos(ph))<.72) if geh else (-.35 if f==21 else 0))-(.6 if sc else 0);rk=s.art in("robe",)
             amp=.66 if s.art not in("kleid","robe") else .46 if s.art=="kleid" else .3
             if sc: amp*=.8
-            leg=lambda q:(amp*cos(q)+.06,.15+1.3*max(0,-sin(q)) if sin(q)<0 else .08);k=0 if f>=31 else (f-9)/4;lx=0;ew=lambda q:((0+1.4*cos(q)-.6,Sh-3),(0+4.0*cos(q)+.6*max(0,cos(q)),Sh-5.4+.9*abs(cos(q))))
+            if ruh: amp*=.64;s.dy=GB[f-1];kd=-s.dy*.2
+            if ren: i_=f-39;amp*=1.24;s.dy=RB[i_];kd=RB[(i_-1)%8]*.35-RB[i_]*.35-.25
+            leg=lambda q:(amp*cos(q)+.06,.15+1.3*max(0,-sin(q)) if sin(q)<0 else .08);k=0 if f>=31 else (f-9)/4;lx=0;knie=.85 if ruh else 1.75 if ren else 1.3;leg=lambda q:(amp*cos(q)+(.04 if ruh else .08),.12+knie*max(0,-sin(q)) if sin(q)<0 else .07)
+            def ew(q):      # Ellbogen und Hand: beim Gehen hängend, beim Rennen angewinkelt
+                th,be=(.34*cos(q)-.04,.28+.14*cos(q)) if ruh else (.95*cos(q)-.2,1.15+.45*cos(q));e=(3.05*sin(th),Sh-3.05*cos(th));return e,(e[0]+2.85*sin(th+be),e[1]-2.85*cos(th+be))
             if geh: s.bein_s(-.1,*leg(ph+pi),ton=-.2)
             elif 9<=f<=13: s.bein_s(-.7,-.58,.1,ton=-.2)
             elif f in(14,16): s.bein_s(-.6,-.45,.1 if f==14 else .8,ton=-.2)
@@ -196,18 +206,19 @@ class Fig:
             if 9<=f<=13: lx=np.interp(k,[0,.5,1],[-.8,.9,.9]);
             if f==16: lx=-1.2;s.dy+=.5
             if sc: lx=.7
-            if geh and f<9: e,h=ew(ph);s.dx=lx;s.arm((.4,Sh),(e[0]+.4,e[1]),(h[0]+.4,h[1]),ton=-.24)
+            if ren: lx=.72
+            if ruh or ren: e,h=ew(ph);s.dx=lx;s.arm((.4,Sh),(e[0]+.4,e[1]),(h[0]+.4,h[1]),ton=-.24)
             s.dx=0
             if geh: s.bein_s(.1,*leg(ph))
             elif 9<=f<=13: s.bein_s(.8,.6,.3)
             elif f in(14,16): s.bein_s(.7,.46 if f==14 else .6,.25)
             else: s.bein_s(.4,.08,.02)
-            s.wind=1. if geh else .35 if 9<=f<=16 else 0.;s.dx=lx;w=SW0+(SW1-SW0)*k;fern=la and sin(w)<-.6
+            s.wind=.3 if ruh else 1. if geh else .35 if 9<=f<=16 else 0.;s.dx=lx;w=SW0+(SW1-SW0)*k;fern=la and sin(w)<-.6
             if s.fr in HINTEN: HINTEN[s.fr](s,weh=ph,seite=True)
             if fern: h=(cos(w)*8.4-lx,12-sin(w)*6.6-s.dy);s.arm((0,Sh),(h[0]*.5-.6,(Sh+h[1])/2),h,ton=-.05)
             if f==15: s.arm((.5,Sh),(2.4,Sh+2.6),(2.6,Sh+7.2),ton=-.2)
-            s.rumpf_s(-1.2*(geh)*(.6+.4*sin(ph)));s.schal(ph*1. if geh else f*.8 if f==21 else 0);s.kopf(s.zu,ph if geh else 0)
-            if geh and f<9: e,h=ew(ph+pi);s.arm((-.2,Sh),(e[0]-.2,e[1]),h)
+            s.rumpf_s(-(.4 if ruh else 1.2)*(geh)*(.6+.4*sin(ph)));s.schal(ph*1. if geh else f*.8 if f==21 else 0);s.dy+=kd;s.dx=lx+(.38 if ren else 0);s.kopf(s.zu,ph if geh else 0);s.dy-=kd;s.dx=lx
+            if ruh or ren: e,h=ew(ph+pi);s.arm((-.2,Sh),(e[0]-.2,e[1]),h)
             elif la and not fern: h=(cos(w)*8.4-lx,12-sin(w)*6.6-s.dy);s.arm((0,Sh),(h[0]*.5-.5,(Sh+h[1])/2-.7),h)
             elif sc: s.arm((0,Sh),(1.6,Sh-2.6),(4.6,Sh-3))
             elif f==15: s.arm((-.3,Sh),(1.4,Sh+2.8),(1.4,Sh+7.4))
@@ -218,7 +229,7 @@ class Fig:
         return a
     def rolle(s,ri,q):
         """zusammengekauert, überschlägt sich"""
-        s.z=Puppe();s.st=[];s.dx=0;s.dy=0;w=q*pi/2*(1 if ri!=1 else -1)
+        s.haende=[];s.z=Puppe();s.st=[];s.dx=0;s.dy=0;w=q*pi/2*(1 if ri!=1 else -1)
         def r(p): x,y=p;y-=7.2;return (x*cos(-w)-y*sin(-w),7.2+x*sin(-w)+y*cos(-w)) if ri==2 else (x,7.2+(y*cos(w)))
         vis=ri==2 or cos(w)>=-.1
         s.L([r((-3.4,4)),r((-1,1.8)),r((2.6,2.4))],[4.4,4,3.4],"hose",ton=-.1);s.L([r((2,2)),r((4.6,2.8))],[3,2.6],"stiefel",rund=1.4)

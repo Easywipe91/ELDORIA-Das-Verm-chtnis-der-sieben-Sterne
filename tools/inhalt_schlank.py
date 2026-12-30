@@ -174,6 +174,35 @@ def lichten(k,behalten):      # von jeder Art nur so viele, die ersten bleiben
     M[k]["ent"]=o
 lichten("forest",dict(slime=3,igel=1,wasp=1,wolf=1,keiler=0,archer=1,guard=1,sporling=1,kaefer=1))
 lichten("moorgrund",dict(kroete=2,irrlicht=1,sporling=2,igel=0));lichten("muehlbach",dict(igel=1,kaefer=1,nest=1,slime=1,wasp=0))
+# --- 2.1.0: niemand steht an zwei Orten zugleich
+for i,l in dict(still1="ida",still2="lasse",still3="berta",still4="ulf",fiete="fiete",alt_f="friedl",pip="finn").items(): N[i]["look"]=l
+N["gerlind"]["show"]=["!flag:lawine|quest:main2=0&!flag:sc_k2_huette"]      # geht mit in die Hütte und bleibt dort
+N["gerlind_i"]["rules"]=[{"if":["quest:main2=0","!flag:sc_k2_huette"],"say":["z141"],"do":[]},{"if":[],"say":["z140","z141"],"do":[]}]
+M["schmiede"]["ent"]=[e_ for e_ in M["schmiede"]["ent"] if e_[1] not in("magus","maga")]      # Altair und Lyra wohnen in Hainfurt und Winterfels
+# Rast statt sofortiger Heilung (scripts/world/rast.gd)
+def _r(k,de,en): L[k]=[de,en]
+for i,(n,ein,fertig,fit) in {"hilda":("hilda1",("Du bist ja ganz durchgefroren! Komm rein in die Wärme.","You're frozen through! Come in where it's warm."),("So, wieder ganz gesund. Und die Schüssel ist leer, sehr gut.","There, healthy again. And the bowl is empty, very good."),("Rote Wangen, warme Hände. Dir fehlt nichts. Wenn doch, steht die Suppe auf dem Herd.","Rosy cheeks, warm hands. Nothing wrong with you. If there ever is, the soup's on the stove.")),
+"greta":("greta_after",("Du siehst mitgenommen aus. Setz dich, ich hab Kräutersuppe auf dem Herd.","You look worn out. Sit down, I've got herb soup on the stove."),("So, wieder ganz gesund. Bring mir Kräuter, dann braue ich dir was.","There, healthy again. Bring me herbs and I'll brew you something."),("Gesund wie ein Pferd. Bring mir Kräuter, dann braue ich dir was.","Healthy as a horse. Bring me herbs and I'll brew you something.")),
+"samira":("samira1",("Bei der Sonne, du kannst ja kaum stehen! Erst isst du, dann reden wir übers Geschäft.","By the sun, you can barely stand! First you eat, then we talk business."),("Linsen, Kümmel, ein Hauch Feuer. Das weckt Tote auf. Frag Kharum.","Lentils, cumin, a touch of fire. It wakes the dead. Ask Kharum."),None),
+"mira_z":("mira_z1",("Die Suppe steht auf dem Herd. Helden müssen auch essen.","Soup's on the stove. Heroes need to eat, too."),("Genau wie früher. Nur die Stiefel sind größer.","Just like the old days. Only the boots are bigger."),("Satt und gesund? Dann darfst du abtrocknen.","Fed and healthy? Then you can dry the dishes."))}.items():
+    _r("rast_"+i,*fertig);_r("rast_ein_"+i,*ein);R=N[i]["rules"]
+    for r in R:
+        if "heal" in r.get("do",[]): r["do"]=[a for a in r["do"] if a!="heal"]
+    letzte=R.pop();fitr={"if":["fit"],"say":["rast_fit_"+i] if fit else letzte["say"],"do":letzte["do"]}
+    if fit: _r("rast_fit_"+i,*fit)
+    if i in("hilda",): # auch nach ihrer Geschichte gibt es Suppe, wenn man sie braucht
+        for r in [q for q in R if q["say"] in(["hilda_l7"],["hilda_l8"])]: r["if"]=r["if"]+["fit"]
+    if i=="greta": [r.__setitem__("if",r["if"]+["fit"]) for r in R if r.get("if")==["rain"]]
+    R+=[fitr,{"say":["rast_ein_"+i],"do":["rast:"+i]}]
+_r("rast_morgen","Guten Morgen! Du hast geschlafen wie ein Stein.","Good morning! You slept like a log.")
+L["home_rest"]=["Zuhause. Kael legt sich hin und schläft sich aus.","Home. Kael lies down and sleeps it off."]
+for e_ in M["haus0"]["ent"]:
+    if e_[0]=="clue" and e_[1]=="h0_bett": e_[-1]=["rast:"]
+_o={}      # gleiches Aussehen auf zwei Karten ohne Bedingung ist ein Fehler
+for k_,m_ in M.items():
+    for e_ in m_["ent"]:
+        if e_[0]=="npc" and not N[e_[1]].get("show"): _o.setdefault(N[e_[1]]["look"],set()).add(k_)
+_o={l:v for l,v in _o.items() if len(v)>1};assert not _o,_o
 # --- Prüfen: nirgends darf noch ein gestrichenes Item vorkommen
 alles={"Karten":M,"Leute":N,"Läden":SH,"Gegner":EN,"Szenen":SC,"Ziele":ST}
 for w,d in alles.items():

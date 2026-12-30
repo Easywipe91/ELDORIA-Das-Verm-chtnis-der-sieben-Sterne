@@ -19,11 +19,14 @@ var over := false
 var hidden := []
 var age := 0.0                # für die Filmbalken
 var star := -1.0              # fallender Stern
+var herzen := false          # Herzleiste in der Szene zeigen
+var heil := -1.0              # Herzen füllen sich einzeln: Zeit bis zum nächsten
+var suppe: Rast.Suppe
 
 static func at(x: float, y: float) -> Vector2: return Vector2(x * 16 + 8, y * 16 + 14)
 
-func start(w: World, i_: String) -> void:
-	world = w; id = i_; cmd = Game.scenes[i_].cmd
+func start(w: World, i_: String, liste := []) -> void:
+	world = w; id = i_; cmd = liste if not liste.is_empty() else Game.scenes[i_].cmd
 	world.player.vel = Vector2.ZERO; world.player.charge = 0
 	if world.player.state != Player.S.DEAD: world.player.set_state(Player.S.MOVE); world.player.visible = true
 	cam = world.cam + Game.view / 2 - Vector2(0, 24)
@@ -58,11 +61,25 @@ func tick(dt: float) -> void:
 		"walk": if puppets.values().any(func(p): return p.going): return
 		"cam": if cam != cam_to and cam.distance_to(_limit(cam_to)) > 1 and t > 0: return
 		"fade": if black != black_to: return
+		"heilen": if not _heile(dt): return
 	mode = ""
 	while mode == "" and not over:
 		if i >= cmd.size(): finish(); return
 		var c: Array = cmd[i]; i += 1
 		_do(c, false)
+
+## Ein Herz nach dem anderen, danach die Magie. Fertig, wenn alles voll ist.
+func _heile(dt: float) -> bool:
+	heil -= dt
+	if suppe: suppe.voll = move_toward(suppe.voll, 0.0, dt * 0.3)
+	if heil > 0: return false
+	if Game.s.hp < Game.s.max_hp:
+		Game.s.hp = mini(Game.s.hp + 2 - int(Game.s.hp) % 2, Game.s.max_hp); Sfx.play("pickup"); heil = 0.3 if Game.s.max_hp <= 20 else 0.2
+		world.fx("spark", spot("kael") + Vector2(randf_range(-7, 7), -14))
+		if Game.s.hp >= Game.s.max_hp: Sfx.play("heal"); heil = 0.7
+		return false
+	if Game.s.mp < Game.s.max_mp: Game.s.mp = minf(Game.s.max_mp, Game.s.mp + dt * maxf(12.0, Game.s.max_mp)); return false
+	return true
 
 func _limit(p: Vector2) -> Vector2:
 	var b := Vector2(world.size) * 16; var h := Game.view / 2
@@ -114,6 +131,13 @@ func _do(c: Array, fast: bool) -> void:
 		"shake": if not fast: world.shake(c[1])
 		"white": if not fast and Game.set_.flash: white = 1.0
 		"star": if not fast: star = 0.0; Sfx.play("charge", 0)
+		"heilen":
+			if fast: Game.act("heal")
+			else: mode = "heilen"; heil = 0.6; t = 0.0; herzen = true
+		"suppe":
+			for q in world.props: if q.type == "deco" and q.key == "tisch" and q.spr: q.spr.texture = Game.tex("sprites/tisch_leer")      # abgeräumt, damit die Suppe Platz hat
+			if not fast: suppe = Rast.Suppe.new(); suppe.position = at(c[1], c[2]) + Vector2(0, -22); suppe.z_index = 1; world.ents.add_child(suppe)
+		"essen": who(c[1]).isst = bool(c[2])
 		"clock": Game.s.clock = float(c[1])
 		"fade": black_to = c[1]; black_sp = maxf(0.05, c[2] if c.size() > 2 else 0.7); if fast: black = black_to
 		"faded": if not fast: mode = "fade"
@@ -129,7 +153,8 @@ func skip() -> void:
 func finish() -> void:
 	if over: return
 	over = true
-	Game.set_flag("sc_" + id)
+	if id != "rast": Game.set_flag("sc_" + id)
+	if suppe: suppe.queue_free()
 	var old := world.cam; var dunkel := black > 0.97
 	world.dark_left.emit(black)      # Schwarz bleibt stehen, bis der Kartenwechsel oder das Aufblenden übernimmt
 	if puppets.has("kael"):
@@ -150,6 +175,6 @@ func finish() -> void:
 	world.luft()
 	world.refresh_npcs()
 	world.reset_physics_interpolation()
-	var after: Array = Game.scenes[id].get("after", [])
+	var after: Array = Game.scenes.get(id, {}).get("after", [])
 	if not after.is_empty(): world.talk.emit("", [], after)
 	queue_free()

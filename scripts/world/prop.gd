@@ -104,6 +104,7 @@ func _ready() -> void:
 
 ## Glitzern auf Dingen, die es noch zu untersuchen gibt
 func _draw() -> void:
+	if type == "barrel" and not world.indoor: draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.42)); draw_circle(Vector2.ZERO, 7.4, Color(0.08, 0.08, 0.2, 0.16)); draw_circle(Vector2.ZERO, 6.4, Color(0.08, 0.08, 0.2, 0.3)); return
 	if type != "clue" or Game.flag(key) or args.size() < 4: return
 	var u := fmod(anim, 1.6)
 	if u > 0.7: return
@@ -238,7 +239,7 @@ func _stroll(dt: float, near: float) -> bool:
 	if position.distance_to(to) < 0.5:
 		if world.solids.get(tile) == self: world.solids.erase(tile)
 		tile = n; world.solids[tile] = self; path.pop_front()
-	spr.frame_coords = Vector2i(1 + int(steps / 4.6) % 8, 1 if face.y < 0 else (0 if face.y > 0 else 2)); spr.scale.x = -1 if face.x < 0 else 1
+	spr.frame_coords = Vector2i(1 + int(steps / 6.0) % 8, 1 if face.y < 0 else (0 if face.y > 0 else 2)); spr.scale.x = -1 if face.x < 0 else 1
 	if sh: sh.position = position + Vector2(0, -2); sh.frame = spr.frame
 	return true
 
