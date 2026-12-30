@@ -174,7 +174,7 @@ func _ai_archer(dt: float) -> void:
 			telegraph(true)
 			if tm <= 0:
 				tint.a = 0
-				Sfx.play("arrow")
+				Sfx.play("spit")
 				world.shoot(d.get("shot", "arrow"), position + Vector2(0, -7), aim * 125, int(d.damage), false)
 				go("keep", randf_range(1.2, 2.0))
 
@@ -228,7 +228,7 @@ func _ai_knight(dt: float) -> void:
 		"idle", "chase":
 			face = four(to_p(), face)
 			move(to_p().normalized() * d.speed * dt)
-			if tm <= 0: aim = four(to_p()); face = aim; go("wind", 0.65); Sfx.play("roar")
+			if tm <= 0: aim = four(to_p()); face = aim; go("wind", 0.65); Sfx.play("growl")
 			elif to_p().length() < 26 and tm < 1.0: go("slam", 0.55)
 		"slam":
 			telegraph(true)
@@ -324,7 +324,7 @@ func _ai_naga(_dt: float) -> void:
 		"wind":
 			telegraph(true)
 			if tm <= 0:
-				tint.a = 0; Sfx.play("arrow")
+				tint.a = 0; Sfx.play("spit")
 				world.shoot("water", position + Vector2(0, -7), to_p().normalized() * 105, int(d.damage), false)
 				go("rest", 1.0)
 		"rest": if tm <= 0: go("under", randf_range(1.0, 1.8)); world.fx("ring", position)
@@ -342,7 +342,7 @@ func _ai_scorpion(dt: float) -> void:
 		"wind":
 			telegraph(true)
 			if tm <= 0:
-				tint.a = 0; Sfx.play("arrow")
+				tint.a = 0; Sfx.play("spit")
 				world.shoot(d.get("shot", "seed"), position + Vector2(0, -8), aim * 120, int(d.damage), false)
 				go("rest", 0.7)
 		"rest": if tm <= 0: go("side", randf_range(0.7, 1.3))
@@ -422,7 +422,7 @@ func _ai_thunderbird(dt: float) -> void:
 			z = move_toward(z, 20, dt * 50)
 			var side := Vector2(40 if world.player.position.x > 160 else 280, world.player.position.y)
 			position = position.move_toward(side, d.speed * 1.6 * dt)
-			if tm <= 0: aim = Vector2(signf(world.player.position.x - position.x), 0); go("wind", 0.75); Sfx.play("roar")
+			if tm <= 0: aim = Vector2(signf(world.player.position.x - position.x), 0); go("wind", 0.75); Sfx.play("growl")
 		"wind":
 			telegraph(true)
 			z = move_toward(z, 4, dt * 30)
@@ -456,7 +456,7 @@ func _ai_eater(dt: float) -> void:
 		"idle", "chase":
 			world.gale = Vector2.ZERO
 			move(to_p().normalized() * d.speed * dt)
-			if tm <= 0: go("inhale", 2.4); Sfx.play("roar")
+			if tm <= 0: go("inhale", 2.4); Sfx.play("growl")
 		"inhale":
 			world.gale = -to_p().normalized() * 64
 			if fmod(anim, 0.1) < dt: world.fx("drop", position + Vector2(randf_range(-50, 50), randf_range(-40, 40)))
@@ -475,7 +475,7 @@ func _ai_warden(dt: float) -> void:
 	match st:
 		"idle", "chase":
 			move(to_p().normalized() * d.speed * dt)
-			if tm <= 0: go("wind", 0.8); Sfx.play("roar")
+			if tm <= 0: go("wind", 0.8); Sfx.play("growl")
 		"wind":
 			telegraph(true)
 			if tm <= 0: tint.a = 0; aim = to_p().normalized(); struck = false; bounces = 0; st = "spin"; tm = 9; Sfx.play("spin")
@@ -505,7 +505,7 @@ func _ai_crabking(dt: float) -> void:
 		"bubbles":
 			telegraph(true)
 			if tm <= 0:
-				tint.a = 0; Sfx.play("arrow")
+				tint.a = 0; Sfx.play("spit")
 				var a := to_p().angle()
 				for i in range(-2, 3): world.shoot("water", position + Vector2(0, -9), Vector2.from_angle(a + i * 0.3) * 84, 1, false)
 				go("chase", 1.3)
@@ -604,8 +604,8 @@ func _draw() -> void:
 		var k := 0.0 if st == "wind" else clampf(1 - tm / 0.16, 0, 1)
 		var a := face.angle() + lerpf(-1.9, 1.45, k) * (-1 if face.x < 0 else 1)      # gleiche Winkel wie im Figurenblatt
 		var v := Vector2.from_angle(a)
-		var c := Vector2(v.x * 8.4, -11 + v.y * 6.6)
-		if st == "swing": draw_arc(Vector2(0, -11), 19, face.angle() - 1.9 * (-1 if face.x < 0 else 1), a, 14, Color(1, 1, 1, 0.35), 3)
+		var c := Vector2(v.x * 8.4, -13 + v.y * 6.6)
+		if st == "swing": draw_arc(Vector2(0, -13), 19, face.angle() - 1.9 * (-1 if face.x < 0 else 1), a, 14, Color(1, 1, 1, 0.35), 3)
 		draw_line(c - v * 2, c + v * 14, Color(0.1, 0.07, 0.15), 4)
 		draw_line(c + v, c + v * 13, Color(0.72, 0.78, 0.88), 2)
 		draw_line(c + v.orthogonal() * 2.5, c - v.orthogonal() * 2.5, Color(0.6, 0.42, 0.2), 2)

@@ -47,9 +47,6 @@ def los():
     # Effekte
     T=lambda d:np.arange(int(d*SR))/SR
     nz=lambda d,lo,hi:hp(lp(R.normal(size=int(d*SR)),hi),lo)
-    t=T(2.2);out("glocke",sum(np.sin(2*np.pi*q*t)*np.exp(-t*k)*v for q,k,v in((330,1.6,1),(660,2.4,.6),(792,3,.4),(1320,4.5,.35),(1782,6,.2)))*np.clip(t*600,0,1),.5)
-    t=T(.55);out("splash",nz(.55,400,3800)*np.exp(-t*7)*np.clip(t*60,0,1)+np.sin(2*np.pi*np.cumsum(500*np.exp(-t*9)+120)/SR)*np.exp(-t*12)*.5,.5)
-    t=T(.6);out("feuer",nz(.6,200,2400)*np.exp(-t*5)*np.clip(t*30,0,1)*(1+.6*np.sin(t*90)),.5)
     d=17;t=T(d)
     def loop(n,x,p): k=SR;x=x.copy();x[:k]=x[:k]*np.linspace(0,1,k)+x[-k:]*np.linspace(1,0,k);out(n,x[:-k],p,True)
     def tupf(x,n,f_): 

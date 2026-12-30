@@ -65,7 +65,7 @@ func _talkers() -> void:
 		draw_set_transform(Vector2(floorf((Game.view.x - 320) / 2), 0))
 		draw_rect(Rect2(28, y, 264, h), Color(0.06, 0.04, 0.14, 0.86 * a)); draw_rect(Rect2(28, y, 264, 1), Color(0.55, 0.45, 0.75, a))
 		var dg: bool = bark[0].begins_with("dog")
-		draw_texture_rect_region(Game.tex("sprites/dog" if dg else "sprites/" + Game.npcs[bark[0]].look), Rect2(32, y + 3, 28, 22) if not dg else Rect2(32, y + 7, 26, 18), Rect2(6, 4, 20, 16) if not dg else Rect2(0, 0, 16, 11), Color(1, 1, 1, a))
+		draw_texture_rect_region(Game.tex("sprites/dog" if dg else "sprites/" + Game.npcs[bark[0]].look), Rect2(32, y + 3, 28, 22) if not dg else Rect2(32, y + 7, 26, 18), Rect2(6, 2, 20, 16) if not dg else Rect2(0, 0, 16, 11), Color(1, 1, 1, a))
 		text(Vector2(66, y + 11), Game.t("n_" + bark[0]), Color(GOLD, a))
 		for i in ls.size(): text(Vector2(66, y + 22 + i * 11), ls[i], Color(INK, a))
 	draw_set_transform(Vector2.ZERO)
@@ -144,6 +144,8 @@ func _draw() -> void:
 	var g := world.front_gate()
 	if (tg or g != "") and not world.arena:
 		var p := (tg.position + Vector2(0, -34 if tg.type == "npc" and not tg.key.begins_with("dog") else -26) if tg else world.player.position + Vector2(0, -38)) + world.position
+		var kp: Vector2 = world.player.position + world.position      # nicht mitten auf Kael
+		if absf(p.x - kp.x) < 16 and p.y > kp.y - 42 and p.y < kp.y + 6: p.y = kp.y - 42
 		glyph(p + Vector2(-5, sin(world.age * 4)), "interact")
 	draw_set_transform(Vector2(floorf(ox / 2), 0))
 	if tip_t > 0:      # unten, damit der Boss frei bleibt; blasser, wenn Kael darunter steht

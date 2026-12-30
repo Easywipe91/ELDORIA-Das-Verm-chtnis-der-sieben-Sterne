@@ -19,7 +19,7 @@ var view := Vector2(320, 180)    # sichtbarer Ausschnitt in Spielpixeln, im Brei
 var s := {}                      # aktueller Spielstand
 var slot := 1
 var save_dir := "user://"
-var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "wide": true, "bigtext": false, "smooth": true, "fps": false, "sens": 5, "full": false, "binds": {}}
+var set_ := {"lang": 0, "music": 7, "sfx": 8, "amb": 6, "deadzone": 3, "vibration": true, "shake": true, "flash": true, "light": true, "wide": true, "bigtext": false, "voice": true, "smooth": true, "fps": false, "sens": 5, "full": false, "binds": {}}
 var _tex := {}
 
 var scenes := {}

@@ -61,7 +61,7 @@ func tick(dt: float) -> void:
 					for k in ([0.0] if phase < 3 else [-0.16, 0.16]): world.shoot("water", at[n] + Vector2(0, -20), Vector2.from_angle(a + k) * 105, 1, false)
 				n += 1; tm = 0.35
 				if n >= count(): go("idle", 0.7)
-		"wail": if tm <= 0: Sfx.play("roar"); world.wave(at[real], 78); go("idle", 1.0)
+		"wail": if tm <= 0: Sfx.play("geist"); world.wave(at[real], 78); go("idle", 1.0)
 		"tide":
 			if tm <= 0:
 				for y in range(4, 10): world.thorn(Vector2(24 + n * 34 + (17 if y % 2 else 0), y * 16 + 8), 0.75)

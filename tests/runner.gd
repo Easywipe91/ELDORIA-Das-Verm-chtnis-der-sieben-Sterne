@@ -45,6 +45,7 @@ func run() -> void:
 	if a.has("--bilder"): await bilder()
 	if a.has("--reise"): story_mode = true; reise_test()
 	if a.has("--s"): shard_test()
+	if a.has("--objekte"): objects_test()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -244,7 +245,7 @@ func systems() -> void:
 var astar := AStarGrid2D.new()
 func grid() -> void:
 	astar.region = Rect2i(Vector2i.ZERO, W.size); astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER; astar.update()
-	for y in W.size.y: for x in W.size.x: astar.set_point_solid(Vector2i(x, y), W.blocked(Vector2i(x, y), 0))
+	for y in W.size.y: for x in W.size.x: astar.set_point_solid(Vector2i(x, y), W.blocked(Vector2i(x, y), 0) or W.covered(Vector2i(x, y)))
 func ptile() -> Vector2i: return Vector2i(floori(W.player.position.x / 16), floori((W.player.position.y - 4) / 16))
 func keys_to(d: Vector2, tol := 2.0) -> Array:
 	var k := []
@@ -311,7 +312,7 @@ func use(t: Vector2i) -> bool: # vor das Objekt treten und benutzen
 	for o in [Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1)]:
 		grid()
 		var q: Vector2i = t + o
-		if W.blocked(q, 0) or q.x < 0 or astar.get_id_path(ptile(), q).is_empty(): continue
+		if W.blocked(q, 0) or W.covered(q) or q.x < 0 or astar.get_id_path(ptile(), q).is_empty(): continue
 		if not walk(q): continue
 		for i in 60: if W.player.state != 0: step(1)      # erst den Hieb zu Ende führen
 		W.player.face = Vector2.ZERO - Vector2(o)
@@ -1705,6 +1706,10 @@ func bilder() -> void:
 		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
 		var k := 0
 		for n_ in a[5].split(","):
+			if n_ == "flaeche":
+				for o in W.props: if o.solid and W.solids.get(o.tile) == o and o.type != "tree":
+					var li := Line2D.new(); var b: Rect2 = o.box(); li.points = PackedVector2Array([b.position, Vector2(b.end.x, b.position.y), b.end, Vector2(b.position.x, b.end.y), b.position]); li.width = 1; li.default_color = Color.RED; li.z_index = 50; W.over.add_child(li)
+				continue
 			if n_.begins_with("menu"): M.menu.show_menu(n_.substr(4)) if M.menu.has_method("show_menu") else M.menu.push(n_.substr(4)); step(20); await snap("%s_%d" % [a[0], k], true); k += 1; continue
 			for i in int(n_.split("+")[0]): step(1, Array(n_.split("+").slice(1)) + (["interact"] if M.dialog.open and i % 90 == 89 else []))
 			await snap("%s_%d" % [a[0], k], true); k += 1
@@ -1834,6 +1839,12 @@ func neu_test() -> void:
 	var wo: Enemy = W.spawn("wolf", pg.position + Vector2(75, 0)); var wv := wo.position; step(50); ok(wo.position != wv, "Wolf läuft"); pg.hold_up("coin"); pg.inv = 0; var wp := wo.position; var hp0 := int(Game.s.hp); step(50)
 	ok(wo.position == wp and int(Game.s.hp) == hp0, "beim Einsammeln stehen auch die Gegner still"); step(100); ok(not is_instance_valid(wo) or wo.position != wp, "danach geht es weiter")
 	var weg := W.route(Vector2(5 * 16 + 8, 15 * 16 + 14), Vector2(18 * 16 + 8, 14 * 16)); ok(weg.size() >= 1, "Figuren finden ihren Weg")
+	arena_("h_hain_0", Vector2(152, 120)); var kis: Array = W.props.filter(func(q): return q.type == "deco" and q.key == "kiste"); var bettn: Array = W.props.filter(func(q): return q.type == "deco" and q.key.begins_with("bett"))
+	ok(kis.size() > 0 and bettn.size() > 0 and bettn[0].box().size.y > 20 and bettn[0].box().size.x > 24, "Bett ist so groß wie sein Bild")
+	W.player.position = Vector2(bettn[0].box().position.x - 6, bettn[0].box().get_center().y + 4); W.player.face = Vector2.RIGHT; step(2); var bx := W.player.position.x; step(20, ["right"]); ok(W.player.position.x - bx < 2, "man läuft nicht durchs Bett")
+	tap("interact"); step(3); ok(M.dialog.open and Game.lang.has(M.dialog.lines[0]), "Bett untersuchen"); M.dialog.open = false
+	var nk := W.props.size(); W.smash(kis[0]); step(5); ok(W.props.size() == nk - 1 and not W.solids.has(kis[0].tile if is_instance_valid(kis[0]) else Vector2i(-1, -1)), "Kiste zerschlagen")
+	for q in Game.maps.values(): for dk in q.ent: if dk[0] == "deco" and dk[1] in Prop.LOOK: if not Game.lang.has("look_" + String(dk[1]).trim_suffix("2").trim_suffix("3")): ok(false, "Text fehlt: " + dk[1])
 	# Verfluchtes Tor
 	arena_("herz", Vector2(160, 40)); ok(W.gates.n.closed and not Game.forge_open(), "Sternenschmiede bleibt ohne Vorarbeit zu")
 	Game.new_state()
@@ -1917,3 +1928,67 @@ func atlas() -> void:
 				var c := o.intersection(ra).get_area() / maxf(1, ra.get_area())
 				if c > 0.4 and not (b is Prop and b.type in ["tree", "house"] and b.hides): print("VERDECKT ", k, " ", a.type, " ", a.key, " ", a.tile, " von ", b.type + " " + b.key if b is Prop else "Säule", " %d%%" % (c * 100))
 	print("Karten: ", Game.maps.size())
+
+
+## --objekte: jede Karte, jedes Objekt. Kommt Kael überall noch hin (und nicht weiter als gedacht)? Lässt sich alles ansprechen?
+func flood(starts: Array) -> Dictionary:      # Punkte im 4er-Raster, an denen Kael stehen kann
+	var seen := {}; var st := []
+	for p in starts:
+		var g := Vector2i((p / 4).round())
+		for o in [Vector2i.ZERO, Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -2), Vector2i(0, 2)]:
+			if W.free_at(Vector2(g + o) * 4, 5, 7, 0) and not seen.has(g + o): seen[g + o] = true; st.append(g + o); break
+	while not st.is_empty():
+		var c: Vector2i = st.pop_back()
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var q: Vector2i = c + d
+			if seen.has(q) or q.x < 1 or q.y < 1 or q.x > W.size.x * 4 or q.y > W.size.y * 4: continue
+			if W.free_at(Vector2(q) * 4, 5, 7, 0): seen[q] = true; st.append(q)
+	return seen
+func flood_tiles(starts: Array) -> Dictionary:      # wie bis 1.1.1: ganze Felder
+	var seen := {}; var st := []
+	for p in starts: var t := Vector2i(floori(p.x / 16), floori((p.y - 4) / 16)); if not W.blocked(t, 0): seen[t] = true; st.append(t)
+	while not st.is_empty():
+		var c: Vector2i = st.pop_back()
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var q: Vector2i = c + d
+			if seen.has(q) or q.x < 0 or q.y < 0 or q.x >= W.size.x or q.y >= W.size.y or W.blocked(q, 0): continue
+			seen[q] = true; st.append(q)
+	return seen
+func objects_test() -> void:
+	var n := 0; var weg := 0; var mehr := 0; var stumm := 0
+	for k in Game.maps:
+		var m: Dictionary = Game.maps[k]
+		var s := Vector2(m.start[0] * 16 + 8, m.start[1] * 16 + 14)
+		arena_(k, s); in_cine = true
+		for e in m.ent:      # auch was erst durch die Geschichte erscheint
+			if e[0] in ["clue", "portal", "npc"] and not W.props.any(func(q): return q.type == e[0] and q.key == e[1]) and not W.solids.has(Vector2i(int(e[2]), int(e[3]))): W.add_prop(Prop.new(e[0], Vector2i(int(e[2]), int(e[3])), e[1], e.slice(4)))
+		var al := flood_tiles([s]); var fr := flood([s]); var neu := {}
+		W.player.position = Vector2(-999, -999)      # sonst gilt die Ausnahme „steht schon darin“
+		fr = flood([s])
+		for g in fr: neu[Vector2i(floori(g.x * 4 / 16.0), floori((g.y * 4 - 4) / 16.0))] = true
+		var a := []; var b := []
+		for t in al: if not neu.has(t) and not W.cover.has(t): a.append(t)
+		for t in neu: if not al.has(t) and not W.solids.has(t) and t.x >= 0 and t.y >= 0 and t.x < W.size.x and t.y < W.size.y: b.append(t)
+		if not a.is_empty(): weg += 1; print("  GESPERRT %s %s" % [k, a.slice(0, 8)])
+		if not b.is_empty(): mehr += 1; print("  LECK %s %s" % [k, b.slice(0, 8)])
+		for p in W.props:
+			if not p.can_talk() and not p.can_look() or p.type in ["crystal", "fish", "barrier", "raft"]: continue
+			n += 1; var hit := false; var c: Rect2 = p.box().grow(22)
+			var nah := []      # hinter Wasser oder Abgrund: Plätze direkt am Objekt, die man mit Haken, Eis oder Floß erreicht
+			for x in range(int(c.position.x / 4), int(c.end.x / 4) + 1): for y in range(int(c.position.y / 4), int(c.end.y / 4) + 1): if W.free_at(Vector2(x, y) * 4, 5, 7, 0): nah.append(Vector2i(x, y))
+			for g in fr.keys() + nah:
+				var q := Vector2(g) * 4
+				if not c.has_point(q): continue
+				W.player.position = q
+				for f in [Vector2.UP, Vector2.LEFT, Vector2.RIGHT, Vector2.DOWN]:
+					W.player.face = f
+					if (W.target() if p.can_talk() else W.target(true)) == p: hit = true; break
+				if hit: break
+			W.player.position = Vector2(-999, -999)
+			if not hit: stumm += 1; print("  STUMM %s %s %s %s" % [k, p.type, p.key, p.tile])
+		for p in W.props.duplicate(): if p.breakable(): W.solids.erase(p.tile)
+		var dan := {}; for g in flood([s]): dan[Vector2i(floori(g.x * 4 / 16.0), floori((g.y * 4 - 4) / 16.0))] = true
+		var l := []; for t in dan: if not neu.has(t) and not W.props.any(func(p): return p.breakable() and Vector2(p.tile).distance_to(t) < 1.5): l.append(t)
+		if not l.is_empty(): print("  BRUCHLECK %s %s" % [k, l.slice(0, 6)])
+	in_cine = false
+	ok(weg == 0, "kein Weg durch neue Standflächen versperrt"); ok(mehr == 0, "keine neuen Lücken"); ok(stumm == 0, "%d Objekte ansprechbar" % n)

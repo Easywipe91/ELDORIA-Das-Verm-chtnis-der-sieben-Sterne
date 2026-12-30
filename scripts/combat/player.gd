@@ -120,7 +120,7 @@ func _steer(dt: float, speed: float) -> Vector2:
 		var blocked := move(vel * dt)
 		if blocked and v != Vector2.ZERO: _assist(v, dt)
 		walk += vel.length() * dt; Game.s.stat["walk"] = float(Game.s.stat.get("walk", 0)) + vel.length() * dt
-		if fmod(walk, 26) < vel.length() * dt: Sfx.play("step", 0.2)
+		if fmod(walk, 26) < vel.length() * dt: Sfx.play("step_" + world.ground(position), 0.08)
 	return v
 
 ## Hilft um Ecken und in Türen, wie bei klassischen Adventures.
@@ -128,7 +128,7 @@ func _assist(v: Vector2, dt: float) -> void:
 	if v.x != 0 and v.y != 0: return
 	# Nur helfen, wenn der Weg vor der Körpermitte frei ist. Sonst rutscht Kael um Schiebeblöcke herum.
 	var m := position + Vector2(0, -4) + v.sign() * 9
-	if world.blocked(Vector2i(floori(m.x / 16), floori(m.y / 16)), 0): return
+	if not world.free_at(m + Vector2(0.5, 1), 0.4, 2, 0): return
 	for o in [6, 10]:
 		for sgn in [-1, 1]:
 			var side: Vector2 = Vector2(v.y, v.x).abs() * o * sgn
@@ -417,7 +417,9 @@ func _visual() -> void:
 	var moving := vel.length() > 8
 	var dr := face
 	var f := 0
+	var lean := 0.0
 	match state:
+		S.MOVE when world.push_t > 0.06: f = 14; lean = float(int(t * 7) % 2)      # stemmt sich gegen den Block
 		S.MOVE: f = 1 + int(walk / 5.2) % 8 if moving else (9 if charge > 0.12 else (22 if fmod(t, 3.4) > 3.28 else (21 if fmod(t, 1.5) > 0.75 else 0)))
 		S.ATTACK:
 			if mode != "slash": f = 11; dr = four(Vector2.from_angle(swing_angle(swing_v())))
@@ -428,6 +430,7 @@ func _visual() -> void:
 		S.GET: f = 15
 		S.HOOK: f = 11
 		S.HAMMER: f = 9 if t < 0.2 else 12
+	spr.position.x = face.x * lean; spr.position.y += face.y * lean
 	var look := Game.tex("sprites/" + Game.kael())
 	if spr.texture != look: spr.texture = look; if is_instance_valid(cast_): cast_.texture = look
 	var row := 1 if dr.y < 0 else (0 if dr.y > 0 else 2)
@@ -441,7 +444,7 @@ func _visual() -> void:
 	worn.frame_coords = Vector2i(row + (3 if blk else 0), {"shield": 0, "mirror_shield": 2, "steel_shield": 3, "star_shield": 4}.get(Game.s.shield, 1))
 	worn.scale.x = spr.scale.x
 	worn.show_behind_parent = row == (1 if blk else 0)
-	worn.position = -dr * bump * 22 if blk else Vector2(0, -z + (0 if not moving or state != S.MOVE else [0, -1, -2, -1, 0, -1, -2, -1][f - 1] * (1.0 if row == 2 else 0.6)))
+	worn.position = -dr * bump * 22 if blk else Vector2(0, -z + (0 if f < 1 or f > 8 else [0, -1, -2, -1, 0, -1, -2, -1][f - 1] * (1.0 if row == 2 else 0.6)))
 	var full: bool = not w().is_empty() and charge >= charge_need()
 	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
 	# Klinge sitzt in der Hand: gleiche Bahn wie der gezeichnete Arm
@@ -450,7 +453,7 @@ func _visual() -> void:
 		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
 		var a := swing_angle(swing_v() if state == S.ATTACK else 0.0)
 		blade.rotation = a
-		blade.position = Vector2(cos(a) * 8.4, -11 + sin(a) * 6.6)
+		blade.position = Vector2(cos(a) * 8.4, -13 + sin(a) * 6.6)
 		blade.show_behind_parent = sin(a) < -0.15 if dr.y != 0 else sin(a) < -0.6
 		blade.modulate = Color(1.5, 1.7, 2.0) if full or mode != "slash" and state == S.ATTACK else Color.WHITE
 	modulate = Color(0.55, 0.4, 0.9, 0.5 if shade > 0.7 or fmod(shade, 0.16) < 0.08 else 0.8) if shade > 0 else (Color(0.75, 0.75, 0.8, 0.55) if hidden_t > 0 else Color.WHITE)
@@ -465,7 +468,7 @@ func _draw_trail() -> void:
 		trail.draw_circle(e, 3, Color("303848")); trail.draw_circle(e, 2, Color("d8e0ec"))
 	if state == S.HAMMER:
 		var a := face.angle() + lerpf(-1.9, 0.25, clampf(t / 0.26, 0, 1)) * (-1.0 if face.x < 0 else 1.0)
-		var h := Vector2(0, -11)
+		var h := Vector2(0, -13)
 		var tip := h + Vector2.from_angle(a) * 17
 		trail.draw_line(h, tip, Color("2c1c18"), 4); trail.draw_line(h, tip, Color("a87040"), 2)
 		var n := Vector2.from_angle(a + PI / 2)
@@ -495,7 +498,7 @@ func _draw_slash() -> void:
 	var r: float = w().reach + (4.0 if has("long") else 0.0) + 11 + (w().charge_reach if mode == "charged" else 0.0)
 	var col: Color = {"sun_blade": Color(1, 0.8, 0.45), "moon_blade": Color(0.8, 0.8, 1), "star_blade": Color(1, 0.95, 0.65), "star_sword": Color(0.95, 0.8, 1)}.get(Game.s.weapon, Color(0.92, 0.97, 1))
 	if mode != "slash": col = col.lerp(Color(0.5, 0.85, 1), 0.6)
-	var c := Vector2(0, -11)
+	var c := Vector2(0, -13)
 	var n := 14 if mode == "slash" else 26
 	for l in [[1.0, 0.55, 0.38], [0.98, 0.3, 0.95]] + ([[1.22, 0.7, 0.22]] if mode != "slash" else []):     # weiche Sichel, darüber heller Rand
 		var pts := PackedVector2Array(); var cols := PackedColorArray(); var inn := []

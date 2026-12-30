@@ -75,7 +75,7 @@ func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
 func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
 	cine = null
-	props.clear(); solids.clear(); gates.clear(); night_lights.clear(); order.clear()
+	props.clear(); solids.clear(); cover.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
 	if i != id: lost_i = 0
 	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; archery = {}; hunt = {}; talking = null; mate = null; dim = 1.0; wave_n = 0; slow_t = 0; fire_t = 0
@@ -165,7 +165,9 @@ func add_prop(p: Prop) -> void:
 	p.world = self
 	(floor_ if p.type == "plate" else ents).add_child(p)
 	props.append(p)
-	if p.solid: solids[p.tile] = p
+	if p.solid:
+		solids[p.tile] = p
+		if not p.type in ["npc", "block", "raft"]: _cover(p)
 
 func spawn(i: String, p: Vector2) -> Enemy:
 	var e: Enemy = Wildlife.new() if Game.enemies[i].has("wild") else Enemy.new()
@@ -296,22 +298,25 @@ func tile_at(tl: Vector2i) -> String:
 	if tl.x < 0 or tl.y < 0 or tl.x >= size.x or tl.y >= size.y: return ""
 	return tiles[tl.y][tl.x]
 
-func blocked(tl: Vector2i, kind: int) -> bool:
+## bare = nur Gelände und Tore, Objekte prüft free_at über ihre eigene Fläche
+func blocked(tl: Vector2i, kind: int, bare := false) -> bool:
 	var c := tile_at(tl)
 	if c == "":
 		if kind != 0: return kind != 3
 		c = tile_at(tl.clamp(Vector2i.ZERO, size - Vector2i.ONE))
 		return c in SOLID
 	if c in "~l" and kind == 0 and story and not story.ride.is_empty(): return false
-	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or Game.count("tide_boots") > 0)): return solids.has(tl) and kind != 3
-	if c in ["I", "P", "o", "c"]: return solids.has(tl)
-	if c == "M" or c == "N": return (c == "M") == full or solids.has(tl)
+	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or Game.count("tide_boots") > 0)): return (not bare and solids.has(tl)) and kind != 3
+	if bare and c in "TBLFb" and solids.has(tl): return gate_at(tl) != ""
+	if c in ["I", "P", "o", "c"]: return (not bare and solids.has(tl))
+	if c == "M" or c == "N": return (c == "M") == full or (not bare and solids.has(tl))
 	if c == "v": return kind < 2 and not (kind == 0 and player and player.shade > 0)
 	if c in ["l", "g"] and (kind >= 2 or kind == 0 and player and player.airborne()): return false
 	if c in "bLFB" and kind >= 2: return false
 	if c in SOLID: return true
-	if solids.has(tl) and not (kind == 3 and solids[tl].type in ["sign", "chest", "npc"]): return true
+	if (not bare and solids.has(tl)) and not (kind == 3 and solids[tl].type in ["sign", "chest", "npc"]): return true
 	if gate_at(tl) != "": return true
+	if kind == 1 and not cover.is_empty() and covered(tl): return true
 	if boss is Boss and kind == 0 and boss.solid.has_point(tl): return true
 	if kind == 1 or kind == 2:   # Gegner verlassen den Raum nicht
 		if tl.x == 0 or tl.y == 0 or tl.x == size.x - 1 or tl.y == size.y - 1: return true
@@ -379,8 +384,48 @@ func free_at(p: Vector2, hw: float, bh: float, kind: int) -> bool:
 	var b := Vector2i(floori((p.x + hw - 0.01) / 16), floori((p.y - 0.01) / 16))
 	for y in range(a.y, b.y + 1):
 		for x in range(a.x, b.x + 1):
-			if blocked(Vector2i(x, y), kind): return false
-	return true
+			if blocked(Vector2i(x, y), kind, kind == 0): return false
+	return kind != 0 or not _bumps(Rect2(p.x - hw, p.y - bh, hw * 2, bh), a, b)
+
+# --- Standflächen der Objekte -------------------------------------------------------
+var cover := {}                 # Vector2i -> Objekte, deren Standfläche in dieses Feld reicht
+func _bumps(r: Rect2, a: Vector2i, b: Vector2i) -> bool:
+	for y in range(a.y - 1, b.y + 2): for x in range(a.x - 1, b.x + 2):
+		var o = solids.get(Vector2i(x, y))
+		if o != null and is_instance_valid(o) and _hits(o, r): return true
+	for y in range(a.y, b.y + 1): for x in range(a.x, b.x + 1):
+		for o in cover.get(Vector2i(x, y), []): if is_instance_valid(o) and solids.get(o.tile) == o and _hits(o, r): return true
+	return false
+func _hits(o: Prop, r: Rect2) -> bool:
+	if o.type in ["veil", "moonwall"]: return false      # regelt das Gelände (Mantel, Mondphase)
+	var q := o.box()
+	if not q.intersects(r): return false
+	# Steht Kael schon darin (Objekt erschien auf ihm oder jemand lief in ihn hinein), darf er heraus
+	return player == null or not q.grow(-0.05).intersects(Rect2(player.position.x - 5, player.position.y - 7, 10, 7))
+## Breite Dinge (Tisch, Bett, Wrack) sperren auch die Nachbarfelder, für Kael genau, für Gegner und Leute feldweise
+func _cover(p: Prop) -> void:
+	var q := p.box()
+	for y in range(floori(q.position.y / 16), ceili(q.end.y / 16)): for x in range(floori(q.position.x / 16), ceili(q.end.x / 16)):
+		var tl := Vector2i(x, y)
+		if tl != p.tile: cover[tl] = cover.get(tl, []) + [p]
+func covered(tl: Vector2i) -> bool:
+	for o in cover.get(tl, []):
+		if is_instance_valid(o) and solids.get(o.tile) == o:
+			var c: Rect2 = o.box().intersection(Rect2(Vector2(tl) * 16, Vector2(16, 16)))
+			if c.size.x >= 6 and c.size.y >= 8: return true
+	return false
+
+## Untergrund für Schrittgeräusche
+func ground(p: Vector2) -> String:
+	var c := tile_at(Vector2i(floori(p.x / 16), floori((p.y - 3) / 16)))
+	if c == "~": return "wasser"
+	if m.has("home"): return "holz"
+	if c == "s": return "sand"
+	if indoor or c == "i": return "stein"
+	if theme == "snow": return "schnee"
+	if theme in ["desert", "coast"]: return "sand"
+	if c == ":": return "stein" if theme in ["sky", "void"] else "erde"
+	return "erde" if theme in ["ash", "void"] else "gras"
 
 func bounds() -> Rect2: return Rect2(Vector2.ZERO, Vector2(size) * 16)
 func foes() -> Array: return ents.get_children().filter(func(e): return (e is Boss or e is Enemy and not e.hazard()) and e.alive and not e.is_queued_for_deletion())
@@ -497,12 +542,16 @@ func _check_exit() -> void:
 		leave.emit(d[0], {"n": Vector2(p.x, 158), "s": Vector2(p.x, 30), "w": Vector2(296, p.y), "e": Vector2(24, p.y)}[dr], OPP[dr])
 
 # --- Interaktion ------------------------------------------------------------------
-func target() -> Prop:
+## Womit Kael gerade etwas tun kann: das nächste Objekt vor ihm, gemessen an der Standfläche statt an der Feldmitte.
+func target(looks := false) -> Prop:
 	var best: Prop = null
-	var bd := 15.0
+	var bd := 8.0
+	var f: Vector2 = player.position + Vector2(0, -4) + player.face * 8
 	for p in props:
-		if not is_instance_valid(p) or not p.can_talk() or p.type == "crystal": continue
-		var dd := (player.position + Vector2(0, -4) + player.face * 11).distance_to(Vector2(p.tile) * 16 + Vector2(8, 8))
+		if not is_instance_valid(p) or p.type == "crystal" or not (p.can_look() if looks else p.can_talk()): continue
+		if absf(p.position.x - f.x) > 70 or absf(p.position.y - f.y) > 60: continue
+		var q: Rect2 = p.box()
+		var dd := f.distance_to(f.clamp(q.position, q.end)) + f.distance_to(q.get_center()) * 0.02
 		if dd < bd: bd = dd; best = p
 	return best
 
@@ -517,7 +566,9 @@ func interact() -> void:
 	if p == null:
 		if not hunt.is_empty(): _hunt_dig(); return
 		if mate and Game.s.guest != "" and mate.position.distance_to(player.position) < 30: Sfx.play("ok"); talk.emit(mate.id, [Game.guest_line()], []); return
-		if mate and mate.position.distance_to(player.position) < 30 and foes().filter(func(e): return e.position.distance_to(player.position) < 120).is_empty(): Sfx.play("ok"); talk.emit("" if mate.id == "dog" else mate.id, ["bye_" + mate.id], ["comp:" + mate.id])
+		if mate and mate.position.distance_to(player.position) < 30 and foes().filter(func(e): return e.position.distance_to(player.position) < 120).is_empty(): Sfx.play("ok"); talk.emit("" if mate.id == "dog" else mate.id, ["bye_" + mate.id], ["comp:" + mate.id]); return
+		p = target(true)      # Möbel und Kleinkram: ein kurzer Gedanke
+		if p: Sfx.play("ui"); talk.emit("", [p.look_text()], [])
 		return
 	if p.type == "npc": talking = p; p.path.clear()
 	match p.type:
@@ -725,6 +776,18 @@ func strike(r: Rect2, dmg: int, from: Vector2, kb: float, how: String, done: Arr
 			if q < 0.1: drop("heart", p.position)
 			elif q < 0.28: drop("coin", p.position)
 		elif p.type == "crystal": done.append(p); hit_crystal(p)
+		elif p.breakable(): done.append(p); smash(p)
+
+## Fässer, Kisten und Töpfe gehen zu Bruch. Beim nächsten Betreten stehen sie wieder da.
+func smash(p: Prop) -> void:
+	solids.erase(p.tile); props.erase(p); Sfx.play("bruch"); shake(1.5); Game.stat("smash")
+	fx("poof", p.position + Vector2(0, -8))
+	for i in 7: var f := fx("chip", p.position + Vector2(randf_range(-6, 6), -8)); f.vel = Vector2(randf_range(-55, 55), randf_range(-90, -30)); f.modulate = Color("c87848") if p.key == "topf" else Color("a87038")
+	var q := randf()
+	if q < 0.12: drop("heart", p.position)
+	elif q < 0.3: drop("coin", p.position)
+	if is_instance_valid(p.sh) and p.sh: p.sh.queue_free()
+	p.queue_free()
 
 func light_hit(r: Rect2, how := "light") -> bool:
 	for p in props.duplicate():
@@ -765,7 +828,7 @@ func wave(p: Vector2, sp: float) -> void: fx("wave", p).vel = Vector2(sp, 0)
 
 func drop(i: String, p: Vector2) -> void: fx(i, p)
 func drop_bomb(p: Vector2, mode := "") -> void:
-	var b := fx("bomb", p); b.mode = mode; Sfx.play("ui")
+	var b := fx("bomb", p); b.mode = mode; Sfx.play("lunte")
 	if mode == "big": b.spr.scale = Vector2(1.35, 1.35)
 
 func ghost(p: Player) -> void:
@@ -784,6 +847,7 @@ func explode(p: Vector2, big := false) -> void:
 	if player.position.distance_to(p) < 24: player.take_hit(2, p, {"block": false})
 	var opened := false
 	for q in props.duplicate():
+		if q.breakable() and q.position.distance_to(p) < rad: smash(q); continue
 		if q.type in ["crack", "iceblock"] and (Vector2(q.tile) * 16 + Vector2(8, 8)).distance_to(p) < rad + 4:
 			_clear_tile(q); opened = true
 	if opened: Sfx.jingle("j_secret")
@@ -931,6 +995,7 @@ func try_push(p: Player, v: Vector2, dt: float) -> void:
 	if blocked(n, 1): return
 	while tile_at(n) == "i" and not blocked(n + Vector2i(p.face), 1): n += Vector2i(p.face)   # rutscht auf Eis weiter
 	for e in foes(): if e.visible and e.hurt_rect().intersects(Rect2(Vector2(n) * 16, Vector2(16, 16))): return   # Eingegrabene stören nicht
+	fx("poof", player.position + player.face * 4).modulate.a = 0.5
 	solids.erase(tl); solids[n] = b; b.tile = n; b.slide = Vector2(n - tl) * 16
 	Sfx.play("push")
 

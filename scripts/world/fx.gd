@@ -74,7 +74,7 @@ func tick(dt: float) -> void:
 	elif type == "ghost":
 		modulate.a = 0.45 - t * 2.2
 		if t > 0.2: queue_free()
-	elif type == "leaf":
+	elif type in ["leaf", "chip"]:
 		position += vel * dt; vel.y += 160 * dt
 		if t > 0.5: queue_free()
 		queue_redraw()
@@ -146,4 +146,5 @@ func _draw() -> void:
 			var y := -70 * (1 - t / 0.5)
 			draw_circle(Vector2(0, y - 4), 4, Color("a82010" if mode == "ember" else "5898d0")); draw_circle(Vector2(0, y - 4), 2.6, Color("ffc040" if mode == "ember" else "e0f8ff"))
 	elif type == "drop": draw_rect(Rect2(0, 0, 2, 2), Color(0.7, 0.9, 1))
+	elif type == "chip": draw_rect(Rect2(-1, -1, 3, 2), Color.WHITE)
 	elif type == "leaf": draw_rect(Rect2(0, 0, 2, 2), Color(0.45, 0.72, 0.3))

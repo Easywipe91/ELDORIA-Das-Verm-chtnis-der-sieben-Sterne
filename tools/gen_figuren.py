@@ -1,6 +1,6 @@
 """Alle Figuren (22x28), kompakter, mehr Farbstufen, farbige Konturen."""
 from pix import *
-S="assets/sprites/"
+S=__import__("os").environ.get("ZIEL","assets/sprites/")
 D=["......2..22.......","....22332332.2....","..2.23443333222...","..22344333333322..","..23443333333332..",".1234333233323321.",".12332c32cc3c2321.",".1231cccccccc1321.","..12bcweccewcb21..","..a1bcweccewcb1a..","..abbccccccccbba..","...aabccccccbaa...",
 "....rRqqRRRRRr....","..667rRRRRRRr665..",".66777666rr666655.",".5667776666665655.",".cc56677666665 bb.".replace(" ","5"),".bb.lLLLggLLLl.ab.","...566776666655...","...556665566655..."]
 U=D[:5]+[".1234433333333321.",".1233333333333321.",".1233323333233321.",".1223323323322321.","..12232232232221..","..a112212212211a..","....1121121121....","....rRqRRRRRRr....","..667rRRrRRRr665..",".66777rRRr6666655.",".56677rRqr6665655.",".cc566rRRr66655bb.",".bb.lLLrRrLLLl.ab.","...566776r66655...","...556665566655..."]
@@ -16,7 +16,13 @@ def P(hair,cloth,scarf,skin=("a85c48","dc9468","fcc898"),pants=("40385c","645c88
 # --- Kael: eigenes Blatt, 32x32 je Bild, Arme und Beine mit Gelenken.
 # Spalten: 0 Stand, 1-8 Lauf, 9-13 Hieb (Winkel von hinten nach vorn), 14 Schild, 15 Hochhalten, 16 Treffer, 17-20 Rolle, 21 Atmen, 22 Blinzeln
 KN=23;SW0,SW1=-1.9,1.45      # Hiebwinkel, gleich in player.gd
-HOCH=2                         # Rumpf und Kopf sitzen höher: längere Beine
+import os
+# Körperbau: h = Beinlänge zusätzlich, kopf = weggelassene Spalten/Zeilen (vorn, Seite), rumpf = weggelassene Spalten, arm = Abstand der Arme von der Mitte
+BAU={"alt":dict(h=2,kv=(),ks=(),kz=(),rv=(4,13),rs=(7,10),arm=5.5,bein=2.5,bw=4),
+"A":dict(h=4,kv=(3,14),ks=(4,5),kz=(3,),rv=(4,6,11,13),rs=(6,8,10),arm=5,bein=2,bw=3),
+"B":dict(h=6,kv=(3,5,12,14),ks=(3,5,6,8),kz=(3,6),rv=(3,5,6,11,12,14),rs=(5,7,9,11),arm=4.5,bein=1.5,bw=3),
+"C":dict(h=8,kv=(2,4,5,12,13,15),ks=(3,4,6,7,9),kz=(2,4,6),rv=(3,5,6,11,12,14),rs=(5,7,9,11),arm=4.5,bein=1.5,bw=3)}[os.environ.get("BAU","A")]      # Jans Wahl: A
+HOCH=BAU["h"]                  # Rumpf und Kopf sitzen höher: längere Beine
 def limb(c,x0,y0,x1,y1,r,hand,back=False):
     """Schmaler Ärmel mit Hand: r = drei Stofftöne, hand = drei Hauttöne."""
     y0-=HOCH;y1-=HOCH
@@ -30,10 +36,11 @@ def limb(c,x0,y0,x1,y1,r,hand,back=False):
 def sleg(c,hx,hy,th,kb,p,dark,gy=30):
     """Bein von der Seite: Oberschenkel, Knie, Stiefel."""
     k=.62 if dark else 1;f=lambda q:(np.array(q)*[k,k,k,1]).astype(np.uint8)
-    kx,ky=hx+3*np.sin(th),hy+2.6*np.cos(th);fx,fy=kx+3*np.sin(th-kb),ky+3*np.cos(th-kb);fy=min(fy,gy-1)
+    hy+=2-HOCH;q=(HOCH-2)*.5
+    kx,ky=hx+(3+q)*np.sin(th),hy+(2.6+q)*np.cos(th);fx,fy=kx+(3+q)*np.sin(th-kb),ky+(3+q)*np.cos(th-kb);fy=min(fy,gy-1)
     for a0,b0,a1,b1 in((hx,hy,kx,ky),(kx,ky,fx,fy)):
-        for i in range(7):
-            t=i/6;x,y=int(round(a0+(a1-a0)*t)),int(round(b0+(b1-b0)*t));rect(c,x-1,y-1,3,2,f(p["p"]));rect(c,x-1,y-1,1,2,f(p["P"]))
+        for i in range(13):
+            t=i/12;x,y=int(round(a0+(a1-a0)*t)),int(round(b0+(b1-b0)*t));rect(c,x-1,y-1,3,2,f(p["p"]));rect(c,x-1,y-1,1,2,f(p["P"]))
     x,y=int(round(fx)),int(round(fy));lift=kb>1.0
     rect(c,x-1,y-2,3,3,f(p["k"]));rect(c,x-1,y-2,1,3,f(p["j"]))
     if lift: rect(c,x-2,y-1,2,3,f(p["K"]))
@@ -60,9 +67,10 @@ def kael(name,p,d=None,u=None,sd=None):
         scarf=None
         if ri==2: scarf=np.zeros_like(tors);m=np.zeros((8,18),bool);m[0:4,0:5]=True;scarf[m]=tors[m];tors[m]=0
         # schlanker Rumpf: zwei Spalten weniger, Mitte bleibt
-        def schmal(a,weg): b=np.delete(a,weg,1);return np.concatenate([new(1,a.shape[0]),b,new(1,a.shape[0])],1)
-        tors=schmal(tors,(4,13) if ri<2 else (7,10))
-        if lock is not None: lock=schmal(lock,(8,9))
+        def schmal(a,weg): b=np.delete(a,weg,1);k=len(weg);return np.concatenate([new(k//2,a.shape[0]),b,new(k-k//2,a.shape[0])],1)
+        tors=schmal(tors,BAU["rv"] if ri<2 else BAU["rs"])
+        head=schmal(head,BAU["kv"] if ri<2 else BAU["ks"]);kz=len(BAU["kz"]);head=np.concatenate([new(18,kz),np.delete(head,BAU["kz"],0)],0)
+        if lock is not None: lock=schmal(lock,BAU["kv"] or (8,9))
         def body(c,bx=0,by=0,hx=0,hy=0,tail=0,blink=False,hd=None):
             by-=HOCH
             h=(hd if hd is not None else head).copy()
@@ -78,13 +86,13 @@ def kael(name,p,d=None,u=None,sd=None):
             paste(c,h,7+bx+hx,8+by+hy)
             if lock is not None: LK.append((lock,7+bx,20+by))
         def legs_f(c,l,r,sp=0,bx=0): # vorn/hinten: Fuß heben (l, r) und spreizen
-            for x0,lift,sg in((12,l,-1),(17,r,1)):      # gerade unter der Hüfte, Spitzen nach vorn
-                x=x0+sg*sp+bx;h=int(round(lift))
-                rect(c,x,25,4,4-min(h,2),p["p"]);rect(c,x+(3 if sg>0 else 0),25,1,4-min(h,2),p["P"]);rect(c,x+(0 if sg>0 else 3),25,1,1,p["P"])
-                y=28-h;rect(c,x,y,4,3,p["k"]);rect(c,x,y,1,2,p["j"]);rect(c,x,y+2,4,1,p["K"])
+            for x0,lift,sg in((16-BAU["bein"]-1.5,l,-1),(16+BAU["bein"]-BAU["bw"]+2.5,r,1)):      # gerade unter der Hüfte, Spitzen nach vorn
+                x=int(x0+sg*sp+bx);h=int(round(lift));w=BAU["bw"];y0=27-HOCH;L=28-y0-h+1
+                rect(c,x,y0,w,L,p["p"]);rect(c,x+(w-1 if sg>0 else 0),y0,1,L,p["P"])
+                y=28-h;rect(c,x,y,w,3,p["k"]);rect(c,x,y,1,2,p["j"]);rect(c,x,y+2,w,1,p["K"])
                 if h==0 and ri==0: rect(c,x+1,y+1,2,1,p["j"])
         def arms_f(c,l,r,bx=0,by=0,only=None): # l, r = Schwung -1..1 (vor = hoch und nach innen)
-            for x0,sw,sg in((11,l,-1),(22,r,1)):
+            for x0,sw,sg in((int(16.5-BAU["arm"]),l,-1),(int(16.5+BAU["arm"]),r,1)):
                 if only and sg!=only: continue
                 hx=x0+sg*(.7-max(0,sw)*2)+bx;hy=26.2-max(0,sw)*3.2+max(0,-sw)*.4+by-(max(0,-sw)*1.6 if ri==1 else 0)
                 limb(c,x0+bx,21.4+by,hx,hy,CL,HD_)
@@ -195,12 +203,12 @@ for r,e in((("5c3418","946034","cc9c60"),"e0c890"),(("505c74","8494ac","d0dce8")
         if w>6: rect(c,x+2,y+int(h*.42),w-4,1,e)
     for k in range(6):
         c=new(32,32)
-        if k==0: kite(c,16,13,9,12)       # Rücken, von vorn: lugt über die Schulter
-        if k==1: kite(c,10,16,12,12)       # Rücken, von hinten: ganz zu sehen
-        if k==2: kite(c,8,16,6,12)         # Rücken, von der Seite
-        if k==3: kite(c,9,18,14,12)        # erhoben, nach vorn
-        if k==4: kite(c,9,10,14,13)        # erhoben, nach hinten
-        if k==5: kite(c,20,16,7,13)        # erhoben, zur Seite
+        if k==0: kite(c,16,11,8,11)       # Rücken, von vorn: lugt über die Schulter
+        if k==1: kite(c,11,14,10,11)       # Rücken, von hinten: ganz zu sehen
+        if k==2: kite(c,9,14,5,11)         # Rücken, von der Seite
+        if k==3: kite(c,10,16,12,12)        # erhoben, nach vorn
+        if k==4: kite(c,11,9,11,12)        # erhoben, nach hinten
+        if k==5: kite(c,20,14,6,13)        # erhoben, zur Seite
         fr.append(outline(c))
     W.append(np.concatenate(fr,1))
 save(np.concatenate(W,0),S+"worn.png")

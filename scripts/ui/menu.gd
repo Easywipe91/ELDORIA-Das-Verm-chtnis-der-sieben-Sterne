@@ -75,7 +75,7 @@ func rows() -> Array:
 			return r
 		"settings":
 			var s := Game.set_
-			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["fullscreen", "set:full", onoff(s.full)], ["smooth", "set:smooth", onoff(s.smooth)], ["fps", "set:fps", onoff(s.fps)],
+			return [["language", "set:lang"], ["music", "set:music", bar(s.music)], ["effects", "set:sfx", bar(s.sfx)], ["ambience", "set:amb", bar(s.amb)], ["voices", "set:voice", onoff(s.voice)], ["fullscreen", "set:full", onoff(s.full)], ["smooth", "set:smooth", onoff(s.smooth)], ["fps", "set:fps", onoff(s.fps)],
 				["deadzone", "set:deadzone", "%d%%" % (s.deadzone * 10)], ["sens", "set:sens", bar(s.sens)], ["vibration", "set:vibration", onoff(s.vibration)], ["shake", "set:shake", onoff(s.shake)], ["flash", "set:flash", onoff(s.flash)], ["wide", "set:wide", onoff(s.wide)], ["light", "set:light", onoff(s.light)], ["bigtext", "set:bigtext", onoff(s.bigtext)]] + ([["difficulty", "set:diff", Game.t(["easy", "normal", "hard"][int(Game.s.diff)])]] if in_game else [])
 		"controls":
 			var r := []
@@ -476,7 +476,7 @@ func _dungeon_map(cur: String) -> void:
 		var q := Rect2(60 + m.cell[0] * 42, 32 + m.cell[1] * 24, 36, 19)
 		for d in m.doors: if d in ["n", "e"]: draw_rect(Rect2(q.get_center() + Vector2(-2, -13), Vector2(4, 5)) if d == "n" else Rect2(q.end.x, q.get_center().y - 2, 6, 4), Color("8070b0"))
 		draw_rect(q, Color("0c0a18")); draw_rect(q.grow(-1), Color("5868a0") if seen else Color("38344c"))
-		if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(7, 4, 18, 16))
+		if k == cur and fmod(t, 0.8) < 0.5: draw_rect(q.grow(-1), Color("f8f0c0"), false, 1); draw_texture_rect_region(Game.tex("sprites/kael"), Rect2(q.get_center() - Vector2(6, 6), Vector2(12, 11)), Rect2(7, 2, 18, 16))
 		if comp:
 			var c := 0
 			for e in m.ent: if e[0] == "chest" and not Game.flag("chest_" + e[1]): c += 1

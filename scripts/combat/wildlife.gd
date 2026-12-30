@@ -106,7 +106,7 @@ func _ai_toad(dt: float) -> void:
 func _ai_boar(dt: float) -> void:
 	match st:
 		"idle":
-			if sees(): go("wind", 0.7); Sfx.play("roar")
+			if sees(): go("wind", 0.7); Sfx.play("growl")
 			else: _roam(dt)
 		"wind": telegraph(true); face = four(to_p()); if tm <= 0: tint.a = 0; aim = to_p().normalized(); go("dash", 1.5)
 		"dash":
@@ -125,7 +125,7 @@ func _ai_thrower(dt: float) -> void:
 		"wind":
 			telegraph(true)
 			if tm <= 0:
-				tint.a = 0; bounces += 1; Sfx.play("arrow"); world.shoot(d.get("shot", "snow"), position + Vector2(0, -10), (to_p() + world.player.vel * 0.35).normalized() * 118, int(d.damage), false)
+				tint.a = 0; bounces += 1; Sfx.play("spit"); world.shoot(d.get("shot", "snow"), position + Vector2(0, -10), (to_p() + world.player.vel * 0.35).normalized() * 118, int(d.damage), false)
 				if bounces >= 3: bounces = 0; go("rest", 0.5)
 				else: go("wind", 0.5)
 		"rest": if tm <= 0: world.fx("poof", position); visible = false; go("under", 1.1)
@@ -164,7 +164,7 @@ func _ai_puff(dt: float) -> void:
 			else: _roam(dt)
 		"wind":
 			telegraph(true)
-			if tm <= 0: tint.a = 0; Sfx.play("arrow"); go("rest", 1.4); for i in 8: world.shoot(d.get("shot", "seed"), position + Vector2(0, -8), Vector2.from_angle(i * TAU / 8 + 0.2) * 92, int(d.damage), false)
+			if tm <= 0: tint.a = 0; Sfx.play("spit"); go("rest", 1.4); for i in 8: world.shoot(d.get("shot", "seed"), position + Vector2(0, -8), Vector2.from_angle(i * TAU / 8 + 0.2) * 92, int(d.damage), false)
 		"rest", "stun": if tm <= 0: go("idle", 1.0)
 
 # Glutschnecke: zieht eine brennende Spur, verkriecht sich nach jedem Treffer
@@ -191,7 +191,7 @@ func _ai_bomber(dt: float) -> void:
 			elif tm <= 0: go("rest", 0.4)
 		"wind":
 			telegraph(true)
-			if tm <= 0: tint.a = 0; go("rest", 2.0); Sfx.play("arrow"); _bomb(position)
+			if tm <= 0: tint.a = 0; go("rest", 2.0); Sfx.play("spit"); _bomb(position)
 		"rest": position += Vector2(cos(home.x), sin(home.x)) * 12 * dt; if tm <= 0: go("idle", 0.2)
 		_: if tm <= 0: go("idle", 0.2)
 func _bomb(p: Vector2) -> void: world.fx("strike", p).mode = d.get("strike", "ember")
@@ -230,7 +230,7 @@ func _ai_cactus(dt: float) -> void:
 		"idle": if to_p().length() < 60 and sees(): go("wind", 0.6)
 		"wind":
 			telegraph(true)
-			if tm <= 0: tint.a = 0; Sfx.play("arrow"); go("rest", 0.7); for i in 6: world.shoot("seed", position + Vector2(0, -9), Vector2.from_angle(to_p().angle() + (i - 2.5) * 0.32) * 100, int(d.damage), false)
+			if tm <= 0: tint.a = 0; Sfx.play("spit"); go("rest", 0.7); for i in 6: world.shoot("seed", position + Vector2(0, -9), Vector2.from_angle(to_p().angle() + (i - 2.5) * 0.32) * 100, int(d.damage), false)
 		"rest": if tm <= 0: aim = to_p().normalized().rotated(randf_range(-0.8, 0.8)); go("hop", 0.45)
 		"hop": z = sin(clampf(1 - tm / 0.45, 0, 1) * PI) * 11; move(aim * 66 * dt); if tm <= 0: z = 0; go("idle", 0.6)
 		"stun": z = 0; if tm <= 0: go("idle", 0.3)
@@ -283,7 +283,7 @@ func _ai_mare(dt: float) -> void:
 				for i in 16:
 					var q: Vector2 = world.player.position + Vector2.from_angle(randf() * TAU) * 74
 					if world.free_at(q, hw, bh, 1): position = q; break
-				modulate.a = 1; world.fx("poof", position + Vector2(0, -10)); go("wind", 0.55); Sfx.play("roar")
+				modulate.a = 1; world.fx("poof", position + Vector2(0, -10)); go("wind", 0.55); Sfx.play("geist")
 		"wind": telegraph(true); if tm <= 0: tint.a = 0; aim = to_p().normalized(); go("dash", 0.7)
 		"dash":
 			if move(aim * 215 * dt): tm = 0
@@ -318,7 +318,7 @@ func _ai_shard(dt: float) -> void:
 			else: _roam(dt)
 		"wind":
 			telegraph(true)
-			if tm <= 0: tint.a = 0; shards -= 1; Sfx.play("arrow"); world.shoot("shadow", position + Vector2(0, -9), to_p().normalized() * 120, int(d.damage), false); go("idle" if shards > 0 else "dizzy", 0.8 if shards > 0 else 2.6)
+			if tm <= 0: tint.a = 0; shards -= 1; Sfx.play("spit"); world.shoot("shadow", position + Vector2(0, -9), to_p().normalized() * 120, int(d.damage), false); go("idle" if shards > 0 else "dizzy", 0.8 if shards > 0 else 2.6)
 		"dizzy", "stun": if tm <= 0: shards = 4; world.fx("ring", position); go("idle", 1.0)
 		"rest": if tm <= 0: go("idle", 0.5)
 

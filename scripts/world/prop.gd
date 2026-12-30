@@ -110,6 +110,40 @@ func _draw() -> void:
 	var r := sin(u / 0.7 * PI) * 5
 	draw_line(c - Vector2(r, 0), c + Vector2(r, 0), Color(1, 0.97, 0.7), 1); draw_line(c - Vector2(0, r), c + Vector2(0, r), Color(1, 0.97, 0.7), 1)
 
+## Standfläche in Weltkoordinaten: Breite aus dem unteren Rand des Bildes gemessen, Tiefe je Art.
+const DEEP := {"bett": 27, "bett2": 27, "bett3": 27, "tisch": 17, "boot": 14, "muehle": 22, "wrack": 20, "moosbart": 14, "zelt": 16, "zelt2": 16, "zelt3": 16, "stove": 14, "karren": 13, "heu": 13, "campfire": 11}
+const WHOLE := ["block", "crack", "iceblock", "peg", "veil", "housedoor", "raft", "fence", "cave", "barrier", "fish", "npc_"]
+static var foot := {}      # Bild -> [links, rechts]
+var _box := Rect2()
+func box() -> Rect2:
+	if type == "npc": return Rect2(position.x - 6, position.y - 10, 12, 9)
+	if type == "block": return Rect2(Vector2(tile) * 16, Vector2(16, 16))
+	if _box.size.x > 0: return _box
+	var base := Vector2(tile) * 16
+	_box = Rect2(base, Vector2(16, 16))
+	if spr == null or type in WHOLE or not solid and type != "clue": return _box
+	var k: String = spr.texture.resource_path
+	if not foot.has(k):
+		var im: Image = spr.texture.get_image(); if im.is_compressed(): im.decompress()
+		var w := im.get_width() / spr.hframes; var h := im.get_height() / spr.vframes; var y1 := -1; var l := w; var r := 0
+		for y in range(h - 1, -1, -1):
+			if y1 >= 0 and y < y1 - 5: break
+			for x in w: if im.get_pixel(x, y).a > 0.5: y1 = maxi(y1, y); l = mini(l, x); r = maxi(r, x + 1)
+		foot[k] = [l - w / 2, r - w / 2]
+	var f: Array = foot[k]
+	var a := minf(f[0], -4); var b := maxf(f[1], 4)
+	if type == "tree": a = clampf(a, -7, -5); b = clampf(b, 5, 7)
+	var d: float = DEEP.get(key if type == "deco" else type, 10 if type != "tree" else 12)
+	_box = Rect2(base.x + 8 + a, base.y + 16 - d, b - a, d)
+	return _box
+
+const LOOK := ["bett", "bett2", "bett3", "tisch", "regal", "regal2", "stove", "topf", "pflanze", "webstuhl", "amboss", "saecke", "kiste", "stuhl", "leiter", "banner", "statue", "statue2", "grab", "obelisk", "scheuche", "schneemann", "schaedel", "fernrohr", "karren", "heu", "boot", "zelt", "zelt2", "zelt3", "wrack", "campfire", "netz", "koralle", "leuchtpilz", "muehle", "candle"]
+func can_look() -> bool: return solid and (type == "deco" and key in LOOK or type in ["barrel", "cactus"])
+func look_text() -> String:
+	var k := (key if type == "deco" else type).trim_suffix("2").trim_suffix("3")
+	return "look_%s%s" % [k, "_b" if (tile.x * 3 + tile.y) % 2 == 1 and Game.lang.has("look_%s_b" % k) else ""]
+func breakable() -> bool: return solid and (type == "barrel" or type == "deco" and key in ["kiste", "topf"])
+
 func light_up(v: bool) -> void:
 	on = v
 	get_node("f").visible = v

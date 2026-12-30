@@ -24,7 +24,7 @@ func tick(dt: float) -> void:
 	flash = maxf(0, flash - dt * 3)
 	if kind == "storm":
 		bolt -= dt
-		if bolt <= 0: bolt = randf_range(6, 13); flash = 1.0; Sfx.play("boom", 0.4)
+		if bolt <= 0: bolt = randf_range(6, 13); flash = 1.0; Sfx.play("donner", 0.15)
 	queue_redraw()
 
 func _draw() -> void:

@@ -36,7 +36,7 @@ func tick(dt: float) -> void:
 				if n >= 1 + phase: go("idle", 0.9)
 		"lament":
 			tint = Color(1, 0.6, 0.9, 0.45 if fmod(tm, 0.16) < 0.08 else 0.0)
-			if tm <= 0: tint.a = 0; Sfx.play("roar"); world.wave(position, 78); n += 1; tm = 0.8; if n >= phase: go("idle", 1.0)
+			if tm <= 0: tint.a = 0; Sfx.play("geist"); world.wave(position, 78); n += 1; tm = 0.8; if n >= phase: go("idle", 1.0)
 		"graves":
 			if tm <= 0:
 				for i in 5: world.thorn(pl().position + Vector2.from_angle(i * TAU / 5 + n) * (n * 15.0), 0.65)

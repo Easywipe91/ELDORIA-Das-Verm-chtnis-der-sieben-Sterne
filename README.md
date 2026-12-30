@@ -1,6 +1,6 @@
 # ELDORIA – Das Vermächtnis der sieben Sterne
 
-2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **1.1.1**: neun Regionen mit 17 Zwischengebieten, dreizehn Dungeons, vierzehn Hauptbosse, 30 Nebenquests, drei Enden. Spielzeit und Schwierigkeit sind noch nicht mit echten Spielern erprobt.
+2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **1.2.0**: neun Regionen mit 17 Zwischengebieten, dreizehn Dungeons, vierzehn Hauptbosse, 30 Nebenquests, drei Enden. Spielzeit und Schwierigkeit sind noch nicht mit echten Spielern erprobt.
 Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 
 ## Steuerung
@@ -29,11 +29,11 @@ Geheimes Ende: alle Sternensplitter, alle optionalen Dungeons, fünf besondere G
 
 ## Tests
 - `godot --headless --path . -- --test` prüft die Systeme.
-- `godot --headless --path . -- --bot` spielt Kapitel 1 bis 8 komplett durch, `--k2` bis `--k8` nur ein Kapitel, `--reise` nur die Geschichte zwischen den Dungeons (`KAP=3 BIS=4` für einen Ausschnitt), `--o1` bis `--o5` nur einen optionalen Dungeon, `--q` Nebenquests und geheimes Ende.
+- `godot --headless --path . -- --bot` spielt Kapitel 1 bis 8 komplett durch, `--k2` bis `--k8` nur ein Kapitel, `--objekte` Standflächen und Ansprechbarkeit auf allen Karten, `--reise` nur die Geschichte zwischen den Dungeons (`KAP=3 BIS=4` für einen Ausschnitt), `--o1` bis `--o5` nur einen optionalen Dungeon, `--q` Nebenquests und geheimes Ende.
 - `SHOTS=ordner godot --path . -- --shots` (oder `--shots2`, `--shots3`) macht Bilder.
 
 ## Inhalte ändern
 Texte, Items, Gegner, Dialoge, Läden und Karten stehen in `tools/gen_data.py`.
 Gebiete, Szenen und Ziele der Geschichte stehen in `tools/inhalt_reise.py`.
 Danach im Projektordner: `python3 tools/gen_data.py && python3 tools/gen_maps.py`.
-Items: `tools/inhalt_items.py`, Dungeons: `inhalt_dungeons.py`, Nebenquests: `inhalt_quests.py`. Grafik, Schrift, Audio: `tools/gen_art.py`, `gen_figuren.py`, `gen_dungeons.py`, `gen_neu.py` (Tiere, Gegner), `gen_dinge.py` (Möbel, Dinge), `gen_font.py`, `gen_audio.py`, `gen_klang.py` (numpy, scipy, Pillow, ffmpeg).
+Items: `tools/inhalt_items.py`, Dungeons: `inhalt_dungeons.py`, Nebenquests: `inhalt_quests.py`. Grafik, Schrift, Audio: `tools/gen_art.py`, `gen_figuren.py`, `gen_dungeons.py`, `gen_neu.py` (Tiere, Gegner), `gen_dinge.py` (Möbel, Dinge), `gen_font.py`, `gen_audio.py`, `gen_klang.py` (Musik), `gen_sfx.py` (kurze Geräusche) (numpy, scipy, Pillow, ffmpeg).

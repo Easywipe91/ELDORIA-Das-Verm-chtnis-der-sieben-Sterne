@@ -8,12 +8,13 @@ var i := 0
 var shown := 0.0
 var open := false
 
-func face_of(n: String) -> Rect2: var f: Array = Game.npcs[n].get("face", [6, 3, 20, 19]); return Rect2(f[0], f[1], f[2], f[3])
+func face_of(n: String) -> Rect2: var f: Array = Game.npcs[n].get("face", [6, 1, 20, 19]); return Rect2(f[0], f[1], f[2], f[3])
 
 func start(n: String, l: Array, a: Array) -> void:
 	npc = n; lines = l; acts = a; i = 0; shown = 0; open = true
 	visible = true
 	if l.is_empty(): _end()
+	elif npc.begins_with("dog"): Sfx.play("wuff")
 
 func _end() -> void: open = false; visible = false; finished.emit(acts)
 
@@ -21,12 +22,14 @@ func tick(dt: float) -> void:
 	var full := Game.t(lines[i]).length()
 	var b := int(shown)
 	shown = minf(full, shown + dt * 48)
-	if int(shown) / 3 != b / 3 and npc != "": Sfx.play("step", 0.3)
+	var gap := 5 if npc != "" else 4      # eine Silbe alle paar Buchstaben, bei Leer- und Satzzeichen Pause
+	if int(shown) / gap != b / gap and int(shown) < full and Game.t(lines[i])[int(shown)].to_lower() != Game.t(lines[i])[int(shown)].to_upper(): Sfx.voice(npc)
 	if Controls.ok() or Controls.just("dodge"):
 		if shown < full: shown = full
 		else:
 			i += 1; shown = 0
 			if i >= lines.size(): _end(); return
+			Sfx.play("blatt", 0.1)
 	queue_redraw()
 
 func _draw() -> void:

@@ -205,7 +205,7 @@ for k,v in X.items():
     items[k]={"category":v[4],"stack":v[5],"buy":v[6],"sell":v[7],"rarity":v[8],"use":v[9],"stats":v[10],"source":v[11]}
 items["amulet"]["category"]="amulet";items["amulet"]["stats"]={"mp":0.1};L["id_amulet"]=["Warm wie eine Hand. Magie kehrt etwas schneller zurück.","Warm as a hand. Magic returns a little faster."]
 for k,v in SECRETS.items(): L["s_"+k]=v[2:4]
-L.update({"buff_mp":["Magie","Magic"],"buff_warm":["Wärme","Warmth"],"bigtext":["Große Schrift","Large text"],"smooth":["Weiche Bewegung","Smooth motion"],"fps":["Bildrate anzeigen","Show frame rate"],"stats":["Übersicht","Overview"],"secret_found":["Geheimnis entdeckt!","Secret discovered!"],"revived":["Der Kristall zerspringt. Du lebst!","The crystal shatters. You live!"],
+L.update({"buff_mp":["Magie","Magic"],"buff_warm":["Wärme","Warmth"],"voices":["Stimmen beim Sprechen","Speech sounds"],"bigtext":["Große Schrift","Large text"],"smooth":["Weiche Bewegung","Smooth motion"],"fps":["Bildrate anzeigen","Show frame rate"],"stats":["Übersicht","Overview"],"secret_found":["Geheimnis entdeckt!","Secret discovered!"],"revived":["Der Kristall zerspringt. Du lebst!","The crystal shatters. You live!"],
 "no_arrows":["Keine Pfeile.","No arrows."],"no_bow":["Dafür brauchst du einen Bogen.","You need a bow for that."],"rod_found":["Hier lehnt eine alte Angel. Du nimmst sie mit.","An old fishing rod leans here. You take it."],"drop":["Ablegen","Drop"],"sort":["Sortieren","Sort"],"dropped":["Abgelegt","Dropped"],"cant_drop":["Das behältst du lieber.","Better keep that."],"drop_ask":["Nochmal drücken: 1 ablegen","Press again: drop 1"],
 "tab_1":["Waffen","Weapons"],"tab_2":["Ausrüstung","Equipment"],"tab_3":["Werkzeuge und Zauber","Tools and spells"],"tab_4":["Verbrauch","Consumables"],"tab_5":["Materialien","Materials"],"tab_6":["Questgegenstände","Quest items"],"tab_7":["Sammelstücke","Collectibles"],"tab_8":["Karten und Dokumente","Maps and documents"],
 "sort_0":["Art","Type"],"sort_1":["Seltenheit","Rarity"],"sort_2":["Name","Name"],"quick":["Schnellwahl","Quick select"],"ngplus":["Neues Spiel +","New Game +"],"ng_ask":["Nochmal bestätigen: Geschichte neu, Ausrüstung bleibt.","Confirm again: story restarts, gear stays."],"ng_start":["Alles beginnt von vorn. Die Gegner sind stärker.","Everything begins anew. Foes are stronger."],
@@ -754,6 +754,7 @@ for k,l in SCATTER.items():
             q=[p for p in f if all(abs(p[0]-u[0])+abs(p[1]-u[1])>5 for u in used)] or f
             p=R.choice(q);used.append(p);M[k]["ent"].append(["pick","x_%s_%s%d"%(k,it,i),p[0],p[1],it,1])
 exec(open("tools/inhalt_reise.py").read())
+exec(open("tools/inhalt_umsehen.py").read());L.update(LOOK)
 dump("maps",M)
 # Texte zuletzt: alle Schlüssel vorhanden
 dump("lang",L)

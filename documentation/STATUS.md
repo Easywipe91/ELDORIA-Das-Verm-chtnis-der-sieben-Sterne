@@ -1,4 +1,10 @@
-# Entwicklungsstand 1.1.1
+# Entwicklungsstand 1.2.0
+
+**1.2.0:**
+- Alle kurzen Geräusche neu (`tools/gen_sfx.py`): gemurmelte Stimmen je Figur statt Schrittgeräusch beim Text (abschaltbar), Schritte je Untergrund, mehrere Fassungen je Klang.
+- Jedes Objekt hat eine eigene Standfläche, gemessen am unteren Rand seines Bildes (`Prop.box`). Breite Dinge sperren auch Nachbarfelder. `--objekte` prüft alle 189 Karten: kein Weg versperrt, keine neue Lücke, 935 Objekte ansprechbar.
+- Ansprechen zählt ab der Standfläche. 37 Arten Möbel und Kleinkram lassen sich untersuchen; Fässer, Kisten und Töpfe gehen zu Bruch. Kael stemmt sich beim Schieben gegen den Block.
+- Alle Figuren schlanker (Variante A: schmalerer Kopf und Rumpf, längere Beine), Schilde passend kleiner.
 
 **1.1.1:** Figuren in Szenen bewegen wieder die Beine, drehen sich und gehen um Häuser, Bäume und Wasser herum. Kael landet nicht mehr im Teich, das Lagerfeuer im Schattenreich steht auf festem Boden. Beim Hochhalten eines Fundes warten auch Gegner und Geschosse. Vier neue Gegnerarten streifen umher, statt stillzustehen. `--reise` prüft jetzt in jeder Szene Laufanimation und Untergrund.
 
@@ -36,16 +42,16 @@
 | Breitbild, weiche Bewegung, Lichteffekte | Getestet | abschaltbar |
 | Deutsch, Englisch | Getestet | alle Texte vorhanden |
 | Barrierefreiheit | Implementiert | großer Text, Blitze, Wackeln, Tasten und Stick einstellbar |
-| Musik, Klänge | Implementiert | 47 Stücke und 15 Umgebungen, **nicht probegehört** |
+| Musik, Klänge | Implementiert | 47 Stücke und 15 Umgebungen, von Claude **nicht probegehört**; Geräusche von Jan gehört und für gut befunden |
 | Controller | Implementiert | Eingaben simuliert, **kein echtes Gerät getestet** |
 | Windows-Build | Implementiert | gebaut, **von Claude nicht auf Windows gestartet** |
 
-## Letzter Testlauf
-- `--test`: 283 Prüfungen, 0 Fehler. Dazu gehören die Übernahme alter Stände, das Überspringen aller 42 Szenen und neu startende Verteidigungen.
-- `--reise`: die ganze Geschichte zwischen den Tempeln mit allen Szenen, 29 Prüfungen, 0 Fehler, rund 28 Minuten ohne Dungeons und ohne Umwege.
-- `--bot`: alle Kapitel, optionalen Dungeons, Nebenquests und drei Enden am Stück, 225 Prüfungen, 2 Fehler, 2:07 h Spielzeit. Beide lagen am Testspieler: ein Geist drängte ihn auf der Schleierbrücke zurück (zweiter Versuch gelang), und er hatte sich vor Mordains Tausch eine Magieflasche zu viel geschenkt. `--q` läuft nach der Korrektur mit 48 Prüfungen fehlerfrei.
-- Stand danach: 30 von 30 Nebenquests, 14 von 14 Hauptbossen, 7 von 7 Minibossen, 3 von 3 Enden.
-- Der Bot wurde 37-mal bei wenig Leben geheilt. Über die Schwierigkeit sagt der Lauf deshalb wenig.
+## Letzter Testlauf (1.2.0)
+- `--test`: 291 Prüfungen, 0 Fehler.
+- `--objekte`: alle 189 Karten, 982 Objekte ansprechbar (auch die, die erst durch die Geschichte erscheinen), kein Weg versperrt, keine neue Lücke.
+- `--reise`: ganze Geschichte in zwei Teilen (Kapitel 1 bis 4, 5 bis 8), jeweils ohne Fehler nach Korrektur der Wegsuche des Testspielers.
+- `--bot`: alles am Stück mit drei Enden, 225 Prüfungen, 1 Fehler, 2:15 h Spielzeit. Der Fehler lag am Testspieler (Geist drängt ihn auf der Schleierbrücke zurück, nächster Versuch gelang). 41 Notheilungen, über die Schwierigkeit sagt der Lauf deshalb wenig.
+- `--q`: 48 Prüfungen, 0 Fehler.
 
 ## Nach Jans Rückmeldung geändert
 - Intro mit richtigen Szenen, ruhige Überblendung ins Spiel, kein schwarzer Rand im Vollbild.
