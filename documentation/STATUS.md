@@ -1,4 +1,6 @@
-# Entwicklungsstand 1.3.3
+# Entwicklungsstand 1.3.4
+
+**1.3.4:** Kael läuft jetzt mit erhobenem Schild und beim Schieben von Blöcken, statt im Standbild zu gleiten (acht neue Bilder je Richtung, 31 statt 23 Spalten).
 
 **1.3.3:** Feuergeräusch in Häusern und Aschenlanden entfernt, dort läuft nur Musik. Künstlich erzeugt klang es in drei Anläufen nicht gut.
 
@@ -37,7 +39,7 @@
 | Bereich | Zustand | Umfang |
 |---|---|---|
 | Kampf nach Vorgabe | Getestet | Hieb, Aufladeschlag mit Drehung, Wirbel, Schild, Rolle, Rückstoß |
-| Animationen | Abgenommen | alle menschlichen Figuren, 23 Bilder je Richtung |
+| Animationen | Abgenommen | alle menschlichen Figuren, 31 Bilder je Richtung |
 | Gegner | Getestet | 65 Arten und ein Zahnrad-Hindernis, Schwächen je Element |
 | Bosse | Getestet | 7 Minibosse, 7 Hauptbosse, 5 optionale, Morvath und Vaelkor, je 3 Phasen |
 | Regionen | Getestet | 9 von 9, dazu 17 Zwischengebiete, 4 Höhlen, 37 Häuser |

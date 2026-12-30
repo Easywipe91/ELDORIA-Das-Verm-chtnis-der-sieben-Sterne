@@ -58,7 +58,8 @@ func t(k: String) -> String:
 	return lang[k][int(set_.lang)]
 
 ## Figuren haben 9 Spalten: Stand und 8 Laufbilder, je 22x28.
-func is_figure(n: String) -> bool: return tex("sprites/" + n).get_size() == Vector2(736, 96)
+const FIG := 31      # Bilder je Richtung, siehe gen_figuren.py
+func is_figure(n: String) -> bool: return tex("sprites/" + n).get_size() == Vector2(FIG * 32, 96)
 
 func tex(n: String) -> Texture2D:
 	if not _tex.has(n): _tex[n] = load("res://assets/%s.png" % n)

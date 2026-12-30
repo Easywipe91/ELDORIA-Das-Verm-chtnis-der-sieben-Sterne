@@ -22,7 +22,7 @@ func walk_frame(dist: float) -> int: return 1 + int(dist / 4.6) % 8 if smooth el
 
 func make_sprite(tex: String, hf: int, vf := 1) -> void:
 	smooth = Game.is_figure(tex)
-	if smooth: hf = 23; vf = 3
+	if smooth: hf = Game.FIG; vf = 3
 	if _shader == null: _shader = Shader.new(); _shader.code = SH
 	spr = Sprite2D.new()
 	spr.texture = Game.tex("sprites/" + tex)

@@ -15,7 +15,7 @@ def P(hair,cloth,scarf,skin=("a85c48","dc9468","fcc898"),pants=("40385c","645c88
     p.update(M=h("ff4848"),n=h("14101f"));return p
 # --- Kael: eigenes Blatt, 32x32 je Bild, Arme und Beine mit Gelenken.
 # Spalten: 0 Stand, 1-8 Lauf, 9-13 Hieb (Winkel von hinten nach vorn), 14 Schild, 15 Hochhalten, 16 Treffer, 17-20 Rolle, 21 Atmen, 22 Blinzeln
-KN=23;SW0,SW1=-1.9,1.45      # Hiebwinkel, gleich in player.gd
+KN=31;SW0,SW1=-1.9,1.45      # Hiebwinkel, gleich in player.gd
 import os
 # Körperbau: h = Beinlänge zusätzlich, kopf = weggelassene Spalten/Zeilen (vorn, Seite), rumpf = weggelassene Spalten, arm = Abstand der Arme von der Mitte
 BAU={"alt":dict(h=2,kv=(),ks=(),kz=(),rv=(4,13),rs=(7,10),arm=5.5,bein=2.5,bw=4),
@@ -148,6 +148,14 @@ def kael(name,p,d=None,u=None,sd=None):
             elif f==16:
                 if ri<2: legs_f(c,2,0,1);body(c,0,-1,0,1);limb(c,11,21,7,18,CL,HD_);limb(c,22,21,26,18,CL,HD_)
                 else: sleg(c,15,25,-.4,.8,p,True);sleg(c,17,25,.7,0,p,False);limb(c,16,21,22,18,CL,HD_);body(c,-2,-1,-1,0,tail=3)
+            elif f>22: # Gehen mit erhobenem Schild oder beim Schieben: Beine laufen, Arme bleiben vorn
+                ph=(f-23)/8*2*np.pi;a=np.sin(ph);dy=1-int(abs(np.cos(ph))>.6)
+                if ri==0: legs_f(c,max(0,a)*3,max(0,-a)*3,1);body(c,0,dy);limb(c,11,21+dy,14,23+dy,CL,HD_);limb(c,22,21+dy,19,23+dy,CL,HD_)
+                elif ri==1: legs_f(c,max(0,a)*3,max(0,-a)*3,1);limb(c,11,21+dy,12,19+dy,CL,HD_);limb(c,22,21+dy,21,19+dy,CL,HD_);body(c,0,dy)
+                else:
+                    dy=[1,1,0,0,1,1,0,0][f-23];leg=lambda q:(.62*np.cos(q)+.08,.15+1.2*max(0,-np.sin(q)) if np.sin(q)<0 else .1)
+                    th,kb=leg(ph+np.pi);sleg(c,16,25.2+dy*.4,th,kb,p,True);th,kb=leg(ph);sleg(c,16,25.2+dy*.4,th,kb,p,False)
+                    body(c,1,dy,tail=ph);limb(c,16,22+dy,22,22+dy,CL,HD_)
             else: # Rolle: zusammengekauert, dreht sich
                 q=(f-17);b=new(18,18);pr=(full if ri==2 else asc([(D,U,U,D)[q][y] for y in range(20)],p,18))
                 b[1:13]=pr[:12]

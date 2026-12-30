@@ -22,7 +22,7 @@ var push_t := 0.0
 var blade: Sprite2D
 var trail: Node2D
 const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword", "moon_blade", "star_blade", "broken_blade", "sun_blade"]      # Reihenfolge der Bilder
-const COLS := 23                   # Spalten im Kael-Blatt, siehe gen_figuren.py
+const COLS := 31                   # Spalten im Kael-Blatt, siehe gen_figuren.py
 const SW0 := -1.9                  # Hiebwinkel: hinten
 const SW1 := 1.45                  # Hiebwinkel: vorn
 var combo := 0                     # abwechselnd von links und von rechts
@@ -389,12 +389,12 @@ func _visual() -> void:
 	var f := 0
 	var lean := 0.0
 	match state:
-		S.MOVE when world.push_t > 0.06: f = 14; lean = float(int(t * 7) % 2)      # stemmt sich gegen den Block
+		S.MOVE when world.push_t > 0.06: f = 23 + int(t * 9) % 8; lean = float(int(t * 7) % 2)      # stemmt sich gegen den Block
 		S.MOVE: f = 1 + int(walk / 5.2) % 8 if moving else (9 if charge > 0.12 else (22 if fmod(t, 3.4) > 3.28 else (21 if fmod(t, 1.5) > 0.75 else 0)))
 		S.ATTACK:
 			if mode != "slash": f = 11; dr = four(Vector2.from_angle(swing_angle(swing_v())))
 			else: f = 9 + clampi(roundi(swing_v() * 4), 0, 4)
-		S.BLOCK: f = 14
+		S.BLOCK: f = 23 + posmod(int(walk / 4.0) * (-1 if vel.dot(face) < -1 else 1), 8) if vel.length() > 8 else 14      # rückwärts laufen die Beine rückwärts
 		S.DODGE: f = 3 if gl < GLIDE - 0.03 and has("wind_cloak") else 17 + int(t / DODGE_TIME * 4) % 4
 		S.HURT: f = 16
 		S.GET: f = 15
@@ -414,7 +414,7 @@ func _visual() -> void:
 	worn.frame_coords = Vector2i(row + (3 if blk else 0), {"shield": 0, "mirror_shield": 2, "steel_shield": 3, "star_shield": 4}.get(Game.s.shield, 1))
 	worn.scale.x = spr.scale.x
 	worn.show_behind_parent = row == (1 if blk else 0)
-	worn.position = -dr * bump * 22 if blk else Vector2(0, -z + (0 if f < 1 or f > 8 else [0, -1, -2, -1, 0, -1, -2, -1][f - 1] * (1.0 if row == 2 else 0.6)))
+	worn.position = -dr * bump * 22 + Vector2(0, -float([0, 0, 1, 1][(f - 23) % 4] if row == 2 else [1, 1, 0, 1][(f - 23) % 4]) if f > 22 else 0.0) if blk else Vector2(0, -z + (0 if f < 1 or f > 8 else [0, -1, -2, -1, 0, -1, -2, -1][f - 1] * (1.0 if row == 2 else 0.6)))
 	var full: bool = not w().is_empty() and charge >= charge_need()
 	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
 	# Klinge sitzt in der Hand: gleiche Bahn wie der gezeichnete Arm

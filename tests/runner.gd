@@ -143,6 +143,9 @@ func systems() -> void:
 		if r.need.keys().any(func(q): return Game.items[q].category == "collectible"): continue      # Sammelstücke gibt es nur begrenzt
 		if Game.items[r.item].sell > c: prof = true
 	ok(not prof, "keine Geldschleife im Handel")
+	var bp := arena_(); Game.give("shield"); step(5); var bilder_ := {}
+	for i in 90: step(1, ["shield", "right" if i < 45 else "left"]); if i > 8: bilder_[W.player.spr.frame_coords.x] = 1
+	ok(bilder_.keys().filter(func(q): return q > 22).size() == 8, "mit erhobenem Schild laufen die Beine (%s)" % [bilder_.keys()]); step(20, ["shield"]); ok(bp.spr.frame_coords.x == 14, "Schild im Stand")
 	print("Umtausch alter Spielstände")
 	Game.new_state(); var alt: Dictionary = Game.s.duplicate(true)
 	alt.inv = {"sword": 1, "moon_blade": 1, "star_shield": 1, "shadow_armor": 1, "ring_time": 1, "amu_guard": 1, "amulet": 1, "clothes": 1, "boots": 1, "bomb": 8, "bomb2": 5, "elixir": 2, "bow2": 1, "slime": 30, "pearl": 3, "star_ore": 4, "sled": 1, "nova": 1}
