@@ -403,10 +403,12 @@ func _visual() -> void:
 		S.HOOK: f = 11
 		S.HAMMER: f = 9 if t < 0.2 else 12
 	spr.position.x = face.x * lean; spr.position.y += face.y * lean
-	var look := Game.tex("sprites/" + Game.kael())
-	if spr.texture != look: spr.texture = look; if is_instance_valid(cast_): cast_.texture = look
+	var trag := state == S.MOVE and moving and charge > 0.12 and not w().is_empty()      # Klinge erhoben: eigene Laufbilder
+	var look := Game.tex("sprites/" + Game.kael() + ("_laden" if trag else ""))
+	if spr.texture != look:
+		for q in [spr, cast_]: if is_instance_valid(q): q.frame = 0; q.texture = look; q.hframes = 8 if trag else Game.FIG
 	var row := 1 if dr.y < 0 else (0 if dr.y > 0 else 2)
-	spr.frame_coords = Vector2i(f, row)
+	spr.frame_coords = Vector2i(f - 1 if trag else f, row)
 	spr.scale.x = -1 if dr.x < 0 else 1
 	spr.rotation = (PI / 2 if state == S.DEAD else 0.0)
 	visible = state in [S.DEAD, S.HURT, S.ATTACK] or inv <= 0 or fmod(inv, 0.12) < 0.08
@@ -420,7 +422,7 @@ func _visual() -> void:
 	var full: bool = not w().is_empty() and charge >= charge_need()
 	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
 	# Klinge sitzt in der Hand: gleiche Bahn wie der gezeichnete Arm
-	blade.visible = state == S.ATTACK or charge > 0.12 and state == S.MOVE
+	blade.visible = state == S.ATTACK or charge > 0.12 and state == S.MOVE and not w().is_empty()
 	if blade.visible:
 		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
 		var a := swing_angle(swing_v() if state == S.ATTACK else 0.0)

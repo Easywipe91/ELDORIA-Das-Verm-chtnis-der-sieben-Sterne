@@ -8,7 +8,7 @@ var i := 0
 var shown := 0.0
 var open := false
 
-func face_of(n: String) -> Rect2: var f: Array = Game.npcs[n].get("face", [6, 1, 20, 19]); return Rect2(f[0], f[1], f[2], f[3])
+func face_of(n: String) -> Rect2: var f: Array = Game.npcs[n].get("face", [4.5, 0, 23, 21.8]); return Rect2(f[0], f[1], f[2], f[3])
 
 func start(n: String, l: Array, a: Array) -> void:
 	npc = n; lines = l; acts = a; i = 0; shown = 0; open = true

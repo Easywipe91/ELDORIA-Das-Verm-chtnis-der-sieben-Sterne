@@ -141,7 +141,11 @@ func load_map(i: String, pos: Vector2) -> void:
 func _spawn_ent(e: Array) -> void:
 	var tl := Vector2i(int(e[2]), int(e[3]))
 	match e[0]:
-		"enemy": spawn(e[1], Vector2(tl) * 16 + Vector2(8, 14))
+		"enemy":
+			var nr := "%s:%d:%d" % [id, tl.x, tl.y]
+			if weg(nr): return
+			var f := spawn(e[1], Vector2(tl) * 16 + Vector2(8, 14))
+			if not indoor: f.set_meta("nr", nr)
 		"mini":
 			if not Game.flag("mini_" + id): arena = true; spawn(e[1], Vector2(tl) * 16 + Vector2(0, 14))
 		"boss":
@@ -173,6 +177,18 @@ func add_prop(p: Prop) -> void:
 	if p.solid:
 		solids[p.tile] = p
 		if not p.type in ["npc", "block", "raft"]: _cover(p)
+
+## Besiegte Gegner im Freien bleiben zehn Spielminuten weg oder bis Kael zu Hause schläft.
+func weg(nr: String) -> bool: return Game.s.get("slain", {}).has(nr) and float(Game.s.time) - float(Game.s.slain[nr]) < 600.0
+func rast() -> void: Game.s["slain"] = {}
+
+## Nach einer Szene steht niemand direkt neben Kael: Gegner im Umkreis kehren an ihren Platz zurück oder verziehen sich.
+func luft() -> void:
+	if arena or indoor or player == null: return
+	for e in foes():
+		if e.is_mini() or e.has_meta("def") or e.has_meta("stroh") or e.position.distance_to(player.position) > 150: continue
+		if e.home.distance_to(player.position) > 150: e.position = e.home; e.reset_physics_interpolation()
+		else: e.queue_free()
 
 func spawn(i: String, p: Vector2) -> Enemy:
 	var e: Enemy = Wildlife.new() if Game.enemies[i].has("wild") else Enemy.new()
@@ -636,7 +652,7 @@ func interact() -> void:
 			var ik := "%d,%d" % [p.tile.x, p.tile.y]
 			if m.get("inside", {}).has(ik) and Game.check(m.inside[ik][1]): Sfx.play("door"); talk.emit("", [], ["goto:%s:9:8" % m.inside[ik][0]]); return
 			if p.key == "house4" and id == "hainfurt" and Game.count("village_key") > 0: Sfx.play("door"); talk.emit("", [], ["goto:haus:9:8"]); return
-			if p.key == "house0" and id == "hainfurt": Game.s.clock = 8.0; talk.emit("", ["home_rest"], ["heal"])
+			if p.key == "house0" and id == "hainfurt": Game.s.clock = 8.0; rast(); talk.emit("", ["home_rest"], ["heal"])
 			else: talk.emit("", ["house_locked"], [])
 		"portal": talk.emit("", [], ["portal:" + p.key])
 		"core": var c := Game.rule_for("forge" if p.key == "forge" else "heart"); Sfx.play("magic"); talk.emit("", c.say, c.get("do", []))
@@ -919,6 +935,9 @@ func _ice(dt: float) -> void:
 			for q in props: if q.type == "brazier": q.light_up(false)
 
 func enemy_died(e) -> void:
+	if e.has_meta("nr"):
+		if not Game.s.has("slain"): Game.s["slain"] = {}
+		Game.s.slain[e.get_meta("nr")] = float(Game.s.time)
 	if e is Enemy and not e.is_mini():
 		if randf() < float(e.d.get("chance", 0)) * (1.5 if Game.gear("luck") > 0 else 1.0): drop(e.d.drop, e.position)
 		var d2: Array = e.d.get("drop2", [])

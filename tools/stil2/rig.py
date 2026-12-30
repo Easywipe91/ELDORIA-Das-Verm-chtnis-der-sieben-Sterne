@@ -150,12 +150,12 @@ class Fig:
     def bild(s,ri,f):
         s.ri=ri;s.z=Puppe();s.dx=s.dy=0.;s.st=[];s.zu=f==22;Sh=s.SH-.75;sw=s.sw
         if 17<=f<=20: return s.rolle(ri,f-17)
-        ph=(f-1)/8*2*pi if 1<=f<=8 else (f-23)/8*2*pi if f>=23 else 0.;geh=1<=f<=8 or f>=23
+        ph=(f-1)/8*2*pi if 1<=f<=8 else (f-31)/8*2*pi if f>=31 else (f-23)/8*2*pi if f>=23 else 0.;geh=1<=f<=8 or f>=23;sc=f==14 or 23<=f<31;la=9<=f<=13 or f>=31      # sc: Schild vorn, la: Klinge in der Hand (ab 31 im Gehen, zum Aufladen)
         if ri<2:
             a=sin(ph) if geh else 0;hoch=.8*(abs(cos(ph))<.6) if geh else (0 if f!=21 else -.35);l,r=max(0,a)*2.7,max(0,-a)*2.7
-            if f in(14,16) or f>=23: sp=.45
+            if f==16 or sc: sp=.45
             else: sp=0
-            s.dy=hoch-(.6 if f==14 or f>=23 else 0);k=(f-9)/4;tw=0
+            s.dy=hoch-(.6 if sc else 0);k=0 if f>=31 else (f-9)/4;tw=0
             if 9<=f<=13: tw=np.interp(k,[0,1],[1,-1])*.9;s.dy=-(0,.8,.8,.8,0)[f-9]*(1 if ri==0 else -1);sp=.9
             if f==16: s.dy=.6;l=1.6
             s.bein(-1,l,sp);s.bein(1,r,sp);s.dx=tw
@@ -166,53 +166,53 @@ class Fig:
                 return ((sg*sw,Sh),(sg*(sw+.75),Sh-2.7),(sg*(sw+.3),Sh-5.5+-n*1.5)),(-1 if n<-.3 else 1)
             AR=[]
             if geh and f<9: AR=[(schw(-1,-a),),(schw(1,a),)];AR=[AR[0][0],AR[1][0]]
-            elif 9<=f<=13:
+            elif la:
                 w=(pi/2 if ri==0 else -pi/2)+SW0+(SW1-SW0)*k;h=(cos(w)*8.4-tw*0,12-sin(w)*6.6-s.dy);sg=1 if cos(w)>0 else -1;w0=(sg*sw*.9,Sh);fern=sin(w)<-.15
                 m=((w0[0]+h[0])/2+sg*.9,(w0[1]+h[1])/2-.3);AR=[((w0,m,(h[0]-tw,h[1])),-1 if fern else 2),(ruhe(-sg),-1 if ri==1 else 1)]
-            elif f==14 or f>=23: AR=[(((-sw,Sh),(-sw-.7,Sh-2.8),(-1.9,Sh-4.2)),2 if ri==0 else -1),(((sw,Sh),(sw+.7,Sh-2.8),(1.9,Sh-4.2)),2 if ri==0 else -1)] if ri==0 else [(((-sw,Sh),(-sw-1,Sh-1.8),(-3.4,Sh+.6)),-1),(((sw,Sh),(sw+1,Sh-1.8),(3.4,Sh+.6)),-1)]
+            elif sc: AR=[(((-sw,Sh),(-sw-.7,Sh-2.8),(-1.9,Sh-4.2)),2 if ri==0 else -1),(((sw,Sh),(sw+.7,Sh-2.8),(1.9,Sh-4.2)),2 if ri==0 else -1)] if ri==0 else [(((-sw,Sh),(-sw-1,Sh-1.8),(-3.4,Sh+.6)),-1),(((sw,Sh),(sw+1,Sh-1.8),(3.4,Sh+.6)),-1)]
             elif f==15: AR=[(((-sw,Sh),(-sw-2,Sh+2.6),(-sw-2,Sh+7.4)),-1),(((sw,Sh),(sw+2,Sh+2.6),(sw+2,Sh+7.4)),-1)]
             elif f==16: AR=[(((-sw,Sh),(-sw-2.6,Sh-.3),(-sw-4.2,Sh+2.2)),1),(((sw,Sh),(sw+2.6,Sh-.3),(sw+4.2,Sh+2.2)),1)]
             else: AR=[(ruhe(-1),1),(ruhe(1),1)]
             if s.o.get("umhang") and ri==0: b=sw+1;s.A([(-sw*.8,Sh+1),(sw*.8,Sh+1),(b+.4,Sh-4),(b+1+a*.6,3),(b*.3,2.4),(-b*.3,2.4),(-b-1+a*.6,3),(-b-.4,Sh-4)],"umhang",ton=-.22)
             if s.fr in HINTEN and ri==0: HINTEN[s.fr](s,weh=a)
             for q,e in AR:
-                if e==-1: s.arm(*q,ton=-.2 if not(9<=f<=16 or f>22) else -.04)
+                if e==-1: s.arm(*q,ton=-.2 if not(la or 14<=f<=16 or sc) else -.04)
             s.rumpf(a*.35)
             for q,e in AR:
                 if e==1: s.arm(*q)
-            s.schal(ph);s.dy+=(-.35 if f==14 or f>=23 else .25 if f==16 else 0);s.kopf(s.zu,a)
+            s.schal(ph);s.dy+=(-.35 if sc else .25 if f==16 else 0);s.kopf(s.zu,a)
             n0=len(s.z.l)
             for q,e in AR:
                 if e==2: s.arm(*q)
         else:
-            s.dy=(.7*(abs(cos(ph))<.72) if geh else (-.35 if f==21 else 0))-(.6 if f==14 or f>=23 else 0);rk=s.art in("robe",)
+            s.dy=(.7*(abs(cos(ph))<.72) if geh else (-.35 if f==21 else 0))-(.6 if sc else 0);rk=s.art in("robe",)
             amp=.66 if s.art not in("kleid","robe") else .46 if s.art=="kleid" else .3
-            if f>=23: amp*=.8
-            leg=lambda q:(amp*cos(q)+.06,.15+1.3*max(0,-sin(q)) if sin(q)<0 else .08);k=(f-9)/4;lx=0;ew=lambda q:((0+1.4*cos(q)-.6,Sh-3),(0+4.0*cos(q)+.6*max(0,cos(q)),Sh-5.4+.9*abs(cos(q))))
+            if sc: amp*=.8
+            leg=lambda q:(amp*cos(q)+.06,.15+1.3*max(0,-sin(q)) if sin(q)<0 else .08);k=0 if f>=31 else (f-9)/4;lx=0;ew=lambda q:((0+1.4*cos(q)-.6,Sh-3),(0+4.0*cos(q)+.6*max(0,cos(q)),Sh-5.4+.9*abs(cos(q))))
             if geh: s.bein_s(-.1,*leg(ph+pi),ton=-.2)
             elif 9<=f<=13: s.bein_s(-.7,-.58,.1,ton=-.2)
             elif f in(14,16): s.bein_s(-.6,-.45,.1 if f==14 else .8,ton=-.2)
             else: s.bein_s(-.5,-.08,.02,ton=-.2)
             if 9<=f<=13: lx=np.interp(k,[0,.5,1],[-.8,.9,.9]);
             if f==16: lx=-1.2;s.dy+=.5
-            if f==14 or f>=23: lx=.7
+            if sc: lx=.7
             if geh and f<9: e,h=ew(ph);s.dx=lx;s.arm((.4,Sh),(e[0]+.4,e[1]),(h[0]+.4,h[1]),ton=-.24)
             s.dx=0
             if geh: s.bein_s(.1,*leg(ph))
             elif 9<=f<=13: s.bein_s(.8,.6,.3)
             elif f in(14,16): s.bein_s(.7,.46 if f==14 else .6,.25)
             else: s.bein_s(.4,.08,.02)
-            s.wind=1. if geh else .35 if 9<=f<=16 else 0.;s.dx=lx;w=SW0+(SW1-SW0)*k;fern=9<=f<=13 and sin(w)<-.6
+            s.wind=1. if geh else .35 if 9<=f<=16 else 0.;s.dx=lx;w=SW0+(SW1-SW0)*k;fern=la and sin(w)<-.6
             if s.fr in HINTEN: HINTEN[s.fr](s,weh=ph,seite=True)
             if fern: h=(cos(w)*8.4-lx,12-sin(w)*6.6-s.dy);s.arm((0,Sh),(h[0]*.5-.6,(Sh+h[1])/2),h,ton=-.05)
             if f==15: s.arm((.5,Sh),(2.4,Sh+2.6),(2.6,Sh+7.2),ton=-.2)
             s.rumpf_s(-1.2*(geh)*(.6+.4*sin(ph)));s.schal(ph*1. if geh else f*.8 if f==21 else 0);s.kopf(s.zu,ph if geh else 0)
             if geh and f<9: e,h=ew(ph+pi);s.arm((-.2,Sh),(e[0]-.2,e[1]),h)
-            elif 9<=f<=13 and not fern: h=(cos(w)*8.4-lx,12-sin(w)*6.6-s.dy);s.arm((0,Sh),(h[0]*.5-.5,(Sh+h[1])/2-.7),h)
-            elif f==14 or f>=23: s.arm((0,Sh),(1.6,Sh-2.6),(4.6,Sh-3))
+            elif la and not fern: h=(cos(w)*8.4-lx,12-sin(w)*6.6-s.dy);s.arm((0,Sh),(h[0]*.5-.5,(Sh+h[1])/2-.7),h)
+            elif sc: s.arm((0,Sh),(1.6,Sh-2.6),(4.6,Sh-3))
             elif f==15: s.arm((-.3,Sh),(1.4,Sh+2.8),(1.4,Sh+7.4))
             elif f==16: s.arm((0,Sh),(2.6,Sh+.2),(5,Sh+2.4))
-            elif not(9<=f<=13): s.arm((-.1,Sh),(-.6,Sh-3.1),(.1,Sh-6))
+            elif not la: s.arm((-.1,Sh),(-.6,Sh-3.1),(.1,Sh-6))
         a=raster(s.z,2)
         for x,y,w,h,c,al in s.st: px(a,x,y,w,h,c,al)
         return a

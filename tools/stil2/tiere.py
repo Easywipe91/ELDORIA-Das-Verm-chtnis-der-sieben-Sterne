@@ -10,7 +10,8 @@ class T:
     def t(s,x,y):
         x*=s.sx;y*=s.sy
         if s.w: x,y=x*cos(s.w)-(y-s.my)*sin(s.w),s.my+x*sin(s.w)+(y-s.my)*cos(s.w)
-        return x+s.ox,y+s.oy
+        return (x+s.ox)*T.gx+T.vx,(y+s.oy)*T.gy
+    gx=gy=1.;vx=0.
     my=0.
     def A(s,pts,f,glatt=False,**k): s.p.add(maske([s.t(*q) for q in pts],glatt),f,**k)
     def L(s,pts,ws,f,**k): s.p.add(strang([s.t(*q) for q in pts],ws if hasattr(ws,"__len__") else [ws]*len(pts)),f,**k)
@@ -406,6 +407,11 @@ def katze(z,i):
         z.L([(-5,1.4),(-7.6,1.8),(-8.2,4.4),(-6.8,6.6)],[2,2,1.8,1.4],O,rund=1);z.A([(-5.2,.4),(-5.8,4),(-3.4,8),(0,11),(3.4,10.6),(4.4,6),(4.6,.4),(0,-.1)],O,True,rund=3.4);[z.D(p,[.9,.3],D) for p in([(-5.2,6),(-3.2,5.6)],[(-4,7.8),(-2,7)],[(-5.6,3.4),(-4,3.4)])];z.A([(.4,10),(3.8,10),(3.9,5),(2.2,3.4),(.6,5)],C,True,rund=1.6,schatten=.2);[z.L([(x,6),(x,1)],[1.6,1.5],O,rund=.9,ton=.05) for x in(.9,3.5)];kopf(2,13.2);return
     w=(3,0,-3,0)[i-1];l=(0,1,0,-1)[i-1];z.L([(-7.4,8.4),(-9.6,12),(-9.2+l*.5,15.6),(-7.4+l,17.4)],[2,1.9,1.7,1.4],O,rund=1);[z.L([(x,7),(x+q*w*.5,3.6),(x+q*w*.8,.8+max(0,l*q)*1.4)],[2.2,1.7,1.5],O,ton=-.26,rund=.9) for x,q in((-4.6,1),(3.4,-1))]
     z.A([(-8.4,7),(-7.6,10.6),(-3,11.4),(2,11),(6,11),(6.8,7.6),(4,5),(-4,5)],O,True,rund=2.8);[z.D([(x,11),(x+.3,8)],[1,.4],D) for x in(-5.4,-2.8,-.2,2.4)];[(z.L([(x,7),(x-q*w*.5,3.6),(x-q*w*.8,.8+max(0,-l*q)*1.4)],[2.5,1.8,1.6],O,ton=.03,rund=1),z.L([(x-q*w*.8,.7+max(0,-l*q)*1.4),(x-q*w*.8+.7,.7+max(0,-l*q)*1.4)],1.5,C)) for x,q in((-6,1),(4.8,-1))];kopf(6.4,11.6)
+@wesen("dachs",26,17,3)
+def dachs(z,i):
+    F=["34343c","64646c","9c9ca4","d0d0d4"];S=["100e14","242028","48424c"];W=["b0a8a4","ece6e0","ffffff"];w=(0,1.6,-1.4)[i];h=-1 if i==0 else 0
+    [z.L([(x,4),(x+q*w,1)],[2.6,2.2],S,ton=-.1,rund=1.2) for x,q in((-5,1),(3.4,-1))];z.L([(-8.6,6),(-11.6,5)],[2.6,.8],F,rund=1.2);z.A([(-10,4.6),(-9,9),(-4,12),(2,12),(6,9.6),(6.6,5),(2,2.6),(-6,2.4)],F,True,rund=4.4);[z.D([(x,y),(x-1.8,y+.3)],.5,F,.2) for x,y in((-6,9),(-3,10.4),(0,9.4),(-1.6,7.6),(-5,6.6),(2.4,10))]
+    [z.L([(x,4),(x-q*w,1)],[3,2.4],S,rund=1.3) for x,q in((-6.6,1),(4.6,-1))];z.E(4.6,11.4+h,1.4,1.4,S,rund=.9);z.A([(3.6,6+h),(3.8,10+h),(6.4,11.6+h),(9.4,9+h),(12,6.6+h),(11.6,5+h),(7,4+h)],W,True,rund=2);z.A([(4.6,8.6+h),(7,10+h),(10.6,7.2+h),(9.6,6.4+h),(6.4,7.4+h)],S,True,rund=1,schatten=0,kontur=False);z.E(11.8,6.2+h,.9,.8,DK,rund=.6);z.P(7.6,8.6+h,1,2,"ffffff")
 @wesen("dog",16,11,2)
 def hund(z,i):
     F=["8c5c34","c89058","f0c890","fff4dc"];z.sx=z.sy=.62;w=(0,2.6)[i];z.L([(-8,8.6),(-10.6,12),(-9.4,14.6)],[2.4*.62,2*.62,.5],F);[z.L([(x,6),(x+q*w,1)],[1.4,1.1],F,ton=-.25) for x,q in((-4.6,1),(4,-1))];z.A([(-9,6),(-8,9.6),(-1,10.4),(5.6,10.6),(6.6,7),(4,4.4),(-5,4)],F,True,rund=2);[z.L([(x,6),(x-q*w,1)],[1.6,1.2],F) for x,q in((-6.4,1),(5.4,-1))];z.L([(4.6,10),(7.6,9)],1.1,RO)
@@ -417,7 +423,24 @@ def nest(z,i):
 @wesen("scheuche",32,43,1)
 def scheuche(z,i):
     z.L([(0,.6),(0,30)],[2,1.7],HO);z.L([(-13,23.6),(13,23.6)],[1.7,1.7],HO);B=R5("2c4868","4c7ca0","88b4cc");z.A([(-6,26),(6,26),(12,24.6),(12,20.6),(6.6,20.4),(7.4,10),(4,8.4),(1,10),(-3,8),(-7.4,10),(-6.6,20.4),(-12,20.6),(-12,24.6)],B,rund=2.6);[z.L([(s*12,23.8),(s*14.6,22+q)],[1,.3],GO) for s in(-1,1) for q in(-1.4,.6,2.4)];[z.L([(x,9),(x*1.2,6)],[1.2,.3],GO) for x in(-5,-2,2,5)];z.R(-1,14,4.4,4,RO,rund=.8);z.L([(-4,25.6),(0,24),(4,25.6)],2,RO);z.E(0,30,5.6,5.2,["a08050","d8b878","f8e4b0"],rund=3.4);z.A([(-9,33.6),(9,33.6),(6,35),(3.6,40),(0,41.4),(-3.6,40),(-6,35)],HO,rund=2);z.L([(-5.4,35.4),(5.4,35.4)],1.4,RO);[z.P(x,31.4,2,2,"302018") for x in(-2.8,1.8)];z.D([(-2.4,28),(0,27),(2.4,28)],.5,["604020"])
+FEST={"door","door_side","ice","kluft","moonwall","veil","crack","fence","barrier","proj","worn"}
+def passen(n):
+    """Misst mit Rand, ob ein Bild über seinen Rahmen ragt, und verkleinert oder schiebt es nur so weit wie nötig."""
+    T.gx=T.gy=1.;T.vx=0.
+    if n in FEST: return
+    cw,ch,k,f,kw=ALLE[n];puppe.S=8
+    for _ in range(6):
+        o=l=r=0;fl=fr=99
+        for i in range(k):
+            puppe.W,puppe.H=cw+24,ch+24;z=T();f(z,i,**kw);z.st=[];a=z.bild()[...,3]>0;ys,xs=np.where(a);o=max(o,48-ys.min());l=max(l,24-xs.min());r=max(r,xs.max()+1-(a.shape[1]-24));fl=min(fl,xs.min()-24);fr=min(fr,a.shape[1]-24-xs.max()-1)
+        if o<=0 and l<=0 and r<=0: return
+        if o>0: T.gy*=1-(o+.6)/2/ch
+        if l>0 or r>0:
+            if l>0 and fr>=l: T.vx+=l/2
+            elif r>0 and fl>=r: T.vx-=r/2
+            else: T.gx*=1-(max(l,r)+.4)/cw
 def zeichne(n):
+    passen(n)
     cw,ch,k,f,kw=ALLE[n];puppe.W,puppe.H=cw,ch;puppe.S=8;fr=[]
     for i in range(k): z=T();f(z,i,**kw);fr.append(z.bild())
     return np.concatenate(fr,1)

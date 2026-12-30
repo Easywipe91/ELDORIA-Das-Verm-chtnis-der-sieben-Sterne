@@ -93,7 +93,7 @@ func tick(dt: float) -> void:
 		elif t < delay + 0.45:
 			spr.frame = 1 if t < delay + 0.06 or t > delay + 0.38 else 2
 			if not hit and t < delay + 0.3 and Rect2(position.x - 8, position.y - 7, 16, 10).has_point(world.player.position + Vector2(0, -2)):
-				hit = world.player.take_hit(1, position + Vector2(0, 3), {"block": false}) != ""
+				hit = world.player.take_hit(2 if world.boss is Dorngar and world.boss.phase > 1 else 1, position + Vector2(0, 3), {"block": false}) != ""
 		else: queue_free()
 	elif pickup():
 		if vz != 0 or z > 0:

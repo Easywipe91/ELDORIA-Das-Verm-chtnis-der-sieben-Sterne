@@ -161,6 +161,19 @@ lad("cirrus",("star_sword",1,150,1,{"star_shard":4,"steel":2},""),("star_bow",1,
 lad("orwin",("focus",1,160,1,{MAT:5},""),("arrow_frost",5,20,0,{MAT:1},""),("mana_s",1,25,0,{},""))
 lad("kett",("mirror_shield",1,240,1,{},""),("knife",5,15,0,{},""),("arrow",10,12,0,{},""),("iron",1,28,0,{},""),("potion_l",1,60,0,{},""))
 lad("mordain",("ring_treasure",1,0,1,{"old_coin":1},""),("amu_soul",1,0,1,{"old_coin":2},""),("mana_flask",1,0,0,{"old_coin":5},""),("revive",1,0,0,{"old_coin":1},""))
+# --- 2.0.1: sanfterer Anfang, Kapitel 1 mit weniger und leichteren Gegnern
+for k,hp in dict(slime=3,igel=4,kaefer=6,wolf=5,skeleton=6,keiler=10,sporling=5,kroete=6,guard=6,nest=8,irrlicht=7,archer=4).items(): EN[k]["hp"]=hp
+EN["slime"]["chance"]=.9;EN["mini"]["hp"]=20;EN["dorngar"]["hp"]=64
+def lichten(k,behalten):      # von jeder Art nur so viele, die ersten bleiben
+    z={};o=[]
+    for e in M[k]["ent"]:
+        if e[0]=="enemy":
+            z[e[1]]=z.get(e[1],0)+1
+            if z[e[1]]>behalten.get(e[1],0): continue
+        o.append(e)
+    M[k]["ent"]=o
+lichten("forest",dict(slime=3,igel=1,wasp=1,wolf=1,keiler=0,archer=1,guard=1,sporling=1,kaefer=1))
+lichten("moorgrund",dict(kroete=2,irrlicht=1,sporling=2,igel=0));lichten("muehlbach",dict(igel=1,kaefer=1,nest=1,slime=1,wasp=0))
 # --- Prüfen: nirgends darf noch ein gestrichenes Item vorkommen
 alles={"Karten":M,"Leute":N,"Läden":SH,"Gegner":EN,"Szenen":SC,"Ziele":ST}
 for w,d in alles.items():

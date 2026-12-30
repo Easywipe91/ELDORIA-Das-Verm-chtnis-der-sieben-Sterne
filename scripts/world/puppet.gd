@@ -23,6 +23,7 @@ const FLUG := 0.62
 
 func fling(p: Vector2) -> void: from = position; goal = p; flug = 0.0; going = true; pose = 16; way.clear(); face = four(from - p, face); z_index = 0
 func hop_to(p: Vector2) -> void: fling(p); satz = true; flug = FLUG * 0.4; from = position
+func aufstehen(p: Vector2) -> void: position.y -= 15; var ab := position; hop_to(p); flug = 0.0; face = four(p - ab, face); z_index = 2      # setzt sich im Bett auf und springt von dort herunter
 func lie(on: bool) -> void:
 	liegt = on; pose = 22 if on else -1
 	spr.rotation = (PI / 2 * (1 if spr.scale.x > 0 else -1)) if on else 0.0
@@ -55,8 +56,8 @@ func tick(dt: float) -> void:
 	if flug >= 0:
 		flug += dt; var u := minf(1, flug / FLUG)
 		if satz:
-			u = clampf((flug / FLUG - 0.4) / 0.6, 0, 1); position = from.lerp(goal, u); z = sin(u * PI) * 9; spr.frame_coords = Vector2i(3, dir_row()); spr.scale.x = -1 if face.x < 0 else 1
-			if u >= 1: flug = -1; going = false; satz = false; z = 0; pose = -1
+			u = clampf((flug / FLUG - 0.4) / 0.6, 0, 1); position = from.lerp(goal, u); z = sin(u * PI) * 9; spr.frame_coords = Vector2i(3 if u > 0 else 0, dir_row()); spr.scale.x = -1 if face.x < 0 else 1
+			if u >= 1: flug = -1; going = false; satz = false; z = 0; pose = -1; z_index = 0
 			queue_redraw(); return
 		position = from.lerp(goal, 1 - pow(1 - u, 1.6)); z = sin(u * PI) * 26
 		spr.rotation = u * TAU * 1.25 * (-1 if goal.x < from.x else 1); spr.frame_coords = Vector2i(16, dir_row())

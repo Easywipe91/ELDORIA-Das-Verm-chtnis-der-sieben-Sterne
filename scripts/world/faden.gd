@@ -105,6 +105,7 @@ func _ausgang(want: String) -> Variant:
 	return null
 
 func _draw() -> void:
+	if world.age < 0.3: draw_polyline_colors(PackedVector2Array([Vector2.ZERO, Vector2(9, 4), Vector2(20, 0)]), PackedColorArray([Color(1, 1, 1, 0.004), Color(1, 1, 1, 0.004), Color(1, 1, 1, 0.004)]), 2.0, true)
 	if pts.size() < 3: return
 	var n := pts.size(); var u := t / len_
 	var kopf := minf(1, t / minf(1.1, len_ * 0.4)) * 1.15             # wächst von Kael weg
