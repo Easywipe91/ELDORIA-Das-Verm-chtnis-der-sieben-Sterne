@@ -1678,10 +1678,12 @@ func bilder() -> void:
 		Game.s.quests = {"main": -1}
 		for x in a[4].split(",", false):
 			if x.begins_with("wetter:"): Game.force_weather = x.substr(7)
+			elif x == "leer": pass
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
 			else: Game.act(x)
 		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
 		var k := 0
+		M.hud.visible = not "leer" in a[4]; W.player.scale = Vector2.ONE * (0.001 if "leer" in a[4] else 1.0)
 		for n_ in a[5].split(","):
 			if n_ == "flaeche":
 				for o in W.props: if o.solid and W.solids.get(o.tile) == o and o.type != "tree":
