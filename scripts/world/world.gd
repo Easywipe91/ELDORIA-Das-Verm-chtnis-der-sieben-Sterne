@@ -1087,7 +1087,7 @@ const WELLEN := """shader_type canvas_item; render_mode blend_add; uniform sampl
 void vertex(){ w=VERTEX; }
 float h(vec2 p){ return texelFetch(zufall, ivec2(p) & ivec2(63), 0).r; }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
-void fragment(){ vec2 p=floor(w); vec2 q=p/vec2(15.0,8.0); q+=vec2(n(p/22.0+TIME*0.22),n(p/19.0-TIME*0.19))*2.4;
+void fragment(){ vec2 p=floor(w*2.0)*0.5; vec2 q=p/vec2(15.0,8.0); q+=vec2(n(p/22.0+TIME*0.22),n(p/19.0-TIME*0.19))*2.4;
 	float a=abs(n(q+vec2(TIME*0.3,0.0))-0.5), b=abs(n(q*1.7-vec2(TIME*0.24,TIME*0.12))-0.5);
 	float k=smoothstep(0.07,0.0,a)*0.75+smoothstep(0.05,0.0,b)*0.4; COLOR=vec4(COLOR.rgb,k*COLOR.a); }"""
 func _wellen() -> void:

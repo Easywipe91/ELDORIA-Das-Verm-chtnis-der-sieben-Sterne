@@ -40,7 +40,7 @@ func _ready() -> void:
 ## Vollbild und weiche Bewegung. Weich: Bewegung in Bildschirmpixeln und mit der Bildrate des Monitors.
 func apply_display() -> void:
 	var sm: bool = set_.smooth and DisplayServer.get_name() != "headless"
-	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS if set_.smooth else Window.CONTENT_SCALE_MODE_VIEWPORT
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS      # die feineren Bilder brauchen die volle Auflösung
 	get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL if set_.smooth else Window.CONTENT_SCALE_STRETCH_INTEGER      # sonst bleibt bei krummen Fenstergrößen ein schwarzer Rand
 	get_tree().physics_interpolation = sm
 	if DisplayServer.get_name() == "headless": return
@@ -62,12 +62,17 @@ const FIG := 31      # Bilder je Richtung, siehe gen_figuren.py
 func is_figure(n: String) -> bool: return tex("sprites/" + n).get_size() == Vector2(FIG * 32, 96)
 
 func tex(n: String) -> Texture2D:
-	if not _tex.has(n):
-		var hd := "res://assets/hd/%s.png" % n
-		if ResourceLoader.exists(hd):      # doppelt so fein gezeichnet, zählt aber überall mit den alten Maßen
-			var im: Image = load(hd).get_image(); var tx := ImageTexture.create_from_image(im); tx.set_size_override(im.get_size() / 2); tx.set_meta("base", "res://assets/%s.png" % n); _tex[n] = tx
-		else: _tex[n] = load("res://assets/%s.png" % n)
+	if _tex.has(n): return _tex[n]
+	if n.begins_with("maps/"):      # Karten sind groß: nur die zuletzt besuchten im Speicher halten
+		_karten.append(n)
+		if _karten.size() > 8: _tex.erase(_karten.pop_front())
+	var hd := "res://assets/hd/%s.png" % n
+	if ResourceLoader.exists(hd):      # doppelt so fein gezeichnet, zählt aber überall mit den alten Maßen
+		var im: Image = (ResourceLoader.load(hd, "", ResourceLoader.CACHE_MODE_IGNORE) as Texture2D).get_image()
+		var tx := ImageTexture.create_from_image(im); tx.set_size_override(im.get_size() / 2); tx.set_meta("base", "res://assets/%s.png" % n); _tex[n] = tx
+	else: _tex[n] = load("res://assets/%s.png" % n)
 	return _tex[n]
+var _karten: Array[String] = []
 
 # --- Spielstand -------------------------------------------------------------
 func new_state() -> void:
