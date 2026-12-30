@@ -1,4 +1,6 @@
-# Entwicklungsstand 1.3.0
+# Entwicklungsstand 1.3.1
+
+**1.3.1:** Kaminfeuer neu: viel leiser, tief und warm, nur vereinzelt ein weicher Knacks, 45 s statt 16 s Schleife; Glutknistern der Aschenlande ebenso beruhigt. Laufen von vorn und hinten: Arme schwingen gegengleich an der Seite, statt vor der Brust zu klappen (alle menschlichen Figuren).
 
 **1.3.0:** Aufgeräumt und neue Lichtstimmung.
 - 97 statt 167 Gegenstände, 16 statt 30 Nebenquests, 10 statt 18 Läden. Materialien: Eisen, Stahl, Sternenerz, Kristall, Kraut, Leder. Alles Weitere in `tools/inhalt_schlank.py`.

@@ -91,11 +91,15 @@ def kael(name,p,d=None,u=None,sd=None):
                 rect(c,x,y0,w,L,p["p"]);rect(c,x+(w-1 if sg>0 else 0),y0,1,L,p["P"])
                 y=28-h;rect(c,x,y,w,3,p["k"]);rect(c,x,y,1,2,p["j"]);rect(c,x,y+2,w,1,p["K"])
                 if h==0 and ri==0: rect(c,x+1,y+1,2,1,p["j"])
-        def arms_f(c,l,r,bx=0,by=0,only=None): # l, r = Schwung -1..1 (vor = hoch und nach innen)
+        def arms_f(c,l,r,bx=0,by=0,only=None,lage=None):
+            """l, r = Schwung -1..1 (vor). Zum Betrachter hin wird der Arm länger und liegt vor dem Körper (lage 1),
+            von ihm weg wird er kürzer, dunkler und verschwindet dahinter (lage -1). Kein Arm kreuzt die Brust."""
             for x0,sw,sg in((int(16.5-BAU["arm"]),l,-1),(int(16.5+BAU["arm"]),r,1)):
                 if only and sg!=only: continue
-                hx=x0+sg*(.7-max(0,sw)*2)+bx;hy=26.2-max(0,sw)*3.2+max(0,-sw)*.4+by-(max(0,-sw)*1.6 if ri==1 else 0)
-                limb(c,x0+bx,21.4+by,hx,hy,CL,HD_)
+                nah=sw if ri==0 else -sw;weg=nah<-.3
+                if lage and (lage<0)!=weg: continue
+                if weg: limb(c,x0-sg*.6+bx,21.4+by,x0+sg*.2+bx,26.2+nah*2.6+by,CL,HD_,True)
+                else: limb(c,x0+bx,21.4+by,x0+sg*(.7-max(0,nah)*1.2)+bx,26.2+max(0,nah)*.9+by,CL,HD_)
         fr=[]
         for f in range(KN):
             c=new(32,32);LK.clear()
@@ -108,8 +112,7 @@ def kael(name,p,d=None,u=None,sd=None):
                 if ri<2:
                     a=np.sin(ph);by=-int(abs(np.cos(ph))>.6);bx=0
                     legs_f(c,max(0,a)*3,max(0,-a)*3,0,0)
-                    if ri==0: body(c,bx,by,0,-(f in(3,7))*0);arms_f(c,-a,a,bx,by)
-                    else: arms_f(c,-a,a,bx,by);body(c,bx,by)
+                    arms_f(c,-a,a,bx,by,lage=-1);body(c,bx,by);arms_f(c,-a,a,bx,by,lage=1)
                 else:
                     by=[0,0,-1,-1,0,0,-1,-1][f-1]
                     leg=lambda q:(.72*np.cos(q)+.08,.15+1.35*max(0,-np.sin(q)) if np.sin(q)<0 else .1)

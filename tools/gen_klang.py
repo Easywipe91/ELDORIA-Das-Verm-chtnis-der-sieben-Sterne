@@ -62,11 +62,27 @@ def los():
     loop("amb_moor",tupf(tupf(wind(260,13)*1.1,13,lambda:ruf(170,260,.16,30,3,.1,.35)),10,lambda:(lambda z:np.sin(2*np.pi*np.cumsum(260+z*2600)/SR)*np.exp(-z*22)*.25)(T(.16))),.42)
     loop("amb_schnee",lp(R.normal(size=d*SR),900)*(.5+.5*np.sin(2*np.pi*t/6.1))*1.3+hp(lp(R.normal(size=d*SR),1700),1100)*np.clip(np.sin(2*np.pi*t/8.5),0,1)*.9,.42)
     loop("amb_wasser",tupf(lp(R.normal(size=d*SR),520)*(.55+.45*np.sin(2*np.pi*t/4.2))*1.2+hp(lp(R.normal(size=d*SR),2600),900)*.12,26,lambda:(lambda z:np.sin(2*np.pi*np.cumsum(R.uniform(420,900)+z*2200)/SR)*np.exp(-z*26)*.18)(T(.14))),.4)
-    loop("amb_asche",tupf(wind(140,9)*2.4,60,lambda:nz(.03,1200,6000)*R.uniform(.2,.9)),.42)
     loop("amb_wueste",lp(R.normal(size=d*SR),1100)*(.45+.4*np.sin(2*np.pi*t/7.3)+.15*np.sin(2*np.pi*t/2.9))*1.1+hp(R.normal(size=d*SR),5200)*np.clip(np.sin(2*np.pi*t/7.3),0,1)*.1,.4)
     loop("amb_himmel",tupf(lp(R.normal(size=d*SR),1500)*(.5+.4*np.sin(2*np.pi*t/9))*.7,12,lambda:(lambda z,q:np.sin(2*np.pi*q*z)*np.exp(-z*2.6)*.09)(T(1.6),R.choice([1046,1174,1318,1568,1760]))),.38)
     loop("amb_mystik",tupf(tupf(wind(300,12)*.8,14,lambda:(lambda z,q:np.sin(2*np.pi*q*z+2*np.sin(9*z))*np.exp(-z*2)*.09)(T(1.9),R.choice([660,784,988,1175]))),6,lambda:ruf(380,460,.5,16,1,.1,.18)),.4)
     loop("amb_kueste",tupf(lp(R.normal(size=d*SR),900)*(.25+.75*np.clip(np.sin(2*np.pi*t/5.4),0,1)**1.5)*1.5,9,lambda:ruf(1500,2000,.2,330,R.integers(2,4),.08,.12)),.42)
     x=sum(np.sin(2*np.pi*q*t+np.sin(2*np.pi*t/p)*2)*.16 for q,p in((55,7),(82.5,9),(110.8,11)));loop("amb_leere",tupf(x+wind(200,6)*.6,7,lambda:ruf(210,320,1.1,24,1,.1,.2)),.42)
-    loop("amb_fire",tupf(tupf(lp(R.normal(size=d*SR),300)*(1+.3*np.sin(t*9))*.8,120,lambda:nz(.018,1500,7000)*R.uniform(.2,1)),26,lambda:nz(.05,300,1800)*R.uniform(.3,.8)),.34)
-los();print(sum(os.path.getsize(A+x) for x in os.listdir(A) if x.endswith(("ogg","wav")))//1024,"KB")
+    feuer()
+def feuer():
+    """Kamin und Glut: warmes, tiefes Rauschen, nur ab und zu ein weicher Knacks. 45 s lang, damit man die Schleife nicht hört."""
+    T=lambda l:np.arange(int(l*SR))/SR;G=np.random.default_rng(77);d=46;n=d*SR
+    def langsam(f,tief): x=lp(np.repeat(G.normal(size=n//2000+2),2000)[:n],f);return np.clip(1+tief*x/x.std(),.15,2)
+    def knack(c,l):
+        z=T(l);x=lp(G.normal(size=len(z)),c)*np.exp(-z*G.uniform(60,140))*np.clip(z/.002,0,1);return x/abs(x).max()
+    def bett(tief,hoch): return lp(G.normal(size=n),tief)*langsam(.35,.3)+hp(lp(G.normal(size=n),hoch),120)*langsam(1.2,.35)*.3
+    def streu(x,zahl,laut,c0,c1):
+        for _ in range(zahl):
+            i=int(G.uniform(.5,d-1.5)*SR)
+            for _ in range(G.integers(1,4)): z=knack(G.uniform(c0,c1),.09)*laut*G.uniform(.25,1)**1.5;x[i:i+len(z)]+=z;i+=int(G.uniform(.05,.3)*SR)
+        return x
+    def raus(name,x,rms):      # Pegel nach Durchschnitt, nicht nach dem lautesten Knacks
+        k=SR;x=x-x.mean();x[:k]=x[:k]*np.linspace(0,1,k)+x[-k:]*np.linspace(1,0,k);x=x[:-k];x*=rms/np.sqrt((x**2).mean());out(name,x,abs(x).max(),True)
+    b=bett(150,500);b/=np.sqrt((b**2).mean());raus("amb_fire",streu(b,16,3.2,500,1500),.016)
+    b=bett(170,420);b/=np.sqrt((b**2).mean());raus("amb_asche",streu(b,12,2.6,450,1200),.045)
+feuer() if "feuer" in sys.argv else los()
+print(sum(os.path.getsize(A+x) for x in os.listdir(A) if x.endswith(("ogg","wav")))//1024,"KB")
