@@ -269,7 +269,21 @@ def schaf(f,gr=False):
     blob(a,20,hy,3.8,3.4,ramp("403038","605058","88747c") if not gr else r);rect(a,21,hy-1,1,1,W);line(a,17,hy-3,16,hy-1,H("605058"),2)
     if gr: line(a,19,hy-4,16,hy-8,H("e0d0b0"),1);line(a,22,hy+3,22,hy+5,W)
     return a
-fin("sheep",[schaf(i) for i in range(4)]);fin("goat",[schaf(i,True) for i in range(4)])
+def ziege(f):
+    """Ziege: 0 steht, 1 und 2 läuft, 3 grast. Nach hinten gebogene Hörner, Kinnbart, kurzer Schwanz."""
+    a=new(26,20);r=ramp("a08868","d8c4a0","f4e8cc","fffaf0");b=ramp("5c3c28","8c6040","b48458");t=3 if f==3 else 0
+    v={1:2,2:-2}.get(f,0)
+    for x,d in((8,-v),(17,v)): line(a,x,13,x+d,18,H("8c7458"),2);rect(a,x+d-1,18,2,1,H("403038"))
+    for x,d in((6,v),(15,-v)): line(a,x,13,x+d,18,r[1],2);rect(a,x+d-1,18,2,2,H("403038"))
+    body(a,[(4,8),(7,7),(17,7),(19,9),(18,14),(6,14),(4,12)],r);blob(a,8,10,3.4,3,b);line(a,3,8,2,5,r[2],2)
+    hx,hy=(21,5) if not t else (22,13)
+    line(a,17,9,hx-1,hy+1,r[2],4)
+    body(a,[(hx-2,hy-2),(hx+1,hy-2),(hx+4,hy+1),(hx+3,hy+3),(hx-1,hy+2)],r);a[min(19,hy),hx+1]=K
+    line(a,hx-2,hy,hx-4,hy+1,b[1],2)                                                    # Ohr
+    for x,y in((0,-3),(-1,-4),(-2,-5),(-3,-5),(-4,-4)): rect(a,hx+x,hy+y,1 if x<-2 else 2,1,H("d8c8a0") if x%2 else H("9c8864"))
+    if hy+5<20: line(a,hx+2,hy+3,hx+1,hy+5,W)
+    return a
+fin("sheep",[schaf(i) for i in range(4)]);fin("goat",[ziege(i) for i in range(4)])
 def huhn(f,ente=False):
     a=new(15,14);r=ramp("b08868","ecd8c0","ffffff") if not ente else ramp("60482c","9c7848","d0ac74");y=8 if f!=2 else 9
     blob(a,6,y,5,3.8,r);line(a,2,y-1,0,y-4,r[1],2);blob(a,11,y-4,2.4,2.4,r if not ente else ramp("185c3c","30a060"));rect(a,13,y-4,2,1,H("f0a030"));a[y-5,11]=K
@@ -277,17 +291,35 @@ def huhn(f,ente=False):
     for x in((5,8) if f!=1 else(4,7)): rect(a,x,11 if not ente else 12,1,3 if not ente else 1,H("e09030"))
     return a
 fin("hen",[huhn(i) for i in range(3)]);fin("duck",[huhn(i,True) for i in range(3)])
+KOPF=["o.....o","oo...oo","opo.opo","ooodooo","okoooko","owwpwwo",".owwwo."]      # Katzenkopf, zum Betrachter gedreht
 def katze(f):
-    a=new(18,14);r=ramp("6c3c20","b86c34","eCA860".lower(),"ffe0b0")
-    line(a,3,7,0,2+f,r[1],2);blob(a,7,8,5,3.2,r);blob(a,13,6,3.4,3.2,r);poly(a,[(10,4),(11,0),(13,3)],r[1]);poly(a,[(14,3),(16,0),(16,4)],r[1]);a[6,13]=K;a[6,15]=K
-    for x in((4,10) if f!=1 else(6,8)): rect(a,x,10,2,4,r[1])
-    for x in(5,8): line(a,x,5,x,7,r[0])
-    return a
-fin("cat",[katze(i) for i in range(3)])
+    """Getigerte Katze: 0 sitzt, 1 bis 4 läuft."""
+    p={"o":H("e08838"),"O":H("f8b468"),"d":H("9c4c20"),"w":H("fff4e0"),"p":H("f08890"),"k":K}
+    a=new(20,14)
+    def bild(z,x,y):
+        for r,q in enumerate(z):
+            for c,ch in enumerate(q):
+                if ch in p and 0<=y+r<14 and 0<=x+c<20: a[y+r,x+c]=p[ch]
+    if f==0:
+        bild(["......oowwwo","....OOodowwo","...dOoooowwo","...oOdoooowo","o.dooooooowo","oo.oooodowow",".ooooooowwww"],3,7);bild(KOPF,8,0);return a
+    v=((2,-2),(0,0),(-2,2),(0,0))[f-1];auf=((0,0),(0,1),(0,0),(1,0))[f-1]
+    for x,dx,u,c in((11,v[1],auf[1],"9c4c20"),(4,-v[1],auf[1],"9c4c20")): line(a,x,9,x+dx/2,12-u,H(c),2)      # hintere Beine
+    for x,dx,u in((10,v[0],auf[0]),(3,-v[0],auf[0])): line(a,x,9,x+dx,12-u,H("e08838"),2);rect(a,x+dx-1,12-u,2,1,p["w"])
+    bild(["OOdOOdOOdOOo","oodoodoodooo","oodoodoodoooo","oooooooooooo",".owwwwwwwoo"],2,5)
+    for x,y in(((3,5),(2,4),(1,3),(1,2),(1,1),(2,0)) if f%2 else ((3,5),(2,5),(1,4),(0,3),(0,2),(1,1))): rect(a,x,y,2,1,p["d"] if y in(1,3) else p["o"])      # Schwanz steht hoch
+    bild(KOPF,12,1);return a
+fin("cat",[katze(i) for i in range(5)])
 def frosch(f): return toad([0,1,0][f])[::2,::2]
 fin("frog",[frosch(i) for i in range(3)])
 def kamel(f):
-    a=new(38,34);r=ramp("885c34","bc8850","e4b878","fce0a8")
-    for x in((8,12,23,27) if f!=1 else(10,10,25,25)): line(a,x,20,x,32,r[0],3)
-    body(a,[(5,14),(10,8),(15,12),(20,7),(26,12),(29,16),(27,22),(8,23)],r);line(a,28,16,31,6,r[1],5);blob(a,33,5,4.5,3.4,r);a[4,34]=K;rect(a,13,9,10,8,H("a83848"));rect(a,13,9,10,2,H("f0c848"));rect(a,13,15,10,1,H("f0c848"));return a
+    """Kamel: Hals hängt durch und steigt vorn auf, längliches Maul, dünne Beine mit Knie."""
+    a=new(38,34);r=ramp("885c34","bc8850","e4b878","fce0a8");v={1:3,2:-3}.get(f,0)
+    def bein(x,d,c): line(a,x,20,x+d*.5,26,c,3);line(a,x+d*.5,26,x+d,32,c,2);rect(a,int(x+d)-1,32,3,1,H("604024"))
+    bein(11,-v,r[0]);bein(25,v,r[0])
+    line(a,4,15,3,22,r[1],1);rect(a,2,22,2,2,H("604024"))
+    body(a,[(4,16),(7,13),(10,6),(13,6),(15,12),(18,12),(21,6),(24,6),(27,13),(28,18),(25,22),(9,22),(5,20)],r)
+    bein(8,v,r[1]);bein(23,-v,r[1])
+    for x0,y0,x1,y1 in((27,16,30,17),(30,17,32,13),(32,13,32,6)): line(a,x0,y0,x1,y1,r[1],4)
+    line(a,31,14,31,6,r[2],1);body(a,[(30,3),(34,2),(37,5),(37,7),(34,8),(30,7)],r);a[4,33]=K;a[6,36]=r[0];rect(a,30,1,2,2,r[1])
+    rect(a,14,10,6,11,H("a83848"));rect(a,14,10,6,1,H("f0c848"));rect(a,14,20,6,1,H("f0c848"));rect(a,16,14,2,2,H("f0c848"));return a
 fin("camel",[kamel(i) for i in range(3)])

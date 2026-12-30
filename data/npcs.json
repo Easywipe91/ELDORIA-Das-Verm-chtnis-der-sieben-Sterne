@@ -218,6 +218,17 @@
     ]
    },
    {
+    "if": [
+     "comp:dog"
+    ],
+    "say": [
+     "oskar_dog"
+    ],
+    "do": [
+     "comp:dog"
+    ]
+   },
+   {
     "say": [
      "oskar_after"
     ]

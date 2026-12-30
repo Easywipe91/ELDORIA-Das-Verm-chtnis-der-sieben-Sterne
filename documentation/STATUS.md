@@ -1,4 +1,6 @@
-# Entwicklungsstand 1.3.4
+# Entwicklungsstand 1.3.5
+
+**1.3.5:** Katze (sitzt jetzt auch), Ziege und Kamel neu gezeichnet. Tiere lassen sich mit der Aktionstaste streicheln, auch Flocke; Katze, Huhn, Ente, Schaf und Ziege laufen danach eine Weile mit. Flocke schickt man jetzt bei Oskar nach Hause. Jan meldet konstante 240 Bilder pro Sekunde.
 
 **1.3.4:** Kael läuft jetzt mit erhobenem Schild und beim Schieben von Blöcken, statt im Standbild zu gleiten (acht neue Bilder je Richtung, 31 statt 23 Spalten).
 
@@ -68,7 +70,7 @@
 - `--objekte`: 982 Objekte ansprechbar, kein Weg versperrt, keine neue Lücke.
 - `--reise`: ganze Geschichte in zwei Teilen ohne Fehler. `--q`: 48 Prüfungen, 0 Fehler.
 - `--bot`: alles am Stück mit drei Enden, 219 Prüfungen, 3 Fehler, alle am Testspieler: eine Münze im ersten Anlauf verfehlt (Kapitel 2 danach einzeln in Ordnung), Schleierbrücke wie bisher erst im zweiten Versuch, eine Prüfung fragte noch nach einem gestrichenen Gegenstand (korrigiert, `--o5` ohne Fehler). 49 Notheilungen (1.2.0: 41).
-- Bildrate auf einer echten Grafikkarte nicht gemessen.
+- Bildrate: bei Jan konstant 240 Bilder pro Sekunde (1.3.x, Radeon RX 9070 XT).
 
 ## Nach Jans Rückmeldung geändert
 - Intro mit richtigen Szenen, ruhige Überblendung ins Spiel, kein schwarzer Rand im Vollbild.

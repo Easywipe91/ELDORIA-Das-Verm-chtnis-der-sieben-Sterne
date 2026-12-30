@@ -24,6 +24,7 @@ func _init(ty: String, p: Vector2) -> void:
 	elif ty == "thorn": _mk(skin, 3); spr.offset.y = -13
 	elif ty == "glut" or ty == "ripple": z_index = -1
 	elif ty == "strike": z_index = 6
+	elif ty == "liebe": _mk("icons", Game.icons.size()); spr.frame = Game.icons.heart; spr.scale = Vector2(0.5, 0.5); spr.visible = false; z_index = 7
 
 func _mk(n: String, hf: int) -> void:
 	spr = Sprite2D.new(); spr.texture = Game.tex("sprites/" + n); spr.hframes = hf; add_child(spr)
@@ -38,6 +39,9 @@ func tick(dt: float) -> void:
 	elif type == "ring":
 		queue_redraw()
 		if t > 0.35: queue_free()
+	elif type == "liebe":      # Herzchen steigt auf
+		spr.visible = t > 0; spr.position = Vector2(sin(t * 6) * 2, -t * 15); spr.modulate.a = clampf((1.1 - t) * 3, 0, 1)
+		if t > 1.1: queue_free()
 	elif type == "ripple":
 		queue_redraw()
 		if t > 0.9: queue_free()

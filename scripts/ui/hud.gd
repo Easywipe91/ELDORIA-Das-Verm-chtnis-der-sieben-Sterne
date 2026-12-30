@@ -141,6 +141,8 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	var tg := world.target()
 	var g := world.front_gate()
+	var tier = world.pet_target() if tg == null and g == "" and world.hunt.is_empty() else null
+	if tier and not world.arena and world.player.state == Player.S.MOVE: glyph(tier.position + world.position + Vector2(-5, -28 + sin(world.age * 4)), "interact")
 	if (tg or g != "") and not world.arena:
 		var p := (tg.position + Vector2(0, -34 if tg.type == "npc" and not tg.key.begins_with("dog") else -26) if tg else world.player.position + Vector2(0, -38)) + world.position
 		var kp: Vector2 = world.player.position + world.position      # nicht mitten auf Kael

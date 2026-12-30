@@ -1,6 +1,6 @@
 class_name Player extends Actor
 ## Kael. Zustandsautomat: MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD.
-enum S { MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD, HOOK, HAMMER }
+enum S { MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD, HOOK, HAMMER, PET }
 const SPEED := 86.0
 const ACCEL := 1100.0
 const DODGE_TIME := 0.27
@@ -102,6 +102,7 @@ func tick(dt: float) -> void:
 		S.HOOK: _hook(dt)
 		S.HAMMER: _hammer()
 		S.HURT: if t > 0.2: set_state(S.MOVE)
+		S.PET: vel = Vector2.ZERO; if t > 1.0: set_state(S.MOVE)
 		S.GET: if t > 1.1: got_icon = ""; set_state(S.MOVE); if world.foes().any(func(e): return e.position.distance_to(position) < 70): inv = maxf(inv, 0.6)      # kurzer Schutz, wenn jemand daneben steht
 	base_tick(dt)
 	_visual()
@@ -397,6 +398,7 @@ func _visual() -> void:
 		S.BLOCK: f = 23 + posmod(int(walk / 4.0) * (-1 if vel.dot(face) < -1 else 1), 8) if vel.length() > 8 else 14      # rückwärts laufen die Beine rückwärts
 		S.DODGE: f = 3 if gl < GLIDE - 0.03 and has("wind_cloak") else 17 + int(t / DODGE_TIME * 4) % 4
 		S.HURT: f = 16
+		S.PET: f = 14; lean = float(int(t * 6) % 2)      # beugt sich vor und streicht übers Fell
 		S.GET: f = 15
 		S.HOOK: f = 11
 		S.HAMMER: f = 9 if t < 0.2 else 12

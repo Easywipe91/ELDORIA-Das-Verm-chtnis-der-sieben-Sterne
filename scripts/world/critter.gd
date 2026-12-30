@@ -2,19 +2,34 @@ class_name Critter extends Actor
 ## Zahmes Tier: grast, läuft vor Kael weg, bleibt im Gatter. Hühner und Katzen streunen nur herum.
 var id := ""
 var safe := false
+var base_y := 0.0
 var home := Vector2.ZERO
 var tm := randf() * 2
 var dir := Vector2.ZERO
 var an := randf() * 3
+var happy := 0.0            # wird gerade gestreichelt oder freut sich noch
+var fond := 0.0             # zutraulich: läuft Kael eine Weile nach
 var dash := 0.0             # in die Enge getrieben: bricht Richtung Gatter aus
-const SHEETS := {"sheep": [4, 7], "hen": [3, 4], "cat": [3, 5], "goat": [4, 7], "frog": [3, 4], "camel": [3, 9], "duck": [3, 4]}
+const SHEETS := {"sheep": [4, 7], "hen": [3, 4], "cat": [5, 6], "goat": [4, 7], "frog": [3, 4], "camel": [3, 9], "duck": [3, 4]}
 
 func _init(i: String) -> void:
 	id = i; kind = 1; hw = 5; bh = 6
-	make_sprite(i, SHEETS[i][0]); shadow = SHEETS[i][1]
+	make_sprite(i, SHEETS[i][0]); base_y = spr.offset.y; shadow = SHEETS[i][1]
+
+## Bereit zum Streicheln? Schafe, die noch gehütet werden müssen, haben gerade keine Ruhe dafür.
+func can_pet() -> bool: return happy <= 0 and not (world.m.has("herd") and id in ["sheep", "goat"] and not safe and Game.flag("m_hirt"))
+func pet() -> void:
+	happy = 1.7; fond = 14.0; dir = Vector2.ZERO
+	if absf(world.player.position.x - position.x) > 2: spr.scale.x = signf(world.player.position.x - position.x)
 
 func tick(dt: float) -> void:
 	base_tick(dt)
+	fond = maxf(0, fond - dt)
+	if happy > 0:      # hält still, wippt vor Freude
+		happy -= dt; an += dt; tm = 0.6; spr.frame = 0; spr.offset.y = -roundf(absf(sin(an * 9)) * 1.4) + base_y
+		spr.scale.y = 1.0
+		if happy <= 0: spr.offset.y = base_y
+		return
 	tm -= dt; an += dt
 	var p = position - world.player.position
 	var herd: bool = world.m.has("herd") and id in ["sheep", "goat"]
@@ -25,7 +40,9 @@ func tick(dt: float) -> void:
 		dir = (q - position).normalized(); sp = 46.0; tm = 0.3; home = position
 	elif herd and dash > 0: dash -= dt; dir = (gate - position).normalized(); sp = 58.0; home = position
 	elif herd and not safe and p.length() < 44: dir = p.normalized(); sp = 62.0; tm = 0.25; home = position
-	elif not herd and p.length() < 20 and id != "camel": dir = p.normalized(); sp = 50.0; tm = 0.4
+	elif not herd and fond > 0 and id in ["cat", "hen", "duck", "goat", "sheep"]:      # zutraulich: kommt mit
+		dir = -p.normalized() if p.length() > 26 else Vector2.ZERO; sp = 58.0; home = position; tm = 0.4
+	elif not herd and p.length() < 13 and id in ["hen", "duck", "frog"] and world.player.vel.length() > 40 and world.player.vel.dot(p) > 0: dir = p.normalized(); sp = 50.0; tm = 0.4
 	elif tm <= 0:
 		tm = randf_range(0.8, 2.6); dir = Vector2.ZERO if randf() < 0.6 else Vector2.from_angle(randf() * TAU)
 		if position.distance_to(home) > (20.0 if safe else 60.0): dir = (home - position).normalized()
@@ -37,5 +54,5 @@ func tick(dt: float) -> void:
 	if safe and not world.story.inside(world.m.herd.pen, position): position = was; dir = -dir
 	if safe and home.distance_to(position) > 20: home = position
 	var moving := position.distance_to(was) > 0.05
-	spr.frame = 1 + int(an * (9 if sp > 30 else 4)) % 2 if moving else (3 if id in ["sheep", "goat"] and fmod(an, 4) > 2 else 0)
+	spr.frame = 1 + int(an * (9 if sp > 30 else 5)) % (4 if id == "cat" else 2) if moving else (3 if id in ["sheep", "goat"] and fmod(an, 4) > 2 else 0)
 	if absf(dir.x) > 0.1: spr.scale.x = signf(dir.x)

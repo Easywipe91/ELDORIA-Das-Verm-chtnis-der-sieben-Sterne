@@ -6742,5 +6742,41 @@
  "fish_sold": [
   "Fisch gefangen: +%d Münzen",
   "Fish caught: +%d coins"
+ ],
+ "oskar_dog": [
+  "Na, Flocke? Genug Abenteuer für heute? Komm, es gibt Suppe.",
+  "Well, Flocke? Enough adventure for today? Come, there's soup."
+ ],
+ "pet_cat": [
+  "Die Katze schnurrt und läuft dir nach.",
+  "The cat purrs and follows you."
+ ],
+ "pet_hen": [
+  "Das Huhn plustert sich auf. Es mag dich.",
+  "The hen fluffs up. It likes you."
+ ],
+ "pet_duck": [
+  "Die Ente schnattert zufrieden.",
+  "The duck quacks happily."
+ ],
+ "pet_sheep": [
+  "Weich wie eine Wolke.",
+  "Soft as a cloud."
+ ],
+ "pet_goat": [
+  "Die Ziege knabbert an deinem Ärmel.",
+  "The goat nibbles on your sleeve."
+ ],
+ "pet_frog": [
+  "Glitschig. Aber irgendwie nett.",
+  "Slippery. But kind of nice."
+ ],
+ "pet_camel": [
+  "Das Kamel seufzt tief und schließt die Augen.",
+  "The camel sighs deeply and closes its eyes."
+ ],
+ "pet_dog": [
+  "Flocke wedelt mit dem ganzen Hund.",
+  "Flocke wags her entire body."
  ]
 }

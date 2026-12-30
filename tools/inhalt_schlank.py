@@ -134,6 +134,11 @@ T(fynn_after=["Wenn ich groß bin, werde ich wie du.","When I grow up, I'll be l
 for k in L:      # Zahlen und Belohnungen in den Sätzen der gekürzten Quests
     if k.split("_")[0] in("nara","taria","talia","zahra"):
         for i in(0,1): L[k][i]=L[k][i].replace(" 4 "," 3 ").replace("mir 4?","mir 3?").replace("me 4?","me 3?").replace("alle vier","alle drei").replace("all four","all three").replace("Der Ring der Magie ist für dich.","Dieses Amulett der Weisheit ist für dich.").replace("The Ring of Magic is yours.","This Amulet of Wisdom is yours.").replace("Der Ring des Glücks gehört dir.","Der Wiederbelebungskristall gehört dir.").replace("The Ring of Luck is yours.","This Revival Crystal is yours.")
+N["oskar"]["rules"].insert(-1,{"if":["comp:dog"],"say":["oskar_dog"],"do":["comp:dog"]})
+T(oskar_dog=["Na, Flocke? Genug Abenteuer für heute? Komm, es gibt Suppe.","Well, Flocke? Enough adventure for today? Come, there's soup."],
+ pet_cat=["Die Katze schnurrt und läuft dir nach.","The cat purrs and follows you."],pet_hen=["Das Huhn plustert sich auf. Es mag dich.","The hen fluffs up. It likes you."],pet_duck=["Die Ente schnattert zufrieden.","The duck quacks happily."],
+ pet_sheep=["Weich wie eine Wolke.","Soft as a cloud."],pet_goat=["Die Ziege knabbert an deinem Ärmel.","The goat nibbles on your sleeve."],pet_frog=["Glitschig. Aber irgendwie nett.","Slippery. But kind of nice."],
+ pet_camel=["Das Kamel seufzt tief und schließt die Augen.","The camel sighs deeply and closes its eyes."],pet_dog=["Flocke wedelt mit dem ganzen Hund.","Flocke wags her entire body."])
 def geben(d):      # Belohnungen in Hinweisen und Szenen
     if isinstance(d,dict): return {k:geben(v) for k,v in d.items()}
     if isinstance(d,list): return [geben(v) for v in d]

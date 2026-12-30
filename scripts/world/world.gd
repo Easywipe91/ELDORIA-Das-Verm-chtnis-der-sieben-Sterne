@@ -557,6 +557,22 @@ func target(looks := false) -> Prop:
 		if dd < bd: bd = dd; best = p
 	return best
 
+## Tier vor Kael, das sich streicheln lässt: Dorftiere und der Hund, der ihn begleitet
+func pet_target() -> Actor:
+	var f: Vector2 = player.position + player.face * 9; var best: Actor = null; var bd := 17.0
+	for e in ents.get_children():
+		if not (e is Critter and e.can_pet() or e == mate and mate.id == "dog") or e.is_queued_for_deletion(): continue
+		var dd: float = minf(e.position.distance_to(f), e.position.distance_to(player.position) + 4)
+		if dd < bd: bd = dd; best = e
+	return best
+func pet(e: Actor) -> void:
+	player.face = Actor.four(e.position - player.position, player.face); player.set_state(Player.S.PET)
+	if e is Critter: e.pet()
+	Sfx.play("wuff" if e.id == "dog" else "feder")
+	for i in 3: var h := fx("liebe", e.position + Vector2((i - 1) * 6, -15)); h.t = -i * 0.22
+	Game.stat("pet")
+	if not Game.flag("pet_" + e.id): Game.set_flag("pet_" + e.id); Game.toast.emit(Game.t("pet_" + e.id))
+
 func front_gate() -> String:
 	var q := player.position + Vector2(0, -4) + player.face * 12
 	return gate_at(Vector2i(floori(q.x / 16), floori(q.y / 16)))
@@ -567,6 +583,8 @@ func interact() -> void:
 	var p := target()
 	if p == null:
 		if not hunt.is_empty(): _hunt_dig(); return
+		var tier := pet_target()
+		if tier: pet(tier); return
 		if mate and Game.s.guest != "" and mate.position.distance_to(player.position) < 30: Sfx.play("ok"); talk.emit(mate.id, [Game.guest_line()], []); return
 		if mate and mate.position.distance_to(player.position) < 30 and foes().filter(func(e): return e.position.distance_to(player.position) < 120).is_empty(): Sfx.play("ok"); talk.emit("" if mate.id == "dog" else mate.id, ["bye_" + mate.id], ["comp:" + mate.id]); return
 		p = target(true)      # Möbel und Kleinkram: ein kurzer Gedanke

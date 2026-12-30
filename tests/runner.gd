@@ -1774,8 +1774,15 @@ func neu_test() -> void:
 	p = arena_(); Game.s.comp = "elira"; W.sync_mate(); Game.s.hp = 1; step(400); ok(Game.s.hp > 1, "Elira heilt")
 	p = arena_("t_hall"); Game.s.comp = "dog"; W.sync_mate(); W.drop("coin", p.position + Vector2(60, 0)); var c0: int = Game.s.coins; step(120); ok(Game.s.coins > c0, "Flocke holt Beute")
 	W.mate.position = p.position + p.face * 12; for f in W.foes(): f.free()
+	tap("interact"); step(3); ok(p.state == Player.S.PET and Game.flag("pet_dog") and not M.dialog.open, "Flocke lässt sich streicheln"); step(90)
+	Game.s.comp = "liora"; W.sync_mate(); W.mate.position = p.position + p.face * 12
 	tap("interact"); step(3); while M.dialog.open: tap("interact")
 	ok(Game.s.comp == "" and W.mate == null, "Begleiter lässt sich verabschieden")
+	p = arena_("hainfurt", Vector2(300, 200)); p.face = Vector2.RIGHT
+	for q in ["cat", "hen", "duck", "sheep", "goat", "frog", "camel"]:
+		var k := Critter.new(q); k.world = W; W.ents.add_child(k); k.position = p.position + Vector2(14, 0); k.home = k.position
+		for f in W.ents.get_children(): if f is Critter and f != k: f.free()
+		W.pet(W.pet_target()); step(20); ok(Game.flag("pet_" + q) and k.happy > 0 and Game.lang.has("pet_" + q), "streicheln: " + q); step(70); ok(p.state == Player.S.MOVE, "danach geht es weiter")
 	# Spiegel der Erinnerung
 	p = arena_("glutheim", Vector2(200, 290)); Game.set_flag("boss_dorngar"); M._cmd("replay:dorngar", 0); step(60); ok(W.id == "t_boss" and W.boss is Boss and W.replay == "dorngar", "Spiegel startet Dorngar")
 	while M.dialog.open: tap("interact")
