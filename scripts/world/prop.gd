@@ -123,7 +123,7 @@ func box() -> Rect2:
 	var base := Vector2(tile) * 16
 	_box = Rect2(base, Vector2(16, 16))
 	if spr == null or type in WHOLE or not solid and type != "clue": return _box
-	var k: String = spr.texture.resource_path
+	var k: String = spr.texture.get_meta("base", spr.texture.resource_path)
 	if not foot.has(k):
 		var im: Image = (load(spr.texture.get_meta("base")) if spr.texture.has_meta("base") else spr.texture).get_image(); if im.is_compressed(): im.decompress()
 		var w := im.get_width() / spr.hframes; var h := im.get_height() / spr.vframes; var y1 := -1; var l := w; var r := 0

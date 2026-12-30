@@ -227,8 +227,8 @@ def obelisk(z,i): F=["7c5c34","b49058","e0c088","fff0c8"];z.R(-11,0,22,4.4,F,run
 def duene(n,F,w,h,s):
     @wesen(n,w,h,1)
     def f(z,i):
-        R=Rn(n+s);b=w/2-1.6;H=h-4;z.A([(-b,1),(-b*.94,H*.45),(-b*.6,H*.86),(-b*.1,H),(b*.5,H*.82),(b*.92,H*.5),(b,1),(b*.5,0),(-b*.5,0)],F,True,rund=6);z.A([(b*.0,H*.96),(b*.5,H*.82),(b*.92,H*.5),(b,1),(b*.36,.6),(b*.2,H*.5)],F,True,ton=-.14,schatten=0,kontur=False,flach=.5)
-        for k in range(4): y=H*(.2+k*.18);z.D([(-b*.8+k*1.6,y),(-b*.2,y+2.2),(b*.3,y+.4),(b*.76-k,y+1.4)],[.4,.8,.8,.4],F,-.2)
+        R=Rn(n+s);b=w/2-1.6;H=h-4 if s!="x" else h-11;z.A([(-b,1),(-b*.82,H*.3),(-b*.5,H*.66),(-b*.2,H*.95),(b*.04,H),(b*.34,H*.76),(b*.74,H*.36),(b,1),(b*.5,0),(-b*.5,0)],F,True,rund=6);z.A([(b*.03,H*.97),(b*.34,H*.76),(b*.74,H*.36),(b,1),(b*.36,.6),(b*.02,H*.45)],F,True,ton=-.14,schatten=0,kontur=False,flach=.5)
+        for k in range(4): y=H*(.2+k*.18);z.D([(-b*(.72-k*.13),y),(-b*.2,y+2),(b*.1,y+.4)],[.4,.8,.4],F,-.2)
 SA=["8c5c30","c49050","e4bc7c","fce4b0","fff8dc"];duene("dune0",SA,38,34,"");duene("dune1",SA,38,34,"x");duene("sanddrift",SA,38,26,"");duene("drift",["88a8d0","c0d8f0","f0f8ff","ffffff","ffffff"],20,18,"")
 @wesen("schaedel",46,33,1)
 def schaedel(z,i): z.A([(-20,14),(-20,22),(-13,28.6),(0,30.4),(13,28.6),(20,22),(20,14),(13,9),(12,2),(-12,2),(-13,9)],KN,True,rund=7);[z.E(s*8.6,16,5,5,SW,flach=1,schatten=0) for s in(-1,1)];z.A([(-2,12),(2,12),(0,8)],SW,flach=1,schatten=0);[z.D([(x,1.4),(x,7)],.7,KN,-.5) for x in(-8,-4,0,4,8)];z.D([(6,29),(9,24),(7,22)],.6,KN,-.4);z.E(-19,1.6,4,1.8,SA,rund=1);z.E(17,1.4,5,1.8,SA,rund=1)

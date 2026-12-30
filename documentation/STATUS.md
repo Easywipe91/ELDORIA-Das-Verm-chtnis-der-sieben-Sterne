@@ -1,4 +1,9 @@
-# Entwicklungsstand 1.4.0
+# Entwicklungsstand 2.0.0
+
+**2.0.0:** Das ganze Spiel neu gezeichnet, in doppelter Auflösung (Stil 2): 106 Figuren mit allen Bewegungen, 50 Gegner und Tiere, alle Bosse, 100 Gegenstände, Häuser aller Landschaften, Natur, Möbel, Rätselteile, Effekte und die Böden aller 189 Karten.
+- Entscheidung: `Game.tex()` nimmt `assets/hd/<name>.png`, falls vorhanden, und meldet die alten Maße. Spielregeln, Kollisionen, Kamera und Spielstände bleiben dadurch gleich.
+- Von den großen Karten bleiben nur die letzten acht im Speicher, die Weltkarte nutzt die kleinen Fassungen.
+- „Weich aus“ zeigt jetzt ganzzahlig vergrößerte, volle Auflösung statt 320×180.
 
 **1.4.0:** Übergänge geglättet, roter Faden sichtbar.
 - Endet eine Szene im Schwarzen, bleibt es schwarz, bis die nächste Karte steht. Beginnt eine Szene im Schwarzen, startet sie, bevor man die Karte sieht. Nach dem Laden springt die Blende nicht mehr.

@@ -103,7 +103,7 @@ def bake(k):
         if qs.any(): r_=np.hypot((xx%224-112),(yy%160-80)*1.5);v=np.sin(r_*.3+wob*5);d=edt(qs);mal(a,qs,fein(ramp("a87838","c08c48","d4a45c"),8),np.where(d<=2,.1,.45+v*.22+(hol-.5)*.12))
         gm=gf(up("g").astype(float),5.2)+wob*.2>.5
         if gm.any():
-            HI=fein(SKYB if th!="void" else ramp("0c0818","140e28","20143c","341c54","5c3080"),9);n=gf(vnoise(h,w,92,rng)*.62+vnoise(h,w,36,rng)*.38,5);mal(a,gm,HI,np.clip((n-.32)*2.1,0,.99));E=fein(ramp("40303a","64483c","8c6848"),8);lim=22+vnoise(h,w,14,rng)*22;z=np.full((h,w),99)
+            HI=fein(SKYB if th!="void" else ramp("0c0818","140e28","20143c","341c54","5c3080"),9);n=gf(vnoise(h,w,84,rng)*.55+vnoise(h,w,40,rng)*.45,4);n=(n-n[gm].mean())/(n[gm].std()+.01);mal(a,gm,HI,np.clip(.42+n*.2,0,.88));E=fein(ramp("40303a","64483c","8c6848"),8);lim=22+vnoise(h,w,14,rng)*22;z=np.full((h,w),99)
             for q in range(44): z=np.where(gm&(z==99)&np.roll(~gm,q+1,0)&(yy>q),q,z)
             e=gm&(z<lim);v=.72-z/44*.7+(vnoise(h,w,7,rng)-.5)*.4;v=np.where(((xx+(z//7)*5)%13==0)|(z%9==8),v-.22,v);mal(a,e,E,v);e=gm&(z<4);a[e,:3]=GR[th][0][:3];o=(~gm)&np.roll(gm,2,0);a[o,:3]=G[7]
             u=gm&(z>=lim)&(z<lim+2);a[u,:3]=E[0]

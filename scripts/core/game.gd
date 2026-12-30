@@ -73,6 +73,10 @@ func tex(n: String) -> Texture2D:
 	else: _tex[n] = load("res://assets/%s.png" % n)
 	return _tex[n]
 var _karten: Array[String] = []
+var _klein := {}
+func klein(n: String) -> Texture2D:      # kleine Fassung für die Weltkarte, bleibt im Speicher
+	if not _klein.has(n): _klein[n] = load("res://assets/%s.png" % n)
+	return _klein[n]
 
 # --- Spielstand -------------------------------------------------------------
 func new_state() -> void:

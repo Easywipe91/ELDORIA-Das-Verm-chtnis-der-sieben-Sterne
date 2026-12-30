@@ -1,6 +1,6 @@
 # ELDORIA – Das Vermächtnis der sieben Sterne
 
-2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **1.4.0**: neun Regionen mit 17 Zwischengebieten, dreizehn Dungeons, vierzehn Hauptbosse, 16 Nebenquests, drei Enden. Spielzeit und Schwierigkeit sind noch nicht mit echten Spielern erprobt.
+2D-Action-Adventure in Godot 4.5.1 (GDScript). Stand **2.0.0**: neun Regionen mit 17 Zwischengebieten, dreizehn Dungeons, vierzehn Hauptbosse, 16 Nebenquests, drei Enden. Spielzeit und Schwierigkeit sind noch nicht mit echten Spielern erprobt.
 Was fertig ist und was fehlt: [documentation/STATUS.md](documentation/STATUS.md)
 
 ## Steuerung
@@ -36,4 +36,4 @@ Geheimes Ende: alle Sternensplitter, alle optionalen Dungeons, fünf besondere G
 Texte, Items, Gegner, Dialoge, Läden und Karten stehen in `tools/gen_data.py`.
 Gebiete, Szenen und Ziele der Geschichte stehen in `tools/inhalt_reise.py`.
 Danach im Projektordner: `python3 tools/gen_data.py && python3 tools/gen_maps.py`.
-Items: `tools/inhalt_items.py`, Dungeons: `inhalt_dungeons.py`, Nebenquests: `inhalt_quests.py`. Grafik, Schrift, Audio: `tools/gen_art.py`, `gen_figuren.py`, `gen_dungeons.py`, `gen_neu.py` (Tiere, Gegner), `gen_dinge.py` (Möbel, Dinge), `gen_font.py`, `gen_audio.py`, `gen_klang.py` (Musik), `gen_sfx.py` (kurze Geräusche) (numpy, scipy, Pillow, ffmpeg).
+Items: `tools/inhalt_items.py`, Dungeons: `inhalt_dungeons.py`, Nebenquests: `inhalt_quests.py`. Grafik, Schrift, Audio: `tools/gen_art.py`, `gen_figuren.py`, `gen_dungeons.py`, `gen_neu.py` (Tiere, Gegner), `gen_dinge.py` (Möbel, Dinge), `gen_font.py`, `gen_audio.py`, `gen_klang.py` (Musik), `gen_sfx.py` (kurze Geräusche). Seit 2.0.0 kommt das sichtbare Bild aus `assets/hd` (doppelt so fein): `tools/stil2/figuren.py`, `tiere.py`, `bosse.py`, `umwelt.py`, `symbole.py`, `karten.py`; die alten Bilder bleiben als Maß für Größen und Standflächen (numpy, scipy, Pillow, ffmpeg).
