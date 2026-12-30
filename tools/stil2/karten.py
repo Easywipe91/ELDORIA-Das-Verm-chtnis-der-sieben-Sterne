@@ -183,10 +183,12 @@ def bake(k):
             if not isw[y,x] and x>0 and isw[y,x-1] and temp: dunkel(a,Y,Y+T,X,X+5,.68);dunkel(a,Y,Y+T,X+5,X+9,.86)
             if g[y,x]=="O": a[Y:Y+T,X:X+T,:3]=(12,10,22);a[Y+23:Y+T,X:X+T,:3]=S[3];a[Y+23:Y+25,X:X+T,:3]=S[7];a[Y+31,X:X+T,:3]=S[1]
     fr=[q for q in sorted(m.get("warp",{})) if g[int(q.split(",")[1]),int(q.split(",")[0])]=="O"]
-    def balken(x,y,b,hh): x1,y1=max(0,x),max(0,y);a[y1:y+hh,x1:x+b,:3]=S[5];a[y1:y+2,x1:x+b,:3]=S[8];a[max(0,y+hh-2):y+hh,x1:x+b,:3]=S[1];a[y1:y+hh,x1:x1+2,:3]=S[7];a[y1:y+hh,max(0,x+b-2):x+b,:3]=S[2]
+    def balken(x,y,b,hh):
+        if y+hh<=2: return      # Tor am oberen Kartenrand: Balken liegt außerhalb
+        x1,y1=max(0,x),max(0,y);a[y1:y+hh,x1:x+b,:3]=S[5];a[y1:max(y1,y+2),x1:x+b,:3]=S[8];a[max(0,y+hh-2):y+hh,x1:x+b,:3]=S[1];a[y1:y+hh,x1:x1+2,:3]=S[7];a[y1:y+hh,max(0,x+b-2):x+b,:3]=S[2]
     if fr:
         X,Y=(int(v)*T for v in fr[0].split(","))
-        a[max(0,Y-26):Y+2,X:X+64,:3]=(12,10,22)
+        a[max(0,Y-26):max(0,Y+2),X:X+64,:3]=(12,10,22)
         for sx in(X-13,X+64):
             balken(sx,Y-24,13,56)
             for j in range(-14,30,11): 0<=Y+j<h and a.__setitem__((Y+j,slice(max(0,sx+1),sx+12),slice(0,3)),S[2])

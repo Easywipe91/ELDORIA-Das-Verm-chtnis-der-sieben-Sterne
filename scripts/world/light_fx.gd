@@ -39,11 +39,22 @@ var post: ColorRect
 var rays: Node2D
 var t := 0.0
 
+## Nur einmal je Spielstart anlegen: Ein neuer Shader müsste bei jedem Kartenwechsel neu übersetzt werden, das hält das Spiel an.
+static var _sh: Shader
+static var _zufall: ImageTexture
+static var _licht: CanvasItemMaterial
+static func rauschen() -> ImageTexture:
+	if _zufall == null:
+		var im := Image.create(64, 64, false, Image.FORMAT_L8); var rn := RandomNumberGenerator.new(); rn.seed = 7
+		for y in 64: for x in 64: im.set_pixel(x, y, Color.from_hsv(0, 0, rn.randf()))
+		_zufall = ImageTexture.create_from_image(im)
+	return _zufall
+
 func _init() -> void:
 	z_index = 15
+	if _sh == null: _sh = Shader.new(); _sh.code = POST; _licht = CanvasItemMaterial.new(); _licht.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	rays = Node2D.new()
-	rays.material = CanvasItemMaterial.new()
-	rays.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	rays.material = _licht
 	rays.draw.connect(_rays)
 	add_child(rays)
 	var l := CanvasLayer.new()
@@ -51,15 +62,10 @@ func _init() -> void:
 	add_child(l)
 	post = ColorRect.new()
 	post.size = Vector2(320, 180)
-	var sh := Shader.new()
-	sh.code = POST
 	var sm := ShaderMaterial.new()
-	sm.shader = sh
+	sm.shader = _sh
 	post.material = sm
-	var im := Image.create(64, 64, false, Image.FORMAT_L8)
-	var rn := RandomNumberGenerator.new(); rn.seed = 7
-	for y in 64: for x in 64: im.set_pixel(x, y, Color.from_hsv(0, 0, rn.randf()))
-	sm.set_shader_parameter("zufall", ImageTexture.create_from_image(im))
+	sm.set_shader_parameter("zufall", rauschen())
 	l.add_child(post)
 
 func tick(dt: float) -> void:

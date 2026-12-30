@@ -124,6 +124,7 @@ func box() -> Rect2:
 	_box = Rect2(base, Vector2(16, 16))
 	if spr == null or type in WHOLE or not solid and type != "clue": return _box
 	var k: String = spr.texture.get_meta("base", spr.texture.resource_path)
+	if foot.is_empty(): for q in Game.foot: foot["res://assets/sprites/%s.png" % q] = Game.foot[q]      # vorab gemessen (tests: --fuss)
 	if not foot.has(k):
 		var im: Image = (load(spr.texture.get_meta("base")) if spr.texture.has_meta("base") else spr.texture).get_image(); if im.is_compressed(): im.decompress()
 		var w := im.get_width() / spr.hframes; var h := im.get_height() / spr.vframes; var y1 := -1; var l := w; var r := 0

@@ -47,6 +47,8 @@ func run() -> void:
 	if a.has("--s"): shard_test()
 	if a.has("--objekte"): objects_test()
 	if a.has("--hang"): hang_test()
+	if a.has("--lade"): await lade_test()
+	if a.has("--fuss"): fuss_liste()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -1715,6 +1717,11 @@ func bilder() -> void:
 				for o in W.props: if o.solid and W.solids.get(o.tile) == o and o.type != "tree":
 					var li := Line2D.new(); var b: Rect2 = o.box(); li.points = PackedVector2Array([b.position, Vector2(b.end.x, b.position.y), b.end, Vector2(b.position.x, b.end.y), b.position]); li.width = 1; li.default_color = Color.RED; li.z_index = 50; W.over.add_child(li)
 				continue
+			if n_.begins_with("dia."):      # Bild aus Vorspann (i) oder Ende (a, b, c)
+				var dq := n_.split("."); M.menu.close()
+				if dq[1] == "i": M.menu.intro_i = int(dq[2]); M.menu.push("intro")
+				else: M.menu.push("ending", {"e": dq[1], "p": int(dq[2])})
+				M.menu.t = float(dq[3]) if dq.size() > 3 else 3.0; step(2); await snap("%s_%02d" % [a[0], k], true); k += 1; continue
 			if n_.begins_with("menu"): M.menu.show_menu(n_.substr(4)) if M.menu.has_method("show_menu") else M.menu.push(n_.substr(4)); step(20); await snap("%s_%d" % [a[0], k], true); k += 1; continue
 			for i in int(n_.split("+")[0]): step(1, Array(n_.split("+").slice(1)) + (["interact"] if M.dialog.open and frames % 60 == 0 else []))
 			await snap("%s_%d" % [a[0], k], true); k += 1
@@ -2025,3 +2032,23 @@ func hang_test() -> void:
 		printerr("  %s: Ziel %s %.1f ms, Faden %.1f ms, Speichern %.1f ms, Schritt im Mittel %.2f, längster %.1f ms bei %d" % [k, z, f0, f, sv, su / 700, mx, wo])
 		if f > 12 or mx > 20: grob += 1
 	ok(grob == 0, "keine Aussetzer (%d Stellen)" % grob)
+
+## Misst, wie lange ein Kartenwechsel den Hauptfaden anhält (mit echter Grafik starten).
+func lade_test() -> void:
+	start_at(1); Game.s.quests = {"main": 0}
+	for k in ["haus0", "hainfurt", "haus0", "hainfurt", "forest", "muehlbach"]:
+		var a := Time.get_ticks_usec(); M.enter(k, Vector2(Game.maps[k].start[0] * 16 + 8, Game.maps[k].start[1] * 16) if Game.maps[k].has("start") else Vector2(150, 130)); var b := Time.get_ticks_usec()
+		step(1); var c := Time.get_ticks_usec(); W.route(W.player.position, W.player.position + Vector2(200, 90)); for q in W.props: q.box()
+		printerr("%s: laden %.1f ms, erster Schritt %.1f, Standflächen %.1f" % [k, (b - a) / 1000.0, (c - b) / 1000.0, (Time.get_ticks_usec() - c) / 1000.0])
+		var bz := []      # Dauer der ersten Bilder nach dem Wechsel, dann das Wasser ins Bild holen
+		for i in 8:
+			if i == 5: W.player.position = Vector2(20 * 16, 17 * 16) if k == "hainfurt" else W.player.position
+			var z := Time.get_ticks_usec(); step(1); await RenderingServer.frame_post_draw; bz.append(int((Time.get_ticks_usec() - z) / 1000.0))
+		printerr("    Bilder: ", bz)
+
+## Schreibt die Breite aller Standflächen nach data/foot.json, damit das Spiel sie nicht aus den Bildern messen muss.
+func fuss_liste() -> void:
+	Prop.foot.clear(); start_at(8)
+	for k in Game.maps: arena_(k, Vector2(150, 130)); for q in W.props: q.box()
+	var o := {}; for k in Prop.foot: if k != "": o[k.trim_prefix("res://assets/sprites/").trim_suffix(".png")] = Prop.foot[k]
+	var f := FileAccess.open("res://data/foot.json", FileAccess.WRITE); f.store_string(JSON.stringify(o)); f.close(); printerr("Standflächen: ", o.size())

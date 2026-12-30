@@ -13,9 +13,11 @@ var b: Variant = null
 var stark := 1.0
 var tot := 0.0
 
+static var _mat: CanvasItemMaterial
 func _init(w: World) -> void:
 	world = w; z_index = 3; t = len_
-	var m := CanvasItemMaterial.new(); m.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED; material = m
+	if _mat == null: _mat = CanvasItemMaterial.new(); _mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	material = _mat
 
 func _at(v: Variant) -> Vector2: return (v.position + Vector2(0, -11)) if v is Node2D else v
 

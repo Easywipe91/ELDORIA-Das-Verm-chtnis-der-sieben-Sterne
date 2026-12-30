@@ -303,7 +303,8 @@ func _intro() -> void:
 		for i in 7: var a := i * TAU / 7 + t * 0.6; draw_circle(c + Vector2.from_angle(a) * 30, 1.5, Color(1, 0.95, 0.6, 0.5 + 0.5 * sin(t * 3 + i)))
 		icon(c - Vector2(20, 20), "amulet", 2.5)
 	elif intro_i == 2:      # Schattenfetzen ziehen mit
-		for i in 26: draw_circle(Vector2(fposmod(i * 47.0 - t * 26, 340) - 10, 104 + sin(t * 2 + i * 1.7) * 7), 5 + i % 4, Color(0.12, 0.03, 0.2, 0.34))
+		for i in 34:
+			var r := 13.0 + i * 7 % 11; draw_texture_rect(Game.tex("sprites/light"), Rect2(Vector2(fposmod(i * 47.0 - t * (20 + i % 5 * 4), 380) - 30, 106 + sin(t * 2 + i * 1.7) * 7) - Vector2(r * 1.7, r), Vector2(r * 3.4, r * 2)), false, Color(0.1, 0.02, 0.18, 0.75))
 	if t > 0.8: glyph(Vector2(298, 164), "interact")
 
 func _ending(tp: Dictionary) -> void:
@@ -337,10 +338,10 @@ func _slide(s: Array) -> void:
 		var p: Vector2 = Vector2(q[1], q[2]) + (f.size - Vector2(320, 180)) / 2
 		var big_: bool = q[0] in ["CORE", "SHIP", "dog", "MORVATH"]
 		var tx := Game.tex("sprites/" + (q[0].to_lower() if q[0] != "kael" else Game.kael()))
-		var sz: Vector2 = Vector2(tx.get_width() / {"CORE": 3, "SHIP": 1, "dog": 2, "MORVATH": 4}[q[0]], tx.get_height()) if big_ else Vector2(22, 28)
+		var sz: Vector2 = Vector2(tx.get_width() / {"CORE": 3, "SHIP": 1, "dog": 2, "MORVATH": 4}[q[0]], tx.get_height()) if big_ else Vector2(32, 32)
 		var fr := Vector2((1 + int(t * 9) % 8 if q[4] else 0), q[3]) if not big_ else Vector2.ZERO
 		if q[4]: p.x -= minf(t, 14) * 3
-		things.append([p.y + o.y, tx, Rect2((p - Vector2(sz.x / 2, sz.y)).round(), Vector2(-sz.x if q[4] else sz.x, sz.y)), Rect2(Vector2.ZERO, sz) if big_ else Rect2(fr * 32 + Vector2(5, 4), sz)])   # Gehende laufen nach links
+		things.append([p.y + o.y, tx, Rect2((p - Vector2(sz.x / 2, sz.y)).round(), Vector2(-sz.x if q[4] else sz.x, sz.y)), Rect2(Vector2.ZERO, sz) if big_ else Rect2(fr * 32, sz)])   # Gehende laufen nach links
 	things.sort_custom(func(a, b): return a[0] < b[0])
 	for q in things: if q[2].abs().intersects(Rect2(Vector2.ZERO, f.size)): draw_texture_rect_region(q[1], q[2], q[3], s[2])
 	draw_set_transform(Vector2.ZERO)

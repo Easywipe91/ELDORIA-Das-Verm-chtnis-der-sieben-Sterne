@@ -25,12 +25,13 @@ var _tex := {}
 
 var scenes := {}
 var steps := {}
+var foot := {}                   # Breite der Standflächen je Bild
 var flag_n := 0                 # zählt jede Änderung, damit Karten nur dann nachsehen
 ## Bildzahl mehrteiliger Weltobjekte
 const sheets := {"bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
 
 func _ready() -> void:
-	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap"]:
+	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap", "foot"]:
 		set(n, JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % n)))
 	if not OS.get_locale_language() == "de": set_.lang = 1
 	load_settings()

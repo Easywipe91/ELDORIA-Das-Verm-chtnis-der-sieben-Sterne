@@ -122,6 +122,7 @@ func load_map(i: String, pos: Vector2) -> void:
 					var o := LightOccluder2D.new(); o.occluder = OccluderPolygon2D.new()
 					o.occluder.polygon = PackedVector2Array([Vector2(2, 8), Vector2(14, 8), Vector2(14, 14), Vector2(2, 14)]); o.position = Vector2(x, y) * 16; add_child(o)
 	story = Story.new(); add_child(story); story.setup(self)
+	warm = []; if fancy: _aufwaermen()
 	faden = Faden.new(self); over.add_child(faden); glide = Vector2.ZERO
 	for e in m.ent: _spawn_ent(e)
 	sync_mate()
@@ -468,6 +469,8 @@ func tick(dt: float) -> void:
 	shake_ = maxf(0, shake_ - dt * 18)
 	if freeze > 0: freeze -= dt; _apply_cam(); return
 	age += dt
+	if age > 0.25 and not warm.is_empty(): for q in warm: q.queue_free()
+	if age > 0.25: warm = []
 	Game.s.time += dt
 	Game.s.clock = fmod(Game.s.clock + dt / 30.0, 24.0)
 	slow_t = maxf(0, slow_t - dt)
@@ -1109,14 +1112,22 @@ float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(
 void fragment(){ vec2 p=floor(w*2.0)*0.5; vec2 q=p/vec2(15.0,8.0); q+=vec2(n(p/22.0+TIME*0.22),n(p/19.0-TIME*0.19))*2.4;
 	float a=abs(n(q+vec2(TIME*0.3,0.0))-0.5), b=abs(n(q*1.7-vec2(TIME*0.24,TIME*0.12))-0.5);
 	float k=smoothstep(0.07,0.0,a)*0.75+smoothstep(0.05,0.0,b)*0.4; COLOR=vec4(COLOR.rgb,k*COLOR.a); }"""
+static var _welle: ShaderMaterial
+## Alle Effekte einmal winzig im Bild zeigen, solange es beim Kartenwechsel dunkel ist: Die Grafikkarte übersetzt sie dann und nicht mitten im Spiel.
+func _aufwaermen() -> void:
+	for mt in [_welle, wind(1.0)]:
+		for bild in [null, Game.tex("sprites/light")]:
+			var s := Node2D.new(); s.material = mt; s.position = player.position; s.modulate.a = 0.01
+			s.draw.connect(func(): if bild: s.draw_texture_rect(bild, Rect2(0, 0, 1, 1), false) else: s.draw_rect(Rect2(0, 0, 1, 1), Color.WHITE))
+			add_child(s); warm.append(s)
+var warm := []
 func _wellen() -> void:
 	var fl := []
 	for y in size.y: for x in size.x: if tiles[y][x] == "~" or theme == "ash" and tiles[y][x] == "l": fl.append(Rect2(x * 16, y * 16, 16, 16))
+	if _welle == null:
+		_welle = ShaderMaterial.new(); _welle.shader = Shader.new(); _welle.shader.code = WELLEN; _welle.set_shader_parameter("zufall", LightFx.rauschen())
 	if fl.is_empty(): return
-	var q := Node2D.new(); q.z_index = -5; var sm := ShaderMaterial.new(); sm.shader = Shader.new(); sm.shader.code = WELLEN
-	var im := Image.create(64, 64, false, Image.FORMAT_L8); var rn := RandomNumberGenerator.new(); rn.seed = 11
-	for y in 64: for x in 64: im.set_pixel(x, y, Color.from_hsv(0, 0, rn.randf()))
-	sm.set_shader_parameter("zufall", ImageTexture.create_from_image(im)); q.material = sm
+	var q := Node2D.new(); q.z_index = -5; q.material = _welle
 	var c := Color(1.0, 0.55, 0.15, 0.4) if theme == "ash" else Color(0.65, 0.9, 1.0, 0.25)
 	q.draw.connect(func(): for r in fl: q.draw_rect(r, c))
 	add_child(q)

@@ -1,4 +1,9 @@
-# Entwicklungsstand 2.0.1
+# Entwicklungsstand 2.0.2
+
+**2.0.2:** Hänger beim Kartenwechsel behoben.
+- Ursache (aus Jans Aufnahme): Nachbearbeitung und Wasserwellen legten je Karte einen neuen Shader an, die Grafikkarte übersetzte ihn beim ersten Zeigen neu. Shader und Materialien sind jetzt statisch, `World._aufwaermen` zeigt sie einmal im Dunkeln.
+- Standflächen stehen fertig in `data/foot.json` (`--fuss` erzeugt sie neu, nötig nach neuen Dingen). Messung: `--lade`, `--hang`.
+- Vorspann und Enden zeigen ganze Figuren, heller Streifen auf den Himmelsinseln entfernt.
 
 **2.0.1:** Rückmeldungen zu 2.0.0.
 - Kein Bild ragt mehr über seinen Rahmen (`passen()` in tools/stil2/tiere.py misst und verkleinert), Porträts zeigen die ganze Frisur.
