@@ -10,7 +10,7 @@ var an := randf() * 3
 var happy := 0.0            # wird gerade gestreichelt oder freut sich noch
 var fond := 0.0             # zutraulich: läuft Kael eine Weile nach
 var dash := 0.0             # in die Enge getrieben: bricht Richtung Gatter aus
-const SHEETS := {"sheep": [4, 7], "hen": [3, 4], "cat": [5, 6], "goat": [4, 7], "frog": [3, 4], "camel": [3, 9], "duck": [3, 4]}
+const SHEETS := {"sheep": [4, 7], "hen": [3, 4], "cat": [5, 6], "goat": [4, 7], "frog": [3, 4], "camel": [3, 9], "duck": [3, 4], "dachs": [3, 9]}
 
 func _init(i: String) -> void:
 	id = i; kind = 1; hw = 5; bh = 6
@@ -40,7 +40,7 @@ func tick(dt: float) -> void:
 		dir = (q - position).normalized(); sp = 46.0; tm = 0.3; home = position
 	elif herd and dash > 0: dash -= dt; dir = (gate - position).normalized(); sp = 58.0; home = position
 	elif herd and not safe and p.length() < 44: dir = p.normalized(); sp = 62.0; tm = 0.25; home = position
-	elif not herd and fond > 0 and id in ["cat", "hen", "duck", "goat", "sheep"]:      # zutraulich: kommt mit
+	elif not herd and fond > 0 and id in ["cat", "hen", "duck", "goat", "sheep", "dachs"]:      # zutraulich: kommt mit
 		dir = -p.normalized() if p.length() > 26 else Vector2.ZERO; sp = 58.0; home = position; tm = 0.4
 	elif not herd and p.length() < 13 and id in ["hen", "duck", "frog"] and world.player.vel.length() > 40 and world.player.vel.dot(p) > 0: dir = p.normalized(); sp = 50.0; tm = 0.4
 	elif tm <= 0:

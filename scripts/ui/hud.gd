@@ -71,7 +71,7 @@ func _talkers() -> void:
 		draw_set_transform(Vector2(floorf((Game.view.x - 320) / 2), 0))
 		draw_rect(Rect2(28, y, 264, h), Color(0.06, 0.04, 0.14, 0.86 * a)); draw_rect(Rect2(28, y, 264, 1), Color(0.55, 0.45, 0.75, a))
 		var dg: bool = bark[0].begins_with("dog")
-		draw_texture_rect_region(Game.tex("sprites/dog" if dg else "sprites/" + Game.npcs[bark[0]].look), Rect2(32, y + 3, 28, 22) if not dg else Rect2(32, y + 7, 26, 18), Rect2(6, 2, 20, 16) if not dg else Rect2(0, 0, 16, 11), Color(1, 1, 1, a))
+		draw_texture_rect_region(Game.tex("sprites/dog" if dg else "sprites/" + Game.npcs[bark[0]].look), Rect2(32, y + 3, 28, 22) if not dg else Rect2(32, y + 7, 26, 18), Rect2(5, 0, 22, 17.3) if not dg else Rect2(0, 0, 16, 11), Color(1, 1, 1, a))
 		text(Vector2(66, y + 11), Game.t("n_" + bark[0]), Color(GOLD, a))
 		for i in ls.size(): text(Vector2(66, y + 22 + i * 11), ls[i], Color(INK, a))
 	draw_set_transform(Vector2.ZERO)

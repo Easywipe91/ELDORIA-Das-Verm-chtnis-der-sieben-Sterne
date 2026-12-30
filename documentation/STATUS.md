@@ -1,4 +1,11 @@
-# Entwicklungsstand 2.0.0
+# Entwicklungsstand 2.0.1
+
+**2.0.1:** Rückmeldungen zu 2.0.0.
+- Kein Bild ragt mehr über seinen Rahmen (`passen()` in tools/stil2/tiere.py misst und verkleinert), Porträts zeigen die ganze Frisur.
+- Bilder und Geräusche werden im Hintergrund vorgeladen (`Game.vorladen`); HD-Bilder kommen als Image ohne Umweg über die Grafikkarte.
+- Laufbilder mit erhobener Klinge (`kael_*_laden`), Aufstehen direkt aus dem Bett, Dachs im Dachsbau.
+- Kapitel 1: weniger und leichtere Gegner. Besiegte Gegner im Freien bleiben zehn Spielminuten weg (`Game.s.slain`). Nach Szenen ist der Umkreis frei (`World.luft`).
+- Dorngar: 64 statt 48 Leben, zielt voraus, neuer Dornenring, kürzere Pausen. Bosse lassen beim Phasenwechsel keine Herzen mehr fallen.
 
 **2.0.0:** Das ganze Spiel neu gezeichnet, in doppelter Auflösung (Stil 2): 106 Figuren mit allen Bewegungen, 50 Gegner und Tiere, alle Bosse, 100 Gegenstände, Häuser aller Landschaften, Natur, Möbel, Rätselteile, Effekte und die Böden aller 189 Karten.
 - Entscheidung: `Game.tex()` nimmt `assets/hd/<name>.png`, falls vorhanden, und meldet die alten Maße. Spielregeln, Kollisionen, Kamera und Spielstände bleiben dadurch gleich.

@@ -71,7 +71,6 @@ func hurt(dmg: int) -> String:
 		go("idle", 1.4)
 		Sfx.play("roar")
 		world.shake(7)
-		for x in [-24, 24]: world.drop("heart", world.near_free(Vector2(160 + x, 110)))
 		on_phase()
 	return "hit"
 

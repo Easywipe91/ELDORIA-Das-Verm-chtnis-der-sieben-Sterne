@@ -68,12 +68,42 @@ func tex(n: String) -> Texture2D:
 		if _karten.size() > 8: _tex.erase(_karten.pop_front())
 	var hd := "res://assets/hd/%s.png" % n
 	if ResourceLoader.exists(hd):      # doppelt so fein gezeichnet, zählt aber überall mit den alten Maßen
-		var im: Image = (ResourceLoader.load(hd, "", ResourceLoader.CACHE_MODE_IGNORE) as Texture2D).get_image()
+		_schloss.lock(); var im: Image = _bild.get(n); _bild.erase(n); _schloss.unlock()
+		if im == null: im = ResourceLoader.load(hd, "", ResourceLoader.CACHE_MODE_IGNORE)
 		var tx := ImageTexture.create_from_image(im); tx.set_size_override(im.get_size() / 2); tx.set_meta("base", "res://assets/%s.png" % n); _tex[n] = tx
 	else: _tex[n] = load("res://assets/%s.png" % n)
 	return _tex[n]
 var _karten: Array[String] = []
 var _klein := {}
+# Alle Figuren, Dinge und Geräusche im Hintergrund vorladen, damit mitten im Spiel nichts stockt.
+var _bild := {}
+var _offen: Array[String] = []
+var _ton := []
+var _schloss := Mutex.new()
+var _lader := -1
+func vorladen() -> void:
+	if _lader >= 0: return
+	for f in DirAccess.get_files_at("res://assets/hd/sprites"):
+		var n := "sprites/" + f.trim_suffix(".import").trim_suffix(".png")
+		if not n in _offen: _offen.append(n)
+	_lader = WorkerThreadPool.add_task(_laden.bind(_offen.duplicate()), false, "Bilder")
+func _laden(namen: Array) -> void:
+	for n in namen:
+		if _ende: return
+		var im = ResourceLoader.load("res://assets/hd/%s.png" % n, "", ResourceLoader.CACHE_MODE_IGNORE)
+		_schloss.lock(); _bild[n] = im; _schloss.unlock()
+	for f in DirAccess.get_files_at("res://assets/audio"):
+		if _ende: return
+		if f.ends_with(".wav.import"): _ton.append(load("res://assets/audio/" + f.trim_suffix(".import")))
+var _ende := false
+func _process(_dt: float) -> void:      # je Bild höchstens eine Textur anlegen
+	while not _offen.is_empty() and _tex.has(_offen[0]): _offen.pop_front()
+	if _offen.is_empty(): return
+	_schloss.lock(); var da := _bild.has(_offen[0]); _schloss.unlock()
+	if da: tex(_offen.pop_front())
+func _exit_tree() -> void:
+	_ende = true
+	if _lader >= 0: WorkerThreadPool.wait_for_task_completion(_lader)
 func klein(n: String) -> Texture2D:      # kleine Fassung für die Weltkarte, bleibt im Speicher
 	if not _klein.has(n): _klein[n] = load("res://assets/%s.png" % n)
 	return _klein[n]

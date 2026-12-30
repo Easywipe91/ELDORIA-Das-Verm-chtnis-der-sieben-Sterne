@@ -89,7 +89,7 @@ func _do(c: Array, fast: bool) -> void:
 		"unbed":
 			var p := who(c[1]); p.bed(false)
 			if fast: p.position = at(c[2], c[3])
-			else: p.hop_to(at(c[2], c[3])); mode = "walk"
+			else: p.aufstehen(at(c[2], c[3])); mode = "walk"
 		"faden":
 			var pt := func(v): return who(v) if v is String else at(v[0], v[1]) + Vector2(0, -11)
 			if not fast: world.faden.spann(pt.call(c[1]), pt.call(c[2]), c[3] if c.size() > 3 else 3.0, c[4] if c.size() > 4 else 1.5)
@@ -147,6 +147,7 @@ func finish() -> void:
 	for e in hidden: if is_instance_valid(e): e.visible = true
 	world.cine = null
 	if not dunkel: world.glide_from(old)
+	world.luft()
 	world.refresh_npcs()
 	world.reset_physics_interpolation()
 	var after: Array = Game.scenes[id].get("after", [])

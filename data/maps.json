@@ -562,24 +562,6 @@
    ],
    [
     "enemy",
-    "keiler",
-    38,
-    23
-   ],
-   [
-    "enemy",
-    "slime",
-    25,
-    11
-   ],
-   [
-    "enemy",
-    "igel",
-    27,
-    24
-   ],
-   [
-    "enemy",
     "archer",
     29,
     16
@@ -589,12 +571,6 @@
     "guard",
     35,
     8
-   ],
-   [
-    "enemy",
-    "wasp",
-    40,
-    6
    ],
    [
     "barrier",
@@ -723,12 +699,6 @@
     "sporling",
     24,
     17
-   ],
-   [
-    "enemy",
-    "sporling",
-    13,
-    19
    ],
    [
     "enemy",
@@ -12164,21 +12134,9 @@
    ],
    [
     "enemy",
-    "wasp",
-    30,
-    23
-   ],
-   [
-    "enemy",
     "nest",
     41,
     19
-   ],
-   [
-    "enemy",
-    "igel",
-    44,
-    17
    ],
    [
     "enemy",
@@ -12431,21 +12389,9 @@
    ],
    [
     "enemy",
-    "kroete",
-    9,
-    17
-   ],
-   [
-    "enemy",
     "irrlicht",
     26,
     9
-   ],
-   [
-    "enemy",
-    "irrlicht",
-    12,
-    20
    ],
    [
     "enemy",
@@ -12458,18 +12404,6 @@
     "sporling",
     10,
     9
-   ],
-   [
-    "enemy",
-    "sporling",
-    31,
-    9
-   ],
-   [
-    "enemy",
-    "igel",
-    19,
-    23
    ],
    [
     "beast",
@@ -16220,7 +16154,7 @@
    ],
    [
     "beast",
-    "cat",
+    "dachs",
     15,
     7
    ]

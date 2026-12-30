@@ -46,6 +46,7 @@ func run() -> void:
 	if a.has("--reise"): story_mode = true; reise_test()
 	if a.has("--s"): shard_test()
 	if a.has("--objekte"): objects_test()
+	if a.has("--hang"): hang_test()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -265,7 +266,7 @@ func systems() -> void:
 	var b = W.boss; b.st = "idle"; hp = b.hp
 	ok(b.take(5, p.position, 0, "slash") == "block" and b.hp == hp, "Dorngar geschlossen unverwundbar"); b.inv = 0
 	b.go("gaze", 1.5); b.take(3, Vector2(160, 70), 0, "light"); ok(b.st == "stun", "Lichtpfeil ins Auge betäubt")
-	b.inv = 0; b.take(17, p.position, 0, "slash"); ok(b.phase == 2, "Phase 2"); b.inv = 0; b.go("stun", 2); b.take(17, p.position, 0, "slash"); ok(b.phase == 3, "Phase 3")
+	b.inv = 0; b.take(b.max_hp / 3 + 1, p.position, 0, "slash"); ok(b.phase == 2, "Phase 2"); b.inv = 0; b.go("stun", 2); b.take(b.max_hp / 3 + 1, p.position, 0, "slash"); ok(b.phase == 3, "Phase 3")
 	chapters()
 	p = arena_()
 	Game.s.hp = 0; p.set_state(Player.S.DEAD); W.player_died(); step(130); ok(M.menu.open() and M.menu.top().s == "over", "Niederlage zeigt Menü")
@@ -1843,6 +1844,7 @@ func neu_test() -> void:
 	var neu := Game.migrate(alt, 1); ok(neu.flags.has("pro_done") and neu.flags.has("wurzel") and neu.flags.has("lawine") and neu.flags.has("k6_flug") and not neu.flags.has("k8_flucht") and neu.guest == "", "Stand aus 1.0.x: kein Vorspiel, Wege offen")
 	arena_("aschenstrasse", Vector2(300, 220)); Game.s.quests = {"main": -1, "main2": -1, "main3": -1, "main4": 0}; Game.set_flag("sc_k4_feuer"); step(30); ok(not W.story.fight.is_empty(), "unterbrochene Verteidigung beginnt neu")
 	arena_("winterfels", Vector2(270, 250)); Game.s.quests = {"main": -1, "main2": 2}; in_cine = true; W.play_scene("k2_vision"); step(40); M.dialog.open = false; W.cine.skip(); step(5); in_cine = false
+	printerr("SKIP ", W.cine, " ", Game.quest("main2"), " ", Game.quest("main3"), " ", W.player.visible, " ", W.id)
 	ok(W.cine == null and Game.quest("main2") == "done" and Game.quest("main3") == "0" and W.player.visible, "übersprungene Szene bringt die Geschichte weiter")
 	arena_("hainfurt", Vector2(12 * 16 + 8, 7 * 16 + 14)); W.player.face = Vector2.UP; step(20); tap("interact"); step(60); ok(W.indoor and W.m.has("home"), "Haus betreten (%s)" % W.id); go_out("s", "hainfurt"); ok(W.id == "hainfurt" and W.free_at(W.player.position, 5, 7, 0), "und wieder hinaus")
 	for k in Game.scenes: if Game.scenes[k].has("cmd"):      # jede Szene im Schnelldurchlauf auf jeder Karte
@@ -2005,3 +2007,21 @@ func objects_test() -> void:
 		if not l.is_empty(): print("  BRUCHLECK %s %s" % [k, l.slice(0, 6)])
 	in_cine = false
 	ok(weg == 0, "kein Weg durch neue Standflächen versperrt"); ok(mehr == 0, "keine neuen Lücken"); ok(stumm == 0, "%d Objekte ansprechbar" % n)
+
+## Sucht Aussetzer: misst jeden Spielschritt und den roten Faden auf allen Karten im Freien.
+func hang_test() -> void:
+	var grob := 0
+	printerr("los")
+	for k in ["haus0", "hainfurt", "muehlbach", "forest", "moorgrund"]:
+		arena_(k, Vector2(Game.maps[k].start[0] * 16 + 8, Game.maps[k].start[1] * 16) if Game.maps[k].has("start") else Vector2(150, 130)); Game.s.quests = {"main": 1 if k != "hainfurt" else 0}; Game.s.flags = {"pro_done": true}; W.player.inv = 1e9
+		printerr(k, " drin")
+		var a := Time.get_ticks_usec(); var z = W.faden.ziel(); var f0 := (Time.get_ticks_usec() - a) / 1000.0
+		a = Time.get_ticks_usec(); W.faden.zeig(); var f := (Time.get_ticks_usec() - a) / 1000.0
+		a = Time.get_ticks_usec(); Game.save_game(1); var sv := (Time.get_ticks_usec() - a) / 1000.0
+		var mx := 0.0; var wo := 0; var su := 0.0
+		for i in 700:
+			a = Time.get_ticks_usec(); step(1); var d := (Time.get_ticks_usec() - a) / 1000.0; su += d
+			if d > mx: mx = d; wo = i
+		printerr("  %s: Ziel %s %.1f ms, Faden %.1f ms, Speichern %.1f ms, Schritt im Mittel %.2f, längster %.1f ms bei %d" % [k, z, f0, f, sv, su / 700, mx, wo])
+		if f > 12 or mx > 20: grob += 1
+	ok(grob == 0, "keine Aussetzer (%d Stellen)" % grob)
