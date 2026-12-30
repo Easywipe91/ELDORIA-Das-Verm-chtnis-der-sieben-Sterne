@@ -467,7 +467,7 @@ def bild_(n,k):
         if k==4: Fi(-7,BL);Fi(7,RT);z.A(st5(0,24,3.6),Y,**o);z.D([(-4.6,14),(0,17),(4.6,14)],1,RT)
 for k in(1,2,3,4): bild_("mural%d"%k,k)
 # ------------------------------------------------------------ Geschosse, Klingen, Schilde
-@wesen("proj",16,16,19)
+@wesen("proj",16,16,20)      # 20 Bilder: shot.gd teilt das Blatt durch 20
 def geschoss(z,i):
     y=6;LI_=["4830b0","a068f0","f0b8ff","ffffff"];pf=lambda sp:(z.L([(-6.6,y),(4,y)],1.4,HO,rund=.6),z.A([(3.4,y-2.4),(7.4,y),(3.4,y+2.4)],sp,rund=1),[z.A([(-7.4,y+s*2.6),(-4.4,y+s*2.4),(-3.4,y),(-6.4,y)],RO,rund=.7) for s in(-1,1)]);strahl=lambda F:(z.L([(-9,y),(9,y)],5,F,rund=2.4,kontur=False),z.L([(-9,y),(9,y)],2,["ffffff"],flach=1,schatten=0,kontur=False));kug=lambda r,F:(z.E(0,y,r,r,F,rund=r*.7),z.P(-r*.5,y+r*.6,2,2,"ffffff"))
     if i==0: pf(ST)
@@ -485,6 +485,7 @@ def geschoss(z,i):
     if i==13: z.A([(-7,y),(-3,y+4.4),(2,y+4.6),(5.6,y+1.4),(5,y-3),(1,y-4.8),(-3,y-3.4)],["584c90","9c90d8","e0d8ff","ffffff"],True,rund=3) if 0 else z.A([(7.4,y+.6),(3,y+2),(1,y+5),(-3,y+5),(-6.4,y+2),(-6,y-3),(-2,y-5),(2,y-3.4)],["584c90","9c90d8","e0d8ff","ffffff"],True,rund=3);[z.P(x,y+1.6,1,3,"181028") for x in(-3.6,-1)]
     if i==14: z.L([(-7,y),(-2,y)],2.2,HO,rund=.9);z.L([(-1.6,y-2.4),(-1.6,y+2.4)],1.4,GO);z.A([(-1,y-1.6),(5,y-1.4),(7.4,y),(5,y+1.4),(-1,y+1.6)],ST,rund=1,ton=.1)
     if i in(15,16): F=FE if i==15 else EI;pf(F);z.E(4,y,3.4,3.4,F,rund=2);z.P(3,y+1.6,2,1,"ffffff")
+    if i==19: z.E(0,y,4.8,4.8,["88a8d0","c8dcf4","ffffff"],rund=3);z.E(-1.6,y+1.4,1.2,1,["ffffff"],schatten=0,kontur=False)
     if i==17: strahl(["d09018","ffd850","fff4b0"])
     if i==18: z.A(stern4(0,y,6,2.6),["f0b030","fff080","ffffff"],rund=1.4);z.A(stern4(0,y,4,1.6,45),["f0b030","fff080","ffffff"],rund=1)
 @wesen("blade",26,7,8,rows=8)

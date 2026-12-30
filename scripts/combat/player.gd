@@ -11,6 +11,7 @@ var t := 0.0                         # Zeit im aktuellen Zustand
 var vel := Vector2.ZERO
 var inv := 0.0
 var charge := 0.0
+var halte := 0.0                      # Seite, auf der die Klinge beim Aufladen steht: 0 Anfang, 1 Ende des Hiebs
 var mode := "slash"                  # slash, charged, spin
 var struck := []                     # pro Hieb nur ein Treffer je Ziel
 var buffer := 0.0
@@ -23,6 +24,7 @@ var push_t := 0.0
 var blade: Sprite2D
 var geraet: Sprite2D          # Bogen und Hammer in der Hand
 var bogen_t := 0.0
+var wirk_t := 0.0                    # streckt beim Zaubern die Hand aus
 var trail: Node2D
 const BLADES := ["sword", "iron_sword", "steel_sword", "star_sword", "moon_blade", "star_blade", "broken_blade", "sun_blade"]      # Reihenfolge der Bilder
 const COLS := 31                   # Spalten im Kael-Blatt, siehe gen_figuren.py
@@ -207,6 +209,7 @@ func _attack(dt: float) -> void:
 	if vel != Vector2.ZERO: move(vel * dt)
 	if is_active(): world.strike(hit_rect(), damage(), position, w().knock * (1.3 if mode != "slash" else 1.0), mode, struck)
 	if t >= swing_time() + w().recover:
+		halte = 1.0 - float(combo % 2) if mode == "slash" else 0.0      # dort, wo der Hieb geendet hat
 		set_state(S.MOVE)
 		charge = 0.001 if Controls.held("attack") and mode == "slash" and buffer <= 0 else 0.0
 	elif Controls.just("dodge") and t > active()[1] and dodge_cd <= 0: _start_dodge(Controls.vec())
@@ -254,13 +257,14 @@ func _use_item() -> void:
 			var co := Game.spell_cost(id)
 			if Game.s.mp < co: Sfx.play("no"); Game.toast.emit(Game.t("no_magic")); return
 			Game.s.mp -= co
-			item_cd = 0.4
+			item_cd = 0.4; wirk_t = 0.24
+			if id in ["fire", "frost"]: world.einschlag(id, position + Vector2(0, -12) + face * 10, 0.45)
 			if id == "ray": world.ray(position + Vector2(0, -7) + face * 8, face); return
-			if id == "chrono": world.slow_t = sp.time; Sfx.play("charge", 0); world.fx("ring", position)
+			if id == "chrono": world.slow_t = sp.time; Sfx.play("charge", 0); world.fx("uhr", position); world.einschlag("time", position + Vector2(0, -10))
 			else: Sfx.play("feuer" if id.begins_with("fire") else "magic"); world.shoot(id, position + Vector2(0, -7) + face * 8, face * sp.speed, Game.spell_damage(id), true)
 		"shade":
 			if Game.s.mp < 4: Sfx.play("no"); Game.toast.emit(Game.t("no_magic")); return
-			Game.s.mp -= 4; item_cd = 0.4; shade = 3.2; Sfx.play("magic"); world.fx("poof", position + Vector2(0, -10))
+			Game.s.mp -= 4; item_cd = 0.4; shade = 3.2; Sfx.play("magic"); world.einschlag("shadow", position + Vector2(0, -10), 1.2)
 		"hook":
 			vel = Vector2.ZERO; hook = position + Vector2(0, -7) + face * 6; hook_st = "out"; hook_len = 0
 			set_state(S.HOOK); Sfx.play("arrow"); world.fx("spark", hook)
@@ -386,7 +390,8 @@ func swing_v() -> float:
 ## Winkel der Klinge. Nach links wird gespiegelt, damit er zur Figur passt.
 func swing_angle(k: float) -> float:
 	if mode != "slash" and state == S.ATTACK:      # volle Drehung, der Wirbel macht zwei
-		return face.angle() + (SW0 + (TAU * (2 if mode == "spin" else 1) - SW0) * k) * (-1.0 if face.x < 0 else 1.0)
+		var von := lerpf(SW0, SW1, halte); var um := TAU * (2 if mode == "spin" else 1) * (1.0 if halte < 0.5 else -1.0)      # schwingt von der Seite zurück, auf der sie steht
+		return face.angle() + lerpf(von, um, k) * (-1.0 if face.x < 0 else 1.0)
 	return face.angle() + lerpf(SW0, SW1, k) * (-1.0 if face.x < 0 else 1.0)
 
 func _visual() -> void:
@@ -398,7 +403,7 @@ func _visual() -> void:
 	var lean := 0.0
 	match state:
 		S.MOVE when world.push_t > 0.06: f = 23 + int(t * 9) % 8; lean = float(int(t * 7) % 2)      # stemmt sich gegen den Block
-		S.MOVE: f = 1 + int(walk / (10.0 if rennt else 7.6)) % 8 if moving else (9 if charge > 0.12 else (22 if fmod(t, 3.4) > 3.28 else (21 if fmod(t, 1.5) > 0.75 else 0)))
+		S.MOVE: f = 1 + int(walk / (10.0 if rennt else 7.6)) % 8 if moving else ((9 if halte < 0.5 else 13) if charge > 0.0 and not w().is_empty() else (22 if fmod(t, 3.4) > 3.28 else (21 if fmod(t, 1.5) > 0.75 else 0)))
 		S.ATTACK:
 			if mode != "slash": f = 11; dr = four(Vector2.from_angle(swing_angle(swing_v())))
 			else: f = 9 + clampi(roundi(swing_v() * 4), 0, 4)
@@ -410,17 +415,18 @@ func _visual() -> void:
 		S.HOOK: f = 11
 		S.HAMMER: f = 9 + roundi(clampf(t / 0.26, 0, 1) * 2.57)
 	bogen_t = maxf(0, bogen_t - 1.0 / 60)
-	var zielt := bogen_t > 0 and state == S.MOVE
+	wirk_t = maxf(0, wirk_t - 1.0 / 60)
+	var zielt := (bogen_t > 0 or wirk_t > 0) and state == S.MOVE
 	if zielt: f = 11
 	spr.position.x = face.x * lean; spr.position.y += face.y * lean
-	var trag := state == S.MOVE and not zielt and moving and charge > 0.12 and not w().is_empty()      # Klinge erhoben: eigene Laufbilder
+	var trag := state == S.MOVE and not zielt and moving and charge > 0.0 and not w().is_empty()      # Klinge erhoben: eigene Laufbilder
 	var lauf: bool = state == S.MOVE and not zielt and moving and rennt and not trag and world.push_t <= 0.06
 	var acht: bool = trag or lauf      # Blätter mit nur acht Bildern
 	var look := Game.tex("sprites/" + Game.kael() + ("_laden" if trag else ("_rennen" if lauf else "")))
 	if spr.texture != look:
-		for q in [spr, cast_]: if is_instance_valid(q): q.frame = 0; q.texture = look; q.hframes = 8 if acht else Game.FIG
+		for q in [spr, cast_]: if is_instance_valid(q): q.frame = 0; q.texture = look; q.hframes = 16 if trag else (8 if acht else Game.FIG)
 	var row := 1 if dr.y < 0 else (0 if dr.y > 0 else 2)
-	spr.frame_coords = Vector2i(f - 1 if acht else f, row)
+	spr.frame_coords = Vector2i(f - 1 + (8 if trag and halte > 0.5 else 0) if acht else f, row)
 	spr.scale.x = -1 if dr.x < 0 else 1
 	spr.rotation = (PI / 2 if state == S.DEAD else 0.0)
 	visible = state in [S.DEAD, S.HURT, S.ATTACK] or inv <= 0 or fmod(inv, 0.12) < 0.08
@@ -437,17 +443,18 @@ func _visual() -> void:
 	var full: bool = not w().is_empty() and charge >= charge_need()
 	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
 	# Klinge sitzt in der Hand: gleiche Bahn wie der gezeichnete Arm
-	geraet.visible = zielt or state == S.HAMMER
+	geraet.visible = zielt and bogen_t > 0 or state == S.HAMMER
 	if geraet.visible:
 		var sg := -1.0 if face.x < 0 else 1.0
 		var ga := face.angle() + (-0.225 if zielt else lerpf(-1.9, 0.25, clampf(t / 0.26, 0, 1))) * sg
 		if state == S.HAMMER: geraet.frame = 17
 		geraet.position = Vector2(cos(ga) * 8.4, -13 + sin(ga) * 6.6); geraet.rotation = face.angle() if zielt else ga
 		geraet.show_behind_parent = sin(ga) < -0.15 if dr.y != 0 else sin(ga) < -0.6
-	blade.visible = state == S.ATTACK or charge > 0.12 and state == S.MOVE and not w().is_empty()
+	blade.visible = state == S.ATTACK or charge > 0.0 and state == S.MOVE and not w().is_empty()
 	if blade.visible:
 		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
-		var a := swing_angle(swing_v() if state == S.ATTACK else 0.0)
+		var a := swing_angle(swing_v() if state == S.ATTACK else halte)
+		if state == S.MOVE: a += (0.16 * minf(1, charge / 0.25) * (1.0 if halte > 0.5 else -1.0) + sin(charge * 55) * 0.05 * minf(1, charge / charge_need())) * (-1.0 if face.x < 0 else 1.0)      # holt nach und zittert vor Kraft
 		blade.rotation = a
 		blade.position = Vector2(cos(a) * 8.4, -13 + sin(a) * 6.6)
 		blade.show_behind_parent = sin(a) < -0.15 if dr.y != 0 else sin(a) < -0.6

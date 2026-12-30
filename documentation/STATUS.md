@@ -1,4 +1,6 @@
-# Entwicklungsstand 2.1.0
+# Entwicklungsstand 2.1.1
+
+**2.1.1:** Alle Zauber und magischen Geschosse neu (`tools/stil2/zauber.py`): je Art sechs bewegte Bilder, eigener Einschlag, Funkenspur und Licht. Behebt den verrutschten Feuerball (Blatt `proj` hatte 19 statt 20 Bilder). Lichtstrahl, Erdspalte, Chronokristall und Schattenmantel mit eigener Wirkung, Kael streckt beim Zaubern die Hand aus. Beim Aufladen bleibt die Klinge auf der Seite, auf der der Hieb geendet hat, und schwingt von dort herum. Tests: 320 ohne Fehler.
 
 **2.1.0:** Neues Gehen für alle Figuren, Kael rennt mit gehaltenem Ausweichen (120 statt 86, ohne Ausdauer). Schilde neu gezeichnet: mittig auf dem Rücken, von der Seite schmal, beim Blocken vor dem Körper. Bewaffnete Gegner tragen ihre Waffe jetzt immer: Schwert, Säbel, Bogen oder Stab hängen an der gezeichneten Hand (`data/hand.json`, `tools/stil2/schilde.py`), Schilde ersetzen das frühere Inventarbild. Lichtpfeil, Goldpfeil und Frostpfeil neu, Bogen und Hammer bei Kael sichtbar. Zerschlagene Fässer geben den Weg frei (vorher blieben Schatten und Sperre, 58 Fässer auf 17 Karten). Niemand steht mehr an zwei Orten (Gerlind, Altair, Lyra), sieben Leute mit geliehenem Aussehen haben ein eigenes; `inhalt_schlank.py` bricht ab, wenn es wieder passiert. Rast statt sofortiger Heilung bei Hilda, Greta, Samira, Mira und im eigenen Bett (`scripts/world/rast.gd`). Herz-Sprechblasen waren leer, weil die Schrift kein Herz kennt. Roter Faden einstellbar: aus, immer oder auf Knopfdruck (H, am Controller linker Stick). Tests: 316 ohne Fehler.
 

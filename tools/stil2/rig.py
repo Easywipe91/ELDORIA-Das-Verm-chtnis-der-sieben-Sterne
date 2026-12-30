@@ -1,6 +1,6 @@
 """Stil 2: Skelett für alle menschlichen Figuren. 31 Bilder je Richtung (vorn, hinten, Seite), 32x32 Spielpixel, doppelt fein.
 Reihenfolge wie gen_figuren.py: 0 Stand, 1-8 Gehen, 9-13 Hieb, 14 Schild, 15 hochhalten, 16 getroffen, 17-20 Rolle, 21 Atmen, 22 Blinzeln, 23-30 Gehen mit Schild.
-Eigene Blätter nur für Kael: 31-38 Gehen mit erhobener Klinge, 39-46 Rennen."""
+Eigene Blätter nur für Kael: 31-38 Gehen mit erhobener Klinge, 39-46 Rennen, 47-54 Gehen mit Klinge auf der anderen Seite."""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import puppe,numpy as np
 from puppe import *
@@ -153,14 +153,14 @@ class Fig:
     def bild(s,ri,f):
         s.haende=[];s.ri=ri;s.z=Puppe();s.dx=s.dy=0.;s.st=[];s.zu=f==22;Sh=s.SH-.75;sw=s.sw
         if 17<=f<=20: return s.rolle(ri,f-17)
-        ph=(f-1)/8*2*pi if 1<=f<=8 else (f-39)/8*2*pi if f>=39 else (f-31)/8*2*pi if f>=31 else (f-23)/8*2*pi if f>=23 else 0.;geh=1<=f<=8 or f>=23;sc=f==14 or 23<=f<31;la=9<=f<=13 or 31<=f<39;ruh=1<=f<=8;ren=f>=39;kd=0      # sc: Schild vorn, la: Klinge in der Hand (ab 31 im Gehen, zum Aufladen)
+        ph=(f-1)/8*2*pi if 1<=f<=8 else (f-47)/8*2*pi if f>=47 else (f-39)/8*2*pi if f>=39 else (f-31)/8*2*pi if f>=31 else (f-23)/8*2*pi if f>=23 else 0.;geh=1<=f<=8 or f>=23;sc=f==14 or 23<=f<31;la=9<=f<=13 or 31<=f<39 or f>=47;ruh=1<=f<=8;ren=39<=f<47;kd=0      # sc: Schild vorn, la: Klinge in der Hand (ab 31 im Gehen, zum Aufladen)
         if ri<2:
             a=sin(ph) if geh else 0;hoch=.8*(abs(cos(ph))<.6) if geh else (0 if f!=21 else -.35);hub=1.7 if ruh else 3.3 if ren else 2.7;l,r=max(0,a)*hub,max(0,-a)*hub
             if f==16 or sc: sp=.45
             else: sp=-.15 if ruh else -.35 if ren else 0
             if ruh: hoch=GB[f-1];kd=-hoch*.2
             if ren: i_=f-39;hoch=RB[i_];kd=RB[(i_-1)%8]*.35-RB[i_]*.35-.25
-            s.dy=hoch-(.6 if sc else 0);k=0 if f>=31 else (f-9)/4;tw=a*.15 if ruh else a*.45 if ren else 0
+            s.dy=hoch-(.6 if sc else 0);k=1 if f>=47 else 0 if f>=31 else (f-9)/4;tw=a*.15 if ruh else a*.45 if ren else 0
             if 9<=f<=13: tw=np.interp(k,[0,1],[1,-1])*.9;s.dy=-(0,.8,.8,.8,0)[f-9]*(1 if ri==0 else -1);sp=.9
             if f==16: s.dy=.6;l=1.6
             s.bein(-1,l,sp);s.bein(1,r,sp);s.dx=tw
@@ -196,7 +196,7 @@ class Fig:
             if sc: amp*=.8
             if ruh: amp*=.64;s.dy=GB[f-1];kd=-s.dy*.2
             if ren: i_=f-39;amp*=1.24;s.dy=RB[i_];kd=RB[(i_-1)%8]*.35-RB[i_]*.35-.25
-            leg=lambda q:(amp*cos(q)+.06,.15+1.3*max(0,-sin(q)) if sin(q)<0 else .08);k=0 if f>=31 else (f-9)/4;lx=0;knie=.85 if ruh else 1.75 if ren else 1.3;leg=lambda q:(amp*cos(q)+(.04 if ruh else .08),.12+knie*max(0,-sin(q)) if sin(q)<0 else .07)
+            leg=lambda q:(amp*cos(q)+.06,.15+1.3*max(0,-sin(q)) if sin(q)<0 else .08);k=1 if f>=47 else 0 if f>=31 else (f-9)/4;lx=0;knie=.85 if ruh else 1.75 if ren else 1.3;leg=lambda q:(amp*cos(q)+(.04 if ruh else .08),.12+knie*max(0,-sin(q)) if sin(q)<0 else .07)
             def ew(q):      # Ellbogen und Hand: beim Gehen hängend, beim Rennen angewinkelt
                 th,be=(.34*cos(q)-.04,.28+.14*cos(q)) if ruh else (.95*cos(q)-.2,1.15+.45*cos(q));e=(3.05*sin(th),Sh-3.05*cos(th));return e,(e[0]+2.85*sin(th+be),e[1]-2.85*cos(th+be))
             if geh: s.bein_s(-.1,*leg(ph+pi),ton=-.2)

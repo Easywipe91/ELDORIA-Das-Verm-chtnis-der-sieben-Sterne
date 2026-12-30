@@ -11,6 +11,9 @@ var hit := false
 static var dmg := 1
 var mode := ""             # Bombe: "", big, remote
 var delay := 0.6
+var schein: PointLight2D
+var hell := 0.0
+const REIHE := ["fire", "frost", "orb", "time", "water", "ember", "bolt", "gust", "shadow", "soul", "sand", "lorb", "stone"]      # Zeilen im Blatt einschlag.png
 static var skin := "thorn"      # Stacheln, Eiszapfen oder Wasserstrahl
 const ANIM := {"poof": [4, 0.35], "spark": [3, 0.18], "boom": [4, 0.4]}
 
@@ -20,6 +23,8 @@ func _init(ty: String, p: Vector2) -> void:
 	elif ty in ["heart", "coin"] or Game.items.has(ty) and ty != "bomb":
 		_mk("icons", Game.icons.size()); spr.frame = Game.icons[ty]; spr.scale = Vector2(0.7, 0.7)
 		vz = 70; vel = Vector2.from_angle(randf() * TAU) * 22
+	elif ty == "einschlag": _mk("einschlag", 7); spr.vframes = 13; z_index = 5
+	elif ty == "uhr": z_index = -1
 	elif ty == "bomb": _mk("icons", Game.icons.size()); spr.frame = Game.icons.bomb; spr.offset.y = -6
 	elif ty == "thorn": _mk(skin, 3); spr.offset.y = -13
 	elif ty == "glut" or ty == "ripple": z_index = -1
@@ -28,6 +33,12 @@ func _init(ty: String, p: Vector2) -> void:
 
 func _mk(n: String, hf: int) -> void:
 	spr = Sprite2D.new(); spr.texture = Game.tex("sprites/" + n); spr.hframes = hf; add_child(spr)
+
+## Bild aus dem Zauberblatt, Kopf nach unten, Schweif nach oben
+func _flamme(p: Vector2, reihe: int, bild: int, gr: float) -> void:
+	draw_set_transform(p, PI / 2, Vector2(gr, gr))
+	draw_texture_rect_region(Game.tex("sprites/zauber"), Rect2(-20, -14, 40, 28), Rect2(bild * 40, reihe * 28, 40, 28))
+	draw_set_transform(Vector2.ZERO)
 
 func pickup() -> bool: return vz != 0 or z > 0 or (type in ["heart", "coin"] or (Game.items.has(type) and type != "bomb"))
 
@@ -39,6 +50,13 @@ func tick(dt: float) -> void:
 	elif type == "ring":
 		queue_redraw()
 		if t > 0.35: queue_free()
+	elif type == "einschlag":
+		if t >= 0.42: queue_free()
+		else: spr.frame_coords.x = mini(6, int(t / 0.06))
+		if schein: schein.energy = hell * maxf(0, 1 - t / 0.36)
+	elif type == "uhr" or type == "fels":
+		queue_redraw()
+		if t > (1.5 if type == "uhr" else 0.75): queue_free()
 	elif type == "liebe":      # Herzchen steigt auf
 		spr.visible = t > 0; spr.position = Vector2(sin(t * 6) * 2, -t * 15); spr.modulate.a = clampf((1.1 - t) * 3, 0, 1)
 		if t > 1.1: queue_free()
@@ -50,7 +68,7 @@ func tick(dt: float) -> void:
 		if t > 0.38: queue_free()
 	elif type == "beam":
 		queue_redraw()
-		if t > 0.22: queue_free()
+		if t > 0.42: queue_free()
 	elif type == "sprout":
 		queue_redraw()
 		if t > 0.9 and not hit:
@@ -70,7 +88,7 @@ func tick(dt: float) -> void:
 	elif type == "strike":      # fällt vom Himmel: Glut, Blitz oder Eis
 		queue_redraw()
 		if t > 0.5 and not hit:
-			hit = true; world.fx("ring", position); Sfx.play("boom" if mode == "bolt" else "hit"); world.shake(2)
+			hit = true; world.einschlag({"ember": "fire", "bolt": "bolt"}.get(mode, "frost"), position + Vector2(0, -4)); world.fx("ring", position); Sfx.play("boom" if mode == "bolt" else "hit"); world.shake(2)
 			if world.player.position.distance_to(position) < 15: world.player.take_hit(1, position, {"block": false, "el": mode})
 		if t > 0.75: queue_free()
 	elif type == "drop":
@@ -140,7 +158,31 @@ func _draw() -> void:
 			var d := Vector2.from_angle(i * TAU / 12 + 0.2)
 			draw_line(d * (14 + e * 26), d * (17 + e * (34 + i % 3 * 6)), Color(1, 0.98, 0.85, 1 - u), 1.5)
 	elif type == "beam":
-		for w in [[7, 0.25], [4, 0.6], [2, 1.0]]: draw_line(Vector2.ZERO, vel, Color(1, 0.96, 0.7, w[1] * maxf(0, 1 - t / 0.22)), w[0])
+		var l := vel.length(); var d := vel / maxf(l, 1); var n := d.orthogonal(); var u := t / 0.42
+		var dick := (1.0 if t < 0.06 else 1 - (t - 0.06) / 0.36) * (0.85 + 0.15 * sin(t * 90))
+		for w in [[15, "ff9820", 0.18], [10, "ffc840", 0.4], [6, "ffec90", 0.8], [3, "ffffff", 1.0]]: draw_line(Vector2.ZERO, vel, Color(Color(w[1]), w[2] * minf(1, dick * 1.4)), maxf(0.5, w[0] * dick))
+		for s in 2:      # zwei Bänder winden sich um den Strahl
+			var p := PackedVector2Array(); var k := 0.0
+			while k <= l: p.append(d * k + n * sin(k * 0.16 - t * 40 + s * PI) * (8 * dick + 1)); k += 3
+			if p.size() > 1: draw_polyline(p, Color(1, 0.95, 0.65, (1 - u) * 0.9), 1.0)
+		for i in 16:
+			var k := fmod(i * 37.7 + t * 260, maxf(l, 1)); draw_rect(Rect2(d * k + n * sin(i * 9.1) * (6 + u * 12), Vector2.ONE * (2 if i % 3 == 0 else 1)), Color(1, 1, 0.8, 1 - u))
+	elif type == "uhr":       # Chronokristall: Zifferblatt am Boden
+		var e := 1 - pow(1 - minf(1, t / 0.5), 3); var q := e * 62; var al := clampf((1.5 - t) * 1.8, 0, 1)
+		draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.62))
+		draw_circle(Vector2.ZERO, q, Color(0.3, 0.7, 0.95, 0.13 * al))
+		for w in [[4.0, 0.25], [1.5, 0.95]]: draw_arc(Vector2.ZERO, q, 0, TAU, 64, Color(0.65, 0.95, 1, w[1] * al), w[0]); draw_arc(Vector2.ZERO, q * 0.78, 0, TAU, 56, Color(0.55, 0.85, 1, w[1] * 0.6 * al), w[0] * 0.6)
+		for i in 12: var g := Vector2.from_angle(i * TAU / 12); draw_line(g * q * (0.82 if i % 3 else 0.7), g * q * 0.95, Color(0.9, 1, 1, al), 2.0 if i % 3 == 0 else 1.0)
+		var lauf := t * 9 * maxf(0.12, 1 - t / 1.1)      # die Zeiger werden langsamer
+		draw_line(Vector2.ZERO, Vector2.from_angle(lauf * 2.2) * q * 0.7, Color(1, 1, 1, al), 2); draw_line(Vector2.ZERO, Vector2.from_angle(lauf * 0.5 - 1) * q * 0.42, Color(0.8, 0.97, 1, al), 3); draw_circle(Vector2.ZERO, 3, Color(1, 1, 1, al))
+	elif type == "fels":      # Erdspalte: Felszacken stoßen aus dem Boden
+		var h := (1 - pow(1 - minf(1, t / 0.12), 2)) * clampf((0.75 - t) * 5, 0, 1)
+		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.45)); draw_circle(Vector2.ZERO, 11 * minf(1, t * 12), Color(0.1, 0.06, 0.04, 0.6 * clampf((0.75 - t) * 4, 0, 1))); draw_set_transform(Vector2.ZERO)
+		for z_ in [[-6, 11, -3.5, 4], [6, 13, 3, 4.5], [0, 20, 0.6, 5.5]]:
+			var o := Vector2(z_[0], 1 if z_[0] == 0 else -1); var sp := o + Vector2(z_[2], -z_[1] * h); var br: float = z_[3]
+			if h < 0.05: continue
+			draw_colored_polygon(PackedVector2Array([o + Vector2(-br - 1, 1), sp + Vector2(0, -1.5), o + Vector2(br + 1, 1)]), Color("241812")); draw_colored_polygon(PackedVector2Array([o + Vector2(-br, 0), sp, o + Vector2(br * 0.2, 0.5)]), Color("ccac80")); draw_colored_polygon(PackedVector2Array([o + Vector2(br * 0.2, 0.5), sp, o + Vector2(br, 0)]), Color("7c5c40"))
+			draw_line(sp + Vector2(0, 1), o + Vector2(-br * 0.5, -1), Color("ecd8b0"), 1)
 	elif type == "sprout":
 		var h := minf(1, t / 0.7) * 14
 		draw_line(Vector2.ZERO, Vector2(0, -h), Color("3c8450"), 2)
@@ -148,7 +190,8 @@ func _draw() -> void:
 	elif type == "glut":
 		var q := minf(1, t * 3) * clampf((3.4 - t) * 2, 0, 1)
 		draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.55))
-		draw_circle(Vector2.ZERO, 8 * q, Color(0.7, 0.12, 0.05, 0.6)); draw_circle(Vector2.ZERO, 6 * q, Color(1, 0.45, 0.1, 0.8)); draw_circle(Vector2(sin(t * 9) * 1.5, 0), 3 * q, Color(1, 0.85, 0.35))
+		draw_circle(Vector2.ZERO, 8 * q, Color(0.25, 0.05, 0.02, 0.5)); draw_circle(Vector2.ZERO, 6 * q, Color(1, 0.4, 0.1, 0.55))
+		if q > 0.05: for i in 3: _flamme(Vector2((i - 1) * 4.5, -4.0 * q + absf(i - 1.0)), 5, int(t * 14 + i * 2) % 6, q * (0.8 if i == 1 else 0.62))
 	elif type == "strike":
 		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.55)); draw_arc(Vector2.ZERO, 14, 0, TAU, 24, Color(1, 0.3, 0.2, 0.4 + 0.4 * sin(t * 25)), 1.5); draw_set_transform(Vector2.ZERO)
 		if mode == "bolt":
@@ -157,7 +200,7 @@ func _draw() -> void:
 				for i in 6: var p1 := Vector2(sin(i * 5.3 + position.x) * 7 if i < 5 else 0.0, -75 + i * 15); draw_line(p0, p1, Color("70c0ff"), 4); draw_line(p0, p1, Color.WHITE, 1.5); p0 = p1
 		elif t < 0.5:
 			var y := -70 * (1 - t / 0.5)
-			draw_circle(Vector2(0, y - 4), 4, Color("a82010" if mode == "ember" else "5898d0")); draw_circle(Vector2(0, y - 4), 2.6, Color("ffc040" if mode == "ember" else "e0f8ff"))
+			_flamme(Vector2(0, y - 6), 0 if mode == "ember" else 1, int(t * 15) % 6, 1.0)
 	elif type == "drop": draw_rect(Rect2(0, 0, 2, 2), Color(0.7, 0.9, 1))
 	elif type == "chip": draw_rect(Rect2(-1, -1, 3, 2), Color.WHITE)
 	elif type == "leaf": draw_rect(Rect2(0, 0, 2, 2), Color(0.45, 0.72, 0.3))

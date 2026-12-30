@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://fj3nee74a6fo"
+path="res://.godot/imported/einschlag.png-643f96b2a64db022b8f9f6a8a07c0c85.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/einschlag.png"
+dest_files=["res://.godot/imported/einschlag.png-643f96b2a64db022b8f9f6a8a07c0c85.image"]
+
+[params]
+

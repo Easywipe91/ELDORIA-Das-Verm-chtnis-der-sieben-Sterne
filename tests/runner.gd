@@ -734,7 +734,7 @@ func later() -> void:
 	p = arena_("v_veil", Vector2(260, 100)); step(60, ["left"]); ok(p.position.x > 220, "Schleier hält Kael auf")
 	Game.give("shadow_cloak"); Game.s.item = "shadow_cloak"; p.face = Vector2.LEFT; tap("item"); W.shoot("soul", p.position + Vector2(-20, -7), Vector2(80, 0), 1, false); var h1: int = Game.s.hp; step(60, ["left"]); ok(p.position.x < 190 and Game.s.hp == h1, "Schattenmantel: durch Schleier und Geschoss (x=%d)" % p.position.x)
 	p = arena_("v_veil", Vector2(200, 100)); p.shade = 0.05; step(20); ok(W.tile_at(ptile()) != "v" and p.state != Player.S.DEAD, "wer im Schleier wieder fest wird, kommt heraus")
-	p = arena_(); Game.give("mirror_shield"); ok(Game.s.shield == "mirror_shield", "Spiegelschild angelegt"); p.face = Vector2.RIGHT; step(5, ["shield"]); W.shoot("orb", p.position + Vector2(40, -7), Vector2(-90, 0), 1, false); h1 = Game.s.hp; step(40, ["shield"]); ok(Game.s.hp == h1 and W.ents.get_children().any(func(q): return q is Shot and q.mine), "Spiegelschild wirft zurück")
+	p = arena_(); Game.give("mirror_shield"); ok(Game.s.shield == "mirror_shield", "Spiegelschild angelegt"); p.face = Vector2.RIGHT; step(5, ["shield"]); W.shoot("orb", p.position + Vector2(40, -7), Vector2(-90, 0), 1, false); h1 = Game.s.hp; step(40, ["shield"]); ok(Game.s.hp == h1 and W.ents.get_children().any(func(q): return q is Shot and q.mine and not q.is_queued_for_deletion()), "Spiegelschild wirft zurück")
 	p = arena_(); step(40); e = W.spawn("ghost", p.position + Vector2(80, 0)); step(2); ok(e.take(3, p.position, 0, "slash") == "", "Geist ist unsichtbar unangreifbar"); e.st = "rest"; e.tm = 1; ok(e.take(3, p.position, 0, "slash") == "hit", "Geist nach dem Stoß verwundbar")
 	arena_("herz", Vector2(160, 100)); Game.s.quests["main8"] = 3; Game.slot = 3
 	for en in ["a", "b"]:
@@ -1706,6 +1706,7 @@ func bilder() -> void:
 		for x in a[4].split(",", false):
 			if x.begins_with("wetter:"): Game.force_weather = x.substr(7)
 			elif x == "leer" or x.begins_with("szene:") or x.begins_with("rast"): pass
+			elif x.begins_with("item:"): Game.give(x.substr(5)); Game.s.item = x.substr(5); Game.s.mp = 20.0; Game.s.max_mp = 20
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
 			else: Game.act(x)
 		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
@@ -1892,6 +1893,16 @@ func neu_test() -> void:
 	M.enter("duenenmeer", Vector2(19 * 16, 14 * 16)); step(5); for e_ in W.foes(): e_.position = Vector2(-900, -900)
 	W.player.inv = 9.0; step(30, ["right"]); var v1: float = W.player.vel.length(); step(40, ["right", "dodge"]); ok(W.player.rennt and W.player.vel.length() > v1 * 1.25, "Rennen ist schneller als Gehen (%d zu %d)" % [W.player.vel.length(), v1])
 	step(10, []); ok(not W.player.rennt, "Loslassen beendet das Rennen")
+	# Geschossblätter teilen sich glatt, jeder Zauber fliegt und schlägt ein
+	ok(Game.tex("sprites/proj").get_width() == 320, "Geschossblatt hat 20 Bilder"); ok(Game.tex("sprites/zauber").get_size() == Vector2(240, 336), "Zauberblatt vollständig")
+	for sh in Shot.FR:
+		W.shoot(sh, W.player.position + Vector2(0, -7), Vector2(120, 0), 1, true); step(4)
+	step(200); print("REST ", W.ents.get_children().filter(func(q): return q is Shot).map(func(q): return [q.id, q.mine, q.life, q.position, q.v]), W.over.get_children().filter(func(q): return q is Fx).map(func(q): return [q.type, q.t]))
+	ok(W.ents.get_children().filter(func(q): return q is Shot and q.mine and not q.is_queued_for_deletion()).is_empty() and W.over.get_children().filter(func(q): return q is Fx and q.type == "einschlag" and not q.is_queued_for_deletion()).is_empty(), "alle Geschosse und Einschläge räumen sich auf")
+	# Nach dem Hieb bleibt die Klinge beim Aufladen dort, wo sie gelandet ist
+	Game.give("sword"); Game.s.weapon = "sword"; W.player.set_state(Player.S.MOVE); step(40); var hz := 0; step(1, ["attack"])
+	while W.player.state == Player.S.ATTACK and hz < 90: step(1, ["attack"]); hz += 1
+	var b0: float = W.player.blade.rotation; step(6, ["attack"]); ok(W.player.charge > 0 and W.player.blade.visible and absf(wrapf(W.player.blade.rotation - b0, -PI, PI)) < 0.5, "Klinge springt beim Aufladen nicht zurück (%.2f)" % absf(wrapf(W.player.blade.rotation - b0, -PI, PI))); step(5)
 	# Roter Faden: aus, immer, auf Knopfdruck
 	arena_("hainfurt", Vector2(380, 180)); Game.s.quests["main"] = 0; W.player.inv = 99.0; W.faden.t = 99.0
 	Game.set_.thread = 2; step(900); ok(W.faden.pts.is_empty(), "Faden auf Knopfdruck kommt nicht von selbst"); step(2, ["guide"]); ok(W.faden.pts.size() > 3 and not M.hud.goal.is_empty(), "Taste zeigt Faden und Ziel")

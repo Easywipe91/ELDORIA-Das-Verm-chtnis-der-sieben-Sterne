@@ -383,7 +383,7 @@ func quake(p: Vector2) -> void:
 
 ## Erdspalte: wie der Hammer, aber als laufender Riss
 func rift(p: Vector2, dmg: int) -> void:
-	fx("poof", p + Vector2(0, -4)).modulate = Color(0.8, 0.6, 0.35); shake(3); Sfx.play("grass")
+	var fe := fx("fels", p); fe.get_parent().remove_child(fe); ents.add_child(fe); fx("poof", p + Vector2(randf_range(-5, 5), -4)).modulate = Color(0.8, 0.6, 0.35); shake(3); Sfx.play("bruch")
 	for e in foes(): if e.position.distance_to(p) < 20 and e.kind != 2: e.take(dmg, p, 120, "hammer")
 	for q in props.duplicate():
 		if q.type in ["crack", "peg"] and (Vector2(q.tile) * 16 + Vector2(8, 8)).distance_to(p) < 15: _clear_tile(q)
@@ -399,7 +399,7 @@ func ray(p: Vector2, d: Vector2) -> void:
 		var r := Rect2(q - Vector2(4, 4), Vector2(8, 8))
 		light_hit(r, "light")
 		for e in foes(): if not e in hit and e.hurt_rect().grow(2).intersects(r): hit.append(e); e.take(Game.spell_damage("ray"), p, 90, "light")
-	fx("beam", p).vel = q - p
+	fx("beam", p + Vector2(0, -4)).vel = q - p; einschlag("lorb", p + Vector2(0, -4), 0.7); einschlag("lorb", q + Vector2(0, -4), 1.1); shake(2)
 	Sfx.play("charge", 0)
 
 func free_at(p: Vector2, hw: float, bh: float, kind: int) -> bool:
@@ -878,6 +878,11 @@ func fx(t: String, p: Vector2) -> Fx:
 	(ents if t in ["thorn", "wave"] or f.pickup() or t == "bomb" else over).add_child(f)
 	return f
 
+## Einschlag eines Zaubers samt kurzem Lichtschein
+func einschlag(art: String, p: Vector2, gr := 1.0, c := Color.WHITE) -> void:
+	var f := fx("einschlag", p); f.spr.frame_coords = Vector2i(0, Fx.REIHE.find(art)); f.scale = Vector2(gr, gr); f.modulate = c
+	f.schein = light(p, Color({"fire": "ff9030", "ember": "ff8030", "frost": "80c8ff", "water": "60a8ff", "bolt": "90b0ff", "orb": "b070ff", "time": "70d8ff", "shadow": "e050c0", "soul": "a0a8ff", "gust": "a0ffe0", "lorb": "ffe080"}.get(art, "ffc890")), 0.9 * gr, f); f.hell = f.schein.energy
+
 func thorn(p: Vector2, delay := 0.62) -> void:
 	var f := fx("thorn", p.clamp(Vector2(24, 80 if boss is Dorngar else 36), Vector2(296, 158))); f.delay = delay
 
@@ -895,8 +900,8 @@ func explode(p: Vector2, big := false) -> void:
 	var rad := (46.0 if big else 30.0)
 	var dm := (10 if big else 4)
 	Game.stat("bomb")
-	if big: for i in 5: fx("boom", p + Vector2.from_angle(i * TAU / 5) * 22)
-	fx("boom", p + Vector2(0, -6)); Sfx.play("boom"); shake(6)
+	if big: for i in 5: einschlag("fire", p + Vector2.from_angle(i * TAU / 5) * 22, 1.2)
+	einschlag("fire", p + Vector2(0, -6), 1.7); Sfx.play("boom"); shake(6)
 	for e in foes(): if e.hurt_rect().get_center().distance_to(p) < rad: e.take(dm, p, 160, "bomb")
 	if player.position.distance_to(p) < 24: player.take_hit(2, p, {"block": false})
 	var opened := false
