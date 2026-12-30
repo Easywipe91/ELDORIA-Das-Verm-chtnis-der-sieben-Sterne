@@ -1,4 +1,6 @@
-# Entwicklungsstand 1.3.2
+# Entwicklungsstand 1.3.3
+
+**1.3.3:** Feuergeräusch in Häusern und Aschenlanden entfernt, dort läuft nur Musik. Künstlich erzeugt klang es in drei Anläufen nicht gut.
 
 **1.3.2:** Kamin und Glut ganz ohne Rauschen, nur noch vereinzeltes, leises Holzknacken (das Rauschen klang wie Pusten ins Mikrofon).
 

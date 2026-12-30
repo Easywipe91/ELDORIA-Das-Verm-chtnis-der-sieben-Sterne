@@ -3618,7 +3618,7 @@
  "aschenlande": {
   "area": "r_asche",
   "theme": "ash",
-  "amb": "amb_asche",
+  "amb": "",
   "trees": [
    "deadtree0",
    "deadtree1"
@@ -3976,7 +3976,7 @@
   ],
   "area": "r_glutheim",
   "theme": "ash",
-  "amb": "amb_asche",
+  "amb": "",
   "trees": [
    "deadtree0",
    "deadtree1"
@@ -11840,7 +11840,7 @@
   "home": true,
   "music": "village",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -12818,7 +12818,7 @@
   "home": true,
   "music": "snowtown",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -13868,7 +13868,7 @@
   },
   "area": "r_astr",
   "music": "ash",
-  "amb": "amb_asche",
+  "amb": "",
   "start": [
    2,
    13
@@ -14192,7 +14192,7 @@
   },
   "area": "r_obs",
   "music": "fortress",
-  "amb": "amb_asche",
+  "amb": "",
   "start": [
    2,
    14
@@ -16699,7 +16699,7 @@
   "home": true,
   "music": "village",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -16814,7 +16814,7 @@
   "home": true,
   "music": "village",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -16943,7 +16943,7 @@
   "home": true,
   "music": "village",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -17080,7 +17080,7 @@
   "home": true,
   "music": "snowtown",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -17209,7 +17209,7 @@
   "home": true,
   "music": "snowtown",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -17332,7 +17332,7 @@
   "home": true,
   "music": "snowtown",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -17463,7 +17463,7 @@
   "home": true,
   "music": "snowtown",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -17594,7 +17594,7 @@
   "home": true,
   "music": "snowtown",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -17723,7 +17723,7 @@
   "home": true,
   "music": "lake",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -17846,7 +17846,7 @@
   "home": true,
   "music": "lake",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -17977,7 +17977,7 @@
   "home": true,
   "music": "lake",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -18108,7 +18108,7 @@
   "home": true,
   "music": "lake",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -18231,7 +18231,7 @@
   "home": true,
   "music": "glut",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -18354,7 +18354,7 @@
   "home": true,
   "music": "glut",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -18477,7 +18477,7 @@
   "home": true,
   "music": "glut",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -18600,7 +18600,7 @@
   "home": true,
   "music": "glut",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -18723,7 +18723,7 @@
   "home": true,
   "music": "glut",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -18852,7 +18852,7 @@
   "home": true,
   "music": "oasis",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -18983,7 +18983,7 @@
   "home": true,
   "music": "oasis",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -19114,7 +19114,7 @@
   "home": true,
   "music": "oasis",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -19237,7 +19237,7 @@
   "home": true,
   "music": "oasis",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",
@@ -19360,7 +19360,7 @@
   "home": true,
   "music": "oasis",
   "dark": "d8c8b8",
-  "amb": "amb_fire",
+  "amb": "",
   "tiles": [
    "####################",
    "#..................#",

@@ -67,22 +67,5 @@ def los():
     loop("amb_mystik",tupf(tupf(wind(300,12)*.8,14,lambda:(lambda z,q:np.sin(2*np.pi*q*z+2*np.sin(9*z))*np.exp(-z*2)*.09)(T(1.9),R.choice([660,784,988,1175]))),6,lambda:ruf(380,460,.5,16,1,.1,.18)),.4)
     loop("amb_kueste",tupf(lp(R.normal(size=d*SR),900)*(.25+.75*np.clip(np.sin(2*np.pi*t/5.4),0,1)**1.5)*1.5,9,lambda:ruf(1500,2000,.2,330,R.integers(2,4),.08,.12)),.42)
     x=sum(np.sin(2*np.pi*q*t+np.sin(2*np.pi*t/p)*2)*.16 for q,p in((55,7),(82.5,9),(110.8,11)));loop("amb_leere",tupf(x+wind(200,6)*.6,7,lambda:ruf(210,320,1.1,24,1,.1,.2)),.42)
-    feuer()
-def feuer():
-    """Kamin und Glut: nur vereinzeltes, leises Holzknacken im Raum. Bewusst ohne Rauschen darunter, das klang wie Pusten ins Mikrofon."""
-    G=np.random.default_rng(77);d=46;n=d*SR
-    def knack(q):      # kleines Stück Holz springt: kurzer Klick, dazu zwei schnell verklingende Eigentöne
-        z=np.arange(int(.12*SR))/SR;k=G.uniform(90,220)
-        x=sum(v*np.sin(2*np.pi*q*m*z+G.uniform(0,6))*np.exp(-z*k*a) for m,v,a in((1,1,1),(1.83,.5,1.5),(2.9,.22,2.2)))
-        x+=lp(G.normal(size=len(z)),2600)*np.exp(-z*420)*.8;return x*np.clip(z/.0008,0,1)/abs(x).max()
-    def spur(name,gruppen,q0,q1,pegel):
-        x=np.zeros(n);o=1.2
-        while o<d-2.5:
-            i=int(o*SR)
-            for _ in range(G.choice([1,1,2,3])): z=knack(G.uniform(q0,q1))*G.uniform(.25,1)**1.6;x[i:i+len(z)]+=z;i+=int(G.uniform(.04,.22)*SR)
-            o+=G.exponential(d/gruppen-.7)+.7
-        r=np.arange(int(.35*SR))/SR;ir=lp(G.normal(size=len(r)),2200)*np.exp(-r*16);x=x+fftconvolve(x,ir/np.sqrt((ir**2).sum()))[:n]*.22
-        x=lp(x,3800);out(name,x[:-SR],pegel,True)
-    spur("amb_fire",22,420,1100,.10);spur("amb_asche",18,300,800,.12)
-feuer() if "feuer" in sys.argv else los()
+los()
 print(sum(os.path.getsize(A+x) for x in os.listdir(A) if x.endswith(("ogg","wav")))//1024,"KB")

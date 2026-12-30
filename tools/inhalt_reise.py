@@ -96,7 +96,7 @@ for k in("schatten",): add(k,["enemy","augenranke",7,18],["enemy","splitterling"
 add("sahran",["enemy","kaktusling",30,9],["enemy","kaktusling",10,20],["enemy","echse",34,16]);None
 add("aqualis",["enemy","kroete",43,22],["enemy","kroete",12,28],["enemy","puffer",20,29]);add("silberhafen",["enemy","puffer",21,33])
 # ===== Vorspiel: Der Abend des Sternenfests =====
-HOME={"area":"r_haus0","theme":"temple","pal":"home","home":True,"music":"village","dark":"d8c8b8","amb":"amb_fire"}
+HOME={"area":"r_haus0","theme":"temple","pal":"home","home":True,"music":"village","dark":"d8c8b8","amb":""}
 def haus(rid,back,x,y,ents,rug="teppich",**kw):
     global DUN
     DUN={**HOME,**kw};room(rid,None,[],[],{"s":[back,"open",x+1.5,y+3]});del M[rid]["cell"];M[rid]["start"]=[9,8];M[rid]["ent"]=[deco(rug,9.5,6,2)]+ents
@@ -288,7 +288,7 @@ G_("main3:1",("aqualis","!quest:main3=1","tempel:24,13","Rette Neryx im Versunke
 G_("main3:2",("aqualis","!quest:main3=2","talk:seren","Kehre zu Seren zurück.","Return to Seren."))
 # ===== Kapitel 4: Aschenstraße, Lager im Obsidian =====
 AS={"theme":"ash","trees":["deadtree0","deadtree1"]}
-land("aschenstrasse",56,28,[(7,14,7,6),(20,13,9,7),(20,20,6,4),(34,14,8,6),(34,6,5,3.6),(47,14,8,6.5)],[(0,12,56,5)],[(0,13,56,2),(18,9,2,10),(12,9,14,2),(34,6,2,8)],bl=[(41,21,3,2,"l"),(43,6,3,1.6,"l"),(8,21,2.6,1.6,"l")],pts=[("b",[(5,10),(38,17),(50,18)]),("B",[(12,17),(25,8),(26,17)]),("L",[(15,12),(22,12)])],area="r_astr",music="ash",amb="amb_asche",start=[2,13],**AS)
+land("aschenstrasse",56,28,[(7,14,7,6),(20,13,9,7),(20,20,6,4),(34,14,8,6),(34,6,5,3.6),(47,14,8,6.5)],[(0,12,56,5)],[(0,13,56,2),(18,9,2,10),(12,9,14,2),(34,6,2,8)],bl=[(41,21,3,2,"l"),(43,6,3,1.6,"l"),(8,21,2.6,1.6,"l")],pts=[("b",[(5,10),(38,17),(50,18)]),("B",[(12,17),(25,8),(26,17)]),("L",[(15,12),(22,12)])],area="r_astr",music="ash",amb="",start=[2,13],**AS)
 L["r_astr"]=["Aschenstraße","Ash Road"]
 M["forest"]["exits"]["e"]=["aschenstrasse",1,13];M["aschenstrasse"]["exits"]={"w":["forest",44,20],"e":["aschenlande",1,14]};M["aschenlande"]["exits"]["w"]=["aschenstrasse",54,13]
 add("aschenstrasse",["npc","rosa",20,11],["npc","mika",16,15],["npc","alt_f",24,16],["shrine","",27,11],deco("zelt2",14,8),deco("zelt",22,7),deco("zelt3",15,19),deco("karren",27,17),deco("campfire",19,16,1,4),deco("saecke",12,11),deco("kiste",25,12),["beast","hen",22,17],["beast","goat",13,14],["sign","sign_astr",4,11],
@@ -304,7 +304,7 @@ pre("varek",Q(["quest:main4=0","!flag:k4_varek"],[("Du riechst nach Seewasser, J
 for y in(12,13): setz("glutheim",30,y,"::::")
 M["glutheim"]["exits"]["e"]=["obsidian",1,14]
 land("obsidian",52,30,[(5,14,5,4),(14,14,6,6),(24,8,8,5),(24,21,8,5),(37,8,8,5),(37,21,8,5),(46,14,5,8)],[(0,13,10,4),(17,8,4,13),(29,7,4,3),(29,20,4,3),(30,12,16,5),(20,12,12,5)],[(0,14,50,2),(18,8,2,14),(18,7,24,2),(18,21,24,2),(44,8,2,14)],bl=[(24,3,5,1.2,"l"),(36,26.6,6,1.2,"l")],
- pts=[("#",[(22,11),(23,11),(24,11),(25,11),(22,18),(23,18),(24,18),(25,18),(34,11),(35,11),(36,11),(37,11),(34,18),(35,18),(36,18),(37,18),(30,14),(30,15),(40,14),(40,15)]),("B",[(21,9),(28,20),(33,6),(41,23),(15,12)]),("b",[(9,11),(12,18)])],area="r_obs",music="fortress",amb="amb_asche",start=[2,14],**AS)
+ pts=[("#",[(22,11),(23,11),(24,11),(25,11),(22,18),(23,18),(24,18),(25,18),(34,11),(35,11),(36,11),(37,11),(34,18),(35,18),(36,18),(37,18),(30,14),(30,15),(40,14),(40,15)]),("B",[(21,9),(28,20),(33,6),(41,23),(15,12)]),("b",[(9,11),(12,18)])],area="r_obs",music="fortress",amb="",start=[2,14],**AS)
 L["r_obs"]=["Obsidianlager","Obsidian Camp"];M["obsidian"]["exits"]={"w":["glutheim",31,12]}
 add("obsidian",*[clue("kf%d"%i,x,y,"kaefig","!flag:nie",[t],[]) for i,x,y,t in((1,26,6,("„Endlich! Ich hab drei Tage lang nur mein eigenes Brot gegessen.“ Der erste Schmied schleicht davon.","'Finally! I've eaten nothing but my own bread for three days.' The first smith sneaks off.")),(2,38,24,("„Rosas Mann, freut mich. Pssst. Ja, ich gehe ja schon.“ Der zweite Schmied schleicht davon.","'Rosa's husband, pleased to meet you. Shhh. Yes, I'm going.' The second smith sneaks off.")),(3,47,11,("„Ich habe ihnen erzählt, ich sei Bäcker. Sie wollten Brötchen.“ Der dritte Schmied schleicht davon.","'I told them I was a baker. They wanted bread rolls.' The third smith sneaks off.")))],
  ["sentry","wache",18,9,[[18,8],[18,20]]],["sentry","wache",23,8,[[21,7.5],[30,7.5]]],["sentry","wache",33,21,[[41,21.5],[29,21.5]]],["sentry","wache",32,14,[[32,13],[32,16],[38,16],[38,13]]],["sentry","wache",45,18,[[45,20],[45,9]]],
@@ -491,7 +491,7 @@ IN=[("hainfurt",10,4,"s","Broms Werkstatt",("An der Wand hängt ein winziges Sch
 ("silberhafen",24,5,"b","Ennas Zimmer",("Siebenundvierzig Briefe, alle an Orwin. Nur einer wurde abgeschickt.","Forty-seven letters, all to Orwin. Only one was ever sent.")),
 ("silberhafen",11,17,"k","Marens Fischküche",("Ein Kochbuch: „101 Arten, Hering zu servieren“. Die Seite „Kuchen“ klebt.","A cookbook: '101 ways to serve herring'. The 'cake' page is sticky.")),
 ("silberhafen",22,17,"w","Yagos Absteige",("Eine Hängematte, ein Papagei aus Holz, und trotzdem hast du das Gefühl, er sieht dich an.","A hammock, a wooden parrot, and still you feel it's watching you."))]
-INNER={"hainfurt":("village","amb_fire"),"winterfels":("snowtown","amb_fire"),"aqualis":("lake","amb_fire"),"glutheim":("glut","amb_fire"),"oase":("oasis","amb_fire"),"aerion":("aerion","amb_himmel"),"mondhain":("moontown","amb_mystik"),"silberhafen":("harbor","amb_kueste")}
+INNER={"hainfurt":("village",""),"winterfels":("snowtown",""),"aqualis":("lake",""),"glutheim":("glut",""),"oase":("oasis",""),"aerion":("aerion","amb_himmel"),"mondhain":("moontown","amb_mystik"),"silberhafen":("harbor","amb_kueste")}
 MOB={"w":[("bett",3,4),("tisch",10,5),("stuhl",8,5),("regal",15,2),("stove",6,3),("pflanze",18,2)],"b":[("regal",3,2),("regal",6,2),("regal2",13,2),("regal",16,2),("tisch",10,5),("bett2",18,5),("candle",12,5)],"k":[("stove",5,3),("stove",8,3),("regal2",13,2),("regal2",16,2),("tisch",10,6),("topf",3,3),("saecke",17,8)],"l":[("kiste",3,3),("kiste",4,3),("regal2",7,2),("regal2",10,2),("tisch",13,5),("saecke",17,3),("kiste",17,8),("leiter",15,2)],"s":[("stove",5,3),("amboss",9,5),("kiste",16,3),("regal2",13,2),("saecke",3,8),("bett3",18,5)]}
 NEW_IN={("hainfurt",5,16):[["npc","trude",15,6]],("winterfels",5,17):[["beast","cat",12,7]],("winterfels",4,7):[["beast","cat",12,7]],("aerion",5,5):[["beast","cat",12,7]],("glutheim",6,17):[["beast","hen",12,7]],("mondhain",12,4):[["beast","frog",12,7]],("silberhafen",24,5):[["beast","cat",12,8]],("hainfurt",26,5):[["beast","cat",12,8]]}
 npc("trude","trude","Oma Trude",[Q("!flag:pro_done",[("Ist das Fest schon vorbei? Nein? Gut. Ich ruhe nur kurz die Augen aus. Seit gestern.","Is the festival over? No? Good. I'm just resting my eyes. Since yesterday.")]),Q("quest:main8=done",[("Ich hab's gleich gewusst. Der Junge hat Ohren wie ein Held.","I knew it all along. That boy has a hero's ears.")]),Q([],[("Als ich jung war, gab es acht Siegel. Eins haben wir verlegt. Nein, warte. Das war ein Löffel.","When I was young there were eight seals. We misplaced one. No, wait. That was a spoon.")])])
@@ -512,7 +512,7 @@ for k,v in L.items():
 # ===== Weltkarte neu geordnet, Musik und Klang je Gebiet =====
 POS={"stillstand":(4,0),"winterfels":(3,0),"wolkensteg":(5,0),"aerion":(6,0),"himmel":(6,1),"sternwarte":(7,0),"frostpfad":(3,1),"adlerpass":(3,2),"alt_aqualis":(0,3),"aqualis":(1,3),"schilfufer":(2,3),"hainfurt":(3,3),"muehlbach":(4,3),"forest":(5,3),"moorgrund":(4,2),"aschenstrasse":(6,3),"aschenlande":(7,3),"glutheim":(7,2),"obsidian":(6,2),"duenenmeer":(1,4),"sahran":(1,5),"oase":(2,5),"maskental":(3,5),"klippen":(0,5),"silberhafen":(0,4),"nebelpfad":(5,4),"wisperwald":(5,5),"mondhain":(6,5),"lichterhain":(7,5),"spiegel":(6,4),"schatten":(7,4)}
 for k,(c,r) in POS.items(): M[k]["wpos"]=[20+c*35,29+r*21]
-for k,v in {"hainfurt":"amb_wiese","forest":"amb_wald","frostpfad":"amb_schnee","winterfels":"amb_schnee","aqualis":"amb_wasser","aschenlande":"amb_asche","glutheim":"amb_asche","sahran":"amb_wueste","oase":"amb_wueste","himmel":"amb_himmel","aerion":"amb_himmel","wisperwald":"amb_mystik","mondhain":"amb_mystik","silberhafen":"amb_kueste","schatten":"amb_leere"}.items(): M[k]["amb"]=v
+for k,v in {"hainfurt":"amb_wiese","forest":"amb_wald","frostpfad":"amb_schnee","winterfels":"amb_schnee","aqualis":"amb_wasser","aschenlande":"","glutheim":"","sahran":"amb_wueste","oase":"amb_wueste","himmel":"amb_himmel","aerion":"amb_himmel","wisperwald":"amb_mystik","mondhain":"amb_mystik","silberhafen":"amb_kueste","schatten":"amb_leere"}.items(): M[k]["amb"]=v
 for m in M.values():
     for e in m["ent"]:
         if e[0]=="boss": m["boss_music"]="b_"+e[1]
