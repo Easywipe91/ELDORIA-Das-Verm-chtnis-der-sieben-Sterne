@@ -1,4 +1,6 @@
-# Entwicklungsstand 1.3.1
+# Entwicklungsstand 1.3.2
+
+**1.3.2:** Kamin und Glut ganz ohne Rauschen, nur noch vereinzeltes, leises Holzknacken (das Rauschen klang wie Pusten ins Mikrofon).
 
 **1.3.1:** Kaminfeuer neu: viel leiser, tief und warm, nur vereinzelt ein weicher Knacks, 45 s statt 16 s Schleife; Glutknistern der Aschenlande ebenso beruhigt. Laufen von vorn und hinten: Arme schwingen gegengleich an der Seite, statt vor der Brust zu klappen (alle menschlichen Figuren).
 

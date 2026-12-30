@@ -69,20 +69,20 @@ def los():
     x=sum(np.sin(2*np.pi*q*t+np.sin(2*np.pi*t/p)*2)*.16 for q,p in((55,7),(82.5,9),(110.8,11)));loop("amb_leere",tupf(x+wind(200,6)*.6,7,lambda:ruf(210,320,1.1,24,1,.1,.2)),.42)
     feuer()
 def feuer():
-    """Kamin und Glut: warmes, tiefes Rauschen, nur ab und zu ein weicher Knacks. 45 s lang, damit man die Schleife nicht hört."""
-    T=lambda l:np.arange(int(l*SR))/SR;G=np.random.default_rng(77);d=46;n=d*SR
-    def langsam(f,tief): x=lp(np.repeat(G.normal(size=n//2000+2),2000)[:n],f);return np.clip(1+tief*x/x.std(),.15,2)
-    def knack(c,l):
-        z=T(l);x=lp(G.normal(size=len(z)),c)*np.exp(-z*G.uniform(60,140))*np.clip(z/.002,0,1);return x/abs(x).max()
-    def bett(tief,hoch): return lp(G.normal(size=n),tief)*langsam(.35,.3)+hp(lp(G.normal(size=n),hoch),120)*langsam(1.2,.35)*.3
-    def streu(x,zahl,laut,c0,c1):
-        for _ in range(zahl):
-            i=int(G.uniform(.5,d-1.5)*SR)
-            for _ in range(G.integers(1,4)): z=knack(G.uniform(c0,c1),.09)*laut*G.uniform(.25,1)**1.5;x[i:i+len(z)]+=z;i+=int(G.uniform(.05,.3)*SR)
-        return x
-    def raus(name,x,rms):      # Pegel nach Durchschnitt, nicht nach dem lautesten Knacks
-        k=SR;x=x-x.mean();x[:k]=x[:k]*np.linspace(0,1,k)+x[-k:]*np.linspace(1,0,k);x=x[:-k];x*=rms/np.sqrt((x**2).mean());out(name,x,abs(x).max(),True)
-    b=bett(150,500);b/=np.sqrt((b**2).mean());raus("amb_fire",streu(b,16,3.2,500,1500),.016)
-    b=bett(170,420);b/=np.sqrt((b**2).mean());raus("amb_asche",streu(b,12,2.6,450,1200),.045)
+    """Kamin und Glut: nur vereinzeltes, leises Holzknacken im Raum. Bewusst ohne Rauschen darunter, das klang wie Pusten ins Mikrofon."""
+    G=np.random.default_rng(77);d=46;n=d*SR
+    def knack(q):      # kleines Stück Holz springt: kurzer Klick, dazu zwei schnell verklingende Eigentöne
+        z=np.arange(int(.12*SR))/SR;k=G.uniform(90,220)
+        x=sum(v*np.sin(2*np.pi*q*m*z+G.uniform(0,6))*np.exp(-z*k*a) for m,v,a in((1,1,1),(1.83,.5,1.5),(2.9,.22,2.2)))
+        x+=lp(G.normal(size=len(z)),2600)*np.exp(-z*420)*.8;return x*np.clip(z/.0008,0,1)/abs(x).max()
+    def spur(name,gruppen,q0,q1,pegel):
+        x=np.zeros(n);o=1.2
+        while o<d-2.5:
+            i=int(o*SR)
+            for _ in range(G.choice([1,1,2,3])): z=knack(G.uniform(q0,q1))*G.uniform(.25,1)**1.6;x[i:i+len(z)]+=z;i+=int(G.uniform(.04,.22)*SR)
+            o+=G.exponential(d/gruppen-.7)+.7
+        r=np.arange(int(.35*SR))/SR;ir=lp(G.normal(size=len(r)),2200)*np.exp(-r*16);x=x+fftconvolve(x,ir/np.sqrt((ir**2).sum()))[:n]*.22
+        x=lp(x,3800);out(name,x[:-SR],pegel,True)
+    spur("amb_fire",22,420,1100,.10);spur("amb_asche",18,300,800,.12)
 feuer() if "feuer" in sys.argv else los()
 print(sum(os.path.getsize(A+x) for x in os.listdir(A) if x.endswith(("ogg","wav")))//1024,"KB")
