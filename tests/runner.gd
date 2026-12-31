@@ -1904,6 +1904,12 @@ func neu_test() -> void:
 	M.enter("haus0", Vector2(160, 100)); step(5); ok(Sfx._cur == "haus_hain", "Haus hat eigene Musik"); Game.s.clock = 12.0; M.enter("hainfurt", Vector2(380, 180)); step(5); ok(Sfx._cur == "village", "draußen wieder Dorfmusik")
 	# Geschossblätter teilen sich glatt, jeder Zauber fliegt und schlägt ein
 	ok(Game.tex("sprites/proj").get_width() == 320, "Geschossblatt hat 20 Bilder"); ok(Game.tex("sprites/zauber").get_size() == Vector2(240, 336), "Zauberblatt vollständig")
+	var pfeile := []      # nur echte Pfeile sehen wie Pfeile aus
+	for sh in Shot.FR:
+		var pr := Shot.new(sh, Vector2.ZERO, Vector2.RIGHT, 1, false)
+		if sh != "arrow" and pr.spr.hframes == 20 and (pr.spr.frame == 0 or (pr.spr.frame + 1) * 16 > pr.spr.texture.get_width()): pfeile.append(sh)
+		pr.free()
+	ok(pfeile.is_empty(), "kein Geschoss zeigt versehentlich den Pfeil %s" % str(pfeile))
 	for sh in Shot.FR:
 		W.shoot(sh, W.player.position + Vector2(0, -7), Vector2(120, 0), 1, true); step(4)
 	step(200); print("REST ", W.ents.get_children().filter(func(q): return q is Shot).map(func(q): return [q.id, q.mine, q.life, q.position, q.v]), W.over.get_children().filter(func(q): return q is Fx).map(func(q): return [q.type, q.t]))

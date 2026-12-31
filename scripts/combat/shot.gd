@@ -16,7 +16,7 @@ const ZAUBER := {"fire": [0, "ff9030"], "frost": [1, "60b8ff"], "orb": [2, "b070
 ## Farben der Funkenspur und Einschlag je Geschoss
 const SPUR := {"fire": ["ffe068", "f06014", "fire"], "farrow": ["ffe068", "f06014", "fire"], "ember": ["ffe880", "f86818", "ember"], "frost": ["ffffff", "60b0f0", "frost"], "iarrow": ["ffffff", "60b0f0", "frost"], "light": ["ffffff", "68b8f8", "lorb"],
 	"sarrow": ["fffff0", "ffc030", "lorb"], "lorb": ["fffff0", "ffc030", "lorb"], "orb": ["f0d0ff", "9050e0", "orb"], "time": ["e0fcff", "50b0d8", "time"], "water": ["d0f0ff", "3c98e0", "water"], "bolt": ["ffffff", "78b0ff", "bolt"],
-	"gust": ["f4fffa", "90e0c8", "gust"], "shadow": ["ff90d0", "782890", "shadow"], "soul": ["f4f4ff", "a0a4e8", "soul"], "sand": ["fce8b8", "d0a058", "sand"]}
+	"gust": ["f4fffa", "90e0c8", "gust"], "shadow": ["ff90d0", "782890", "shadow"], "soul": ["f4f4ff", "a0a4e8", "soul"], "sand": ["fce8b8", "d0a058", "sand"], "snow": ["ffffff", "b0ccec", "frost"]}
 var spur := []                # Funken: [Ort, Tempo, Alter, Größe]
 var spur_t := 0.0
 var alter := 0.0
@@ -34,7 +34,9 @@ func _init(i: String, p: Vector2, vel: Vector2, dm: int, own: bool) -> void:
 	else: make_sprite("proj", 20)
 	spr.centered = true
 	spr.offset = Vector2.ZERO
-	if i in ZAUBER: spr.frame_coords = Vector2i(randi() % 6, ZAUBER[i][0]); if ZAUBER[i].size() < 3: spr.rotation = vel.angle()
+	if i in ZAUBER:      # mehrzeilig: ein "if" am Zeilenende würde das folgende elif an sich binden
+		spr.frame_coords = Vector2i(randi() % 6, ZAUBER[i][0])
+		if ZAUBER[i].size() < 3: spr.rotation = vel.angle()
 	elif pf >= 0: spr.frame_coords = Vector2i(0, pf)
 	else: spr.frame = FR[i]
 	if i == "time": hw = 4
@@ -101,7 +103,7 @@ func tick(dt: float) -> void:
 
 func _treffer() -> void:
 	var p := position - Vector2(0, z)
-	if id in SPUR: world.einschlag(SPUR[id][2], p, 0.75 if id in ["ember", "soul", "sand", "light", "water", "bolt"] else 1.0, Color(0.62, 0.86, 1.4) if id == "light" else Color.WHITE)
+	if id in SPUR: world.einschlag(SPUR[id][2], p, 0.75 if id in ["ember", "soul", "sand", "light", "water", "bolt", "snow"] else 1.0, Color(0.62, 0.86, 1.4) if id == "light" else Color.WHITE)
 	else: world.fx("spark", p)
 	queue_free()
 

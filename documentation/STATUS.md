@@ -1,4 +1,6 @@
-# Entwicklungsstand 2.2.0
+# Entwicklungsstand 2.2.1
+
+**2.2.1:** Schneekobold wirft wieder sichtbar Schneebälle. Seit 2.1.1 sahen alle nicht magischen Geschosse (Samen, Messer, Brand- und Eispfeile, Schneebälle) wie einfache Pfeile aus, weil in `shot.gd` ein `elif` am falschen `if` hing; Schneebälle waren wegen des fehlenden 20. Bilds schon vorher Pfeile. Neue Prüfung dafür. Schneeball mit Spur und Aufprall. Tests: 325 ohne Fehler.
 
 **2.2.0:** Musik komplett neu (`tools/musik.py`, Noten in `tools/noten.json`): 80 Stücke und vier Fanfaren mit echten Instrumentenaufnahmen (VSCO 2 CE, CC0) in Stereo. Alle bisherigen Stücke neu instrumentiert, dazu acht Hausmelodien, neun Nachtfassungen, zwölf eigene Stücke für Wildnisgebiete und sieben für Nebendungeons, Höhlen und Erinnerungsorte. Weiche Überblendung, Orte merken sich vier Minuten lang die Stelle ihres Stücks, Dörfer wechseln in der Dämmerung. Tests: 324 ohne Fehler.
 
