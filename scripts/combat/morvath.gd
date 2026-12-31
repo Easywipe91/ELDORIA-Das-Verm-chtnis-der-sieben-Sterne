@@ -69,7 +69,7 @@ func _strike() -> void:
 	if to_p().length() < REACH and (to_p().normalized().dot(aim) > 0.2 or to_p().length() < 16):
 		if pl().take_hit(int(d.damage) + 1, position, {}) == "block":
 			world.fx("spark", pl().position + pl().face * 10 + Vector2(0, -10))
-			if phase == 1 or int(Game.s.diff) == 0 or pl().perfekt: stun(3.8); return      # ab Phase 2 zählt nur noch der perfekte Block
+			if phase == 1 or int(Game.s.diff) == 0 or pl().perfekt or pl().frisch and pl().t < [0.5, 0.34, 0.24][int(Game.s.diff)]: stun(3.8); return      # ab Phase 2 muss der Schild spät hoch, etwas großzügiger als beim perfekten Block
 			pl().knock = to_p().normalized() * 230; denied += 1; Sfx.play("no")
 	go("rest", 0.7)
 

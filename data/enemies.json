@@ -1410,6 +1410,7 @@
   "sight": 120,
   "drop": "coin",
   "chance": 0,
+  "like": "iceslime",
   "sheet": [
    "goldslime",
    3,

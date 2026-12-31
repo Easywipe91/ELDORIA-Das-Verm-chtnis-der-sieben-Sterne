@@ -1,5 +1,8 @@
 # Entwicklungsstand 2.5.1
 
+**2.6.0:** Perfekter Block (späte Parade betäubt, wirft Geschosse zurück, nächster Hieb doppelt). Eigene Wirkung für vier Schwerter. Alle 14 Bosse: Betäubung lässt nur begrenzt Schaden zu, bei 16 % Leben ein letztes Aufbäumen; Dorngar, Zephar, Veyra, Morvath und Lunara gegen Tricks gesichert. Fünf Arten Elitegegner ab dem Waldtempel. Feuer verbrennt Gras, Eis hält auf Nassen länger, Funken springen weiter. Fünf Begegnungen unterwegs (`begegnung.gd`), nicht während Geschichte. Sternenturm nach dem Ende (`turm.gd`, Lauf in `s.turm`, Bestwert in `s.turm_best`).
+Geprüft: `--test`, `--neu` (Turm bis Stockwerk 32, Speichern im Lauf), Kapitel 2 bis 8, Nebenquests, Nebentempel. Bekannt: Der Prüfspieler bleibt in Kapitel 7 manchmal an der Schleierbrücke hängen (auch vor 2.6.0). Nicht prüfbar: echter Controller, Klang, Windows-Start.
+
 **2.5.1:** Rückmeldungen zu 2.5.0.
 - Neryx: Wasserschleier und Ringwelle beim Auftauchen, Eis haftet nur im Angriff und danach (`Neryx.offen`), ab Phase 2 auf normal und schwer zwei Treffer, Schaden je Starre begrenzt (34 / 24 / 20 % auf leicht / normal / schwer), ab Phase 2 Blasen an einem falschen Becken.
 - Gezeitenstiefel kosten 2 Magie je Sekunde auf dem Wasser, ohne Magie geht es zurück ans Ufer (`Player._stiefel`, `traegt`).

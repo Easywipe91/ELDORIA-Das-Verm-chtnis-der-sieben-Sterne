@@ -12,7 +12,7 @@ func _ready() -> void: run.call_deferred()
 func run() -> void:
 	M = get_parent(); W = M.world
 	seed(12345)
-	Controls.use_bot = true; World.elite_an = false; Begegnung.an = false
+	Controls.use_bot = true; World.elite_an = OS.get_environment("ZUFALL") == "1"; Begegnung.an = World.elite_an
 	get_tree().physics_interpolation = false
 	Game.save_dir = "user://test%d_" % OS.get_process_id()
 	var keep := Game.set_.duplicate(true)
@@ -981,7 +981,7 @@ func morvath_step(b, p: Player) -> void:
 		if d.length() > 40: step(1, keys_to(d, 4)); return
 		if Actor.four(d) != p.face and p.state != Player.S.BLOCK: step(1, keys_to(Actor.four(d) * 9)); return
 		if Actor.four(d) != p.face: step(); return
-		step(1, ["shield"] if b.tm < 0.35 else [])
+		step(1, ["shield"] if b.tm < 0.12 else [])
 	elif d.length() < 34: step(1, keys_to(-d, 6))
 	else: step(1, keys_to(Vector2(160, 110) - p.position, 10))
 
