@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 config/name="ELDORIA"
-config/version="2.5.0"
+config/version="2.5.1"
 run/main_scene="res://main.tscn"
 boot_splash/bg_color=Color(0.05,0.04,0.09,1)
 boot_splash/show_image=false

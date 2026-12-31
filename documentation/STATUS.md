@@ -1,4 +1,4 @@
-# Entwicklungsstand 2.5.0
+# Entwicklungsstand 2.5.1
 
 **2.5.1:** Rückmeldungen zu 2.5.0.
 - Neryx: Wasserschleier und Ringwelle beim Auftauchen, Eis haftet nur im Angriff und danach (`Neryx.offen`), ab Phase 2 auf normal und schwer zwei Treffer, Schaden je Starre begrenzt (34 / 24 / 20 % auf leicht / normal / schwer), ab Phase 2 Blasen an einem falschen Becken.
