@@ -91,7 +91,7 @@ func tick(dt: float) -> void:
 	buffer = maxf(0, buffer - dt)
 	dodge_cd = maxf(0, dodge_cd - dt)
 	item_cd = maxf(0, item_cd - dt)
-	Game.s.mp = minf(Game.s.max_mp, Game.s.mp + dt * (0.6 + Game.gear("mp")) * Game.s.max_mp / 20.0)
+	if not _stiefel(dt): Game.s.mp = minf(Game.s.max_mp, Game.s.mp + dt * (0.6 + Game.gear("mp")) * Game.s.max_mp / 20.0)
 	Game.tick_buffs(dt)
 	chill = maxf(0, chill - dt)
 	hidden_t = maxf(0, hidden_t - dt)
@@ -127,6 +127,17 @@ func _lamp() -> void:
 	var on: bool = Game.s.lamp and has("lantern")
 	if on and lamp_l == null: lamp_l = world.light(position + Vector2(0, -10), Color(1, 0.8, 0.5), 0.9, self); lamp_l.texture_scale = 1.5 if World.fancy else 0.9; lamp_l.color = Color(1, 0.8, 0.5)
 	if lamp_l: lamp_l.enabled = on; lamp_l.energy = 0.95 * (1.0 if world.indoor else clampf(world.dark, 0.05, 1))
+
+## Gezeitenstiefel tragen, solange Magie da ist: zum Betreten braucht es etwas Vorrat, unterwegs zehrt jeder Schritt
+const NASS_MP := 2.0
+var gewarnt := false
+func auf_wasser() -> bool: return world.tile_at(Vector2i(floori(position.x / 16), floori((position.y - 3) / 16))) == "~"
+func traegt() -> bool: return Game.count("tide_boots") > 0 and (Game.s.mp >= 1.5 or Game.s.mp > 0 and auf_wasser())
+func _stiefel(dt: float) -> bool:
+	if Game.count("tide_boots") == 0 or state == S.DEAD or world.story and not world.story.ride.is_empty() or not auf_wasser() or world.ice.has(Vector2i(floori(position.x / 16), floori((position.y - 3) / 16))): gewarnt = false; return false
+	Game.s.mp = maxf(0, Game.s.mp - NASS_MP * dt)
+	if Game.s.mp < 5 and not gewarnt: gewarnt = true; Sfx.play("no"); Game.toast.emit(Game.t("boots_leer"))
+	return true
 
 func _steer(dt: float, speed: float) -> Vector2:
 	var v := Controls.vec()
@@ -408,7 +419,7 @@ func _ground() -> void:
 	var c: String = world.tile_at(tl)
 	if not c in ["~", "l", "g", "v"]: safe = position
 	elif c == "v" and shade > 0: return
-	elif (c != "~" or not world.ice.has(tl) and Game.count("tide_boots") == 0) and state != S.DEAD:
+	elif (c != "~" or not world.ice.has(tl) and not traegt()) and state != S.DEAD:
 		world.fx("ring", position)
 		Sfx.play("dodge")
 		position = safe

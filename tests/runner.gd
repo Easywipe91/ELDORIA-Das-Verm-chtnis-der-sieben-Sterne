@@ -561,6 +561,9 @@ func chapters() -> void:
 	for i in 700: step()
 	ok(W.ice.is_empty() and W.tile_at(ptile()) != "~" and Game.s.hp == 7, "Eis taut: zurück ans Ufer, halbes Herz weg")
 	Game.give("tide_boots"); step(60, ["up"]); ok(p.position.y < 100, "Gezeitenstiefel tragen über Wasser")
+	Game.s.mp = 20.0; p.position = Vector2(160, 100); p.set_state(Player.S.MOVE); step(120); ok(absf(Game.s.mp - 16.0) < 0.3, "Stiefel kosten auf dem Wasser Magie (%.1f)" % Game.s.mp)
+	Game.s.mp = 0.5; Game.s.hp = 8; p.inv = 0; step(60); ok(W.tile_at(ptile()) != "~" and Game.s.hp == 7, "ohne Magie zurück ans Ufer")
+	Game.s.mp = 0.0; Game.s.hp = 8; p.position = Vector2(160, 124); step(20, ["up"]); ok(W.tile_at(ptile()) != "~" and Game.s.hp == 8, "ohne Magie bleibt Wasser ein Hindernis")
 	p = arena_(); Game.give("chrono"); Game.s.item = "chrono"; var e := W.spawn("skeleton", p.position + Vector2(90, 0)); W.age = 5; e.go("chase", 9)
 	step(30); var x1 := e.position.x; step(30); var v1 := x1 - e.position.x; tap("item"); x1 = e.position.x; step(30); ok(x1 - e.position.x < v1 * 0.45, "Zeitverlangsamung bremst Gegner")
 	# Bosse
@@ -572,7 +575,14 @@ func chapters() -> void:
 			for i in 1500: step(); seen[b.st] = 1
 			b.st = "stun" if bid == "aion" else "idle"; b.tm = 9; b.inv = 0
 			if bid == "aion": b.ice = false
-			if bid == "neryx": ok(b.take(1, p.position, 0, "slash") == "block", "Neryx ungefroren geschützt") if ph == 0 else null; b.inv = 0; b.take(1, p.position, 0, "frost"); ok(b.st == "stun", "Eis friert Neryx fest") if ph == 0 else null; b.inv = 0
+			if bid == "neryx": ok(b.take(1, p.position, 0, "slash") == "block", "Neryx ungefroren geschützt") if ph == 0 else null; b.inv = 0
+			if bid == "neryx":
+				if ph == 0: ok(b.take(1, p.position, 0, "frost") == "block" and b.st == "idle", "Eis prallt beim Auftauchen am Wasser ab"); b.inv = 0
+				for z in b.braucht(): b.st = "spit"; b.tm = 9; b.inv = 0; b.take(1, p.position, 0, "frost")
+				ok(b.st == "stun", "Eis friert Neryx fest, Phase %d mit %d Treffern" % [ph + 1, b.braucht()])
+				if ph == 0: var nh: int = b.hp; for z in 60: b.inv = 0; b.take(3, p.position, 0, "slash")
+				if ph == 0: ok(b.st == "under" and b.max_hp - b.hp < b.max_hp * 0.3, "Neryx sprengt das Eis (%d von %d Leben)" % [b.hp, b.max_hp]); b.hp = b.max_hp
+				b.st = "stun"; b.tm = 9; b.genommen = -999; b.inv = 0
 			if ph < 2: b.take(int(b.max_hp / 3.0) + 1, p.position, 0, "slash"); ok(b.phase == ph + 2, "%s Phase %d" % [bid, ph + 2])
 		ok(seen.size() >= 6 and Game.s.hp < 9999, "%s nutzt alle Angriffe (%s)" % [bid, ",".join(seen.keys())])
 		if bid == "aion":
@@ -1128,8 +1138,9 @@ func aion_fight() -> void:
 		else: step(1, keys_to(b.position + Vector2(0, 52) - p.position, 6))
 
 func neryx_fight() -> void:
+	var f0 := frames; var t0 := topups
 	for i in 60000:
-		if not W.arena and not M.dialog.open and not M.fade_dir: return
+		if not W.arena and not M.dialog.open and not M.fade_dir: print("    Neryx: %.0f s, Notheilungen %d" % [(frames - f0) / 60.0, topups - t0]); return
 		if M.dialog.open: tap("interact"); continue
 		care()
 		var b = W.boss
@@ -1145,7 +1156,7 @@ func neryx_fight() -> void:
 			else: step(1, keys_to(to - p.position, 3))
 		elif p.face != Actor.four(-side): step(1, keys_to(Actor.four(-side) * 9))
 		elif b.st == "stun": tap("attack")
-		elif b.st != "bubble": Game.s.item = "frost"; tap("item"); step(4)
+		elif b.offen() and p.item_cd <= 0: Game.s.item = "frost"; tap("item"); step(4)
 		else: step()
 
 # ------------------------------------------------------------------ Bilder
@@ -1932,6 +1943,17 @@ func neu_test() -> void:
 	pl = arena_("hainfurt", Vector2(270, 200)); Game.set_flag("pro_done"); Game.s.guest = "elira"; W.sync_mate(); step(5)
 	W.mate.position = pl.position + Vector2(18, 0); pl.face = Vector2.LEFT; ok(not W._schaut_an(W.mate), "Begleiter schweigt, wenn Kael wegschaut"); pl.face = Vector2.RIGHT; ok(W._schaut_an(W.mate), "Begleiter antwortet, wenn Kael ihn ansieht"); W.mate.position = pl.position + Vector2(40, 0); ok(not W._schaut_an(W.mate), "Begleiter schweigt aus der Ferne")
 	for qn in [["taria1", "shells", "shell"], ["nara1", "flowers", "moonflower"], ["talia1", "feathers", "feather"]]: ok(str(int(Game.quests[qn[1]].need[qn[2]])) in Game.lang[qn[0]][0] and str(int(Game.quests[qn[1]].need[qn[2]])) in Game.lang[qn[0]][1], "Bitte nennt die richtige Menge: " + qn[1])
+	in_cine = false
+	# Beute über Wasser treibt ans Ufer
+	for bm in ["aqualis", "schilfufer", "hainfurt"]:
+		var pw := arena_(bm, Vector2(270, 200) if bm == "hainfurt" else Vector2(Game.maps[bm].start[0] * 16 + 8, Game.maps[bm].start[1] * 16 + 12)); Game.set_flag("pro_done"); in_cine = true; Game.s.inv.erase("tide_boots"); step(3); var nass := []
+		for y in W.size.y: for x in W.size.x: if W.tile_at(Vector2i(x, y)) == "~": nass.append(Vector2i(x, y))
+		var alle := true; var weit := 0.0
+		for k in range(0, nass.size(), maxi(1, nass.size() / 12)):
+			var bw0: Vector2 = Vector2(nass[k]) * 16 + Vector2(8, 10); W.drop("coin", bw0); var mz: Fx = W.ents.get_children().back(); var zz := 0
+			while zz < 3000 and is_instance_valid(mz) and (mz.vz != 0 or mz.z > 0 or mz.treibt.distance_to(mz.position) > 1) and mz.position.distance_to(pw.position) > 14: mz.tick(DT); zz += 1
+			if is_instance_valid(mz): alle = alle and W.ground(mz.position) != "wasser" and mz.t < 2; weit = maxf(weit, mz.position.distance_to(bw0)); mz.queue_free()
+		ok(nass.size() > 0 and alle, "Beute treibt ans Ufer: %s (%d Wasserfelder, weitester Weg %d)" % [bm, nass.size(), weit])
 	in_cine = false
 	# Rennen: gehaltenes Ausweichen
 	M.enter("duenenmeer", Vector2(19 * 16, 14 * 16)); step(5); for e_ in W.foes(): e_.position = Vector2(-900, -900)

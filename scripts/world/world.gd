@@ -370,7 +370,7 @@ func blocked(tl: Vector2i, kind: int, bare := false) -> bool:
 		c = tile_at(tl.clamp(Vector2i.ZERO, size - Vector2i.ONE))
 		return c in SOLID
 	if c in "~l" and kind == 0 and story and not story.ride.is_empty(): return false
-	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or Game.count("tide_boots") > 0)): return (not bare and solids.has(tl)) and kind != 3
+	if c == "~" and (kind >= 2 or kind == 0 and (ice.has(tl) or player and player.traegt())): return (not bare and solids.has(tl)) and kind != 3
 	if bare and c in "TBLFb" and solids.has(tl): return gate_at(tl) != ""
 	if c == "B" and not solids.has(tl): c = "."      # zerschlagenes Fass gibt den Weg frei
 	if c in ["I", "P", "o", "c"]: return (not bare and solids.has(tl))
@@ -843,6 +843,21 @@ func cine_breathe(dt: float) -> void:
 	shake_ = maxf(0, shake_ - dt * 18)
 	_light_color(); cam = _cam_target(); _apply_cam()
 
+## Nächste Stelle, zu der Kael von hier aus laufen kann. Liegt p schon griffbereit, bleibt es dort.
+func erreichbar(p: Vector2) -> Vector2:
+	var los := Vector2i(floori(player.position.x / 16), floori((player.position.y - 3) / 16))
+	var da := {los: true}; var q := [los]; var best := p; var bd := 1e9
+	var nass: bool = tile_at(los) == "~"      # steht Kael selbst auf dem Wasser, darf die Suche darüber
+	while not q.is_empty():
+		var c: Vector2i = q.pop_back()
+		if tile_at(c) != "~":      # Eis schmilzt wieder, und Stiefel kosten Magie
+			var o := Vector2(c) * 16; var s := p.clamp(o + Vector2(5, 7), o + Vector2(11, 14))
+			if s.distance_to(p) < bd and free_at(s, 4, 4, 1): bd = s.distance_to(p); best = s
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			if not da.has(n) and n.x >= 0 and n.y >= 0 and n.x < size.x and n.y < size.y and (nass or tile_at(n) != "~") and not blocked(n, 0): da[n] = true; q.append(n)
+	return p if bd < 9 else best
+
 func near_shore(p: Vector2) -> Vector2:
 	for r in range(12, 70, 3): for a in 16:
 		var q := p + Vector2.from_angle(a * TAU / 16) * r
@@ -1186,7 +1201,10 @@ func _aufwaermen() -> void:
 var warm := []
 func _wellen() -> void:
 	var fl := []
-	for y in size.y: for x in size.x: if tiles[y][x] == "~" or theme == "ash" and tiles[y][x] == "l": fl.append(Rect2(x * 16, y * 16, 16, 16))
+	for y in size.y: for x in size.x: if tiles[y][x] == "~" or theme == "ash" and tiles[y][x] == "l":
+		var hoch := 16.0      # über einem Tempeltor endet das Glitzern am Balken
+		for q in m.get("warp", {}): var wp: PackedStringArray = q.split(","); if tile_at(Vector2i(int(wp[0]), int(wp[1]))) == "O" and absi(int(wp[0]) - x) <= 1: hoch = 0.0 if y == int(wp[1]) - 1 else minf(hoch, 11.0 if y == int(wp[1]) - 2 else 16.0)
+		if hoch > 0: fl.append(Rect2(x * 16, y * 16, 16, hoch))
 	if _welle == null:
 		_welle = ShaderMaterial.new(); _welle.shader = Shader.new(); _welle.shader.code = WELLEN; _welle.set_shader_parameter("zufall", LightFx.rauschen())
 	if fl.is_empty(): return

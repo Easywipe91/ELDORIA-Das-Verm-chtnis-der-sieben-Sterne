@@ -186,6 +186,7 @@ def bake(k):
     def balken(x,y,b,hh):
         if y+hh<=2: return      # Tor am oberen Kartenrand: Balken liegt außerhalb
         x1,y1=max(0,x),max(0,y);a[y1:y+hh,x1:x+b,:3]=S[5];a[y1:max(y1,y+2),x1:x+b,:3]=S[8];a[max(0,y+hh-2):y+hh,x1:x+b,:3]=S[1];a[y1:y+hh,x1:x1+2,:3]=S[7];a[y1:y+hh,max(0,x+b-2):x+b,:3]=S[2]
+    a0=a.copy()
     if fr:
         X,Y=(int(v)*T for v in fr[0].split(","))
         a[max(0,Y-26):max(0,Y+2),X:X+64,:3]=(12,10,22)
@@ -196,6 +197,7 @@ def bake(k):
         balken(X-17,Y-40,98,13);[a.__setitem__((slice(max(0,Y-38),max(0,Y-28)),X-17+j,slice(0,3)),S[2]) for j in range(14,98,14)]
         q=np.hypot(xx-X-31.5,yy-Y+34);[a.__setitem__((q<r_,slice(0,3)),c) for r_,c in((9,(24,22,40)),(8,(176,120,40)),(7,(240,196,88)),(5.6,(36,72,176)),(4.6,(84,152,240)))];a[(np.hypot(xx-X-30,yy-Y+36)<1.8),:3]=(224,246,255)
         ranken(a,rng,X-60,X+124,max(0,Y-40),MS,26,(10,44))
+    if wat is not None and not temp: wat[(a!=a0).any(2)|up("#"),3]=0      # Tor, Ranken und Mauer liegen über dem Wasser
     if temp:
         for d in m["doors"]:
             if d in"ns":

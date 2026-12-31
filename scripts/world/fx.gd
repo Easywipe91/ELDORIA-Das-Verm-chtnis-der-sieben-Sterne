@@ -40,6 +40,7 @@ func _flamme(p: Vector2, reihe: int, bild: int, gr: float) -> void:
 	draw_texture_rect_region(Game.tex("sprites/zauber"), Rect2(-20, -14, 40, 28), Rect2(bild * 40, reihe * 28, 40, 28))
 	draw_set_transform(Vector2.ZERO)
 
+var treibt := Vector2.INF
 func pickup() -> bool: return vz != 0 or z > 0 or (type in ["heart", "coin"] or (Game.items.has(type) and type != "bomb"))
 
 func tick(dt: float) -> void:
@@ -118,8 +119,13 @@ func tick(dt: float) -> void:
 			z += vz * dt; vz -= 260 * dt
 			var np := position + vel * dt
 			if world.free_at(np, 3, 4, 1): position = np
-			if z <= 0: z = 0; vz = 0
+			if z <= 0: z = 0; vz = 0; treibt = world.erreichbar(position)      # im Wasser, über Lava oder im Gebüsch gelandet
 			spr.position.y = -4 - z
+		elif treibt != Vector2.INF and treibt.distance_to(position) > 1:
+			t = minf(t, 1.0); position = position.move_toward(treibt, 52 * dt); spr.position.y = -4 + sin(Game.s.time * 5) * 1.2
+			var u := fmod(Game.s.time, 0.45)
+			if u < dt and world.ground(position) == "wasser": world.fx("ripple", position + Vector2(0, -1))
+			if treibt.distance_to(position) <= 1: spr.position.y = -4
 		elif t > 9: visible = fmod(t, 0.2) < 0.1
 		if t > 11: queue_free()
 		if t > 0.3 and world.player.position.distance_to(position) < 13 and world.player.state != Player.S.DEAD: _collect()

@@ -1,5 +1,11 @@
 # Entwicklungsstand 2.5.0
 
+**2.5.1:** Rückmeldungen zu 2.5.0.
+- Neryx: Wasserschleier und Ringwelle beim Auftauchen, Eis haftet nur im Angriff und danach (`Neryx.offen`), ab Phase 2 auf normal und schwer zwei Treffer, Schaden je Starre begrenzt (34 / 24 / 20 % auf leicht / normal / schwer), ab Phase 2 Blasen an einem falschen Becken.
+- Gezeitenstiefel kosten 2 Magie je Sekunde auf dem Wasser, ohne Magie geht es zurück ans Ufer (`Player._stiefel`, `traegt`).
+- Beute über Wasser, Lava und Abgründen treibt zur nächsten erreichbaren Stelle (`World.erreichbar`).
+- Tempeltore und Mauern liegen über dem Wasser (Wasserbild in `karten.py` ausgespart). Nym neu gezeichnet.
+
 **2.5.0:** Kael in acht Richtungen, Läden von innen, Leitern, Nachtruhe.
 - Schräge Ansichten (`tools/stil2/schraeg.py`, Blätter `kael*_schraeg.png`): Stehen, Gehen, Rennen, Rolle, Schlag, Aufladen, Block, Bogen, Haken, Hammer. `Actor.acht()` wählt die Richtung mit etwas Beharrung, `Player._dreh()` hält die Schräge kurz fest, wenn eine von zwei Tasten früher losgelassen wird. Blöcke schieben geht weiter nur gerade.
 - Alle Händler außer dem fahrenden Mordain stehen hinter der Theke im eigenen Laden (`tools/inhalt_laeden.py`), angesprochen wird über die Theke. Ziele der Geschichte führen dorthin.

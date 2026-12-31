@@ -3,6 +3,9 @@
 L["taria1"]=["Ich sammle Muscheln. Am Ufer liegen 3 besonders schöne.","I collect shells. There are 3 especially pretty ones along the shore."]
 L["nara1"]=["Mondblumen blühen nur, wo der Wald träumt. Bringst du mir 3?","Moonflowers only bloom where the forest dreams. Will you bring me 3?"]
 L["talia1"]=["Zephars Sturm hat 3 goldene Federn verstreut. Hilfst du mir?","Zephar's storm scattered 3 golden feathers. Will you help me?"]
+L["tip_neryx"]=["Beim Auftauchen schützt sie das Wasser. Triff sie mit Eis, wenn sie das Maul öffnet oder erschöpft ist. Später braucht es zwei Treffer.","Water shields her as she surfaces. Hit her with ice when she opens her mouth or is exhausted. Later it takes two hits."]
+L["boots_leer"]=["Die Stiefel verlieren ihre Kraft. Schnell ans Ufer!","The boots are losing their power. Quick, to the shore!"]
+L["id_tide_boots"]=["Du kannst über Wasser gehen. Das zehrt an deiner Magie.","You can walk on water. It drains your magic."]
 # --- Händler stehen in ihrem Laden hinter der Theke. Haus -> [Händler, x, y, Einrichtung, Platz des Zettels, Boden]
 LADEN={"h_hain_0":["brom",11,4,[deco("esse",4,3,1,4),deco("loeschfass",7,3),deco("kohle",2,5),deco("amboss",6,6),deco("theke_schmied",11,5),deco("waffenstand",14,2),deco("ruestung",17,3),deco("schleifstein",16,7),deco("kiste",3,8)],(17,8),"stein"],
 "h_hain_1":["greta",8,4,[deco("kessel",3,4,1,4),deco("kraeuter",8,1,2),deco("theke_kraut",8,5),deco("regal2",12,2),deco("stove",16,3,1,2),deco("tisch",15,6),deco("topf",3,8),deco("pflanze",18,8),deco("pflanze",2,6)],(15,8),""],
