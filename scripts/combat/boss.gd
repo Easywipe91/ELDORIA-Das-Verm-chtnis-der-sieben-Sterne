@@ -35,7 +35,7 @@ func boss_tick(dt: float) -> void:
 	inv = maxf(0, inv - dt)
 	dry += dt
 	if st != "dying" and (denied >= 4 or dry > 30): denied = 0; dry = 0; world.tip.emit("tip_" + id)
-	tm -= dt
+	tm -= dt * ([0.75, 1.0, 1.25][int(Game.s.diff)] if st == "idle" else 1.0)      # Pausen zwischen den Angriffen
 	if st == "dying":
 		if fmod(anim, 0.18) < dt: world.fx("boom", position + Vector2(randf_range(-28, 28), randf_range(-50, 0))); Sfx.play("boom"); flash = 0.06
 		if tm <= 0:
@@ -49,7 +49,7 @@ func deny(from: Vector2) -> String:
 	world.fx("spark", position + (from - position).limit_length(20) + Vector2(0, -10))
 	return "block"
 
-func stun(t: float) -> void: go("stun", t); Sfx.play("roar"); world.shake(5); flash = 0.12; world.clear_shots()
+func stun(t: float) -> void: go("stun", t * [1.25, 1.0, 0.85][int(Game.s.diff)]); Sfx.play("roar"); world.shake(5); flash = 0.12; world.clear_shots()
 
 func hurt(dmg: int) -> String:
 	hp -= dmg; denied = 0; dry = 0

@@ -107,6 +107,18 @@
   "Leicht",
   "Easy"
  ],
+ "diff_0": [
+  "Weniger Gegner, die langsamer und nacheinander angreifen. Halber Schaden.",
+  "Fewer enemies that attack slowly, one after another. Half damage."
+ ],
+ "diff_1": [
+  "Das Abenteuer, wie es gedacht ist.",
+  "The adventure as intended."
+ ],
+ "diff_2": [
+  "Mehr Gegner, schnelle Angriffe und Geschosse, kurze Pausen. Anderthalbfacher Schaden.",
+  "More enemies, fast attacks and projectiles, short breaks. One and a half times the damage."
+ ],
  "normal": [
   "Normal",
   "Normal"

@@ -263,6 +263,9 @@ func _draw() -> void:
 		_:
 			var ti: String = {"diff": "difficulty", "shrine": "shrine_t"}.get(tp.s, tp.s)
 			panel(Rect2(56, 20, 208, 140)); center(35, Game.t(ti), GOLD); _list(72, 52, 176, r, 9, 12)
+			if tp.s == "diff":
+				var yd := 104.0
+				for l in wrapt(Game.t(["diff_0", "diff_1", "diff_2"][clampi(int(tp.i), 0, 2)]), 180): center(yd, l); yd += 12
 	if msg_t > 0:
 		var w := width(msg) + 16
 		panel(Rect2(160 - w / 2, 156, w, 18)); center(168, msg, GOLD)

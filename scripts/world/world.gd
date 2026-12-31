@@ -124,6 +124,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	story = Story.new(); add_child(story); story.setup(self)
 	warm = []; if fancy: _aufwaermen()
 	faden = Faden.new(self); over.add_child(faden); glide = Vector2.ZERO
+	feind_i = 0; mehr = []
 	for e in m.ent: _spawn_ent(e)
 	sync_mate()
 	for dr in m.get("doors", {}): _make_gate(dr, m.doors[dr])
@@ -136,6 +137,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	_apply_cam()
 	reset_physics_interpolation()
 	Sfx.ambience(m.get("amb", "amb_cave" if indoor else "amb_out"))
+	_verstaerkung()
 	if not arena: Sfx.music(musik())
 	tick_goal()
 
@@ -144,6 +146,10 @@ func _spawn_ent(e: Array) -> void:
 	match e[0]:
 		"enemy":
 			var nr := "%s:%d:%d" % [id, tl.x, tl.y]
+			var falle: bool = Game.enemies[e[1]].get("hazard", false)      # Zahnräder und Ähnliches zählen nicht
+			if not falle: feind_i += 1
+			if int(Game.s.diff) == 0 and not falle and feind_i % 3 == 2: return      # leicht: jeder dritte fehlt, der erste bleibt immer
+			if int(Game.s.diff) == 2 and feind_i % 2 == 0 and not falle and not weg(nr + ":b"): mehr.append([e[1], Vector2(tl) * 16 + Vector2(8, 14), nr + ":b"])      # schwer: jeder zweite bringt einen mit
 			if weg(nr): return
 			var f := spawn(e[1], Vector2(tl) * 16 + Vector2(8, 14))
 			if not indoor: f.set_meta("nr", nr)
@@ -170,6 +176,20 @@ func _spawn_ent(e: Array) -> void:
 		"barrier": if not Game.check(e[1]): add_prop(Prop.new("barrier", tl, e[4], [e[5] if e.size() > 5 else "barrier", e[1]]))
 		"pick": if not Game.flag("pick_" + e[1]) and (e.size() < 7 or Game.check(e[6])): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
 		_: add_prop(Prop.new(e[0], tl, e[1], e.slice(4)))
+
+var feind_i := 0
+var mehr := []
+## Zusätzliche Gegner auf schwer, neben ihrem Vorbild, nie direkt bei Kael oder in der Wand
+func _verstaerkung() -> void:
+	for q in mehr:
+		if not free_at(q[1], 5, 7, 1): continue
+		for a in [0.0, PI, PI / 2, -PI / 2]:
+			var p: Vector2 = q[1] + Vector2.from_angle(a) * 22
+			if free_at(p, 5, 7, 1) and p.distance_to(player.position) > 56:
+				var f := spawn(q[0], p)
+				if not indoor: f.set_meta("nr", q[2])
+				break
+	mehr = []
 
 func add_prop(p: Prop) -> void:
 	p.world = self
@@ -869,6 +889,7 @@ func hit_crystal(p: Prop) -> void:
 	elif order.size() == 3: solve()
 
 func shoot(i: String, p: Vector2, v: Vector2, dmg: int, mine: bool) -> void:
+	if not mine: v *= [0.72, 1.0, 1.25][int(Game.s.diff)]      # gegnerische Geschosse fliegen je nach Schwierigkeit langsamer oder schneller
 	var s := Shot.new(i, p, v, dmg, mine); s.world = self; ents.add_child(s)
 
 func clear_shots() -> void:

@@ -1,4 +1,6 @@
-# Entwicklungsstand 2.2.1
+# Entwicklungsstand 2.3.0
+
+**2.3.0:** Die Schwierigkeit ändert jetzt auch den Kampf. Gegnerzahl über alle Karten 209 / 316 / 432 (leicht / normal / schwer; die Verstärkung auf schwer erscheint nie in der Wand oder direkt bei Kael), Lauftempo ×0,88 / 1 / 1,12, Geschosse ×0,72 / 1 / 1,25, Vorwarnung ×1,3 / 1 / 0,85, Pausen ×1,4 / 1 / 0,75, Verteidigungswellen einer weniger / mehr. Auf leicht greifen Gegner nacheinander an. Bosse: Pausen und Betäubung länger oder kürzer. Lebenspunkte und Schaden wie bisher. Beschreibung im Auswahlmenü. Tests: 328 ohne Fehler, Geschichte Kapitel 1 und 2 auf leicht und schwer durchgespielt (Tempel übersprungen).
 
 **2.2.1:** Schneekobold wirft wieder sichtbar Schneebälle. Seit 2.1.1 sahen alle nicht magischen Geschosse (Samen, Messer, Brand- und Eispfeile, Schneebälle) wie einfache Pfeile aus, weil in `shot.gd` ein `elif` am falschen `if` hing; Schneebälle waren wegen des fehlenden 20. Bilds schon vorher Pfeile. Neue Prüfung dafür. Schneeball mit Spur und Aufprall. Tests: 325 ohne Fehler.
 

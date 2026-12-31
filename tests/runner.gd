@@ -1793,7 +1793,7 @@ func reise_test() -> void:
 		start_at(maxi(4, ab))
 		if ab < 4: Game.s.quests = {"main": -1, "main2": 0} if ab == 2 else {"main": -1, "main2": -1, "main3": 0}
 		for z in range(ab, 9): Game.s.flags.erase("boss_" + ["", "dorngar", "aion", "neryx", "ignar", "kharum", "zephar", "veyra", ""][z])
-	else: M._cmd("new", 11)
+	else: M._cmd("new", 10 + (int(OS.get_environment("DIFF")) if OS.has_environment("DIFF") else 1))
 	if ab < 2: for i in 400: step(1, ["interact"] if i % 20 == 0 else []); if W.id == "haus0" and M.playing and M.fade_dir == 0: break
 	if ab < 2: ok(W.id == "haus0", "Vorspiel beginnt zu Hause (%s)" % W.id)
 	follow(); ok(Game.flag("pro_done"), "Vorspiel gespielt")
@@ -1894,6 +1894,37 @@ func neu_test() -> void:
 	M.enter("duenenmeer", Vector2(19 * 16, 14 * 16)); step(5); for e_ in W.foes(): e_.position = Vector2(-900, -900)
 	W.player.inv = 9.0; step(30, ["right"]); var v1: float = W.player.vel.length(); step(40, ["right", "dodge"]); ok(W.player.rennt and W.player.vel.length() > v1 * 1.25, "Rennen ist schneller als Gehen (%d zu %d)" % [W.player.vel.length(), v1])
 	step(10, []); ok(not W.player.rennt, "Loslassen beendet das Rennen")
+	# Schwierigkeit: Werfer werfen auf leicht langsamer und seltener, auf schwer schneller und öfter
+	var alt_d: int = Game.s.diff; var tempo := []; var wuerfe := []
+	for df in 3:
+		arena_("duenenmeer", Vector2(19 * 16, 14 * 16)); Game.s.diff = df; for e_ in W.foes(): e_.position = Vector2(-900, -900)
+		W.player.inv = 99.0; var ko: Enemy = W.spawn("archer", W.player.position + Vector2(80, 0)); ko.inv = 99.0; var zahl := 0; var bekannt := {}; var v_ := 0.0
+		for q_ in 1800:
+			W.player.inv = 9.0; step(1)
+			for sh_ in W.ents.get_children(): if sh_ is Shot and not sh_.mine and not bekannt.has(sh_.get_instance_id()): bekannt[sh_.get_instance_id()] = true; zahl += 1; v_ = sh_.v.length()
+		tempo.append(roundi(v_)); wuerfe.append(zahl)
+	Game.s.diff = alt_d
+	ok(tempo[0] < tempo[1] and tempo[1] < tempo[2] and wuerfe[0] < wuerfe[1] and wuerfe[1] < wuerfe[2], "Schützen je Schwierigkeit: Tempo %s, Schüsse in 30 s %s" % [tempo, wuerfe])
+	# Anzahl der Gegner je Schwierigkeit auf allen Karten; Verstärkung nie in der Wand oder direkt bei Kael
+	var anz := [0, 0, 0]; var leer := []; var schlecht := []
+	for df in 3:
+		for mk in Game.maps:
+			if not Game.maps[mk].ent.any(func(e): return e[0] == "enemy"): continue
+			var st_: Array = Game.maps[mk].get("start", [10, 8])
+			Game.s["slain"] = {}; Game.s.diff = df; W.load_map(mk, Vector2(st_[0] * 16 + 8, st_[1] * 16 + 12)) if W.has_method("load_map") else M.enter(mk, Vector2(st_[0] * 16 + 8, st_[1] * 16 + 12))
+			var fe := W.foes().filter(func(e): return e is Enemy)
+			anz[df] += fe.size()
+			if fe.is_empty(): leer.append([mk, df])
+			if df == 2:
+				for e_ in fe: if e_.kind == 1 and not W.free_at(e_.position, 5, 7, 1): schlecht.append([mk, e_.id])
+	Game.s.diff = alt_d
+	ok(anz[0] < anz[1] * 0.8 and anz[2] > anz[1] * 1.25 and leer.is_empty() and schlecht.is_empty(), "Gegnerzahl leicht/normal/schwer %s, leere Räume %s, in der Wand %s" % [anz, leer, schlecht])
+	Game.s.diff = 0; arena_("duenenmeer", Vector2(19 * 16, 14 * 16)); Game.s.diff = 0; for e_ in W.foes(): e_.position = Vector2(-900, -900)
+	for i_ in 3: W.spawn("guard", W.player.position + Vector2(24, -16 + i_ * 16)).inv = 99.0
+	var zugleich := 0
+	for q_ in 900:
+		W.player.inv = 9.0; step(1); zugleich = maxi(zugleich, W.foes().filter(func(e): return e is Enemy and e.st in ["wind", "swing"] and e.position.distance_to(W.player.position) < 80).size())
+	Game.s.diff = alt_d; ok(zugleich == 1, "auf leicht greift immer nur einer an (%d)" % zugleich)
 	# Musik: jeder Ort hat ein vorhandenes Stück, Dörfer nachts eine eigene Fassung, Häuser klingen anders als draußen
 	var stumm := []
 	for mk in Game.maps:

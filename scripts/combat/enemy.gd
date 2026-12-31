@@ -31,6 +31,7 @@ static func waffe_neu(nr: int) -> Sprite2D:
 func setup(i: String) -> void:
 	id = i
 	d = Game.enemies[i]
+	if int(Game.s.diff) != 1 and d.has("speed"): d = d.duplicate(); d.speed *= [0.88, 1.0, 1.12][int(Game.s.diff)]
 	hp = int(ceilf(d.hp * [0.75, 1.0, 1.35][int(Game.s.diff)] * (1 + 0.5 * int(Game.s.ng))))
 	tm = randf_range(0.4, 1.1)
 	if d.get("flying", false): kind = 2; z = 12
@@ -54,7 +55,18 @@ func hurt_rect() -> Rect2:
 	var h := {"mini": 32.0, "wolf": 12.0, "slime": 11.0, "bat": 9.0}.get(id, float(d.sheet[4]) if d.has("sheet") else 17.0) as float
 	return Rect2(position.x - hw - 2, position.y - h - z, hw * 2 + 4, h)
 
-func go(s: String, time: float) -> void: st = s; tm = time; struck = false
+## Kampftempo je Schwierigkeit [leicht, normal, schwer]: Vorwarnung und Pausen. Betäubung und Hieb bleiben immer gleich.
+const FERN := ["archer", "mage", "naga", "scorpion", "thrower", "puff", "cactus", "shard"]      # schießen: auch die Zeit zwischen den Schüssen
+const VOR := [1.3, 1.0, 0.85]
+const RUHE := [1.4, 1.0, 0.75]
+func go(s: String, time: float) -> void:
+	var df := int(Game.s.diff)
+	if df == 0 and s in ["wind", "cast"] and st != s and not is_mini() and world.foes().any(func(e): return e != self and e is Enemy and e.st in ["wind", "cast", "swing"] and e.position.distance_to(position) < 130):
+		if tm <= 0: tm = 0.35      # leicht: sie greifen nacheinander an
+		return
+	st = s; struck = false; tm = time
+	if s in ["wind", "cast", "bubble"]: tm *= VOR[df]
+	elif s == "rest" or d.ai in FERN and s in ["keep", "side", "after", "gone", "under", "idle"]: tm *= RUHE[df]
 func to_p() -> Vector2: return world.player.position - position
 func sees() -> bool: return to_p().length() < d.sight * world.dim * (0.6 if Game.gear("hide") > 0 and not is_mini() else 1.0) and (world.player.hidden_t <= 0 or is_mini()) and world.player.state != Player.S.DEAD and world.player.shade <= 0
 func hazard() -> bool: return d.get("hazard", false)

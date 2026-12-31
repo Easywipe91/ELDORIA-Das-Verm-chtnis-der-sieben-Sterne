@@ -150,7 +150,10 @@ func _fight() -> void:
 	if fight.n >= f.waves.size():
 		Game.set_flag("def_" + str(fight.id)); fight = {}; Sfx.jingle("j_victory"); Sfx.music(world.musik()); world.talk.emit("", f.get("say", []), f.acts); return
 	var i := 0
-	for w in f.waves[fight.n]:
+	var welle: Array = f.waves[fight.n].duplicate()      # leicht einer weniger, schwer einer mehr
+	if welle.size() > 1 and int(Game.s.diff) == 0: welle.pop_back()
+	elif welle.size() > 1 and int(Game.s.diff) == 2: welle.append(welle[0])
+	for w in welle:
 		var a: Array = f.pts[(i + fight.n) % f.pts.size()]
 		var e := world.spawn(w, world.near_free(Cine.at(a[0], a[1]))); e.set_meta("def", 1); e.d = e.d.duplicate(); e.d.sight = 400; world.fx("poof", e.position); i += 1
 	fight.n += 1
