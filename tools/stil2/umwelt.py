@@ -378,6 +378,15 @@ def steinschild(z,i): F=["2c3440","4c5866","78868f","aab8bc","dce6e4"];z.A([(-7.
 def spiegel(z,i): z.R(-7,0,14,4,GO,rund=1.2);z.E(0,22,11.4,17,GO,rund=2.6);z.E(0,22,8.8,14.2,["4878c0","90c4f4","d8f0ff","ffffff"],rund=5);[z.L([(x-3,y-4),(x+3,y+4)],w,["ffffff"],flach=1,schatten=0,kontur=False) for x,y,w in((-2,26,1.6),(1.6,24,.8))];z.E(0,38.4,2,1.8,RO,rund=1.2)
 @wesen("portal",28,38,3)
 def portal(z,i): z.E(0,2.6,12.6,2.8,SN,rund=1.4);z.E(0,19,12,16,GO,rund=2.4);z.E(0,19,9.4,13.2,["1c3088","3c68d8","80b8ff","e0f4ff"],rund=5);[z.L([(x-5,19+y-4),(x,19+y),(x+5,19+y+4)],[.4,1.6,.4],["a0d8ff","ffffff"],flach=.8,schatten=0,kontur=False) for x,y in(((-2,(i*3)%9-6)),(2,(i*3+4)%9-3))];z.A(stern4(0,35,2.6,1),["58c0ff","ffffff"],rund=.8)
+@wesen("sterntor",52,62,3)
+def sterntor(z,i):
+    z.E(0,3,23,3.4,SN,rund=1.6);z.R(-20,4.6,40,3,SN,rund=1.2,ton=.05)
+    z.E(0,27,15.6,20.6,["141048","2c2c90","5868e0","b0c0ff"],rund=6)
+    [z.P(x,y,3 if j%3==0 else 2,3 if j%3==0 else 2,c) for j,(x,y,c) in enumerate(((-8,30,"ffffff"),(5,36,"fff0a0"),(9,22,"ffffff"),(-4,18,"c0d0ff"),(2,28,"ffffff"),(-10,40,"c0d0ff"),(7,12,"fff0a0"),(-6,10,"ffffff"),(0,43,"ffffff"))) if (j+i)%3]
+    for sg in(-1,1):
+        z.R(sg*17-3.4,7,6.8,25,SN,rund=1.8);z.R(sg*17-4.6,7,9.2,3.4,SN,rund=1.2,ton=.05);z.R(sg*17-4.6,30,9.2,3,SN,rund=1.2,ton=.06);z.E(sg*17,20,1.7,2.4,GO,rund=1)
+    z.L([(17*cos(pi*q/12),33+16*sin(pi*q/12)) for q in range(13)],[6.4]*13,SN,rund=1.8);z.L([(17*cos(pi*q/12),33+16*sin(pi*q/12)) for q in range(13)],[1.4]*13,GO,rund=.7,schatten=0)
+    z.A(st5(0,51.5,7.6+(.5 if i==1 else 0)),GO,rund=1.8);z.A(st5(0,51.5,3.8),["ffe070","fff8d0","ffffff"],rund=.8,schatten=0)
 @wesen("glass",20,28,1)
 def sanduhr(z,i): [z.R(-8.4,y,16.8,3.4,GO,rund=1.3) for y in(0,21.6)];[z.L([(x,3),(x,22)],1.8,GO,rund=.8) for x in(-7,7)];z.A([(-5.4,21.4),(5.4,21.4),(5,17),(.9,12.6),(5,8),(5.4,3.4),(-5.4,3.4),(-5,8),(-.9,12.6),(-5,17)],["80b8d8","d8f0fc","ffffff"],rund=2.6);z.A([(-4,18),(4,18),(.5,13.4),(-.5,13.4)],GO,rund=1.2,schatten=.1);z.A([(-4.4,3.8),(4.4,3.8),(0,8.6)],GO,rund=1.2,schatten=.1)
 @wesen("kaefig",32,37,2)

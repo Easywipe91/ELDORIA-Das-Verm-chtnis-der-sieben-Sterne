@@ -29,7 +29,7 @@ var foot := {}                   # Breite der Standflächen je Bild
 var hand: Array = []             # Handpositionen je Blickrichtung und Bild
 var flag_n := 0                 # zählt jede Änderung, damit Karten nur dann nachsehen
 ## Bildzahl mehrteiliger Weltobjekte
-const sheets := {"bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
+const sheets := {"sterntor": 3, "portal": 3, "altar": 2, "bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
 
 func _ready() -> void:
 	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap", "foot", "hand"]:
@@ -327,6 +327,8 @@ func rule_for(npc: String) -> Dictionary:
 	return {}
 
 ## Führt eine Datenaktion aus. Gibt true zurück, wenn sie hier erledigt wurde.
+## Stufe eines Segens im laufenden Turmlauf, sonst 0
+func segen(k: String) -> int: return int(s.turm.segen.get(k, 0)) if s.has("turm") else 0
 func act(a: String) -> bool:
 	var p := a.split(":")
 	match p[0]:
@@ -486,6 +488,7 @@ func new_game_plus() -> void:
 	new_state()
 	for k in o.inv: if items[k].category in ["weapon", "shield", "armor", "ring", "amulet", "boots", "tool", "spell", "upgrade", "consumable", "material"]: s.inv[k] = o.inv[k]
 	for k in ["max_hp", "max_mp", "coins", "weapon", "shield", "armor", "ring", "amu", "item", "fav", "stat", "secret", "seen", "best", "kills", "time", "diff"]: s[k] = o[k]
+	if o.has("turm_best"): s["turm_best"] = o.turm_best
 	for e in ["a", "b", "c"]: if o.flags.has("seen_" + e): s.flags["seen_" + e] = true
 	s.inv["spin_scroll"] = 1
 	s.hp = s.max_hp; s.mp = float(s.max_mp); s.ng = int(o.ng) + 1
@@ -527,4 +530,5 @@ func load_settings() -> void:
 	set_.thread = int(set_.thread)      # 0 aus, 1 immer, 2 auf Knopfdruck; bis 2.0.2 nur an oder aus
 
 func time_text(sec: float) -> String: return "%d:%02d" % [int(sec) / 3600, int(sec) / 60 % 60]
+func time_text2(sec: float) -> String: return "%d:%02d" % [int(sec) / 60, int(sec) % 60]
 func is_night() -> bool: return s.clock < 5.5 or s.clock > 20.0

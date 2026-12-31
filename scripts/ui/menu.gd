@@ -53,6 +53,8 @@ func rows() -> Array:
 			return r + [["new", "go:new"], ["settings", "go:settings"], ["controls", "go:controls"], ["credits", "go:credits"], ["quit", "quit"]]
 		"pause": return [["resume", "resume"], ["inventory", "go:inv"], ["quests", "go:quests"], ["map", "go:map"], ["stats", "go:stats"], ["save", "go:save"], ["settings", "go:settings"], ["controls", "go:controls"], ["to_menu", "to_menu"]]
 		"choice": return [["end_a_t", "end:a", Game.t("seen") if Game.flag("seen_a") else ""], ["end_b_t", "end:b", Game.t("seen") if Game.flag("seen_b") else ""], ["not_yet", "resume"]]
+		"turm": return [["turm_start", "turm:start"], ["not_yet", "resume"]]
+		"turm_raus": return [["turm_weiter", "resume"], ["turm_gehen", "turm:aus"]]
 		"stats": return [["ngplus", "ngplus"]] if Game.quest("main8") == "done" else []
 		"quick": return Game.usable().map(func(k): return ["i_" + k, "pick:" + k, "", "", k])
 		"mirror":
@@ -174,6 +176,7 @@ func _do(a: String) -> void:
 		"bind": Controls.capture = p[1]; Sfx.play("ok")
 		"bindreset": Controls.reset(); Sfx.play("ok")
 		"end": command.emit("end:" + p[1], 0)
+		"turm": command.emit(a, 0)
 		"pick": Game.choose(p[1]); close(); Sfx.play("ok")
 		"ngplus":
 			if not top().has("ask"): top()["ask"] = 1; say("ng_ask"); Sfx.play("no")
@@ -247,6 +250,10 @@ func _draw() -> void:
 			panel(Rect2(40, 24, 240, 118)); center(40, Game.t("choice"), GOLD); _list(56, 58, 208, r, 3, 13)
 			var yy := 104.0
 			for l in wrapt(Game.t(["end_a_d", "end_b_d", "not_yet_d"][tp.i]), 210): center(yy, l); yy += 11
+		"turm", "turm_raus":
+			panel(Rect2(40, 34, 240, 104)); center(50, Game.t("r_turm"), GOLD); _list(56, 68, 208, r, 2, 13)
+			var yt := 101.0
+			for l in wrapt(Game.t("turm_regel" if tp.s == "turm" else "turm_aussteigen"), 212): center(yt, l, DIM); yt += 11
 		"over": center(70, Game.t("game_over"), Color("f07080"), 19); panel(Rect2(84, 92, 152, 36)); _list(94, 106, 132, r)
 		"pause": panel(Rect2(96, 18, 128, 138)); center(33, Game.t("act_pause"), GOLD); _list(108, 48, 104, r, 9, 12)
 		"inv": _inv(r)

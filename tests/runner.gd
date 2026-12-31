@@ -50,7 +50,7 @@ func run() -> void:
 	if a.has("--ton"): await ton_test()
 	if a.has("--lade"): await lade_test()
 	if a.has("--fuss"): fuss_liste()
-	if a.has("--neu"): v26_test()
+	if a.has("--neu"): v26_test(); turm_test(); turm_kampf()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -1723,6 +1723,11 @@ func _nach(q: PackedStringArray) -> void:
 	var p := W.player
 	match q[0]:
 		"weg": W.weg_ = Begegnung.neu(W, q[1]); if q.size() > 2: p.position = W.near_free(W.weg_.ort + Vector2(int(q[2]), int(q[3]))); W.weg_.t = 1.3
+		"turm":      # nach.turm.<etage>.<karte>[.segen]
+			M.menu.close(); Turm.start(); Game.s.turm.etage = int(q[1]); Game.s.turm.segen = {"kraft": 2, "blut": 1, "tempo": 1}; Game.s.turm.regel = "wind" if int(q[1]) == 7 else ""
+			M.enter(q[2], Vector2(160, 140)); M.dialog.open = false; p = W.player
+			if q.size() > 3: W.turm._geschafft(); p.position = W.turm.wahl[1][0].position + Vector2(0, 18); p.face = Vector2.UP
+		"tormenu": M._turm("tor")
 		"stern": W.weg_.t = 0; W.weg_.teil = 1
 		"elite": var e: Enemy = W.spawn(q[1], p.position + Vector2(int(q[3]), int(q[4]))); e.veredeln(q[2])
 		"zorn": W.boss.phase = 3; W.boss.hp = int(W.boss.max_hp * 0.15); p.inv = 99; W.boss._zorn_start(); W.boss.tm -= 2.6 * int(q[1])
@@ -2221,6 +2226,49 @@ func lade_test() -> void:
 		printerr("    Bilder: ", bz)
 
 ## Schreibt die Breite aller Standflächen nach data/foot.json, damit das Spiel sie nicht aus den Bildern messen muss.
+## Echter Kampf im Turm mit Endspiel-Ausrüstung: wie viele halbe Herzen kostet ein Stockwerk, wie lange dauert es?
+func turm_kampf() -> void:
+	in_cine = true
+	for dg in [1]:
+		start_at(8); Game.s.diff = dg; Game.s.quests = {"main": -1, "main8": -1}; Game.s.flags["pro_done"] = true
+		for i in ["star_blade", "star_robe", "mirror_shield"]: Game.give(i)
+		Game.s.weapon = "star_blade"; Game.s.armor = "star_robe"; Turm.start(); var summe := 0
+		for e in [1, 3, 5, 8, 12, 15, 18, 22, 28, 35]:
+			Game.s.turm.etage = e; Game.s.turm.regel = ""; Game.s.turm.segen = {"kraft": e / 9, "panzer": e / 12}; Game.s.max_hp = 4000; Game.s.hp = 4000; M.enter("turm_%s%d" % [Turm.PALS[((e - 1) / 3) % 8], 1], Vector2(160, 140)); M.dialog.open = false
+			var f0 := frames; step(100)
+			for r in 6: if W.turm.teil < 2: clear_room(); step(70)
+			print("  Stufe %d Stockwerk %d: %.0f s, %d halbe Herzen, fertig %s %s" % [dg, e, (frames - f0) / 60.0, 4000 - Game.s.hp, W.turm.teil >= 2, W.foes().map(func(q): return [q.id, q.st, q.position])])
+	in_cine = false
+func turm_test() -> void:
+	in_cine = true
+	var p := arena_("hainfurt", Vector2(20 * 16 + 8, 5 * 16 + 14)); Game.s.quests = {"main": -1, "main8": -1}; Game.s.flags["pro_done"] = true; W.load_map("hainfurt", p.position); p = W.player; step(5)
+	ok(W.props.any(func(q): return q.key == "turm_tor"), "Sternentor steht nach dem Ende in Hainfurt"); p.face = Vector2.UP; step(3); tap("interact"); step(3); while M.dialog.open: tap("interact")
+	step(3); ok(M.menu.open() and M.menu.top().s == "turm", "Tor öffnet Auswahl"); tap("interact"); step(60); ok(Turm.laeuft() and W.id.begins_with("turm_"), "Turm betreten (%s)" % W.id)
+	for i in ["star_sword"]: Game.give(i); Game.s.weapon = i
+	Game.s.max_hp = 40; Game.s.hp = 40; var vorher: int = Game.s.coins; var schlecht := 0; var regeln := {}; var bosse := []; var gespeichert := false
+	for e in range(1, 33):
+		if W.turm == null or W.turm.n() != e: ok(false, "Stockwerk %d erreicht (bin %s)" % [e, W.id]); return
+		var tu := W.turm; regeln[tu.regel] = 1
+		if e == 8:      # Speichern und Laden mitten im Lauf
+			Game.save_game(2); Game.new_state(); Game.load_game(2); M.enter(Game.s.map, Vector2(Game.s.pos[0], Game.s.pos[1])); tu = W.turm; gespeichert = tu != null and tu.n() == 8 and not tu.stand.segen.is_empty()
+		var z := 0
+		while tu.teil < 2 and z < 9000:
+			z += 1; Game.s.hp = 40; W.player.inv = 1; step(1); while M.dialog.open: tap("interact")
+			if tu.bossraum and W.boss and z == 60: bosse.append(W.boss.id); W.boss.st = "stun"; W.boss.phase = 3; W.boss.hp = 0; W.boss.go("dying", 0.2) if W.boss.has_method("go") else null
+			if z % 12 == 0 and not tu.bossraum: for f in W.foes(): if f.position.x < 8 or f.position.y < 8 or f.position.x > 312 or f.position.y > 168: schlecht += 1
+			if z % 12 == 0 and not tu.bossraum: for f in W.foes(): f.elite = "" if f.elite == "teilt" else f.elite; f.alive = false; tu.besiegt(f); f.queue_free()
+		if tu.teil != 2: ok(false, "Stockwerk %d geschafft (Boss %s, Zustand %s)" % [e, W.boss.id if W.boss else "-", W.boss.st if W.boss else "-"]); return
+		step(20)
+		if not tu.wahl.is_empty():
+			var sq: Prop = tu.wahl[e % 3][0]; W.player.position = sq.position + Vector2(0, 14); W.player.face = Vector2.UP; step(3); ok(tu.hinweis != "", "Segen %d wird erklärt: %s" % [e, tu.hinweis + " (" + W.id + ")"]); tap("interact"); step(5)
+		var tor: Array = W.props.filter(func(q): return q.key == "turm_hoch")
+		if tor.is_empty(): ok(false, "Portal in Stockwerk %d" % e); return
+		W.player.position = tor[0].position + Vector2(0, 14); W.player.face = Vector2.UP; step(3); tap("interact"); step(70)
+	ok(gespeichert, "Lauf übersteht Speichern und Laden"); ok(schlecht == 0, "alle Gegner im Raum"); ok(bosse.size() == 3 and bosse[0] != bosse[1], "drei Bosse: %s" % [bosse]); ok(regeln.size() > 3, "Bedingungen: %s" % [regeln.keys()]); ok(Game.s.coins > vorher + 500, "Münzen im Turm (+%d)" % (Game.s.coins - vorher))
+	Game.s.inv.erase("revive"); Game.s.hp = 1; W.player.inv = 0; W.player.state = Player.S.MOVE; W.player.take_hit(9, W.player.position + Vector2(5, 0), {"block": false}); step(260)
+	ok(W.id == "hainfurt" and Game.s.hp == Game.s.max_hp and not Turm.laeuft() and int(Game.s.turm_best.e) == 32 and not M.menu.open(), "Niederlage: heil vor dem Tor, Bestwert %s" % [Game.s.get("turm_best")]); while M.dialog.open: tap("interact")
+	M._turm("start"); step(60); W.player.position = Vector2(4 * 16 + 8, 9 * 16 - 2); W.player.face = Vector2.DOWN; step(3); tap("interact"); step(3); ok(M.menu.open() and M.menu.top().s == "turm_raus", "Luke fragt nach"); tap("down"); tap("interact"); step(120); ok(W.id == "hainfurt" and not Turm.laeuft() and int(Game.s.turm_best.e) == 32, "Turm freiwillig verlassen"); while M.dialog.open: tap("interact")
+	in_cine = false
 ## Neuerungen ab 2.6.0, eigener Lauf mit --neu
 func v26_test() -> void:
 	in_cine = true

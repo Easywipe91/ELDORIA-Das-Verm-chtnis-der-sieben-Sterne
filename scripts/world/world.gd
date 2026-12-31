@@ -77,7 +77,7 @@ func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
 
 func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
-	cine = null; weg_ = null
+	cine = null; weg_ = null; turm = null
 	props.clear(); solids.clear(); cover.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
 	if i != id: lost_i = 0
@@ -146,6 +146,10 @@ func load_map(i: String, pos: Vector2) -> void:
 	_verstaerkung()
 	if not arena: Sfx.music(musik())
 	tick_goal()
+	if Turm.laeuft():
+		if id.begins_with("turm_") or replay != "": turm = Turm.neu(self)
+		else: Game.s.erase("turm")
+	elif id == "hainfurt" and Game.quest("main8") == "done" and not Game.flag("turm_da") and player.visible: Game.set_flag("turm_da"); goal.emit("turm_da")
 	weg_ = Begegnung.wuerfeln(self)
 
 func _spawn_ent(e: Array) -> void:
@@ -184,6 +188,7 @@ func _spawn_ent(e: Array) -> void:
 		"pick": if not Game.flag("pick_" + e[1]) and (e.size() < 7 or Game.check(e[6])): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
 		_: add_prop(Prop.new(e[0], tl, e[1], e.slice(4)))
 
+var turm: Turm                 # laufender Lauf im Sternenturm
 var weg_: Begegnung            # zufällige Begegnung auf dieser Karte
 var nacht := false
 var scheiben := []
@@ -552,6 +557,7 @@ func tick(dt: float) -> void:
 	cam = _cam_target()   # direkt folgen, sonst zittert die Figur um einen Pixel
 	_apply_cam()
 	_check_exit()
+	if turm and cine == null and not still: turm.tick(dt)
 	if weg_ and is_instance_valid(weg_) and cine == null and not still: weg_.tick(dt)
 	if story and cine == null and not still: story.tick(dt)
 
@@ -693,6 +699,8 @@ func interact() -> void:
 		"glass": if race.is_empty() and not solved: talk.emit("", ["trial_time"], ["race"])
 		"sign": Sfx.play("ok"); talk.emit("", [p.key], [])
 		"raft": if story.ride.is_empty(): story.start_ride(p)
+		"clue" when p.key == "turm_tor": Sfx.play("ok"); talk.emit("", ["turm_tor1", Turm.bestwert()], ["turm:tor"])
+		"clue" when p.key.begins_with("turm_"): turm.rede(p)
 		"clue":
 			var say: Array = p.args[2]
 			if m.has("song") and p.key in m.song.keys and story.note(p): return
@@ -1043,6 +1051,7 @@ func _ice(dt: float) -> void:
 
 func enemy_died(e) -> void:
 	if e.has_meta("weg") and is_instance_valid(weg_) and weg_.besiegt(e): return
+	if turm and turm.besiegt(e): return
 	if e.has_meta("nr"):
 		if not Game.s.has("slain"): Game.s["slain"] = {}
 		Game.s.slain[e.get_meta("nr")] = float(Game.s.time)
@@ -1118,7 +1127,9 @@ func _reveal(cond: String) -> void:
 func musik() -> String:
 	return m.music_n if m.has("music_n") and Game.is_night() else m.music
 
-func player_died() -> void: Sfx.music(""); Sfx.jingle("j_over"); died.emit()
+func player_died() -> void:
+	if turm: Sfx.music(""); turm.gefallen(); return
+	Sfx.music(""); Sfx.jingle("j_over"); died.emit()
 
 # --- Rätsel -----------------------------------------------------------------------------
 func try_push(p: Player, v: Vector2, dt: float) -> void:

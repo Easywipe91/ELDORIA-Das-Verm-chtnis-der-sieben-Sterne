@@ -62,7 +62,7 @@ func _cinema() -> void:
 	var tw := width(Game.t("skip")) + width(Controls.glyph("pause")) + 14; var w := glyph(Vector2(v.x - tw, 1), "pause"); text(Vector2(v.x - tw + w + 2, 10), Game.t("skip"), DIM)
 
 func _talkers() -> void:
-	if not goal.is_empty() and world.age > 1.2 and not world.arena:
+	if not goal.is_empty() and world.age > 1.2 and not world.arena and not world.turm:
 		var ls := wrapt(Game.t(goal[0]), 172)
 		var a := minf(1, goal[1]) * minf(1, (6.0 - goal[1]) * 3)
 		var h := 13 + ls.size() * 11
@@ -135,7 +135,16 @@ func _draw() -> void:
 		var h: int = world.hunt_heat()
 		center(38, "%.0f" % ceilf(world.hunt.t), GOLD, 19); center(50, "%d/%d" % [world.hunt.n, world.m.hunt.need])
 		center(64, Game.t("hot_%d" % h), Color("8cc8ff").lerp(Color("ff6040"), h / 4.0), 19)
-	if world.replay != "" and world.arena: center(38, "%.1f" % world.replay_t, GOLD, 19)
+	if world.turm:
+		var tu := world.turm; draw_set_transform(Vector2.ZERO); var ty_ := 42.0
+		text(Vector2(pad + 5, ty_), "%s %d" % [Game.t("turm_etage"), tu.n()], GOLD); var ix := pad + 4.0
+		for k in tu.stand.segen:
+			icon(Vector2(ix, 46), Turm.SEGEN[k], 0.7); ix += 14
+			if int(tu.stand.segen[k]) > 1: text(Vector2(ix - 5, 60), str(int(tu.stand.segen[k])))
+		draw_set_transform(Vector2(floorf(ox / 2), 0))
+		if tu.regel != "" and tu.teil < 2: center(20, Game.t("rg_" + tu.regel) + (" %d" % ceilf(tu.uhr) if tu.regel == "eile" and tu.teil == 1 else ""), Color("ffb070"))
+		if tu.hinweis != "": draw_rect(Rect2(20, 8, 280, 26), Color(0.06, 0.04, 0.14, 0.88)); center(18, Game.t("sg_" + tu.hinweis), GOLD); center(29, Game.t("sd_" + tu.hinweis))
+	if world.replay != "" and world.arena and not world.turm: center(38, "%.1f" % world.replay_t, GOLD, 19)
 	if Game.gear("seek") > 0:      # Ring der Schatzsuche
 		draw_set_transform(Vector2.ZERO)
 		for q in world.secrets_near(130):
@@ -146,7 +155,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2(floorf(ox / 2), oy))
 	if world.boss and world.age > 0.3:
 		var b = world.boss
-		var mx: float = b.max_hp if b is Boss else ceilf(b.d.hp * [0.75, 1.0, 1.35][int(s.diff)])
+		var mx: float = b.max_hp
 		center(161, Game.t("b_" + b.id))
 		draw_rect(Rect2(69, 164, 182, 8), Color("0c0a18")); draw_rect(Rect2(70, 165, 180, 6), Color("3a2038"))
 		draw_rect(Rect2(70, 165, roundf(180 * clampf(ghost_hp / mx, 0, 1)), 6), Color("f8e0a0")); draw_rect(Rect2(70, 165, roundf(180 * clampf(b.hp / mx, 0, 1)), 6), Color("c83048")); draw_rect(Rect2(70, 165, roundf(180 * clampf(b.hp / mx, 0, 1)), 2), Color("f87080"))

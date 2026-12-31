@@ -6991,6 +6991,190 @@
   "Wir sehen uns unterwegs, Schwertträger.",
   "See you on the road, swordbearer."
  ],
+ "sg_kraft": [
+  "Segen der Kraft",
+  "Blessing of Might"
+ ],
+ "sd_kraft": [
+  "20 % mehr Schaden",
+  "20% more damage"
+ ],
+ "sg_tempo": [
+  "Segen der Eile",
+  "Blessing of Haste"
+ ],
+ "sd_tempo": [
+  "8 % schneller laufen",
+  "Move 8% faster"
+ ],
+ "sg_zorn": [
+  "Segen des Zorns",
+  "Blessing of Wrath"
+ ],
+ "sd_zorn": [
+  "Hiebe laden 35 % schneller auf",
+  "Charge strikes 35% faster"
+ ],
+ "sg_schild": [
+  "Segen des Schilds",
+  "Blessing of the Shield"
+ ],
+ "sd_schild": [
+  "Mehr Zeit für den perfekten Block",
+  "More time for a perfect block"
+ ],
+ "sg_magie": [
+  "Segen der Quelle",
+  "Blessing of the Spring"
+ ],
+ "sd_magie": [
+  "Magie füllt sich im Kampf",
+  "Magic refills during fights"
+ ],
+ "sg_blut": [
+  "Segen des Herzens",
+  "Blessing of the Heart"
+ ],
+ "sd_blut": [
+  "Besiegte Gegner heilen dich manchmal",
+  "Defeated foes sometimes heal you"
+ ],
+ "sg_muenz": [
+  "Segen des Goldes",
+  "Blessing of Gold"
+ ],
+ "sd_muenz": [
+  "Doppelt so viele Münzen",
+  "Twice as many coins"
+ ],
+ "sg_dorn": [
+  "Segen der Dornen",
+  "Blessing of Thorns"
+ ],
+ "sd_dorn": [
+  "Wer dich trifft, wird zurückgestoßen",
+  "Whoever hits you is struck back"
+ ],
+ "sg_frost": [
+  "Segen des Winters",
+  "Blessing of Winter"
+ ],
+ "sd_frost": [
+  "Hiebe frieren Gegner manchmal ein",
+  "Strikes sometimes freeze foes"
+ ],
+ "sg_funken": [
+  "Segen des Sturms",
+  "Blessing of the Storm"
+ ],
+ "sd_funken": [
+  "Hiebe schlagen Funken auf Nachbarn",
+  "Strikes send sparks to nearby foes"
+ ],
+ "sg_panzer": [
+  "Segen der Sterne",
+  "Blessing of the Stars"
+ ],
+ "sd_panzer": [
+  "15 % weniger Schaden",
+  "Take 15% less damage"
+ ],
+ "sg_trank": [
+  "Sternentau",
+  "Star Dew"
+ ],
+ "sd_trank": [
+  "Heilt dich sofort ganz",
+  "Heals you fully at once"
+ ],
+ "r_turm": [
+  "Sternenturm",
+  "Tower of Stars"
+ ],
+ "turm_etage": [
+  "Stockwerk",
+  "Floor"
+ ],
+ "turm_waehle": [
+  "Wähle einen Segen",
+  "Choose a blessing"
+ ],
+ "turm_tor1": [
+  "Der Sternenturm. Jedes Stockwerk ist anders, und keiner weiß, wo er endet.",
+  "The Tower of Stars. Every floor is different, and nobody knows where it ends."
+ ],
+ "turm_start": [
+  "Turm betreten",
+  "Enter the tower"
+ ],
+ "turm_weiter": [
+  "Weiterkämpfen",
+  "Keep fighting"
+ ],
+ "turm_gehen": [
+  "Turm verlassen",
+  "Leave the tower"
+ ],
+ "turm_regel": [
+  "Alle 3 Stockwerke ein Segen, alle 5 ein Wächter, alle 10 ein Boss. Wer fällt, verliert nur den Lauf.",
+  "A blessing every 3 floors, a guardian every 5, a boss every 10. If you fall, you only lose the run."
+ ],
+ "turm_aussteigen": [
+  "Der Lauf endet hier. Münzen und Funde bleiben dir.",
+  "The run ends here. You keep your coins and finds."
+ ],
+ "turm_nie": [
+  "Noch niemand aus Hainfurt war oben.",
+  "Nobody from Hainfurt has climbed it yet."
+ ],
+ "turm_best": [
+  "Dein Bestwert",
+  "Your best"
+ ],
+ "turm_ende": [
+  "Sanftes Licht setzt dich vor dem Tor ab.",
+  "Gentle light sets you down in front of the gate."
+ ],
+ "turm_geschafft": [
+  "Stockwerke:",
+  "Floors:"
+ ],
+ "turm_zeit": [
+  "Zeit:",
+  "Time:"
+ ],
+ "turm_gegner": [
+  "Gegner:",
+  "Foes:"
+ ],
+ "turm_rekord": [
+  "Neuer Rekord!",
+  "New record!"
+ ],
+ "rg_wind": [
+  "Sturmwind",
+  "Gale"
+ ],
+ "rg_dornen": [
+  "Der Boden lebt",
+  "Living floor"
+ ],
+ "rg_eile": [
+  "Schnell! Doppelte Münzen:",
+  "Hurry! Double coins:"
+ ],
+ "rg_gier": [
+  "Mehr Gegner, doppelte Münzen",
+  "More foes, double coins"
+ ],
+ "rg_meute": [
+  "Ein Elitegegner führt sie an",
+  "An elite leads them"
+ ],
+ "turm_da": [
+  "Im Norden von Hainfurt leuchtet ein Tor aus Sternenlicht.",
+  "A gate of starlight glows in the north of Hainfurt."
+ ],
  "look_sternesse": [
   "Blaues Feuer. Es ist kalt, bis man hineinfasst.",
   "Blue fire. It is cold until you touch it."

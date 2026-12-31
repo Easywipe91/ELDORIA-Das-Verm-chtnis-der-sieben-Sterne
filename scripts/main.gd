@@ -147,6 +147,7 @@ func _cmd(c: String, a: int) -> void:
 		Game.s.clock = 9.0; Game.s.hp = Game.s.max_hp
 		do_fade(func(): enter("hainfurt", Vector2(7 * 16, 10 * 16)); Game.save_game(); Game.toast.emit(Game.t("after_end")), 1.1)
 		return
+	if c.begins_with("turm:"): _turm(c.substr(5)); return
 	if c.begins_with("replay:"):      # Spiegel der Erinnerung
 		var b := c.substr(7)
 		menu.close()
@@ -198,6 +199,7 @@ func _after_talk(acts: Array) -> void:
 			"race": world.start_race()
 			"scene": world.play_scene(p[1])
 			"rast": _rast(p[1])
+			"turm": _turm(p[1])
 			"weg": if is_instance_valid(world.weg_): world.weg_.nach(p[1])
 			"heim": do_fade(func(): enter(heim[0], heim[1], heim[2]); Game.save_game(), 0.4)
 			"defend": world.story.start_fight(p[1])
@@ -210,6 +212,19 @@ func _after_talk(acts: Array) -> void:
 	# Nach Quest- und Geschenkgesprächen sofort sichern (nicht in der Arena)
 	if acts.any(func(a): return a.begins_with("quest:") or a.begins_with("give:")) and not world.m.has("waves"): Game.save_game()
 	if acts.has("give:sword:1"): Sfx.jingle("j_item")
+
+## Sternenturm: Tor, Aufstieg, Ausstieg
+const TOR := Vector2(20 * 16 + 8, 5 * 16 + 14)
+func _turm(was: String) -> void:
+	match was:
+		"tor", "frage": menu.push("turm" if was == "tor" else "turm_raus")
+		"start", "hoch":
+			menu.close(); var z: Array = Turm.start() if was == "start" else Turm.weiter(); Sfx.play("magic")
+			world.replay = z[1]; var o: Array = Game.maps[z[0]].start
+			_leave(z[0], Vector2(o[0] * 16 + (8 if z[1] != "" else 0), o[1] * 16 + 12), Vector2.UP)
+		"aus":
+			menu.close(); var x := Turm.ende(); world.replay = ""; fade_dir = 0
+			do_fade(func(): enter("hainfurt", TOR, Vector2.DOWN); Game.save_game(); dialog.start("", ["turm_ende", x], []), 0.6)
 
 ## Rast: hinein ins Haus, kleine Szene, danach zurück an dieselbe Stelle
 var heim := []

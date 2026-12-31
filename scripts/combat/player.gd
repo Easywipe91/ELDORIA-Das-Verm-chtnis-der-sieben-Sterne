@@ -188,7 +188,7 @@ func _dreh(v: Vector2, dt: float) -> void:
 func _move(dt: float) -> void:
 	var charging := charge > 0.0
 	rennt = Controls.held("dodge") and not charging and not Controls.held("aim") and world.push_t <= 0.0 and Controls.vec().length() > 0.5
-	var v := _steer(dt, SPEED * (0.62 if charging else (1.4 if rennt else 1.0)))
+	var v := _steer(dt, SPEED * (1 + 0.08 * Game.segen("tempo")) * (0.62 if charging else (1.4 if rennt else 1.0)))
 	if v != Vector2.ZERO and not charging and not Controls.held("aim"): _dreh(v, dt)
 	world.try_push(self, v, dt)
 	var full: bool = not w().is_empty() and charge >= charge_need()
@@ -198,7 +198,7 @@ func _move(dt: float) -> void:
 		return
 	if charging:
 		var before := charge
-		charge += dt
+		charge += dt * (1 + 0.35 * Game.segen("zorn"))
 		halte = maxf(0, halte - dt / 0.24)      # hebt das Schwert nach dem Hieb hoch und lädt oben auf
 		if before < charge_need() and charge >= charge_need(): Sfx.play("charge", 0); world.fx("spark", position + Vector2(0, -12))
 	if Controls.just("dodge"):
@@ -244,7 +244,7 @@ func hit_rect() -> Rect2:
 	var sz := Vector2(r + 4, wd * 1.5) if face.x != 0 else Vector2(wd * 1.5, r + 4)
 	return Rect2(m - sz / 2, sz)
 
-func damage() -> int: return (2 if konter_hieb else 1) * int(roundf((w().damage + Game.gear("atk") + (2 if has("whet1") else 0)) * (1.0 if mode == "slash" else w().charge_mult if mode == "charged" else w().spin_mult)))
+func damage() -> int: return (2 if konter_hieb else 1) * int(roundf((1 + 0.2 * Game.segen("kraft")) * (w().damage + Game.gear("atk") + (2 if has("whet1") else 0)) * (1.0 if mode == "slash" else w().charge_mult if mode == "charged" else w().spin_mult)))
 
 func _attack(dt: float) -> void:
 	if mode == "spin":          # der Wirbel läuft mit und trifft je Umdrehung einmal
@@ -390,7 +390,7 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	var d := position - from
 	d = d.normalized() if d.length() > 0.1 else -face
 	if state == S.BLOCK and opts.get("block", true) and face.dot(-d) > 0.05 and (not opts.get("magic", false) or int(Game.items[Game.s.shield].stats.get("magic", 0)) > 0):
-		perfekt = frisch and t < FENSTER[int(Game.s.diff)]
+		perfekt = frisch and t < FENSTER[int(Game.s.diff)] + 0.06 * Game.segen("schild")
 		if perfekt: return _perfekt(from, opts)
 		geblockt += 1
 		if geblockt == 4 and not Game.flag("tip_block"): Game.set_flag("tip_block"); Game.toast.emit(Game.t("tip_block"))
@@ -407,7 +407,7 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	var n := maxi(1, int(dmg * 0.5)) if df == 0 else (dmg if df == 1 else int(ceilf(dmg * 1.5)))
 	if opts.get("el", "") in ["fire", "ember", "frost"] and (Game.gear("warm") > 0 or Game.items.get(Game.s.shield, {}).get("stats", {}).has("star")): soak += 0.4   # Elementarschutz
 	world.touched = true
-	soak += n * minf(0.7, Game.gear("def"))      # Rüstung schluckt jeden x-ten halben Treffer
+	soak += n * minf(0.75, Game.gear("def") + 0.15 * Game.segen("panzer"))      # Rüstung schluckt jeden x-ten halben Treffer
 	if soak >= 1: n -= 1; soak -= 1
 	if opts.get("cold", false) and Game.gear("warm") <= 0 and not has("frost_boots"): chill = 2.0
 	Game.s.hp = maxi(0, int(Game.s.hp) - n)
@@ -421,6 +421,7 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	world.shake(3)
 	world.freeze = 0.06
 	set_state(S.HURT)
+	if world.turm: world.turm.getroffen(from)
 	if Game.s.hp <= 0 and Game.take("revive"):
 		Game.s.hp = maxi(2, int(Game.s.max_hp) / 2); inv = 3.0; Sfx.jingle("j_secret"); Game.toast.emit(Game.t("revived"))
 		for i in 8: world.fx("spark", position + Vector2.from_angle(i * TAU / 8) * 18)
@@ -443,6 +444,8 @@ func _perfekt(from: Vector2, opts: Dictionary) -> String:
 func getroffen(e: Actor, how: String) -> void:
 	if not how in ["slash", "charged", "spin"]: return
 	if konter_hieb: world.einschlag("lorb", e.hurt_rect().get_center(), 1.1); world.shake(3)
+	if Game.segen("funken") and funken_t <= 0: funken_t = 0.22; world.funken(e, 1 + 2 * Game.segen("funken"))
+	if Game.segen("frost") and e is Enemy and e.alive and not e.is_mini() and randf() < 0.12 * Game.segen("frost"): e.inv = 0; e.take(1, position, 0, "frost")
 	match Game.s.weapon:
 		"iron_sword":      # Wucht: jeder dritte Treffer betäubt
 			wucht += 1
