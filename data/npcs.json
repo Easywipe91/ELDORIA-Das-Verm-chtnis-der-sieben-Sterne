@@ -41,6 +41,60 @@
    },
    {
     "if": [
+     "quest:main8=done",
+     "!flag:lb4"
+    ],
+    "say": [
+     "l_6a854d34"
+    ],
+    "do": [
+     "flag:lb1",
+     "flag:lb2",
+     "flag:lb3",
+     "flag:lb4"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb3"
+    ],
+    "say": [
+     "l_203a7188"
+    ],
+    "do": [
+     "flag:lb1",
+     "flag:lb2",
+     "flag:lb3"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb2"
+    ],
+    "say": [
+     "l_8808bc24"
+    ],
+    "do": [
+     "flag:lb1",
+     "flag:lb2"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=done",
+     "!flag:lb1"
+    ],
+    "say": [
+     "l_09297bf1"
+    ],
+    "do": [
+     "flag:lb1"
+    ]
+   },
+   {
+    "if": [
      "rain"
     ],
     "say": [
@@ -104,6 +158,48 @@
    },
    {
     "if": [
+     "quest:main8=done",
+     "!flag:lb7"
+    ],
+    "say": [
+     "l_7abf6ceb"
+    ],
+    "do": [
+     "flag:lb5",
+     "flag:lb6",
+     "flag:lb7",
+     "shop:torben"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb6"
+    ],
+    "say": [
+     "l_ba9647f4"
+    ],
+    "do": [
+     "flag:lb5",
+     "flag:lb6",
+     "shop:torben"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=done",
+     "!flag:lb5"
+    ],
+    "say": [
+     "l_984251f4"
+    ],
+    "do": [
+     "flag:lb5",
+     "shop:torben"
+    ]
+   },
+   {
+    "if": [
      "flag:boss_dorngar"
     ],
     "say": [
@@ -131,6 +227,48 @@
   "rules": [
    {
     "if": [
+     "quest:main6=done",
+     "!flag:lb10"
+    ],
+    "say": [
+     "l_f0addc56"
+    ],
+    "do": [
+     "flag:lb8",
+     "flag:lb9",
+     "flag:lb10",
+     "shop:brom"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb9"
+    ],
+    "say": [
+     "l_0edd14e9"
+    ],
+    "do": [
+     "flag:lb8",
+     "flag:lb9",
+     "shop:brom"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=done",
+     "!flag:lb8"
+    ],
+    "say": [
+     "l_f578e2e1"
+    ],
+    "do": [
+     "flag:lb8",
+     "shop:brom"
+    ]
+   },
+   {
+    "if": [
      "night"
     ],
     "say": [
@@ -156,6 +294,48 @@
  "greta": {
   "look": "greta",
   "rules": [
+   {
+    "if": [
+     "quest:main7=done",
+     "!flag:lb13"
+    ],
+    "say": [
+     "l_5d0ab667"
+    ],
+    "do": [
+     "flag:lb11",
+     "flag:lb12",
+     "flag:lb13",
+     "shop:greta"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb12"
+    ],
+    "say": [
+     "l_8125adb5"
+    ],
+    "do": [
+     "flag:lb11",
+     "flag:lb12",
+     "shop:greta"
+    ]
+   },
+   {
+    "if": [
+     "quest:main=done",
+     "!flag:lb11"
+    ],
+    "say": [
+     "l_46eb3e53"
+    ],
+    "do": [
+     "flag:lb11",
+     "shop:greta"
+    ]
+   },
    {
     "if": [
      "rain",
@@ -228,6 +408,31 @@
    },
    {
     "if": [
+     "quest:main8=done",
+     "!flag:lb20"
+    ],
+    "say": [
+     "l_08e45c58"
+    ],
+    "do": [
+     "flag:lb19",
+     "flag:lb20"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=done",
+     "!flag:lb19"
+    ],
+    "say": [
+     "l_80df078c"
+    ],
+    "do": [
+     "flag:lb19"
+    ]
+   },
+   {
+    "if": [
      "comp:dog"
     ],
     "say": [
@@ -256,6 +461,77 @@
  "fynn": {
   "look": "fynn",
   "rules": [
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb18"
+    ],
+    "say": [
+     "l_96f5aeb0",
+     "l_1c17135d"
+    ],
+    "do": [
+     "flag:lb14",
+     "flag:lb15",
+     "flag:lb16",
+     "flag:lb17",
+     "flag:lb18"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb17"
+    ],
+    "say": [
+     "l_733e3f45"
+    ],
+    "do": [
+     "flag:lb14",
+     "flag:lb15",
+     "flag:lb16",
+     "flag:lb17"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb16"
+    ],
+    "say": [
+     "l_66c21764"
+    ],
+    "do": [
+     "flag:lb14",
+     "flag:lb15",
+     "flag:lb16"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=done",
+     "!flag:lb15"
+    ],
+    "say": [
+     "l_4086e89f"
+    ],
+    "do": [
+     "flag:lb14",
+     "flag:lb15"
+    ]
+   },
+   {
+    "if": [
+     "quest:main=done",
+     "!flag:lb14"
+    ],
+    "say": [
+     "l_ce40da16"
+    ],
+    "do": [
+     "flag:lb14"
+    ]
+   },
    {
     "say": [
      "fynn_after"
@@ -322,6 +598,31 @@
      "give:heart_piece:1",
      "coins:60",
      "quest:ghost:done"
+    ]
+   },
+   {
+    "if": [
+     "quest:main7=done",
+     "!flag:lb22"
+    ],
+    "say": [
+     "l_ba052096"
+    ],
+    "do": [
+     "flag:lb21",
+     "flag:lb22"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=done",
+     "!flag:lb21"
+    ],
+    "say": [
+     "l_069a7114"
+    ],
+    "do": [
+     "flag:lb21"
     ]
    },
    {
@@ -429,6 +730,31 @@
     ],
     "do": [
      "quest:main2:0"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb28"
+    ],
+    "say": [
+     "l_71e2169c"
+    ],
+    "do": [
+     "flag:lb27",
+     "flag:lb28"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb27"
+    ],
+    "say": [
+     "l_1a5afd7c"
+    ],
+    "do": [
+     "flag:lb27"
     ]
    },
    {
@@ -588,6 +914,45 @@
     ]
    },
    {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb40"
+    ],
+    "say": [
+     "l_7f0fde48"
+    ],
+    "do": [
+     "flag:lb38",
+     "flag:lb39",
+     "flag:lb40"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb39"
+    ],
+    "say": [
+     "l_5d587142"
+    ],
+    "do": [
+     "flag:lb38",
+     "flag:lb39"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=done",
+     "!flag:lb38"
+    ],
+    "say": [
+     "l_ef1fc6fe"
+    ],
+    "do": [
+     "flag:lb38"
+    ]
+   },
+   {
     "say": [
      "eldrin6"
     ]
@@ -737,6 +1102,18 @@
    },
    {
     "if": [
+     "quest:main5=done",
+     "!flag:lb75"
+    ],
+    "say": [
+     "l_5d72b5e2"
+    ],
+    "do": [
+     "flag:lb75"
+    ]
+   },
+   {
+    "if": [
      "quest:kids=done"
     ],
     "say": [
@@ -771,6 +1148,33 @@
  "borin": {
   "look": "borin",
   "rules": [
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb42"
+    ],
+    "say": [
+     "l_748e66e1"
+    ],
+    "do": [
+     "flag:lb41",
+     "flag:lb42",
+     "shop:borin"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb41"
+    ],
+    "say": [
+     "l_f50097ec"
+    ],
+    "do": [
+     "flag:lb41",
+     "shop:borin"
+    ]
+   },
    {
     "say": [
      "borin1"
@@ -930,6 +1334,45 @@
     ]
    },
    {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb47"
+    ],
+    "say": [
+     "l_eb081fb8"
+    ],
+    "do": [
+     "flag:lb45",
+     "flag:lb46",
+     "flag:lb47"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb46"
+    ],
+    "say": [
+     "l_d55218e2"
+    ],
+    "do": [
+     "flag:lb45",
+     "flag:lb46"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb45"
+    ],
+    "say": [
+     "l_b2c37567"
+    ],
+    "do": [
+     "flag:lb45"
+    ]
+   },
+   {
     "say": [
      "seren6"
     ]
@@ -939,6 +1382,18 @@
  "nym": {
   "look": "nym",
   "rules": [
+   {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb51"
+    ],
+    "say": [
+     "l_78a22ce9"
+    ],
+    "do": [
+     "flag:lb51"
+    ]
+   },
    {
     "say": [
      "nym_after"
@@ -1089,6 +1544,33 @@
     ]
    },
    {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb57"
+    ],
+    "say": [
+     "l_9d01851f"
+    ],
+    "do": [
+     "flag:lb56",
+     "flag:lb57",
+     "shop:varek"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb56"
+    ],
+    "say": [
+     "l_de54df99"
+    ],
+    "do": [
+     "flag:lb56",
+     "shop:varek"
+    ]
+   },
+   {
     "say": [
      "varek6"
     ],
@@ -1158,6 +1640,31 @@
      "quest:main5:done",
      "quest:main6:0",
      "ending:end_5"
+    ]
+   },
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb61"
+    ],
+    "say": [
+     "l_52407c72"
+    ],
+    "do": [
+     "flag:lb60",
+     "flag:lb61"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb60"
+    ],
+    "say": [
+     "l_a8eedaf8"
+    ],
+    "do": [
+     "flag:lb60"
     ]
    },
    {
@@ -1249,6 +1756,31 @@
     "do": []
    },
    {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb66"
+    ],
+    "say": [
+     "l_08a3588d"
+    ],
+    "do": [
+     "flag:lb65",
+     "flag:lb66"
+    ]
+   },
+   {
+    "if": [
+     "quest:main7=done",
+     "!flag:lb65"
+    ],
+    "say": [
+     "l_34958919"
+    ],
+    "do": [
+     "flag:lb65"
+    ]
+   },
+   {
     "say": [
      "aeris6"
     ],
@@ -1311,6 +1843,18 @@
   "look": "boreas",
   "rules": [
    {
+    "if": [
+     "quest:main7=done",
+     "!flag:lb69"
+    ],
+    "say": [
+     "l_9afb034d"
+    ],
+    "do": [
+     "flag:lb69"
+    ]
+   },
+   {
     "say": [
      "boreas0"
     ]
@@ -1326,6 +1870,19 @@
  "cirrus": {
   "look": "cirrus",
   "rules": [
+   {
+    "if": [
+     "quest:main7=done",
+     "!flag:lb67"
+    ],
+    "say": [
+     "l_1836fd97"
+    ],
+    "do": [
+     "flag:lb67",
+     "shop:cirrus"
+    ]
+   },
    {
     "if": [
      "night"
@@ -1393,6 +1950,18 @@
   "look": "asha",
   "rules": [
    {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb58"
+    ],
+    "say": [
+     "l_69659a15"
+    ],
+    "do": [
+     "flag:lb58"
+    ]
+   },
+   {
     "say": [
      "asha_after"
     ],
@@ -1410,6 +1979,18 @@
   "look": "pyra",
   "rules": [
    {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb59"
+    ],
+    "say": [
+     "l_7cc1d0d8"
+    ],
+    "do": [
+     "flag:lb59"
+    ]
+   },
+   {
     "say": [
      "pyra_after"
     ],
@@ -1426,6 +2007,18 @@
  "jafar": {
   "look": "jafar",
   "rules": [
+   {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb63"
+    ],
+    "say": [
+     "l_3615397d"
+    ],
+    "do": [
+     "flag:lb63"
+    ]
+   },
    {
     "say": [
      "jafar_after"
@@ -1479,6 +2072,18 @@
     "do": []
    },
    {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb62"
+    ],
+    "say": [
+     "l_bbc47c45"
+    ],
+    "do": [
+     "flag:lb62"
+    ]
+   },
+   {
     "say": [
      "zahra_after"
     ],
@@ -1530,6 +2135,18 @@
     ]
    },
    {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb68"
+    ],
+    "say": [
+     "l_efe0d334"
+    ],
+    "do": [
+     "flag:lb68"
+    ]
+   },
+   {
     "say": [
      "talia_after"
     ],
@@ -1546,6 +2163,18 @@
  "edda": {
   "look": "edda",
   "rules": [
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb44"
+    ],
+    "say": [
+     "l_f620f923"
+    ],
+    "do": [
+     "flag:lb44"
+    ]
+   },
    {
     "say": [
      "edda_after"
@@ -1571,6 +2200,18 @@
      "z170"
     ],
     "do": []
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb43"
+    ],
+    "say": [
+     "l_310ff29e"
+    ],
+    "do": [
+     "flag:lb43"
+    ]
    },
    {
     "say": [
@@ -1689,6 +2330,31 @@
     ]
    },
    {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb49"
+    ],
+    "say": [
+     "l_a7c55482"
+    ],
+    "do": [
+     "flag:lb48",
+     "flag:lb49"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb48"
+    ],
+    "say": [
+     "l_b980eb9a"
+    ],
+    "do": [
+     "flag:lb48"
+    ]
+   },
+   {
     "say": [
      "taria_after"
     ],
@@ -1737,6 +2403,18 @@
      "orlan_gw"
     ],
     "do": []
+   },
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb50"
+    ],
+    "say": [
+     "l_9c2690fe"
+    ],
+    "do": [
+     "flag:lb50"
+    ]
    },
    {
     "say": [
@@ -1838,6 +2516,18 @@
     "do": []
    },
    {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb71"
+    ],
+    "say": [
+     "l_9a5fccf3"
+    ],
+    "do": [
+     "flag:lb71"
+    ]
+   },
+   {
     "say": [
      "selene6"
     ],
@@ -1848,6 +2538,18 @@
  "vey": {
   "look": "vey",
   "rules": [
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb72"
+    ],
+    "say": [
+     "l_ed5ea1e9"
+    ],
+    "do": [
+     "flag:lb72"
+    ]
+   },
    {
     "say": [
      "vey_after"
@@ -1865,6 +2567,18 @@
  "maren": {
   "look": "maren",
   "rules": [
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb74"
+    ],
+    "say": [
+     "l_e77e236f"
+    ],
+    "do": [
+     "flag:lb74"
+    ]
+   },
    {
     "if": [
      "rain"
@@ -1941,6 +2655,18 @@
  "elun": {
   "look": "elun",
   "rules": [
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb73"
+    ],
+    "say": [
+     "l_17ce19be"
+    ],
+    "do": [
+     "flag:lb73"
+    ]
+   },
    {
     "say": [
      "elun_after"
@@ -2684,6 +3410,45 @@
    },
    {
     "if": [
+     "quest:main8=done",
+     "!flag:lb31"
+    ],
+    "say": [
+     "l_98788ab6"
+    ],
+    "do": [
+     "flag:lb29",
+     "flag:lb30",
+     "flag:lb31"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb30"
+    ],
+    "say": [
+     "l_aab9d393"
+    ],
+    "do": [
+     "flag:lb29",
+     "flag:lb30"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=done",
+     "!flag:lb29"
+    ],
+    "say": [
+     "l_3f8fa27d"
+    ],
+    "do": [
+     "flag:lb29"
+    ]
+   },
+   {
+    "if": [
      "flag:boss_dorngar"
     ],
     "say": [
@@ -2739,6 +3504,45 @@
      "flag:m_lohn",
      "coins:20",
      "give:soup:1"
+    ]
+   },
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb34"
+    ],
+    "say": [
+     "l_f49d83c0"
+    ],
+    "do": [
+     "flag:lb32",
+     "flag:lb33",
+     "flag:lb34"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb33"
+    ],
+    "say": [
+     "l_dbf00728"
+    ],
+    "do": [
+     "flag:lb32",
+     "flag:lb33"
+    ]
+   },
+   {
+    "if": [
+     "quest:main2=done",
+     "!flag:lb32"
+    ],
+    "say": [
+     "l_ff69d730"
+    ],
+    "do": [
+     "flag:lb32"
     ]
    },
    {
@@ -2869,6 +3673,45 @@
      "z139"
     ],
     "do": []
+   },
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb37"
+    ],
+    "say": [
+     "l_c093e278"
+    ],
+    "do": [
+     "flag:lb35",
+     "flag:lb36",
+     "flag:lb37"
+    ]
+   },
+   {
+    "if": [
+     "quest:main7=done",
+     "!flag:lb36"
+    ],
+    "say": [
+     "l_3e56cc4d"
+    ],
+    "do": [
+     "flag:lb35",
+     "flag:lb36"
+    ]
+   },
+   {
+    "if": [
+     "quest:main4=done",
+     "!flag:lb35"
+    ],
+    "say": [
+     "l_b5b54ae7"
+    ],
+    "do": [
+     "flag:lb35"
+    ]
    },
    {
     "if": [],
@@ -3043,6 +3886,18 @@
     "do": []
    },
    {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb52"
+    ],
+    "say": [
+     "l_50bfeb63"
+    ],
+    "do": [
+     "flag:lb52"
+    ]
+   },
+   {
     "if": [],
     "say": [
      "z210"
@@ -3054,6 +3909,18 @@
  "rosa": {
   "look": "rosa",
   "rules": [
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb53"
+    ],
+    "say": [
+     "l_6da8000f"
+    ],
+    "do": [
+     "flag:lb53"
+    ]
+   },
    {
     "if": [
      "flag:boss_ignar"
@@ -3084,6 +3951,32 @@
  "mika": {
   "look": "mika",
   "rules": [
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb55"
+    ],
+    "say": [
+     "l_3062b096",
+     "l_4185e599"
+    ],
+    "do": [
+     "flag:lb54",
+     "flag:lb55"
+    ]
+   },
+   {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb54"
+    ],
+    "say": [
+     "l_0659a702"
+    ],
+    "do": [
+     "flag:lb54"
+    ]
+   },
    {
     "if": [
      "flag:k4_camp"
@@ -3142,6 +4035,19 @@
     ]
    },
    {
+    "if": [
+     "quest:main6=done",
+     "!flag:lb64"
+    ],
+    "say": [
+     "l_cd79da82",
+     "l_6574577e"
+    ],
+    "do": [
+     "flag:lb64"
+    ]
+   },
+   {
     "if": [],
     "say": [
      "z305"
@@ -3193,6 +4099,18 @@
     "do": []
    },
    {
+    "if": [
+     "quest:main7=done",
+     "!flag:lb70"
+    ],
+    "say": [
+     "l_7393087a"
+    ],
+    "do": [
+     "flag:lb70"
+    ]
+   },
+   {
     "if": [],
     "say": [
      "z352"
@@ -3225,6 +4143,19 @@
  "fiete": {
   "look": "fiete",
   "rules": [
+   {
+    "if": [
+     "quest:main8=done",
+     "!flag:lb76"
+    ],
+    "say": [
+     "l_692a3fa7",
+     "l_9c169a25"
+    ],
+    "do": [
+     "flag:lb76"
+    ]
+   },
    {
     "if": [],
     "say": [
@@ -3351,6 +4282,60 @@
    },
    {
     "if": [
+     "quest:main7=done",
+     "!flag:lb26"
+    ],
+    "say": [
+     "l_8daa2563"
+    ],
+    "do": [
+     "flag:lb23",
+     "flag:lb24",
+     "flag:lb25",
+     "flag:lb26"
+    ]
+   },
+   {
+    "if": [
+     "quest:main5=done",
+     "!flag:lb25"
+    ],
+    "say": [
+     "l_01520b0e"
+    ],
+    "do": [
+     "flag:lb23",
+     "flag:lb24",
+     "flag:lb25"
+    ]
+   },
+   {
+    "if": [
+     "quest:main3=done",
+     "!flag:lb24"
+    ],
+    "say": [
+     "l_3f33665e"
+    ],
+    "do": [
+     "flag:lb23",
+     "flag:lb24"
+    ]
+   },
+   {
+    "if": [
+     "quest:main=done",
+     "!flag:lb23"
+    ],
+    "say": [
+     "l_40d06843"
+    ],
+    "do": [
+     "flag:lb23"
+    ]
+   },
+   {
+    "if": [
      "quest:main8=done"
     ],
     "say": [
@@ -3390,6 +4375,45 @@
  },
  "weg_kira": {
   "look": "kira",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
+ },
+ "tamo": {
+  "look": "tamo",
+  "rules": [
+   {
+    "if": [
+     "!flag:lb_tamo"
+    ],
+    "say": [
+     "l_4f9a0ab6",
+     "l_88575c3e"
+    ],
+    "do": [
+     "flag:lb_tamo"
+    ]
+   },
+   {
+    "say": [
+     "l_432efa8c"
+    ]
+   }
+  ],
+  "show": [
+   "flag:sc_k8_feuer"
+  ]
+ },
+ "tamo_s": {
+  "look": "tamo",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
+ },
+ "elenya_s": {
+  "look": "elenya",
   "rules": [],
   "show": [
    "flag:nie"

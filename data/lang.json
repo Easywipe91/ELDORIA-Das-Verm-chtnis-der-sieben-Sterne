@@ -5400,8 +5400,8 @@
   "I only saw my feet."
  ],
  "z279": [
-  "Weißt du … mein Bruder ist auch in so einem Lager. Irgendwo. Kett heißt er.",
-  "You know … my brother is in a camp like that, too. Somewhere. His name is Kett."
+  "Weißt du … mein Bruder ist auch in so einem Lager. Irgendwo. Tamo heißt er.",
+  "You know … my brother is in a camp like that, too. Somewhere. His name is Tamo."
  ],
  "z280": [
   "Vergiss es. Varek wartet.",
@@ -5608,8 +5608,8 @@
   "The last picture … that's her. My mother. She didn't leave. She was here the whole time."
  ],
  "z324": [
-  "Kael, ich muss dir was sagen. Nachher. Erst die Pyramide.",
-  "Kael, I have to tell you something. Later. The pyramid first."
+  "Kael, ich muss dir was sagen.",
+  "Kael, there's something I have to tell you."
  ],
  "z325": [
   "Rashid hat die Sandverwehung räumen lassen. Der Eingang liegt im Süden der Wüste.",
@@ -5624,8 +5624,8 @@
   "You told us where he was going. Every step. Well done, thief."
  ],
  "z328": [
-  "Und jetzt lass Kett frei. Das war die Abmachung.",
-  "Now let Kett go. That was the deal."
+  "Und jetzt lass Tamo frei. Das war die Abmachung.",
+  "Now let Tamo go. That was the deal."
  ],
  "z329": [
   "Welche Abmachung?",
@@ -5656,8 +5656,8 @@
   "But you just stopped."
  ],
  "z336": [
-  "Ich hole Kett. Allein. Und dann stehe ich in deiner Schuld, Sternenkind. Das hasse ich.",
-  "I'm going to get Kett. Alone. And then I'll owe you, star child. I hate that."
+  "Ich hole Tamo. Allein. Und dann stehe ich in deiner Schuld, Sternenkind. Das hasse ich.",
+  "I'm going to get Tamo. Alone. And then I'll owe you, star child. I hate that."
  ],
  "z337": [
   "Geh von Aqualis nach Süden ins Dünenmeer und folge den Spuren der Karawane.",
@@ -6116,8 +6116,8 @@
   "It's falling apart. That glow in the west, I have to get there!"
  ],
  "z435": [
-  "Du hast lange gebraucht. Das hier ist Kett. Er isst alles, also pass auf deinen Proviant auf.",
-  "Took you long enough. This is Kett. He eats everything, so watch your food."
+  "Du hast lange gebraucht. Das hier ist Tamo. Er isst alles, also pass auf deinen Proviant auf.",
+  "Took you long enough. This is Tamo. He eats everything, so watch your food."
  ],
  "z436": [
   "Elira und ich haben geredet. Zum ersten Mal seit siebzehn Jahren. Hauptsächlich über Suppe.",
@@ -6528,8 +6528,8 @@
   "So many hammers. And no one laughs."
  ],
  "z494": [
-  "Früher sind wir hier Wettrennen gelaufen. Kett hat immer geschummelt. Er ist sechs.",
-  "We used to race here. Kett always cheated. He's six."
+  "Früher sind wir hier Wettrennen gelaufen. Tamo hat immer geschummelt. Er ist sechs.",
+  "We used to race here. Tamo always cheated. He's six."
  ],
  "z495": [
   "Vater ist hier jeden Tag langgegangen. Ich trete in seine Fußstapfen. Wörtlich.",
@@ -7298,5 +7298,645 @@
  "t_dach_huette": [
   "Schneeschuhe für Riesen. Oder ein sehr ehrgeiziger Mensch.",
   "Snowshoes for giants. Or one very ambitious person."
+ ],
+ "l_389e00f2": [
+  "Ich träume nicht. Ich denke mit geschlossenen Augen.",
+  "I'm not dreaming. I'm thinking with my eyes closed."
+ ],
+ "l_7486455d": [
+  "Deine Mutter hat sich an dieser Stelle immer etwas gewünscht. Jedes Jahr dasselbe.",
+  "Your mother always made a wish on this spot. The same one every year."
+ ],
+ "l_8c279303": [
+  "Und was?",
+  "What was it?"
+ ],
+ "l_bad26ab6": [
+  "Dass du mal Zeit hast, dir selbst was zu wünschen. Na los. Augen zu.",
+  "That one day you'd have time to wish for something yourself. Go on. Close your eyes."
+ ],
+ "l_d41095d6": [
+  "Ich habe es seiner Mutter versprochen. Und ich breche keine Versprechen. Nur Teller.",
+  "I promised his mother. And I don't break promises. Only plates."
+ ],
+ "l_f52e4db9": [
+  "Zwei Tassen auf dem Tisch. Ihre ist noch halb voll.",
+  "Two cups on the table. Hers is still half full."
+ ],
+ "l_239624b1": [
+  "Den hat sie drei Winter lang gestrickt. Und jeden Winter wieder aufgemacht, weil er schief war.",
+  "She knitted it for three winters. And undid it every winter because it was crooked."
+ ],
+ "l_aac9cd66": [
+  "… Welches Eichhörnchen?",
+  "… Which squirrel?"
+ ],
+ "l_046fcdf1": [
+  "Das braune.",
+  "The brown one."
+ ],
+ "l_47cf25d6": [
+  "Dann möchte ich dich nächste Woche sehen.",
+  "Then I'd like to see you next week."
+ ],
+ "l_341bb207": [
+  "Einmal sang er so falsch, dass die Wölfe gegangen sind. Er hat das für Applaus gehalten.",
+  "Once he sang so badly that the wolves left. He took it for applause."
+ ],
+ "l_74581ce4": [
+  "Mira erzählt nie von ihm. Nur, dass ich seine Hände habe.",
+  "Mira never talks about him. Only that I have his hands."
+ ],
+ "l_da774297": [
+  "Zeig mal. … Ja. Er hat damit alles repariert. Und das meiste vorher kaputt gemacht.",
+  "Let me see. … Yes. He fixed everything with them. And broke most of it first."
+ ],
+ "l_96c72fad": [
+  "Hast du ihn gemocht?",
+  "Did you like him?"
+ ],
+ "l_faadfc9a": [
+  "Ich habe ihm nie gesagt, dass er singen soll. Aber ich habe jedes Mal gewartet, bis er anfängt.",
+  "I never told him to sing. But every time, I waited for him to start."
+ ],
+ "l_7c27e467": [
+  "Elira? Alles gut?",
+  "Elira? Are you all right?"
+ ],
+ "l_4db3e30d": [
+  "Ich habe Schnee an Stellen, die ich vergessen hatte.",
+  "I have snow in places I had forgotten about."
+ ],
+ "l_0a844993": [
+  "Was hat sie gesungen?",
+  "What did she sing?"
+ ],
+ "l_46544f5b": [
+  "Was Leises. Du hast nur bei der zweiten Strophe geschlafen. Also hat sie die zweite Strophe gesungen. Vierzigmal.",
+  "Something quiet. You only slept during the second verse. So she sang the second verse. Forty times."
+ ],
+ "l_5e6d3b9d": [
+  "Siebzehn Jahre, und du schickst ihm eine Suppe?",
+  "Seventeen years, and you send him a soup?"
+ ],
+ "l_d818420a": [
+  "Man muss ja irgendwo anfangen.",
+  "You have to start somewhere."
+ ],
+ "l_b7124f42": [
+  "Weinst du?",
+  "Are you crying?"
+ ],
+ "l_01d1b681": [
+  "Unsinn. Das ist Tauwetter.",
+  "Nonsense. That is the thaw."
+ ],
+ "l_6d5260ee": [
+  "Sie hat keine Angst vor ihm.",
+  "She isn't afraid of him."
+ ],
+ "l_0cea7b29": [
+  "Nein. Ich glaube, er ein wenig vor ihr.",
+  "No. I believe he is, a little, of her."
+ ],
+ "l_6d0ac714": [
+  "Und was habt ihr gemacht?",
+  "And what did you do?"
+ ],
+ "l_8a0c3de1": [
+  "Seitdem trage ich einen zweiten Beutel. Mit Kieseln. Den hat sie zurückgebracht und sich beschwert.",
+  "I carry a second purse now. Full of pebbles. She brought it back and complained."
+ ],
+ "l_b4d7d4f2": [
+  "Die meisten hätten den Beutel genommen und wären gegangen.",
+  "Most people would have taken the purse and left."
+ ],
+ "l_e8b41d97": [
+  "Kael? Komm wieder raus, ja? Du schuldest mir noch … irgendwas. Mir fällt was ein.",
+  "Kael? Come back out, will you? You still owe me … something. I'll think of it."
+ ],
+ "l_963f33ff": [
+  "Dann wird das Hofprotokoll morgen verbannt. Tanz weiter.",
+  "Then the court protocol shall be banished tomorrow. Keep dancing."
+ ],
+ "l_bbb5dfb7": [
+  "Nur, wenn du diesmal nicht mitsingst, Aldric.",
+  "Only if you don't sing along this time, Aldric."
+ ],
+ "l_0c43170e": [
+  "Er hat gelacht. Er sah aus wie … irgendwer. Wie einer von uns.",
+  "He was laughing. He looked like … anyone. Like one of us."
+ ],
+ "l_ebfacc67": [
+  "Er riecht nach Apfelkuchen.",
+  "It smells of apple cake."
+ ],
+ "l_b2bc17f2": [
+  "Ich weiß. Deshalb will ich ihn ja wiederhaben.",
+  "I know. That's why I want it back."
+ ],
+ "l_d310b1e8": [
+  "Die waren auch sehr schnell. Kompliment an die Füße.",
+  "They were very fast, too. My compliments to the feet."
+ ],
+ "l_fad9f2be": [
+  "Ich steh gleich wieder auf. Das hab ich auch von ihr.",
+  "I'll be back on my feet in a moment. I have that from her, too."
+ ],
+ "l_4e5adc93": [
+  "Es ist warm. Es war immer warm. Ich dachte, das kommt von mir.",
+  "It's warm. It was always warm. I thought that was me."
+ ],
+ "l_c8657daf": [
+  "Er heißt Sultan. Er beißt.",
+  "His name is Sultan. He bites."
+ ],
+ "l_4f51d159": [
+  "Das hätte ich gern vorher gewusst.",
+  "I'd have liked to know that earlier."
+ ],
+ "l_33bed49f": [
+  "All die Jahre hört er auf den, der ihm das angetan hat.",
+  "All these years he has been listening to the one who did this to him."
+ ],
+ "l_c00d63b4": [
+  "Was denn?",
+  "What is it?"
+ ],
+ "l_054561cc": [
+  "… Nachher. Erst die Pyramide.",
+  "… Later. The pyramid first."
+ ],
+ "l_f6b3ed3f": [
+  "Der Beutel, damals. Die Münzen, die zu viel drin waren? Das waren meine letzten. Ich weiß bis heute nicht, warum.",
+  "That purse, back then. The extra coins inside? They were my last. I still don't know why."
+ ],
+ "l_399bbf1c": [
+  "Und? Hat er gesungen?",
+  "And? Did he sing?"
+ ],
+ "l_e5325a3c": [
+  "Zwischendurch.",
+  "In between."
+ ],
+ "l_eafb8269": [
+  "Du hast heute Nacht zum ersten Mal gelacht. Über einen Löffel.",
+  "You laughed for the first time tonight. At a spoon."
+ ],
+ "l_31a88e1c": [
+  "Ich habe eine Stunde lang denselben Löffel fallen lassen.",
+  "I kept dropping that same spoon for an hour."
+ ],
+ "l_06ecc53b": [
+  "Sie redet von nichts anderem.",
+  "She talks of nothing else."
+ ],
+ "l_017e887d": [
+  "Auch bei den Schafen?",
+  "Even with the sheep?"
+ ],
+ "l_09f4ff39": [
+  "Vor allem bei den Schafen.",
+  "Especially with the sheep."
+ ],
+ "l_5968ff5f": [
+  "Sie sagt, ich soll keine Angst haben.",
+  "She says I shouldn't be afraid."
+ ],
+ "l_4bfbd4d3": [
+  "Und? Hast du?",
+  "And? Are you?"
+ ],
+ "l_f40177c8": [
+  "Ja. Aber jetzt sind wir zu zweit.",
+  "Yes. But now there are two of us."
+ ],
+ "l_7190e45b": [
+  "Sie sagt, du bist der, der nicht geschrien hat.",
+  "She says you're the one who didn't shout."
+ ],
+ "l_dc1773f3": [
+  "Tamo! Iss.",
+  "Tamo! Eat."
+ ],
+ "l_4bfd1cc4": [
+  "Sie war versalzen. Ich habe siebzehn Jahre gewartet, ihm das zu sagen.",
+  "It was too salty. I waited seventeen years to tell him that."
+ ],
+ "l_4c688810": [
+  "Singt jemand was?",
+  "Will someone sing something?"
+ ],
+ "l_bcaa7a86": [
+  "Nur wenn es falsch sein darf.",
+  "Only if it may be off-key."
+ ],
+ "l_09297bf1": [
+  "Seit du weg bist, übe ich wieder. Die Strohmänner beschweren sich nicht. Nur mein Rücken.",
+  "I've been training again since you left. The straw men don't complain. Only my back does."
+ ],
+ "l_8808bc24": [
+  "Ich habe Miras Dach geflickt. Sie soll nicht denken, wir hätten geschlafen.",
+  "I patched Mira's roof. I don't want her thinking we've been asleep."
+ ],
+ "l_203a7188": [
+  "Weißt du, was das Schwerste am Wachestehen ist? Dass man jemanden gehen lässt, der besser geeignet ist.",
+  "Do you know the hardest part of standing guard? Letting someone go who is better suited."
+ ],
+ "l_6a854d34": [
+  "Ich gebe dir den Schild nicht zurück, und du gibst ihn mir nicht zurück. So bleibt er in der Familie.",
+  "I won't take the shield back, and you won't hand it back. That way it stays in the family."
+ ],
+ "l_984251f4": [
+  "Aus Winterfels kam eine Bestellung. Sie ist zweihundert Tage alt und trotzdem pünktlich. Sagen sie.",
+  "An order came in from Winterfels. It's two hundred days old and still on time. So they say."
+ ],
+ "l_ba9647f4": [
+  "Ich habe jetzt Sand im Sortiment. Echten aus Sahran. Klebt überall, verkauft sich nirgends.",
+  "I stock sand now. Genuine, from Sahran. Sticks everywhere, sells nowhere."
+ ],
+ "l_7abf6ceb": [
+  "Sternenwaffeln! Diesmal zahlst du. Ach was. Nimm zwei.",
+  "Star waffles! This time you pay. Oh, never mind. Take two."
+ ],
+ "l_f578e2e1": [
+  "Du hältst die Klinge anders als früher. Ruhiger. Das kann man nicht schmieden.",
+  "You hold the blade differently now. Calmer. You can't forge that."
+ ],
+ "l_0edd14e9": [
+  "Varek! Du hast Varek getroffen? Der hat mir das Schmieden beigebracht. Und das Fluchen.",
+  "Varek! You met Varek? He taught me smithing. And swearing."
+ ],
+ "l_f0addc56": [
+  "Dein Vater wollte wissen, wie man Sterne schmiedet. Ich glaube, er hat es doch noch rausgefunden. Schau dich an.",
+  "Your father wanted to know how to forge stars. I think he found out after all. Look at you."
+ ],
+ "l_46eb3e53": [
+  "Fynn hat gefragt, ob es ein Kraut gegen Warten gibt. Ich habe ihm Kamille gegeben.",
+  "Fynn asked if there's a herb against waiting. I gave him camomile."
+ ],
+ "l_8125adb5": [
+  "Du riechst nach Rauch und nach Abenteuer. Gegen den Rauch habe ich etwas.",
+  "You smell of smoke and adventure. I've got something for the smoke."
+ ],
+ "l_5d0ab667": [
+  "Drei Laternen hängen noch. Ich hole sie erst rein, wenn alle da sind, für die sie brennen.",
+  "Three lanterns are still up. I won't take them in until everyone they burn for is here."
+ ],
+ "l_ce40da16": [
+  "Ich hab drei Murmeln auf dich gewettet! Jetzt hab ich sechs. Komm bitte immer wieder, das lohnt sich.",
+  "I bet three marbles on you! Now I've got six. Please always come back, it pays."
+ ],
+ "l_4086e89f": [
+  "Rurik bringt mir Fechten bei. Er sagt, mein Stock hat mehr Mut als Verstand. Das ist gut, oder?",
+  "Rurik is teaching me to fence. He says my stick has more courage than sense. That's good, right?"
+ ],
+ "l_66c21764": [
+  "Ich hab eine Liste gemacht: Fragen für Mira, wenn sie wieder da ist. Es sind einunddreißig. Neun sind über Kuchen.",
+  "I made a list: questions for Mira when she's back. There are thirty-one. Nine are about cake."
+ ],
+ "l_733e3f45": [
+  "Ich seh jeden Abend den ersten Stern. Ich sag's keinem. Der gehört dir, bis du wieder mitwetten kannst.",
+  "I see the first star every evening. I don't tell anyone. It's yours until you can bet with me again."
+ ],
+ "l_96f5aeb0": [
+  "Ich hab gesagt, wenn du gewinnst, überleg ich mir was.",
+  "I said I'd think of something if you win."
+ ],
+ "l_1c17135d": [
+  "Also: Du bekommst mein bestes Versteck. Es ist hinter dem Brunnen. Alle kennen es.",
+  "So: you get my best hiding place. It's behind the well. Everybody knows it."
+ ],
+ "l_80df078c": [
+  "Flocke bellt jeden Abend nach Osten, wenn du weg bist. Einmal. Dann legt er sich hin.",
+  "Every evening you're gone, Flocke barks towards the east. Once. Then he lies down."
+ ],
+ "l_08e45c58": [
+  "Die Festwurst fürs nächste Jahr ist bestellt. Vierzehn Meter. Sieben für das Dorf.",
+  "Next year's festival sausage is ordered. Fourteen metres. Seven for the village."
+ ],
+ "l_069a7114": [
+  "Ich singe jetzt beim Wäscheaufhängen. Meine Mutter hat das auch getan. Ich merke es immer erst bei der dritten Socke.",
+  "I sing while hanging the washing now. My mother did that, too. I only ever notice at the third sock."
+ ],
+ "l_ba052096": [
+  "Ich habe geträumt, alle Laternen gehen gleichzeitig an. Und keiner hat gefragt, für wen.",
+  "I dreamed all the lanterns lit up at once. And nobody asked who for."
+ ],
+ "l_40d06843": [
+  "Der Junge ist wieder da? Welcher? Ach, der. Der hat mir mal den Zaun gestrichen. Den falschen Zaun.",
+  "The boy is back? Which one? Oh, him. He once painted my fence. The wrong fence."
+ ],
+ "l_3f33665e": [
+  "Morvath, Morvath. Zu meiner Zeit hatten Schurken noch Manieren. Und Hüte.",
+  "Morvath, Morvath. In my day villains had manners. And hats."
+ ],
+ "l_01520b0e": [
+  "Ich habe den Löffel gefunden! Den achten. Er war in der Suppe.",
+  "I found the spoon! The eighth one. It was in the soup."
+ ],
+ "l_8daa2563": [
+  "Setz dich kurz. Nein, nicht reden. Einfach sitzen. Das vergessen Helden immer.",
+  "Sit down a moment. No, don't talk. Just sit. Heroes always forget that part."
+ ],
+ "l_1a5afd7c": [
+  "Ich habe Miras Blumen gegossen. Eine ist hin. Sag es ihr nicht, ich ziehe eine neue.",
+  "I've been watering Mira's flowers. One is gone. Don't tell her, I'm growing a new one."
+ ],
+ "l_71e2169c": [
+  "Du bist stiller geworden. Liora? … Sie kommt wieder. Wer so leise geht, will gerufen werden.",
+  "You've grown quieter. Liora? … She'll be back. Someone who leaves that quietly wants to be called."
+ ],
+ "l_3f8fa27d": [
+  "Der erste Sack Mehl seit Wochen! Ich habe daraus ein Brot gebacken und es angestarrt.",
+  "The first sack of flour in weeks! I baked a loaf from it and just stared at it."
+ ],
+ "l_aab9d393": [
+  "Man sagt, du bist geflogen? Ich werde schon auf der Leiter seekrank.",
+  "They say you flew? I get seasick on a ladder."
+ ],
+ "l_98788ab6": [
+  "Mira war hier und hat Mehl gekauft. Drei Sack. Ich glaube, es gibt Kuchen.",
+  "Mira was here to buy flour. Three sacks. I think there'll be cake."
+ ],
+ "l_ff69d730": [
+  "Kael frisst nicht mehr aus der Hand. Also, das Schaf. Er hält sich für etwas Besseres.",
+  "Kael won't eat from my hand any more. The sheep, I mean. He thinks he's something special."
+ ],
+ "l_dbf00728": [
+  "Kael ist wieder ausgebüxt. Kam von selbst zurück, mit einem Hut. Ich frage nicht.",
+  "Kael ran off again. Came back on his own, wearing a hat. I don't ask."
+ ],
+ "l_f49d83c0": [
+  "Es gibt Nachwuchs! Kael ist Vater. Also … das Schaf. Und Kael war eine Sie. Lange Geschichte.",
+  "We've got lambs! Kael is a father. That is … the sheep. And Kael turned out to be a she. Long story."
+ ],
+ "l_b5b54ae7": [
+  "Der Berg hat geniest, heute früh. Kleine Lawine. Ich hab Gesundheit gesagt.",
+  "The mountain sneezed this morning. A small avalanche. I said bless you."
+ ],
+ "l_3e56cc4d": [
+  "Weißt du, was ich mich gefragt habe? Ob sie die dritte Strophe auch noch gelernt hat.",
+  "You know what I've been wondering? Whether she ever learned the third verse, too."
+ ],
+ "l_c093e278": [
+  "Eine Frau war hier, mit rotem Garn. Hat nach der Tür gefragt, in der sie damals standen. Ich hab sie ihr gezeigt.",
+  "A woman came by with red yarn. Asked for the door they stood in back then. I showed it to her."
+ ],
+ "l_ef1fc6fe": [
+  "Elira hat geschrieben. Drei Wörter. Ich habe vier Tage für die Antwort gebraucht. Es wurden zwei.",
+  "Elira wrote to me. Three words. It took me four days to reply. I managed two."
+ ],
+ "l_5d587142": [
+  "Aldric schuldet mir noch eine Schachpartie. Er hätte in fünf Zügen verloren. Ich habe das Brett nie abgeräumt.",
+  "Aldric still owes me a game of chess. He'd have lost in five moves. I never cleared the board."
+ ],
+ "l_7f0fde48": [
+  "Ich habe das Brett abgeräumt. Und neu aufgestellt. Hast du Zeit?",
+  "I cleared the board. And set it up again. Have you got a moment?"
+ ],
+ "l_f50097ec": [
+  "Aschenlande, ja? Und ich verkaufe dir Pelze. Sag nichts. Sag einfach nichts.",
+  "The Ashlands, eh? And here I am selling you furs. Say nothing. Just say nothing."
+ ],
+ "l_748e66e1": [
+  "Mein erstes Schwert hängt jetzt über dem Kamin. Ja, das, das ein Löffel ist.",
+  "My first sword hangs above the fireplace now. Yes, the one that's a spoon."
+ ],
+ "l_310ff29e": [
+  "Neuschnee! Endlich! … Meine Mutter hat den Schlitten verliehen. An einen Eisgolem.",
+  "Fresh snow! Finally! … My mother lent out the sledge. To an ice golem."
+ ],
+ "l_f620f923": [
+  "Im Sommer erzähle ich vom Winter und im Winter vom Sommer. Hier heißt das: Ich erzähle vom Sommer.",
+  "In summer I tell of winter, and in winter of summer. Around here that means: I tell of summer."
+ ],
+ "l_b2c37567": [
+  "Neryx hat heute Morgen einem Fischer den Hut zurückgebracht. Er war seit neun Jahren weg. Der Hut.",
+  "This morning Neryx brought a fisherman's hat back. It had been gone nine years. The hat."
+ ],
+ "l_d55218e2": [
+  "Wenn du hinuntersiehst von da oben: Wir winken abends. Alle. Falls du dich gewundert hast.",
+  "When you look down from up there: we wave in the evenings. All of us. In case you wondered."
+ ],
+ "l_eb081fb8": [
+  "Sie singt nicht mehr, um gehört zu werden. Sie singt, weil sie gute Laune hat. Hörst du den Unterschied?",
+  "She no longer sings to be heard. She sings because she's in a good mood. Can you hear the difference?"
+ ],
+ "l_b980eb9a": [
+  "In der großen Muschel rauscht jetzt kein Meer mehr. Da wohnt einer drin. Er heißt Herbert.",
+  "The big shell doesn't sound like the sea any more. Somebody lives in it. His name is Herbert."
+ ],
+ "l_a7c55482": [
+  "Herbert hat jetzt eine größere Muschel. Er hat mir die alte dagelassen. Sie rauscht wieder!",
+  "Herbert has moved to a bigger shell. He left me the old one. It sounds like the sea again!"
+ ],
+ "l_9c2690fe": [
+  "Drei Tage nichts gefangen. Bester Urlaub seit Jahren.",
+  "Caught nothing for three days. Best holiday in years."
+ ],
+ "l_78a22ce9": [
+  "Ich habe eine Qualle Kael genannt. Sie leuchtet blau und schwimmt immer gegen die Wand.",
+  "I named a jellyfish Kael. It glows blue and keeps swimming into the wall."
+ ],
+ "l_50bfeb63": [
+  "Neulich lag ein Beutel in meinem Boot. Mit allem drin, was sie mir je geklaut hat. Sogar die Kiesel.",
+  "The other day there was a purse in my boat. With everything she ever stole from me. Even the pebbles."
+ ],
+ "l_6da8000f": [
+  "Mein Mann schnarcht wieder neben mir. Ich habe noch nie so schlecht und so gern wach gelegen.",
+  "My husband is snoring next to me again. I've never slept so badly and been so glad of it."
+ ],
+ "l_0659a702": [
+  "Ich hab den Schal gewaschen. Jetzt riecht er nicht mehr nach Kuchen. Meinst du, sie macht das wieder?",
+  "I washed the scarf. Now it doesn't smell of cake any more. Do you think she can fix that?"
+ ],
+ "l_3062b096": [
+  "Sie war hier! Sie hat den Schal angeschaut und gesagt, der fehlt ja noch ein Stück.",
+  "She was here! She looked at the scarf and said there's a bit missing."
+ ],
+ "l_4185e599": [
+  "Und dann hat sie weitergestrickt. An MEINEM!",
+  "And then she went on knitting. Mine!"
+ ],
+ "l_de54df99": [
+  "Ignar war hier. Stand in der Tür wie damals mit zwölf. Ich habe ihm den Besen gegeben. Er hat gelächelt.",
+  "Ignar came by. Stood in the doorway like he did at twelve. I handed him the broom. He smiled."
+ ],
+ "l_9d01851f": [
+  "Die Krone haben wir eingeschmolzen. Reicht für sieben Glocken oder sehr viele Löffel.",
+  "We melted down the crown. Enough for seven bells or a great many spoons."
+ ],
+ "l_69659a15": [
+  "Früher hat die Glut geschrien. Jetzt summt sie. Ein bisschen wie Varek, wenn er denkt, keiner hört zu.",
+  "The embers used to scream. Now they hum. A bit like Varek when he thinks no one's listening."
+ ],
+ "l_7cc1d0d8": [
+  "Der Ofen zieht! Ich habe vor Freude Brot gemacht. Es ist verbrannt. Macht nichts, das ist hier Tradition.",
+  "The oven draws again! I was so happy I baked bread. It burned. Never mind, that's tradition here."
+ ],
+ "l_a8eedaf8": [
+  "Ich lasse mir den Bart jetzt länger stehen. Vielleicht kann ich dann auch die Wandbilder lesen.",
+  "I'm growing the beard longer. Perhaps then I'll be able to read the murals, too."
+ ],
+ "l_52407c72": [
+  "Wir haben ein fünftes Bild gemalt. Ein Junge, ein Stern, sehr viele Umwege. Der Künstler hat dein Haar übertrieben.",
+  "We painted a fifth mural. A boy, a star, a great many detours. The artist exaggerated your hair."
+ ],
+ "l_bbc47c45": [
+  "Heute hat jemand Nachschlag verlangt! Er weinte dabei, aber er wollte Nachschlag.",
+  "Today someone asked for seconds! He was crying, but he asked for seconds."
+ ],
+ "l_3615397d": [
+  "Ich habe mein Leben lang vor Vaelkor gewarnt. Jetzt glauben mir alle. Es ist schrecklich langweilig, recht zu haben.",
+  "I've warned of Vaelkor all my life. Now everyone believes me. Being right is dreadfully dull."
+ ],
+ "l_cd79da82": [
+  "Sultan hat sich in deine Diebin verguckt.",
+  "Sultan has taken a fancy to your thief."
+ ],
+ "l_6574577e": [
+  "Er sieht seitdem nach Westen und seufzt. Er ist ein Kamel, es klingt furchtbar.",
+  "He looks west and sighs. He's a camel, it sounds awful."
+ ],
+ "l_34958919": [
+  "Aldrics Fernrohr steht noch so, wie er es verlassen hat. Es zeigt nicht in den Himmel. Es zeigt auf Hainfurt.",
+  "Aldric's telescope still stands the way he left it. It isn't pointed at the sky. It's pointed at Hainfurt."
+ ],
+ "l_08a3588d": [
+  "Der Wind hat heute deinen Namen gesagt. Und gleich danach: Essen ist fertig. Ich glaube, er kam aus deinem Dorf.",
+  "The wind spoke your name today. And right after that: dinner's ready. I believe it came from your village."
+ ],
+ "l_1836fd97": [
+  "Ich habe versucht, eine Wolke zu schmieden. Der Hammer ist noch irgendwo da drin.",
+  "I tried to forge a cloud. The hammer is still in there somewhere."
+ ],
+ "l_efe0d334": [
+  "Meine neueste Wolke sieht aus wie ein Schaf. Oder umgekehrt. Es ist weggelaufen.",
+  "My latest cloud looks like a sheep. Or the other way round. It ran away."
+ ],
+ "l_9afb034d": [
+  "Ich zähle Inseln. Gestern waren es zwölf. Heute dreizehn. Eine schummelt.",
+  "I count islands. Yesterday there were twelve. Today thirteen. One of them is cheating."
+ ],
+ "l_7393087a": [
+  "Ich habe eine Landung geübt. Auf einem Kissen. Mit einem Modell. Es lief … Hoppla.",
+  "I practised a landing. On a cushion. With a model. It went … whoops."
+ ],
+ "l_9a5fccf3": [
+  "Heute Nacht hat kein einziger Baum geflüstert. Sie haben geschlafen. Alle. Zum ersten Mal.",
+  "Tonight not one tree whispered. They slept. All of them. For the first time."
+ ],
+ "l_ed5ea1e9": [
+  "Ein Schattenwolf lag heute vor meiner Tür. Ganz normal. Mit Bauch nach oben. Ich habe ihn gekrault. Sag's keinem.",
+  "A shadow wolf lay at my door today. Quite normal. Belly up. I scratched it. Don't tell anyone."
+ ],
+ "l_17ce19be": [
+  "Heute bin ich mal andersherum gegangen. Nach zweihundert Jahren. Da steht ja eine Bank!",
+  "Today I walked the other way round. After two hundred years. There's a bench!"
+ ],
+ "l_e77e236f": [
+  "Fang des Tages: ein Fisch! In einem Stiefel.",
+  "Catch of the day: a fish! Inside a boot."
+ ],
+ "l_5d72b5e2": [
+  "Lumi und Pip haben jetzt eine Höhle gebaut. Im Wohnzimmer. Aus meinem Mantel.",
+  "Lumi and Pip have built a cave now. In the living room. Out of my coat."
+ ],
+ "l_4f9a0ab6": [
+  "Ich bin Tamo. Ich bin sechs. Liora sagt, ich darf nichts klauen. Nur gucken.",
+  "I'm Tamo. I'm six. Liora says I'm not allowed to steal. Only to look."
+ ],
+ "l_88575c3e": [
+  "Gucken ist fast genauso gut.",
+  "Looking is almost as good."
+ ],
+ "l_432efa8c": [
+  "Wettrennen bis zum Steg? Ich zähle bis drei. Zwei. Los!",
+  "Race you to the jetty? I'll count to three. Two. Go!"
+ ],
+ "n_tamo": [
+  "Tamo",
+  "Tamo"
+ ],
+ "n_tamo_s": [
+  "Tamo",
+  "Tamo"
+ ],
+ "n_elenya_s": [
+  "Elenya",
+  "Elenya"
+ ],
+ "l_692a3fa7": [
+  "Bin heute rausgefahren. Einfach so. Mir war kein bisschen schlecht.",
+  "Went out to sea today. Just because. Wasn't sick at all."
+ ],
+ "l_9c169a25": [
+  "Bin gleich wieder umgekehrt, das war mir unheimlich.",
+  "Turned straight back, it gave me the creeps."
+ ],
+ "l_16c43819": [
+  "Siehst du die Kerbe da? Dein Vater wollte uns den Rückweg markieren. Er hat denselben Baum siebenmal markiert.",
+  "See that notch? Your father wanted to mark our way back. He marked the same tree seven times."
+ ],
+ "l_b4ce14fe": [
+  "Ich mag Schnee. Er macht aus jedem Ort einen, an dem noch nichts passiert ist.",
+  "I like snow. It turns every place into one where nothing has happened yet."
+ ],
+ "l_92d4f519": [
+  "Ich bin diesen Weg zuletzt vor siebzehn Jahren gegangen. Er war kürzer. Oder ich.",
+  "I last walked this path seventeen years ago. It was shorter. Or I was."
+ ],
+ "l_006db3ad": [
+  "Lauf unauffällig. Der Fischhändler kennt mich. Der Bäcker auch. Eigentlich alle.",
+  "Walk casually. The fishmonger knows me. So does the baker. Everyone does, actually."
+ ],
+ "l_676543fc": [
+  "Wenn wir hier sterben, will ich, dass du weißt: Das war deine Idee.",
+  "If we die here, I want you to know: this was your idea."
+ ],
+ "l_1df84ca6": [
+  "Schatten! Wasser! Und niemand, der mich sucht. Noch.",
+  "Shade! Water! And no one looking for me. Yet."
+ ],
+ "l_4af208e0": [
+  "Ist dir aufgefallen, dass du mich nie fragst, wo ich nachts hingehe?",
+  "Have you noticed that you never ask me where I go at night?"
+ ],
+ "l_bc07c43b": [
+  "Es riecht nach Broms Esse und nach nassem Hund. Zu Hause.",
+  "It smells of Brom's forge and wet dog. Home."
+ ],
+ "l_373a9a43": [
+  "Drei Laternen brennen noch. Die am Brunnen flackert, wie immer.",
+  "Three lanterns are still burning. The one by the well flickers, as always."
+ ],
+ "l_62e3b7ee": [
+  "Hier haben sie mich getragen. Mitten durch den Schnee.",
+  "This is where they carried me. Right through the snow."
+ ],
+ "l_a584e3de": [
+  "Man sieht den Flüsterpfad von hier. Er ist so schmal wie ein Faden.",
+  "You can see the Whisper Path from here. It's as thin as a thread."
+ ],
+ "l_da8008e7": [
+  "Fünf Laternen. Ich habe für Aldric nie eine angezündet. Ich dachte, dann stimmt es.",
+  "Five lanterns. I never lit one for Aldric. I thought that would make it true."
+ ],
+ "l_fcfd751c": [
+  "Selbst hier wächst Moos. Moosbart würde das gefallen.",
+  "Even here moss grows. Mossbeard would like that."
+ ],
+ "l_d89ffdc6": [
+  "Hallo, Kael. … Das Schaf hat mich angesehen, als wäre ich der Falsche.",
+  "Hello, Kael. … That sheep looked at me as if I were the wrong one."
+ ],
+ "l_5b9b494b": [
+  "Ich halte meinen Beutel fest. Aus Gewohnheit. Und ein bisschen aus Heimweh.",
+  "I'm holding on to my purse. Out of habit. And a little out of homesickness."
+ ],
+ "l_5e629686": [
+  "Die Flocken fallen. Ich könnte stundenlang zusehen, wie sie einfach fallen.",
+  "The flakes are falling. I could watch them for hours, just falling."
  ]
 }

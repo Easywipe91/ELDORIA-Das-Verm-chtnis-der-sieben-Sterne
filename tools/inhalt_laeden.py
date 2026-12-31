@@ -98,3 +98,4 @@ for i,rid in enumerate(sorted(DACH)):
       ["clue",d+"_t",9 if i%2 else 13,5,"note_p","!flag:nie",["t_"+d],["coins:%d"%(12+i%4*4)]]],{},**{**{k:m[k] for k in("theme","pal","home","music","dark","amb")},"area":"dach","dach":True})
     L["t_"+d]=list(DACH[rid]);M[d]["start"]=[5,5];M[d].pop("cell",None)
     for k in("pal","home"): M[d].setdefault(k,m.get(k))
+exec(open("tools/inhalt_liebe.py").read(),{**globals(),"S":SC})

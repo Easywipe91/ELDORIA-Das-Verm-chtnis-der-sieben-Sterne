@@ -25,7 +25,21 @@
    [
     "say",
     "mira_p",
-    "z6",
+    "z6"
+   ],
+   [
+    "emote",
+    "kael",
+    "…"
+   ],
+   [
+    "say",
+    "kael",
+    "l_389e00f2"
+   ],
+   [
+    "say",
+    "mira_p",
     "z7"
    ],
    [
@@ -57,7 +71,15 @@
    [
     "say",
     "mira_p",
-    "z10",
+    "z10"
+   ],
+   [
+    "wait",
+    0.5
+   ],
+   [
+    "say",
+    "mira_p",
     "z11"
    ],
    [
@@ -85,7 +107,25 @@
    [
     "say",
     "mira_p",
-    "z13",
+    "z13"
+   ],
+   [
+    "face",
+    "mira_p",
+    "s"
+   ],
+   [
+    "wait",
+    0.7
+   ],
+   [
+    "face",
+    "mira_p",
+    "kael"
+   ],
+   [
+    "say",
+    "mira_p",
     "z14"
    ]
   ],
@@ -172,6 +212,11 @@
     1.2
    ],
    [
+    "emote",
+    "mira_s",
+    "♥"
+   ],
+   [
     "say",
     "mira_s",
     "z34"
@@ -185,6 +230,31 @@
     "say",
     "fynn_p",
     "z35"
+   ],
+   [
+    "face",
+    "mira_s",
+    "kael"
+   ],
+   [
+    "say",
+    "mira_s",
+    "l_7486455d"
+   ],
+   [
+    "say",
+    "kael",
+    "l_8c279303"
+   ],
+   [
+    "emote",
+    "mira_s",
+    "…"
+   ],
+   [
+    "say",
+    "mira_s",
+    "l_bad26ab6"
    ],
    [
     "wait",
@@ -415,6 +485,15 @@
     "z42"
    ],
    [
+    "shake",
+    1
+   ],
+   [
+    "say",
+    "mira_s",
+    "l_d41095d6"
+   ],
+   [
     "wait",
     0.5
    ],
@@ -612,7 +691,29 @@
    [
     "say",
     "kael",
-    "z46",
+    "z46"
+   ],
+   [
+    "face",
+    "kael",
+    "s"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "say",
+    "kael",
+    "l_f52e4db9"
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "say",
+    "kael",
     "z47",
     "z48"
    ]
@@ -657,7 +758,20 @@
    [
     "say",
     "kael",
-    "z73",
+    "z73"
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "say",
+    "kael",
+    "l_239624b1"
+   ],
+   [
+    "say",
+    "kael",
     "z74"
    ]
   ],
@@ -713,6 +827,16 @@
     "say",
     "elira_f",
     "z78"
+   ],
+   [
+    "say",
+    "stimme",
+    "l_aac9cd66"
+   ],
+   [
+    "say",
+    "elira_f",
+    "l_046fcdf1"
    ],
    [
     "emote",
@@ -802,6 +926,16 @@
     "say",
     "kael",
     "z80"
+   ],
+   [
+    "emote",
+    "elira_f",
+    "♥"
+   ],
+   [
+    "say",
+    "elira_f",
+    "l_47cf25d6"
    ],
    [
     "fx",
@@ -944,7 +1078,76 @@
    [
     "say",
     "elira",
-    "z101",
+    "z101"
+   ],
+   [
+    "fx",
+    "spark",
+    [
+     26.2,
+     11
+    ]
+   ],
+   [
+    "wait",
+    0.5
+   ],
+   [
+    "say",
+    "elira",
+    "l_341bb207"
+   ],
+   [
+    "emote",
+    "kael",
+    "♥"
+   ],
+   [
+    "wait",
+    0.5
+   ],
+   [
+    "say",
+    "kael",
+    "l_74581ce4"
+   ],
+   [
+    "walk",
+    "elira",
+    27,
+    11.4,
+    30
+   ],
+   [
+    "say",
+    "elira",
+    "l_da774297"
+   ],
+   [
+    "wait",
+    1.0
+   ],
+   [
+    "say",
+    "kael",
+    "l_96c72fad"
+   ],
+   [
+    "wait",
+    0.8
+   ],
+   [
+    "say",
+    "elira",
+    "l_faadfc9a"
+   ],
+   [
+    "wait",
+    0.8
+   ],
+   [
+    "say",
+    "elira",
     "z102"
    ],
    [
@@ -1061,6 +1264,11 @@
     "say",
     "elira_f",
     "z108"
+   ],
+   [
+    "emote",
+    "kael",
+    "♥"
    ],
    [
     "music",
@@ -1185,6 +1393,10 @@
     "face",
     "kael",
     "elira_f"
+   ],
+   [
+    "wait",
+    0.5
    ],
    [
     "say",
@@ -1317,7 +1529,21 @@
    [
     "say",
     "gerlind",
-    "z146",
+    "z146"
+   ],
+   [
+    "say",
+    "kael",
+    "l_7c27e467"
+   ],
+   [
+    "say",
+    "elira",
+    "l_4db3e30d"
+   ],
+   [
+    "say",
+    "gerlind",
     "z147"
    ]
   ],
@@ -1361,7 +1587,34 @@
    [
     "say",
     "gerlind_i",
-    "z151",
+    "z151"
+   ],
+   [
+    "emote",
+    "kael",
+    "♥"
+   ],
+   [
+    "say",
+    "kael",
+    "l_0a844993"
+   ],
+   [
+    "wait",
+    0.5
+   ],
+   [
+    "say",
+    "gerlind_i",
+    "l_46544f5b"
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "say",
+    "gerlind_i",
     "z152"
    ],
    [
@@ -1441,12 +1694,24 @@
     "say",
     "elira",
     "z155",
-    "z156",
+    "z156"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "say",
+    "elira",
     "z157"
    ],
    [
     "wait",
     0.8
+   ],
+   [
+    "wait",
+    1.0
    ],
    [
     "say",
@@ -1458,6 +1723,21 @@
     "elira",
     "z159",
     "z160"
+   ],
+   [
+    "emote",
+    "kael",
+    "?"
+   ],
+   [
+    "say",
+    "kael",
+    "l_5e6d3b9d"
+   ],
+   [
+    "say",
+    "elira",
+    "l_d818420a"
    ]
   ],
   "if": [
@@ -1522,7 +1802,16 @@
    [
     "say",
     "eldrin",
-    "z163",
+    "z163"
+   ],
+   [
+    "emote",
+    "kael",
+    "!"
+   ],
+   [
+    "say",
+    "eldrin",
     "z164"
    ]
   ],
@@ -1634,7 +1923,25 @@
    [
     "say",
     "eldrin",
-    "z187",
+    "z187"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "say",
+    "kael",
+    "l_b7124f42"
+   ],
+   [
+    "say",
+    "eldrin",
+    "l_01d1b681"
+   ],
+   [
+    "say",
+    "eldrin",
     "z188",
     "z189"
    ],
@@ -1755,6 +2062,11 @@
     "z195"
    ],
    [
+    "emote",
+    "fuerst",
+    "…"
+   ],
+   [
     "wait",
     0.8
    ],
@@ -1772,6 +2084,15 @@
     "say",
     "mira_s",
     "z197"
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "emote",
+    "fuerst",
+    "…"
    ],
    [
     "wait",
@@ -1811,7 +2132,21 @@
    [
     "say",
     "eldrin",
-    "z198",
+    "z198"
+   ],
+   [
+    "say",
+    "kael",
+    "l_6d5260ee"
+   ],
+   [
+    "say",
+    "eldrin",
+    "l_0cea7b29"
+   ],
+   [
+    "say",
+    "eldrin",
     "z199"
    ],
    [
@@ -1912,6 +2247,21 @@
     "say",
     "jorin",
     "z213"
+   ],
+   [
+    "emote",
+    "kael",
+    "…"
+   ],
+   [
+    "say",
+    "kael",
+    "l_6d0ac714"
+   ],
+   [
+    "say",
+    "jorin",
+    "l_8a0c3de1"
    ]
   ],
   "if": [
@@ -2046,6 +2396,16 @@
     "z217"
    ],
    [
+    "emote",
+    "liora_s",
+    "…"
+   ],
+   [
+    "say",
+    "liora_s",
+    "l_b4d7d4f2"
+   ],
+   [
     "wait",
     0.6
    ],
@@ -2127,6 +2487,10 @@
     "z233"
    ],
    [
+    "wait",
+    0.5
+   ],
+   [
     "say",
     "liora",
     "z234",
@@ -2164,6 +2528,15 @@
     "say",
     "liora",
     "z238"
+   ],
+   [
+    "wait",
+    0.5
+   ],
+   [
+    "say",
+    "liora",
+    "l_e8b41d97"
    ]
   ],
   "if": [
@@ -2269,6 +2642,11 @@
     "z241"
    ],
    [
+    "say",
+    "koenigin",
+    "l_963f33ff"
+   ],
+   [
     "jump",
     "koenigin"
    ],
@@ -2280,6 +2658,11 @@
     "say",
     "vater",
     "z242"
+   ],
+   [
+    "say",
+    "elenya_s",
+    "l_bbb5dfb7"
    ],
    [
     "emote",
@@ -2403,6 +2786,19 @@
     "fade",
     0,
     1
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "say",
+    "kael",
+    "l_0c43170e"
+   ],
+   [
+    "wait",
+    0.6
    ],
    [
     "say",
@@ -2535,6 +2931,29 @@
    ],
    [
     "wait",
+    0.6
+   ],
+   [
+    "fx",
+    "spark",
+    "mika"
+   ],
+   [
+    "say",
+    "kael",
+    "l_ebfacc67"
+   ],
+   [
+    "say",
+    "mika",
+    "l_b2bc17f2"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "wait",
     0.8
    ],
    [
@@ -2620,13 +3039,31 @@
     "z278"
    ],
    [
+    "say",
+    "liora",
+    "l_d310b1e8"
+   ],
+   [
     "wait",
     0.6
    ],
    [
     "say",
     "liora",
-    "z279",
+    "z279"
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "emote",
+    "kael",
+    "?"
+   ],
+   [
+    "say",
+    "liora",
     "z280"
    ]
   ],
@@ -2736,6 +3173,15 @@
     "z286"
    ],
    [
+    "wait",
+    0.5
+   ],
+   [
+    "say",
+    "kael",
+    "l_fad9f2be"
+   ],
+   [
     "fx",
     "ring",
     "kael"
@@ -2800,6 +3246,20 @@
     "say",
     "kael",
     "z289"
+   ],
+   [
+    "pose",
+    "kael",
+    -1
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "say",
+    "kael",
+    "l_4e5adc93"
    ],
    [
     "wait",
@@ -2871,6 +3331,16 @@
     "say",
     "liora_s",
     "z310"
+   ],
+   [
+    "say",
+    "halima",
+    "l_c8657daf"
+   ],
+   [
+    "say",
+    "liora_s",
+    "l_4f51d159"
    ]
   ],
   "if": [
@@ -2906,6 +3376,15 @@
    ],
    [
     "wait",
+    0.5
+   ],
+   [
+    "say",
+    "kael",
+    "l_33bed49f"
+   ],
+   [
+    "wait",
     0.8
    ],
    [
@@ -2934,7 +3413,30 @@
    [
     "say",
     "liora",
-    "z324",
+    "z324"
+   ],
+   [
+    "say",
+    "kael",
+    "l_c00d63b4"
+   ],
+   [
+    "emote",
+    "liora",
+    "…"
+   ],
+   [
+    "wait",
+    0.8
+   ],
+   [
+    "say",
+    "liora",
+    "l_054561cc"
+   ],
+   [
+    "say",
+    "liora",
     "z325"
    ]
   ],
@@ -3101,6 +3603,10 @@
    ],
    [
     "wait",
+    0.6
+   ],
+   [
+    "wait",
     1
    ],
    [
@@ -3108,6 +3614,10 @@
     "kael",
     "z334",
     "z335"
+   ],
+   [
+    "wait",
+    0.8
    ],
    [
     "emote",
@@ -3118,6 +3628,31 @@
     "say",
     "liora_s",
     "z336"
+   ],
+   [
+    "walk",
+    "liora_s",
+    20,
+    13.6,
+    40
+   ],
+   [
+    "wait",
+    0.5
+   ],
+   [
+    "face",
+    "liora_s",
+    "kael"
+   ],
+   [
+    "say",
+    "liora_s",
+    "l_f6b3ed3f"
+   ],
+   [
+    "wait",
+    0.5
    ],
    [
     "run",
@@ -3278,6 +3813,20 @@
     "z355"
    ],
    [
+    "say",
+    "kael",
+    "l_399bbf1c"
+   ],
+   [
+    "say",
+    "wanda",
+    "l_e5325a3c"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
     "emote",
     "kael",
     "!"
@@ -3373,13 +3922,36 @@
     "z366"
    ],
    [
+    "emote",
+    "kael",
+    "…"
+   ],
+   [
     "wait",
     0.6
    ],
    [
     "say",
     "vater",
-    "z367",
+    "z367"
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "say",
+    "vater",
+    "l_eafb8269",
+    "l_31a88e1c"
+   ],
+   [
+    "wait",
+    0.8
+   ],
+   [
+    "say",
+    "vater",
     "z368",
     "z369"
    ],
@@ -3391,6 +3963,10 @@
     "say",
     "kael",
     "z370"
+   ],
+   [
+    "wait",
+    0.8
    ],
    [
     "wait",
@@ -3480,6 +4056,11 @@
    ],
    [
     "say",
+    "fuerst",
+    "l_06ecc53b"
+   ],
+   [
+    "say",
     "kael",
     "z373"
    ],
@@ -3535,6 +4116,11 @@
     "say",
     "fuerst",
     "z376"
+   ],
+   [
+    "face",
+    "mira_s",
+    "kael"
    ],
    [
     "say",
@@ -3692,9 +4278,31 @@
     "z405"
    ],
    [
+    "walk",
+    "kael",
+    33,
+    14.6,
+    26
+   ],
+   [
     "say",
     "elenya",
     "z406"
+   ],
+   [
+    "emote",
+    "kael",
+    "♥"
+   ],
+   [
+    "say",
+    "kael",
+    "l_017e887d"
+   ],
+   [
+    "say",
+    "elenya",
+    "l_09f4ff39"
    ],
    [
     "wait",
@@ -3714,6 +4322,10 @@
     "say",
     "kael",
     "z409"
+   ],
+   [
+    "wait",
+    1.0
    ],
    [
     "say",
@@ -3757,6 +4369,29 @@
     "say",
     "elira_f",
     "z411"
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "say",
+    "kael",
+    "l_5968ff5f"
+   ],
+   [
+    "say",
+    "elira_f",
+    "l_4bfbd4d3"
+   ],
+   [
+    "say",
+    "kael",
+    "l_f40177c8"
+   ],
+   [
+    "wait",
+    0.5
    ],
    [
     "emote",
@@ -3908,6 +4543,11 @@
     "say",
     "kael",
     "z433"
+   ],
+   [
+    "emote",
+    "skael",
+    "…"
    ]
   ],
   "if": [
@@ -3982,8 +4622,8 @@
    ],
    [
     "add",
-    "kett_s",
-    "kett",
+    "tamo_s",
+    "tamo",
     16.3,
     17,
     "w"
@@ -4027,8 +4667,28 @@
    ],
    [
     "say",
+    "tamo_s",
+    "l_7190e45b"
+   ],
+   [
+    "emote",
+    "liora_s",
+    "!"
+   ],
+   [
+    "say",
+    "liora_s",
+    "l_dc1773f3"
+   ],
+   [
+    "say",
     "eldrin",
     "z436"
+   ],
+   [
+    "say",
+    "elira_f",
+    "l_4bfd1cc4"
    ],
    [
     "emote",
@@ -4055,6 +4715,28 @@
     "z439"
    ],
    [
+    "wait",
+    0.8
+   ],
+   [
+    "say",
+    "kael",
+    "l_4c688810"
+   ],
+   [
+    "wait",
+    0.7
+   ],
+   [
+    "say",
+    "eldrin",
+    "l_bcaa7a86"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
     "fade",
     1,
     1.2
@@ -4073,7 +4755,7 @@
    ],
    [
     "del",
-    "kett_s",
+    "tamo_s",
     0
    ],
    [
@@ -4260,6 +4942,176 @@
   "if": [
    "flag:sc_k1_faden",
    "quest:main=1"
+  ]
+ },
+ "b_l1": {
+  "map": "forest",
+  "bark": [
+   "elira",
+   "l_16c43819"
+  ],
+  "if": [
+   "guest:elira",
+   "flag:sc_b_moor2"
+  ]
+ },
+ "b_l2": {
+  "map": "adlerpass",
+  "bark": [
+   "elira",
+   "l_b4ce14fe"
+  ],
+  "if": [
+   "guest:elira"
+  ]
+ },
+ "b_l3": {
+  "map": "frostpfad",
+  "bark": [
+   "eldrin",
+   "l_92d4f519"
+  ],
+  "if": [
+   "guest:eldrin"
+  ]
+ },
+ "b_l4": {
+  "map": "aqualis",
+  "bark": [
+   "liora",
+   "l_006db3ad"
+  ],
+  "if": [
+   "guest:liora",
+   "flag:sc_b_f2"
+  ]
+ },
+ "b_l5": {
+  "map": "aschenlande",
+  "bark": [
+   "liora",
+   "l_676543fc"
+  ],
+  "if": [
+   "guest:liora",
+   "quest:main4=0"
+  ]
+ },
+ "b_l6": {
+  "map": "oase",
+  "bark": [
+   "liora",
+   "l_1df84ca6"
+  ],
+  "if": [
+   "guest:liora",
+   "quest:main5=0"
+  ]
+ },
+ "b_l7": {
+  "map": "maskental",
+  "bark": [
+   "liora",
+   "l_4af208e0"
+  ],
+  "if": [
+   "guest:liora",
+   "flag:bild1",
+   "flag:bild2"
+  ]
+ },
+ "b_l8": {
+  "map": "hainfurt",
+  "bark": [
+   "kael",
+   "l_bc07c43b"
+  ],
+  "if": [
+   "quest:main=done",
+   "quest:main2=1"
+  ]
+ },
+ "b_l9": {
+  "map": "hainfurt",
+  "bark": [
+   "kael",
+   "l_373a9a43"
+  ],
+  "if": [
+   "quest:main4=done",
+   "quest:main5=0"
+  ]
+ },
+ "b_l10": {
+  "map": "adlerpass",
+  "bark": [
+   "kael",
+   "l_62e3b7ee"
+  ],
+  "if": [
+   "flag:sc_k2_huette",
+   "quest:main2=done"
+  ]
+ },
+ "b_l11": {
+  "map": "aerion",
+  "bark": [
+   "kael",
+   "l_a584e3de"
+  ],
+  "if": [
+   "quest:main6=0",
+   "flag:k6_aeris"
+  ]
+ },
+ "b_l12": {
+  "map": "lichterhain",
+  "bark": [
+   "elira",
+   "l_da8008e7"
+  ],
+  "if": [
+   "guest:elira"
+  ]
+ },
+ "b_l13": {
+  "map": "schatten",
+  "bark": [
+   "kael",
+   "l_fcfd751c"
+  ],
+  "if": [
+   "quest:main8=1"
+  ]
+ },
+ "b_l14": {
+  "map": "muehlbach",
+  "bark": [
+   "kael",
+   "l_d89ffdc6"
+  ],
+  "if": [
+   "quest:main=done"
+  ]
+ },
+ "b_l15": {
+  "map": "schilfufer",
+  "bark": [
+   "kael",
+   "l_5b9b494b"
+  ],
+  "if": [
+   "quest:main5=done"
+  ]
+ },
+ "b_l16": {
+  "map": "winterfels",
+  "bark": [
+   "kael",
+   "l_5e629686"
+  ],
+  "if": [
+   "quest:main2=done"
   ]
  }
 }
