@@ -126,6 +126,11 @@ func load_map(i: String, pos: Vector2) -> void:
 	faden = Faden.new(self); over.add_child(faden); glide = Vector2.ZERO
 	feind_i = 0; mehr = []
 	for e in m.ent: _spawn_ent(e)
+	nacht = Game.is_night(); if nacht: _heimkehrer()
+	scheiben = []
+	if indoor and m.has("home"):      # Fensterscheiben, nachts dunkel
+		for x in [61.5, 221.5]:
+			var c := ColorRect.new(); c.position = Vector2(x, 8); c.size = Vector2(23, 12.5); c.color = Color(0.05, 0.08, 0.26, 0.8); c.z_index = -4; c.visible = nacht; add_child(c); scheiben.append(c)
 	sync_mate()
 	for dr in m.get("doors", {}): _make_gate(dr, m.doors[dr])
 	if solved: _apply_solved(true)
@@ -161,7 +166,7 @@ func _spawn_ent(e: Array) -> void:
 				boss = Boss.make(e[1]); boss.world = self; boss.setup(); ents.add_child(boss)
 				boss.light = light(boss.eye(), Color(1, 0.85, 0.4), 0.6, boss)
 		"npc":
-			if Game.all_true(Game.npcs[e[1]].get("show", [])): add_prop(Prop.new("npc", tl, e[1]))
+			if Game.all_true(Game.npcs[e[1]].get("show", [])) and not Game.schlaeft(e[1]): add_prop(Prop.new("npc", tl, e[1]))
 		"house":
 			add_prop(Prop.new("house", tl, e[1]))
 			add_prop(Prop.new("housedoor", tl + Vector2i(2, 2), e[1]))
@@ -176,6 +181,23 @@ func _spawn_ent(e: Array) -> void:
 		"barrier": if not Game.check(e[1]): add_prop(Prop.new("barrier", tl, e[4], [e[5] if e.size() > 5 else "barrier", e[1]]))
 		"pick": if not Game.flag("pick_" + e[1]) and (e.size() < 7 or Game.check(e[6])): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
 		_: add_prop(Prop.new(e[0], tl, e[1], e.slice(4)))
+
+var nacht := false
+var scheiben := []
+## Leute, die nachts in diesem Haus sind
+func _heimkehrer() -> void:
+	for k in Game.npcs:
+		var h: Array = Game.npcs[k].get("heim", [])
+		if h.is_empty() or h[0] != id or not Game.schlaeft(k) or not Game.all_true(Game.npcs[k].get("show", [])) or props.any(func(q): return q.type == "npc" and q.key == k): continue
+		add_prop(Prop.new("npc", Vector2i(int(h[1]), int(h[2])), k))
+## Wechsel zwischen Tag und Nacht, während Kael auf der Karte ist
+func _tageswechsel() -> void:
+	if cine or Game.is_night() == nacht: return
+	nacht = not nacht
+	for c in scheiben: c.visible = nacht
+	if nacht: _heimkehrer(); return      # draußen gehen sie selbst zur Tür
+	for q in props.duplicate(): if q.type == "npc" and Game.npcs[q.key].has("heim") and Game.npcs[q.key].heim[0] == id and talking != q: q.geht()
+	for e in m.ent: if e[0] == "npc" and Game.npcs[e[1]].has("heim") and not props.any(func(q): return q.type == "npc" and q.key == e[1]): _spawn_ent(e); if props.back().key == e[1]: props.back().kommt()
 
 var feind_i := 0
 var mehr := []
@@ -505,6 +527,7 @@ func tick(dt: float) -> void:
 		if e != player and not e.is_queued_for_deletion() and (e is Actor or e is Prop or e is Fx): e.tick(dt)
 	for n in [floor_, over]:
 		for e in n.get_children(): if e is Fx or e is Prop or e is Weather: e.tick(dt)
+	_tageswechsel()
 	if fxl: fxl.tick(dt)
 	_ice(dt)
 	if not still: _race(dt); _hunt(dt)

@@ -602,11 +602,11 @@ func fish_once() -> bool:
 	return false
 
 func talk_to(x: String) -> void:
-	if not W.props.any(func(p): return p.type == "npc" and p.key == x):      # steht drinnen in seinem Laden
+	if not W.props.any(func(p): return p.type == "npc" and p.key == x and not p.fort):      # steht drinnen in seinem Laden
 		var hier: String = W.id
 		for q in W.m.get("inside", {}):
 			var rid: String = W.m.inside[q][0]
-			if Game.maps[rid].ent.any(func(e): return e[0] == "npc" and e[1] == x):
+			if Game.maps[rid].ent.any(func(e): return e[0] == "npc" and e[1] == x) or Game.schlaeft(x) and Game.npcs[x].heim[0] == rid:
 				var tl := Vector2i(int(q.split(",")[0]), int(q.split(",")[1])); use(tl); step(60)
 				if W.id == rid: talk_to(x)
 				if W.id == rid: leave("s", hier)
@@ -1714,7 +1714,8 @@ func bilder() -> void:
 		start_at(8); Game.s.comp = ""; Game.s.flags = {"pro_done": true}; Game.s.max_hp = 12; Game.s.hp = 12; Game.s.clock = 12.0; Game.force_weather = ""; M.menu.close()
 		Game.s.quests = {"main": -1}
 		for x in a[4].split(",", false):
-			if x.begins_with("wetter:"): Game.force_weather = x.substr(7)
+			if x.begins_with("zeit:"): Game.s.clock = float(x.substr(5))
+			elif x.begins_with("wetter:"): Game.force_weather = x.substr(7)
 			elif x == "allein" or x == "leer" or x.begins_with("szene:") or x.begins_with("rast"): pass
 			elif x.begins_with("item:"): Game.give(x.substr(5)); Game.s.item = x.substr(5); Game.s.mp = 20.0; Game.s.max_mp = 20
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
@@ -1869,7 +1870,12 @@ func neu_test() -> void:
 	for q in W.props: if q.type == "npc": at[q.key] = q.tile
 	step(2400); var moved := W.props.filter(func(q): return q.type == "npc" and q.tile != at[q.key]).size(); ok(moved >= 2, "Dorfbewohner laufen umher (%d)" % moved)
 	ok(W.props.filter(func(q): return q.type == "npc").all(func(q): return W.solids.get(q.tile) == q), "jeder steht auf genau einem Feld")
-	Game.s.clock = 21.0; step(3000); var home := W.props.filter(func(q): return q.type == "npc" and Game.npcs[q.key].has("walk") and W.door_near(q.home) != q.home); ok(home.filter(func(q): return W.props.any(func(o): return o.type == "housedoor" and Vector2(o.tile - q.tile).length() < 2)).size() >= home.size() / 2, "nachts stehen sie vor den Häusern (%d von %d)" % [home.filter(func(q): return W.props.any(func(o): return o.type == "housedoor" and Vector2(o.tile - q.tile).length() < 2)).size(), home.size()])
+	Game.s.clock = 20.1; step(3600); var drau := W.props.filter(func(q): return q.type == "npc" and Game.npcs[q.key].has("heim")).map(func(q): return q.key); ok(drau.size() <= 1, "nachts gehen die Dorfbewohner heim (noch draußen: %s)" % str(drau))
+	Game.s.clock = 5.49; step(60); ok(W.props.any(func(q): return q.type == "npc" and q.key == "fynn"), "morgens kommen sie wieder heraus")
+	for hk in Game.npcs: if Game.npcs[hk].has("heim"):
+		var hr: String = Game.npcs[hk].heim[0]; arena_(hr, Vector2(152, 136)); for sf in Game.npcs[hk].get("show", []): if sf.begins_with("flag:"): Game.set_flag(sf.substr(5))
+		Game.s.quests = {"main": -1, "main2": -1}; Game.s.clock = 22.0; M.enter(hr, Vector2(152, 136)); step(3); var da: Array = W.props.filter(func(q): return q.type == "npc" and q.key == hk)
+		ok(da.size() == 1 and Game.maps.values().any(func(o): return o.get("inside", {}).values().any(func(z): return z[0] == hr)), "%s ist nachts zu Hause in %s" % [hk, hr])
 	# 1.1.0: alte Stände, unterbrochene Kämpfe, Szenen überspringen, Häuser
 	var alt := {"inv": {"sword": 1}, "map": "aerion", "hp": 6, "flags": {"boss_dorngar": true}, "quests": {"main": -1, "main2": -1, "main3": -1, "main4": -1, "main5": -1, "main6": 1}}
 	var neu := Game.migrate(alt, 1); ok(neu.flags.has("pro_done") and neu.flags.has("wurzel") and neu.flags.has("lawine") and neu.flags.has("k6_flug") and not neu.flags.has("k8_flucht") and neu.guest == "", "Stand aus 1.0.x: kein Vorspiel, Wege offen")
@@ -1921,7 +1927,7 @@ func neu_test() -> void:
 	var pl := arena_("h_hain_2", Vector2(15 * 16 + 8, 70)); in_cine = true; pl.face = Vector2.UP; var lt = W.props.filter(func(o): return o.type == "leiter")[0]; pl.position = Vector2(lt.position.x, lt.position.y + 10); step(3); tap("interact"); step(8); ok(pl.state == Player.S.KLETTERN, "Kael steigt auf die Leiter")
 	step(150); ok(W.id == "dach_h_hain_2" and W.player.state == Player.S.MOVE and W.player.z == 0, "Leiter führt auf den Dachboden (%s)" % W.id); W.player.face = Vector2.UP; step(2); tap("interact"); step(170); ok(W.id == "h_hain_2" and W.free_at(W.player.position, 5, 7, 0), "und wieder hinunter (%s)" % W.id)
 	for k in Game.maps: for lq in Game.maps[k].ent: if lq[0] == "leiter": var zl: PackedStringArray = lq[4].split(":"); ok(Game.maps.has(zl[0]) and Game.maps[zl[0]].ent.any(func(o): return o[0] == "leiter" and o[4].begins_with(k + ":")), "Leiter %s hin und zurück" % k)
-	for ld in [["h_hain_0", "brom", 11], ["h_hain_1", "greta", 8]]:
+	for ld in [["h_hain_0", "brom", 11], ["h_hain_1", "greta", 8], ["h_hain_2", "torben", 8], ["h_wint_4", "borin", 11], ["h_glut_13", "varek", 10], ["h_oase_17", "samira", 9], ["h_aeri_22", "cirrus", 9], ["h_mond_28", "orwin", 8], ["h_silb_32", "kett", 9]]:
 		pl = arena_(ld[0], Vector2(ld[2] * 16 + 8, 7 * 16 + 12)); step(40, ["up"]); var zn = W.target(); ok(zn != null and zn.key == ld[1], "Gespräch über die Theke mit " + ld[1])
 	pl = arena_("hainfurt", Vector2(270, 200)); Game.set_flag("pro_done"); Game.s.guest = "elira"; W.sync_mate(); step(5)
 	W.mate.position = pl.position + Vector2(18, 0); pl.face = Vector2.LEFT; ok(not W._schaut_an(W.mate), "Begleiter schweigt, wenn Kael wegschaut"); pl.face = Vector2.RIGHT; ok(W._schaut_an(W.mate), "Begleiter antwortet, wenn Kael ihn ansieht"); W.mate.position = pl.position + Vector2(40, 0); ok(not W._schaut_an(W.mate), "Begleiter schweigt aus der Ferne")

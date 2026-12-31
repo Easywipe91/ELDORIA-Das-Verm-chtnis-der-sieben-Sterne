@@ -515,6 +515,7 @@ func _world_map(cur: String) -> void:
 		for w in m.get("warp", {}): var p: PackedStringArray = w.split(","); icon(r.position + Vector2(int(p[0]), int(p[1])) * sc - Vector2(3, 4), "seal_light", 0.4)
 		if k == cur and fmod(t, 0.7) < 0.45: draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 2.5, Color("f04050")); draw_circle(r.position + Vector2(Game.s.pos[0], Game.s.pos[1]) / 16 * sc, 1.2, Color.WHITE)
 	var g := Game.goal()
+	if g.get("map", "") != "": g = {"map": Game.aussen(g.map)}
 	if g.get("map", "") != "" and Game.maps[g.map].has("wpos"):
 		var q := Vector2(Game.maps[g.map].wpos[0] + 14, Game.maps[g.map].wpos[1] - 5 + 2 * sin(t * 5))
 		draw_colored_polygon(PackedVector2Array([q + Vector2(-5, -5), q + Vector2(5, -5), q + Vector2(0, 3)]), Color("0c0a18")); draw_colored_polygon(PackedVector2Array([q + Vector2(-3, -4), q + Vector2(3, -4), q + Vector2(0, 1)]), GOLD)

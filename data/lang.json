@@ -6855,6 +6855,30 @@
   "Guten Morgen! Du hast geschlafen wie ein Stein.",
   "Good morning! You slept like a log."
  ],
+ "look_sternesse": [
+  "Blaues Feuer. Es ist kalt, bis man hineinfasst.",
+  "Blue fire. It is cold until you touch it."
+ ],
+ "look_auslage": [
+  "Alles frisch. Die Äpfel sind sogar poliert.",
+  "All fresh. The apples are even polished."
+ ],
+ "look_gewuerzsack": [
+  "Orange, Gelb, Rot. Die Nase kribbelt schon.",
+  "Orange, yellow, red. Your nose is already tingling."
+ ],
+ "look_kristalle": [
+  "Die Kristalle summen leise, jeder einen anderen Ton.",
+  "The crystals hum softly, each on its own note."
+ ],
+ "look_anker": [
+  "Der Anker ist schwerer, als er aussieht. Und er sieht schwer aus.",
+  "The anchor is heavier than it looks. And it looks heavy."
+ ],
+ "look_schatzkiste": [
+  "Auf einem Zettel steht: „Nur Ansichtsstück.“",
+  "A note says: 'Display item only.'"
+ ],
  "look_esse": [
   "Die Glut summt. Hier wird aus Eisen etwas Besseres.",
   "The embers hum. This is where iron becomes something better."

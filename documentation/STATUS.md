@@ -1,4 +1,12 @@
-# Entwicklungsstand 2.4.0
+# Entwicklungsstand 2.5.0
+
+**2.5.0:** Kael in acht Richtungen, Läden von innen, Leitern, Nachtruhe.
+- Schräge Ansichten (`tools/stil2/schraeg.py`, Blätter `kael*_schraeg.png`): Stehen, Gehen, Rennen, Rolle, Schlag, Aufladen, Block, Bogen, Haken, Hammer. `Actor.acht()` wählt die Richtung mit etwas Beharrung, `Player._dreh()` hält die Schräge kurz fest, wenn eine von zwei Tasten früher losgelassen wird. Blöcke schieben geht weiter nur gerade.
+- Alle Händler außer dem fahrenden Mordain stehen hinter der Theke im eigenen Laden (`tools/inhalt_laeden.py`), angesprochen wird über die Theke. Ziele der Geschichte führen dorthin.
+- 13 Leitern führen auf Dachböden (`Player.klettern`, Prop `leiter`).
+- Nachtruhe: `heim` in `npcs.json`. Wer ein Zuhause hat, geht nach 20 Uhr durch die Tür und ist nachts drinnen. Rurik hält Wache, Keno bleibt draußen.
+- Behoben: falsche Mengen in drei Bitten (Muscheln, Mondblumen, Federn), Begleiter antworten nur noch beim Ansehen, Schal liegt nicht mehr auf dem Schild.
+- Bekannt: Der Prüfspieler bleibt in `--k7` manchmal an der Schleierbrücke hängen, schon in 2.4.0.
 
 **2.4.0:** Schlag und aufgeladener Schlag neu gezeichnet (`Fig.hieb` in `tools/stil2/rig.py`, Blätter `kael*_hieb.png`, Schweif `tools/stil2/schweif.py`): Ausholen, Ausfallschritt, Durchziehen, Nachschwung; der aufgeladene Schlag ist eine Drehung im Sprung mit Einschlag bei der Landung. Reichweite und Schaden bleiben gleich.
 - Hand und Klinge bewegen sich getrennt (`HAND` und Klingenwinkel in `player.gd`, gleiche Werte wie in `rig.py`), die Faust liegt über dem Griff.

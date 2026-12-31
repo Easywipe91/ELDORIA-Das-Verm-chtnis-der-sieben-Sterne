@@ -70,6 +70,9 @@ func _ready() -> void:
 			make(key, int(args[1]) if args.size() > 1 else 1); solid = int(args[0]) == 1
 			if int(args[0]) == 2: z_index = -1
 			if key == "esse": world.light(position + Vector2(0, -16), Color(1, 0.55, 0.22), 1.35, self)
+			if key == "sternesse": world.light(position + Vector2(0, -16), Color(0.45, 0.65, 1), 1.35, self)
+			if key == "kessel2": world.light(position + Vector2(0, -20), Color(0.8, 0.45, 1), 0.8, self)
+			if key == "kristalle": world.light(position + Vector2(0, -12), Color(0.7, 0.7, 1), 0.6, self)
 			if key == "kessel": world.light(position + Vector2(0, -20), Color(0.55, 1, 0.45), 0.8, self)
 			if key in ["campfire", "stove", "lantern", "candle", "wreath"]: world.light(position + Vector2(0, -10), Color(1, 0.7, 0.36), 1.0, self)
 		"clue":
@@ -116,7 +119,7 @@ func _draw() -> void:
 	draw_line(c - Vector2(r, 0), c + Vector2(r, 0), Color(1, 0.97, 0.7), 1); draw_line(c - Vector2(0, r), c + Vector2(0, r), Color(1, 0.97, 0.7), 1)
 
 ## Standfläche in Weltkoordinaten: Breite aus dem unteren Rand des Bildes gemessen, Tiefe je Art.
-const DEEP := {"bett": 27, "bett2": 27, "bett3": 27, "tisch": 17, "boot": 14, "muehle": 22, "wrack": 20, "moosbart": 14, "zelt": 16, "zelt2": 16, "zelt3": 16, "stove": 14, "esse": 14, "waffenstand": 9, "kraeuter": 2, "kohle": 11, "luke": 14, "leiter": 6, "theke_schmied": 13, "theke_kraut": 13, "karren": 13, "heu": 13, "campfire": 11}
+const DEEP := {"bett": 27, "bett2": 27, "bett3": 27, "tisch": 17, "boot": 14, "muehle": 22, "wrack": 20, "moosbart": 14, "zelt": 16, "zelt2": 16, "zelt3": 16, "stove": 14, "esse": 14, "waffenstand": 9, "kraeuter": 2, "kohle": 11, "luke": 14, "leiter": 6, "theke_schmied": 13, "theke_kraut": 13, "theke_laden": 13, "theke_gewuerz": 13, "theke_stern": 13, "theke_magie": 13, "theke_hafen": 13, "auslage": 13, "sternesse": 14, "karren": 13, "heu": 13, "campfire": 11}
 const WHOLE := ["block", "crack", "iceblock", "peg", "veil", "housedoor", "raft", "fence", "cave", "barrier", "fish", "npc_"]
 static var foot := {}      # Bild -> [links, rechts]
 var _box := Rect2()
@@ -143,7 +146,7 @@ func box() -> Rect2:
 	_box = Rect2(base.x + 8 + a, base.y + 16 - d, b - a, d)
 	return _box
 
-const LOOK := ["bett", "bett2", "bett3", "tisch", "regal", "regal2", "stove", "topf", "pflanze", "webstuhl", "amboss", "esse", "kohle", "waffenstand", "ruestung", "schleifstein", "loeschfass", "kessel", "saecke", "kiste", "stuhl", "leiter", "banner", "statue", "statue2", "grab", "obelisk", "scheuche", "schneemann", "schaedel", "fernrohr", "karren", "heu", "boot", "zelt", "zelt2", "zelt3", "wrack", "campfire", "netz", "koralle", "leuchtpilz", "muehle", "candle"]
+const LOOK := ["bett", "bett2", "bett3", "tisch", "regal", "regal2", "stove", "topf", "pflanze", "webstuhl", "amboss", "esse", "kohle", "waffenstand", "ruestung", "schleifstein", "loeschfass", "kessel", "sternesse", "kessel2", "auslage", "gewuerzsack", "kristalle", "anker", "schatzkiste", "netz", "saecke", "kiste", "stuhl", "leiter", "banner", "statue", "statue2", "grab", "obelisk", "scheuche", "schneemann", "schaedel", "fernrohr", "karren", "heu", "boot", "zelt", "zelt2", "zelt3", "wrack", "campfire", "netz", "koralle", "leuchtpilz", "muehle", "candle"]
 func can_look() -> bool: return solid and (type == "deco" and key in LOOK or type in ["barrel", "cactus"])
 func look_text() -> String:
 	var k := (key if type == "deco" else type).trim_suffix("2").trim_suffix("3")
@@ -159,6 +162,7 @@ func light_up(v: bool) -> void:
 func can_talk() -> bool: return type in ["clue", "raft", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar", "leiter"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
 
 func tick(dt: float) -> void:
+	if fort: return
 	anim += dt
 	match type:
 		"shrine": spr.frame = int(anim * 2) % 2
@@ -202,6 +206,17 @@ func tick(dt: float) -> void:
 			_see_through(dt, 0.25)
 		"house": _see_through(dt, 0.45)
 
+var versuche := 0
+var fort := false
+## Verschwindet durch die Tür oder kommt heraus
+func geht() -> void:
+	if world.solids.get(tile) == self: world.solids.erase(tile)
+	world.props.erase(self); solid = false; fort = true
+	var tw := create_tween(); tw.tween_property(spr, "modulate:a", 0.0, 0.35); tw.tween_callback(queue_free)
+	if is_instance_valid(sh): var ts := create_tween(); ts.tween_property(sh, "modulate:a", 0.0, 0.3)
+	if not world.indoor and position.distance_to(world.player.position) < 150: Sfx.play("door")
+func kommt() -> void: spr.modulate.a = 0.0; create_tween().tween_property(spr, "modulate:a", 1.0, 0.4)
+
 ## Bäume und Häuser werden durchsichtig, sobald sie Kael, Gegner, Leute, Truhen oder Fundstücke verdecken.
 var hides := false
 var look := randi() % 6
@@ -223,7 +238,11 @@ func _stroll(dt: float, near: float) -> bool:
 		if wait > 0: return false
 		wait = randf_range(5, 14)
 		var goal := home
-		if Game.is_night(): goal = world.door_near(home)
+		if Game.schlaeft(key):
+			goal = world.door_near(home)
+			wait = randf_range(1, 4)
+			if tile == goal or versuche > 2 and not Rect2(world.cam, Game.view).grow(20).has_point(position): geht(); return true      # drinnen
+			versuche += 1
 		else:
 			for i in 8:
 				var q: Vector2i = home + Vector2i(randi_range(-3, 3), randi_range(-2, 2))

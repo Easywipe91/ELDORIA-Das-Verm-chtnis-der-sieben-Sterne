@@ -139,6 +139,13 @@ func goal() -> Dictionary:
 func _open(k: String) -> Dictionary:
 	for x in steps.get(k, []): if not all_true(x.until): return x
 	return {}
+## Karte draußen, auf der das Haus steht (für die Weltkarte)
+func aussen(k: String) -> String:
+	if maps[k].has("wpos"): return k
+	for m in maps: for q in maps[m].get("inside", {}).values(): if q[0] == k: return m
+	return k
+## Nachts sind Leute mit eigenem Zuhause dort, außer die Zeit steht still
+func schlaeft(k: String) -> bool: return is_night() and npcs[k].has("heim") and not (npcs[k].has("frozen") and all_true(npcs[k].frozen))
 func area() -> String: return maps[s.map].area
 func bag(id: String) -> Dictionary:
 	if not id in DUNGEON_ITEMS: return s.inv

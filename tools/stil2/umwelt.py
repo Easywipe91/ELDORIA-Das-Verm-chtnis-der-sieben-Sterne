@@ -500,13 +500,44 @@ def _waage(z,x,y): z.E(x,y,2.6,1.1,GO,rund=.8);z.L([(x,y+.6),(x,y+8)],1,GO,rund=
 def _flasche(z,x,y,F,k=1.): z.E(x,y+2.2*k,2.3*k,2.3*k,F,rund=1.7);z.R(x-.8*k,y+4*k,1.6*k,2*k,F,rund=.6);z.R(x-.9*k,y+5.8*k,1.8*k,1.1*k,BK,rund=.4);z.P(x-1.2*k,y+3*k,1,1,"ffffff")
 def w_schmied(z): _schwert(z,-19,20.4,15,ST,GO);z.E(3.4,20.4,3.9,3,ST,rund=2);z.E(3.4,20.6,1.3,1,GO,rund=.7);[z.R(x,18.6+q,5.4,2,["70402c","b06a48","e8a884"] if q else ST,rund=.7) for x,q in((10,0),(12,2))];_waage(z,23,19)
 def w_kraut(z): [_flasche(z,x,18.6,F,k) for x,F,k in((-24,RO,1),(-18.6,["2868b8","60a8f0","c0e8ff"],1),(-13.4,LAUB,.9))];z.A([(-2.6,17.6),(-3.6,21.6),(3.6,21.6),(2.6,17.6)],SN,rund=2);z.L([(1,21),(4.6,26)],[1.7,1.2],SN,rund=.7);[z.L([(10+k*1.7,18),(9+k*2.1,22.6)],[.7,1.7],LAUB,rund=.7,ton=.03*k) for k in range(4)];z.L([(10,19),(15.6,19)],1,RO,rund=.4);z.R(20,17.6,7,5,["d0c0a0","f0e8d0","ffffff"],rund=.6);z.D([(21,20.8),(26,20.8)],.4,BK);z.D([(21,19.2),(25,19.2)],.4,BK)
+def _dose(z,x,y,F,w=4.4,h=6): z.R(x-w/2,y,w,h,F,rund=1.6);z.R(x-w/2-.3,y+h-1,w+.6,1.6,BK,rund=.5)
+def w_laden(z): z.E(-22,20.6,4.4,2.6,["a06028","dca050","ffe0a0"],rund=2);[z.D([(-24.4+k*2,19.8),(-23.8+k*2,21.8)],.5,["7c4418"]) for k in range(3)];z.E(-13.6,20,3.6,2.8,["d89018","f8c840","fff098"],rund=2);z.A([(-13.6,20.4),(-10.2,21.8),(-10.2,18.6)],["fff0b0","ffffff"],rund=.8);[_dose(z,x,18.4,F) for x,F in((-4,RO),(1.4,["2868b8","60a8f0","c0e8ff"]),(6.8,LAUB))];_waage(z,20,19)
+SPICE=[["b04808","f08820","ffd060"],["7c1018","c83028","ff7850"],["8c6c10","d8b428","fff080"],["2c5418","68983c","b8d870"],["4c2010","84401c","c07840"]]
+def w_gewuerz(z):
+    for x,F in zip((-24.4,-16.6,-8.8,-1),SPICE): z.A([(x-3.4,18),(x-3.8,20.6),(x+3.8,20.6),(x+3.4,18)],GO,rund=1.2);z.A([(x-3.2,20.8),(x,24.6),(x+3.2,20.8)],F,True,rund=1.4)
+    z.L([(6,18.6),(7,23)],[2,1.2],GO,rund=.8);z.E(6,19.4,2.2,1.8,GO,rund=1);_waage(z,20,19)
+def w_stern(z): [(z.A(stern4(x,21+q,r,r*.4),["f0b030","fff080","ffffff"],rund=1.2)) for x,q,r in((-24,0,4),(-17,.6,3),(-10.6,-.4,3.6))];_schwert(z,1,20.4,14,["7030b0","d090f8","fff0ff","ffffff"],GO);z.R(20,17.8,8,5,["2c1854","502c84","ac7cdc"],rund=.8);z.A(stern4(24,20.4,1.8,.8),["fff080"],rund=.3)
+def w_magie(z): [_flasche(z,x,18.4,F) for x,F in((-24.6,["482070","8850b8","e0b0ff"]),(-19,["1c5c68","38a8b0","b0f4f0"]),(-13.4,["8c1c60","e050a0","ffb8e0"]))];[z.A([(x-1.6,18.4),(x-1.8,q),(x,q+2.4),(x+1.8,q),(x+1.6,18.4)],["3868c0","80b8f8","e0f4ff"],rund=1) for x,q in((-3,23),(1,25),(4.6,22))];z.R(12,17.8,13,5,["3c1c58","683890","a070d0"],rund=.8);z.A([(12.8,18.6),(12.8,23),(18.4,22.4),(24.2,23),(24.2,18.6),(18.4,18)],["d0c0a0","f0e8d0","ffffff"],rund=.8);z.D([(18.4,18.2),(18.4,22.2)],.4,BK)
+def w_hafen(z): _schwert(z,-19,21.4,9,ST,GO);_schwert(z,-17,18.8,9,ST,RO);z.E(1,20.6,4.6,3.4,GO,rund=1.4);z.E(1,20.8,3.2,2.2,["80b0d8","d0ecff","ffffff"],rund=1.2);t=np.linspace(0,4*pi,26);z.L([(14+cos(q)*(3.6-q*.1),20.4+sin(q)*(2.1-q*.06)) for q in t],1.2,["908060","d0c098","fff4d0"],rund=.5);z.E(24,19.8,2.6,1.4,GO,rund=.8);z.E(24,20.8,2.6,1.4,GO,rund=.8,ton=.08)
+for n_,w_ in(("laden",w_laden),("gewuerz",w_gewuerz),("stern",w_stern),("magie",w_magie),("hafen",w_hafen)): theke_("theke_"+n_,w_)
+@wesen("auslage",52,34,1)
+def auslage(z,i):
+    R=Rn("au");[z.R(x-1.4,0,2.8,20,BK,rund=1) for x in(-22,22)];FR=[RO,LAUB,["b85c08","f89028","ffd088"],["8c6c10","e8c030","fff490"],["482070","8850b8","d0a0f0"],["7c4418","c08040","f0c080"]]
+    for r,y in enumerate((15,3)):
+        bretter(z,-24.6,y-1,49.2,7,HO,2,-.02)
+        for c in range(3):
+            x0=-23+c*15.6;z.R(x0,y+5,14.6,7,SW,flach=1,schatten=0,rund=1);F=FR[r*3+c]
+            for k in range(11): z.E(x0+2.2+(k%4)*3.3+(k//4%2)*1.4+R.uniform(-.3,.3),y+6.6+k//4*2+R.uniform(-.2,.2),1.9,1.7,F,rund=1.4,ton=R.uniform(-.06,.1),schatten=.25)
+        z.R(-24.8,y+3.6,49.6,2.8,HO,rund=1,ton=.1);[z.R(x-1,y+3.6,2,8.6,HO,rund=.8,ton=.05) for x in(-24,-8.4,7.4,23.4)]
+@wesen("gewuerzsack",44,24,1)
+def gewuerzsack(z,i):
+    S=["7c5c38","b08c58","dcbc88","fcecc4"]
+    for k,x in enumerate((-14,0,14)): F=SPICE[(0,2,1)[k]];z.A([(x-6,.4),(x-7,5),(x-5.6,11),(x+5.6,11),(x+7,5),(x+6,.4)],S,True,rund=3.6);z.A([(x-5,11.6),(x-2,15.6),(x,17),(x+2,15.4),(x+5,11.6)],F,True,rund=2);z.L([(x-5.4,11.4),(x,10.6),(x+5.4,11.4)],2.2,S,rund=1,ton=.12)
+@wesen("kristalle",34,34,1)
+def kristalle(z,i):
+    z.E(0,2.6,13,2.8,SN,rund=1.6)
+    for x,h,b,g,F in((-8,16,3,-.22,["3868c0","80b8f8","e0f4ff"]),(8.4,14,2.8,.26,["482070","9860d0","e8c0ff"]),(-3,27,4,-.05,["482070","9860d0","e8c0ff","ffffff"]),(4,21,3.4,.1,["3868c0","80b8f8","e0f4ff","ffffff"]),(-12,8,2,-.3,["8c1c60","e050a0","ffb8e0"]),(1,9,2.4,.05,["8c1c60","e050a0","ffb8e0"])): t=g*h;z.A([(x-b*.8,2),(x+t-b,h*.74),(x+t,h),(x+t+b,h*.74),(x+b*.8,2)],F,rund=2);z.D([(x,3),(x+t*.9,h*.8)],.5,["ffffff"])
+@wesen("anker",30,38,1)
+def anker(z,i): z.L([(0,3),(0,30)],3,SN,rund=1.4);z.L([(-11,11),(-9,5),(-4,2),(0,1.4),(4,2),(9,5),(11,11)],[1.8,2.6,3,3.2,3,2.6,1.8],SN,rund=1.4);[z.A([(q*13.4,10),(q*11,15.6),(q*7.6,9.4)],SN,rund=1) for q in(-1,1)];z.R(-7,24.6,14,2.8,SN,rund=1);z.L([(cos(q)*3,32.4+sin(q)*3) for q in np.linspace(0,2*pi,14)],1.7,SN,rund=.7);z.L([(2,31),(8,24),(6,14),(11,3)],1.4,["908060","d0c098","fff4d0"],rund=.6)
+@wesen("schatzkiste",30,24,1)
+def schatzkiste(z,i): z.R(-12,0,24,11,HO,rund=2);z.A([(-12.6,12),(-12,20),(-8,22),(8,22),(12,20),(12.6,12)],BK,rund=2.4,ton=.05);z.A([(-10.6,11),(-7,14.4),(0,15.6),(7,14.4),(10.6,11)],GO,rund=2);[z.E(x,y,1.5,1.1,GO,rund=.8,ton=.12) for x,y in((-6,12.6),(-1,14),(4,12.8),(7.6,12))];z.E(1.6,12.4,1.6,1.6,RO,rund=1);[z.R(x-1.2,0,2.4,11,GO,rund=.8) for x in(-9.4,9.4)];z.R(-2,6,4,4.4,GO,rund=.8);z.P(-.2,7,1,2,"281808")
 theke_("theke_schmied",w_schmied);theke_("theke_kraut",w_kraut)
 @wesen("esse",62,56,4)
-def esse(z,i):
+def esse(z,i,G1=None):
     S=["2c2c3c","4c5064","747a90","a0a8bc","d0d6e4"];R=Rn("es");gl=(0,.08,.03,.1)[i];z.R(-9,30,18,23,S,rund=2,ton=-.15);steine(z,-9,31,18,21,S,R,3.4,5,-.05);z.A([(-22,22),(-10,36),(10,36),(22,22)],S,rund=2.4,ton=-.04);z.D([(-15,27),(15,27)],.5,S,-.35);z.D([(-11.4,31.6),(11.4,31.6)],.5,S,-.35);z.R(-23,20.4,46,3,GO,rund=1,ton=-.12)
     steine(z,-24,0,48,13,S,R,4,6);z.R(-20.4,12,40.8,9,SW,flach=1,schatten=0);z.R(-25,11.6,50,3,S,rund=1,ton=.12)
-    z.A([(-18,13.4),(-15,16.6),(-7,18.4),(3,18),(12,17),(18,13.4)],["901808","e04010","ff9020","ffe080"],True,rund=2,ton=gl);q=np.random.default_rng(i+3);[z.E(x+q.uniform(-1,1),14.6+q.uniform(0,2.4),1.5,1.1,KO if k%3 else ["ff9020","ffe890"],rund=.8,schatten=.2) for k,x in enumerate(np.arange(-15,16,2.7))];flammen(z,-4,16,3.2,6.4,i);flammen(z,5,15.6,2.4,4.8,i,2)
-    z.R(-6,2,12,6.4,SW,flach=1,schatten=0);z.E(0,3.6,4.6,1.7,["b02808","f06018","ffa830"],rund=1,ton=gl);z.L([(11,20),(24,17)],[1.4,1.4],ST,rund=.6)
+    z.A([(-18,13.4),(-15,16.6),(-7,18.4),(3,18),(12,17),(18,13.4)],G1 or ["901808","e04010","ff9020","ffe080"],True,rund=2,ton=gl);q=np.random.default_rng(i+3);[z.E(x+q.uniform(-1,1),14.6+q.uniform(0,2.4),1.5,1.1,KO if k%3 else (G1 or [0,0,"ff9020","ffe890"])[2:],rund=.8,schatten=.2) for k,x in enumerate(np.arange(-15,16,2.7))];not G1 and (flammen(z,-4,16,3.2,6.4,i),flammen(z,5,15.6,2.4,4.8,i,2));G1 and [z.A(stern4(x+sin(i*1.57+x),18+h+(i%2),r,r*.34),["ffffff","ffffff"],rund=.4,schatten=0) for x,h,r in((-6,3,2.6),(4,1.4,2),(9,4,1.5))]
+    z.R(-6,2,12,6.4,SW,flach=1,schatten=0);z.E(0,3.6,4.6,1.7,(G1 or ["b02808","f06018","ffa830"])[:3],rund=1,ton=gl);z.L([(11,20),(24,17)],[1.4,1.4],ST,rund=.6)
     b=(0,.8,1.6,.8)[i];z.A([(23.4,4),(29.6,6-b),(29.6,12+b),(23.4,11)],["4c2418","843c28","bc6444"],rund=1.6);z.R(29,3,1.4,13,HO,rund=.6);z.R(23,2,6,2,HO,rund=.7)
 @wesen("waffenstand",48,42,1)
 def waffenstand(z,i):
@@ -526,10 +557,11 @@ def kohle(z,i):
 @wesen("schleifstein",32,28,1)
 def schleifstein(z,i): [z.L([(x,0),(x*.55,12)],2,HO,rund=.9) for x in(-10,10)];z.R(-11,9.6,22,2.4,HO,rund=1);z.E(0,13.6,9,9.4,["5c5c6c","8c8c9c","bcbccc","e0e0ec"],rund=2.6);z.E(0,13.6,6.6,7,["5c5c6c","8c8c9c","bcbccc"],rund=1,ton=-.06,schatten=.1);z.E(0,13.6,1.7,1.7,BK,rund=.8);z.L([(0,13.6),(8.6,8),(12.4,8)],1.3,SN,rund=.6);z.R(-14,12,4,7,BK,rund=1);z.E(-12,19,2,.8,WASS,rund=.4)
 @wesen("kessel",38,42,4)
-def kessel(z,i):
-    K=["101018","242430","444454","70708a"];G=["1c6028","40a838","98e858","e8ffb0"];[z.L([(x,2),(-x*.4,5)],2.6,BK,rund=1.1) for x in(-10,10)];flammen(z,-4,2.4,3.6,7,i);flammen(z,4,2.4,3.6,7.6,i,1)
+def kessel(z,i,G=None):
+    K=["101018","242430","444454","70708a"];Gr=G is None;G=G or ["1c6028","40a838","98e858","e8ffb0"];[z.L([(x,2),(-x*.4,5)],2.6,BK,rund=1.1) for x in(-10,10)];flammen(z,-4,2.4,3.6,7,i);flammen(z,4,2.4,3.6,7.6,i,1)
     z.A([(-12,9),(-14,15),(-12.4,22),(12.4,22),(14,15),(12,9),(6,6),(-6,6)],K,True,rund=6);z.L([(-13,22.6),(13,22.6)],3,K,rund=1.2,ton=.08);z.E(0,23.4,11,2.4,G,rund=1.4);[z.E(x,23.4+h,r,r*.9,G,rund=.9,ton=.14) for x,h,r in(((-6,1,1.8),(3,.6,2.4),(7,.4,1.2)),((-4,1.6,2.2),(5,1,1.5),(-8,.4,1)),((-7,.6,1.3),(0,1.8,2.6),(7,1,1.6)),((-2,.8,1.6),(6,1.6,2.3),(-8,1,1.4)))[i]];[z.E(-15.2*q,18,1.7,2.2,SN,rund=.8) for q in(-1,1)]
-    [z.E(x+sin(i*1.57+k)*1.6,28+k*4+(i%2),1.9-k*.4,1.6-k*.3,["88d858","d0f8a0"],rund=1,schatten=0,kontur=False) for k,x in enumerate((-3,2,-1))];z.L([(6,22),(12,33)],1.5,HO,rund=.7)
+    [z.E(x+sin(i*1.57+k)*1.6,28+k*4+(i%2),1.9-k*.4,1.6-k*.3,(["88d858","d0f8a0"] if Gr else G[2:]),rund=1,schatten=0,kontur=False) for k,x in enumerate((-3,2,-1))];z.L([(6,22),(12,33)],1.5,HO,rund=.7)
+variante("sternesse","esse",G1=["1c2c90","4070e8","a0d0ff","ffffff"]);variante("kessel2","kessel",G=["3c1068","8030c0","d080ff","fbe0ff"])
 @wesen("kraeuter",58,34,1)
 def kraeuter(z,i):
     z.L([(-26,29),(26,29)],2,HO,rund=.9);[z.L([(x,29),(x,32.6)],1,BK,rund=.4) for x in(-22,0,22)];R=Rn("kr")

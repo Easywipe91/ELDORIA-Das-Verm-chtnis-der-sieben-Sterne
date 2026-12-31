@@ -321,7 +321,7 @@
    "t": "z290"
   },
   {
-   "map": "glutheim",
+   "map": "h_glut_13",
    "until": [
     "flag:k4_varek"
    ],
@@ -347,7 +347,7 @@
    "t": "z293"
   },
   {
-   "map": "glutheim",
+   "map": "h_glut_13",
    "until": [
     "!quest:main4=0"
    ],
@@ -375,7 +375,7 @@
    "t": "z296"
   },
   {
-   "map": "glutheim",
+   "map": "h_glut_13",
    "until": [
     "!quest:main4=2"
    ],

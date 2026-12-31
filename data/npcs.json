@@ -246,6 +246,11 @@
   "walk": 1,
   "show": [
    "flag:pro_done"
+  ],
+  "heim": [
+   "h_hain_1",
+   18,
+   5
   ]
  },
  "fynn": {
@@ -260,6 +265,11 @@
   "walk": 1,
   "show": [
    "flag:pro_done"
+  ],
+  "heim": [
+   "h_hain_1",
+   4,
+   7
   ]
  },
  "lina": {
@@ -340,6 +350,11 @@
   "walk": 1,
   "show": [
    "flag:pro_done"
+  ],
+  "heim": [
+   "h_hain_1",
+   13,
+   7
   ]
  },
  "elira": {
@@ -663,6 +678,11 @@
      "rast:hilda"
     ]
    }
+  ],
+  "heim": [
+   "h_wint_3",
+   7,
+   4
   ]
  },
  "nils": {
@@ -741,6 +761,11 @@
   "walk": 1,
   "frozen": [
    "quest:main2=0"
+  ],
+  "heim": [
+   "h_wint_3",
+   14,
+   6
   ]
  },
  "borin": {
@@ -921,7 +946,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_aqua_10",
+   10,
+   4
+  ]
  },
  "varek": {
   "look": "varek",
@@ -1286,7 +1316,12 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_aeri_25",
+   12,
+   6
+  ]
  },
  "cirrus": {
   "look": "cirrus",
@@ -1347,7 +1382,12 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_oase_18",
+   7,
+   7
+  ]
  },
  "asha": {
   "look": "asha",
@@ -1359,7 +1399,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_glut_12",
+   12,
+   6
+  ]
  },
  "pyra": {
   "look": "pyra",
@@ -1371,7 +1416,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_glut_15",
+   11,
+   7
+  ]
  },
  "jafar": {
   "look": "jafar",
@@ -1383,7 +1433,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_oase_18",
+   12,
+   7
+  ]
  },
  "zahra": {
   "look": "zahra",
@@ -1430,7 +1485,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_oase_20",
+   12,
+   7
+  ]
  },
  "talia": {
   "look": "talia",
@@ -1476,7 +1536,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_aeri_24",
+   12,
+   6
+  ]
  },
  "edda": {
   "look": "edda",
@@ -1488,7 +1553,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_wint_6",
+   11,
+   7
+  ]
  },
  "timo": {
   "look": "timo",
@@ -1512,6 +1582,11 @@
   "walk": 1,
   "frozen": [
    "quest:main2=0"
+  ],
+  "heim": [
+   "h_wint_7",
+   11,
+   7
   ]
  },
  "sella": {
@@ -1570,6 +1645,11 @@
   "walk": 1,
   "frozen": [
    "quest:main2=0"
+  ],
+  "heim": [
+   "h_wint_3",
+   13,
+   4
   ]
  },
  "taria": {
@@ -1615,7 +1695,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_aqua_8",
+   12,
+   6
+  ]
  },
  "orlan": {
   "look": "orlan",
@@ -1660,7 +1745,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_aqua_11",
+   12,
+   6
+  ]
  },
  "selene": {
   "look": "selene",
@@ -1765,7 +1855,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_mond_27",
+   12,
+   6
+  ]
  },
  "maren": {
   "look": "maren",
@@ -1786,7 +1881,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_silb_35",
+   12,
+   7
+  ]
  },
  "nara": {
   "look": "nara",
@@ -1831,7 +1931,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_mond_29",
+   12,
+   7
+  ]
  },
  "elun": {
   "look": "elun",
@@ -1843,7 +1948,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_mond_30",
+   12,
+   6
+  ]
  },
  "doran": {
   "look": "doran",
@@ -1966,7 +2076,12 @@
     ]
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_silb_34",
+   12,
+   7
+  ]
  },
  "yago": {
   "look": "yago",
@@ -1978,7 +2093,12 @@
     "do": []
    }
   ],
-  "walk": 1
+  "walk": 1,
+  "heim": [
+   "h_silb_36",
+   12,
+   6
+  ]
  },
  "kett": {
   "look": "kett",
