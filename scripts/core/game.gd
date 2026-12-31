@@ -1,7 +1,7 @@
 extends Node
 ## Zentrale Daten, Spielzustand, Quests, Speichern und Sprache.
 signal toast(text: String)
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 const SLOTS := 3
 const DUNGEON_ITEMS := ["key", "big_key", "dmap", "compass"]   # zählen je Dungeon getrennt
 var lang := {}
@@ -25,14 +25,15 @@ var _tex := {}
 
 var scenes := {}
 var steps := {}
+var lagen := {}                  # Kacheln veränderlicher Tempelräume je Zustand
 var foot := {}                   # Breite der Standflächen je Bild
 var hand: Array = []             # Handpositionen je Blickrichtung und Bild
 var flag_n := 0                 # zählt jede Änderung, damit Karten nur dann nachsehen
 ## Bildzahl mehrteiliger Weltobjekte
-const sheets := {"sterntor": 3, "portal": 3, "altar": 2, "bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
+const sheets := {"hebel": 4, "bluete": 2, "fahne": 4, "seelenspiegel": 2, "gussform": 3, "sterntor": 3, "portal": 3, "altar": 2, "bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
 
 func _ready() -> void:
-	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap", "foot", "hand"]:
+	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap", "foot", "hand", "lagen"]:
 		set(n, JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % n)))
 	if not OS.get_locale_language() == "de": set_.lang = 1
 	load_settings()
@@ -315,6 +316,7 @@ func check(c: String) -> bool:
 		"guest": return s.guest == p[1]
 		"flags": return s.flags.keys().filter(func(k): return k.begins_with(p[1])).size() >= int(p[2])
 		"from": return s.clock >= float(p[1])
+		"dz": return Lage.wert(p[1]) == int(p[2])
 		"quest": return quest(p[1].split("=")[0]) == p[1].split("=")[1]
 	push_error("Unbekannte Bedingung " + c)
 	return false
@@ -341,6 +343,9 @@ func act(a: String) -> bool:
 		"flag": set_flag(p[1])
 		"unflag": s.flags.erase(p[1]); flag_n += 1
 		"guest": s.guest = p[1] if p.size() > 1 else ""
+		"dz":
+			if not s.has("dz"): s["dz"] = {}
+			s.dz[p[1]] = int(p[2])
 		"clock": s.clock = float(p[1])
 		"spend": s.coins = maxi(0, int(s.coins) - int(p[1]))
 		"stat": stat(p[1])
@@ -402,6 +407,9 @@ func migrate(d: Dictionary, _from: int) -> Dictionary:
 		for z in [["main", "wurzel", -1], ["main2", "lawine", 1], ["main3", "liora_da", 1], ["main6", "k6_flug", 1], ["main7", "nebel_frei", 1], ["main8", "k8_flucht", 1]]:
 			var q := int(base.quests.get(z[0], 0))
 			if base.quests.has(z[0]) and (q == -1 or z[2] > 0 and q >= z[2]): base.flags[z[1]] = true
+	if _from < 2:      # ab 2.7.0 haben die Haupttempel andere Räume: Wer mittendrin gespeichert hat, steht am Eingang. Gefundenes bleibt.
+		var pre: String = String(base.map).get_slice("_", 0)
+		if pre.length() == 1 and pre in "tcwfpsvm" and maps.has(pre + "_entry"): base.map = pre + "_entry"; base.pos = [160.0, 140.0]
 	_swap_old(base)
 	for k in base.inv: base.seen[k] = true
 	return base

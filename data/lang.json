@@ -7299,6 +7299,26 @@
   "Schneeschuhe für Riesen. Oder ein sehr ehrgeiziger Mensch.",
   "Snowshoes for giants. Or one very ambitious person."
  ],
+ "hebel_klemmt": [
+  "Der Hebel klemmt. Irgendwo im Raum hält ihn etwas fest.",
+  "The lever is stuck. Something in this room is holding it."
+ ],
+ "sign_wasser": [
+  "Drei Hebel, ein Wasser. Es kommt und geht, wie du es rufst.",
+  "Three levers, one water. It comes and goes as you call it."
+ ],
+ "sign_grund": [
+  "Auf dem Grund eingeritzt: erst Stern, dann Mond, dann Sonne.",
+  "Carved into the bottom: first star, then moon, then sun."
+ ],
+ "sign_tief2": [
+  "Wo Wasser steht, trägt das Eis. Wo keines steht, trägt nichts.",
+  "Where water stands, ice will bear you. Where there is none, nothing will."
+ ],
+ "sign_zisterne": [
+  "Drei Kristalle über dem Wasser. Wer die Reihenfolge sucht, muss tiefer schauen.",
+  "Three crystals above the water. To find their order, look deeper."
+ ],
  "l_389e00f2": [
   "Ich träume nicht. Ich denke mit geschlossenen Augen.",
   "I'm not dreaming. I'm thinking with my eyes closed."

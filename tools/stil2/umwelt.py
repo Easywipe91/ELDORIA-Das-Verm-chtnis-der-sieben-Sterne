@@ -387,6 +387,30 @@ def sterntor(z,i):
         z.R(sg*17-3.4,7,6.8,25,SN,rund=1.8);z.R(sg*17-4.6,7,9.2,3.4,SN,rund=1.2,ton=.05);z.R(sg*17-4.6,30,9.2,3,SN,rund=1.2,ton=.06);z.E(sg*17,20,1.7,2.4,GO,rund=1)
     z.L([(17*cos(pi*q/12),33+16*sin(pi*q/12)) for q in range(13)],[6.4]*13,SN,rund=1.8);z.L([(17*cos(pi*q/12),33+16*sin(pi*q/12)) for q in range(13)],[1.4]*13,GO,rund=.7,schatten=0)
     z.A(st5(0,51.5,7.6+(.5 if i==1 else 0)),GO,rund=1.8);z.A(st5(0,51.5,3.8),["ffe070","fff8d0","ffffff"],rund=.8,schatten=0)
+@wesen("hebel",20,26,4)
+def hebel(z,i):
+    z.R(-8,0,16,6,SN,rund=1.4);z.R(-6,5,12,3,SN,rund=1,ton=.08);w=(-.72,.72,-.3,.3)[i];z.L([(0,7),(sin(w)*13,7+cos(w)*13)],[2.6,2.2],BK,rund=1);z.E(sin(w)*14,7+cos(w)*14,2.7,2.7,["7c1420","c83038","ff8068","ffd8c0"],rund=1.6);z.E(0,7,2.6,2,GO,rund=1)
+@wesen("bluete",28,30,2)
+def bluete(z,i):
+    z.L([(-1,0),(-2,5),(0,11)],[2.6,2.2,2],["143c1c","2c7434","68b848"],rund=1)
+    for sg in(-1,1): z.A([(0,1),(sg*7,5),(sg*11,3),(sg*6,.4)],["143c1c","2c7434","68b848","b0e070"],rund=1.4)
+    if i==0: z.E(0,15,5,6.6,["2c4c8c","5088d0","98d0ff","e8f8ff"],rund=2.6);[z.D([(x,10),(x*.4,20)],.5,["2c4c8c","5088d0"],-.3) for x in(-2.4,0,2.4)]
+    else:
+        for q in range(7): a=q*2*pi/7;z.E(cos(a)*7.4,16+sin(a)*6.2,4,3.4,["a04c10","e89028","ffd060","fff6c0"],rund=2)
+        z.E(0,16,4,3.6,["c8e070","f0ffb0","ffffff"],rund=1.6)
+@wesen("fahne",30,40,4)
+def fahne(z,i):
+    z.R(-6,0,12,4,SN,rund=1.4);z.L([(0,3),(0,34)],[2,1.6],BK,rund=1);z.E(0,35,2,2,GO,rund=1)
+    P={0:[(1,33),(13,31),(11,28),(13,25),(1,25)],2:[(-1,33),(-13,31),(-11,28),(-13,25),(-1,25)],1:[(-3.6,31),(3.6,31),(3,17),(0,20),(-3,17)],3:[(-3,33),(3,33),(4.4,38),(0,36),(-4.4,38)]}[i];z.A(P,["1c4c7c","3c88c8","90d0f8","e8faff"],rund=1.8)
+@wesen("seelenspiegel",26,40,2)
+def seelenspiegel(z,i):
+    z.R(-9,0,18,4,SN,rund=1.4);z.E(0,20,9.6,15,GO,rund=2);z.E(0,20,7.4,12.6,["28184c","5038a0","a080e8","f0e0ff"] if i else ["48607c","90b8d8","d8f0ff","ffffff"],rund=4,schatten=0);z.L([(-3,26),(1,30)],[.9,.6],["ffffff"]*2,schatten=0);z.E(0,35.5,2.6,2.2,["6c2c90","b060e0","f0c0ff"],rund=1)
+@wesen("pendel",18,30,1)
+def pendel(z,i): z.L([(0,28),(0,9)],[1.4,1.4],GO,rund=.7);z.E(0,28,2.4,1.6,GO,rund=1);z.E(0,7,6.6,6.6,GO,rund=2.6);z.E(0,7,3.4,3.4,["2c60a0","70b8f0","e0f8ff"],rund=1.4)
+@wesen("gussform",34,22,3)
+def gussform(z,i):
+    z.R(-14,0,28,9,SN,rund=1.8);z.R(-12,8,24,5,SN,rund=1.2,ton=.08);F=(["14141c","24242e"],["d85010","ff9828","ffe070","ffffff"],["5c5038","a89058","e8d898","fffbe0"])[i]
+    z.E(-6,10.5,3.4,1.9,F,rund=.8,schatten=0);z.R(-3.4,9.7,11,1.7,F,rund=.5,schatten=0);z.R(5,8.7,1.7,1.6,F,rund=.4,schatten=0)
 @wesen("glass",20,28,1)
 def sanduhr(z,i): [z.R(-8.4,y,16.8,3.4,GO,rund=1.3) for y in(0,21.6)];[z.L([(x,3),(x,22)],1.8,GO,rund=.8) for x in(-7,7)];z.A([(-5.4,21.4),(5.4,21.4),(5,17),(.9,12.6),(5,8),(5.4,3.4),(-5.4,3.4),(-5,8),(-.9,12.6),(-5,17)],["80b8d8","d8f0fc","ffffff"],rund=2.6);z.A([(-4,18),(4,18),(.5,13.4),(-.5,13.4)],GO,rund=1.2,schatten=.1);z.A([(-4.4,3.8),(4.4,3.8),(0,8.6)],GO,rund=1.2,schatten=.1)
 @wesen("kaefig",32,37,2)

@@ -5,6 +5,8 @@ from scipy.ndimage import distance_transform_edt as edt,gaussian_filter as gf,la
 from multiprocessing import Pool
 src=open("tools/gen_maps.py").read();exec("\n".join(l for l in src[:src.index("def stone_face")].split("\n") if not l.startswith(("from","import","M=json"))))
 M=json.load(open("data/maps.json"));T=32
+for k_,v_ in json.load(open("data/lagen.json")).items():
+    for z_,t_ in v_.items(): M["%s__%s"%(k_,z_)]={**M[k_],"tiles":t_,"saat":k_}
 MO=dict(re.findall(r'"(\w+)":"(\w{6})"',src[src.index("a[st]=hexc("):src.index("a[st&(dd<R*.2)]")]));MO2=dict(re.findall(r'"(\w+)":"(\w{6})"',src[src.index("a[st&(dd<R*.2)]"):].split("\n")[0]))
 C=lambda c:np.array(c[:3],float)
 def fein(R,n=8,k=(20,10,34),h=(255,250,220)):
@@ -46,7 +48,7 @@ def bake(k):
     o={"ash":"forge","desert":"pyramid","sky":"storm","mystic":"soul","void":"fort"}.get(th)
     if o: SW,_,MOS=DUNP[o]
     if th=="snow": SW=DUNP["forest"][0];MOS=DUNP["chrono"][2]
-    seed=sum(map(ord,k));rng=np.random.default_rng(seed);t=m["tiles"];H,W=len(t),len(t[0]);g=np.array([list(r) for r in t]);h,w=H*T,W*T;a=new(w,h);a[...,3]=255;up=lambda c:np.kron(np.isin(g,list(c)),np.ones((T,T),bool));wat=None;yy,xx=np.mgrid[0:h,0:w];S=fein(SW,9);FL=fein(FLR,8);MS=fein(MOS,8);P=fein(PA,8);ICEF=fein(ICE,8,(60,90,140),(255,255,255));isw=g=="#"
+    seed=sum(map(ord,m.get("saat",k)));rng=np.random.default_rng(seed);t=m["tiles"];H,W=len(t),len(t[0]);g=np.array([list(r) for r in t]);h,w=H*T,W*T;a=new(w,h);a[...,3]=255;up=lambda c:np.kron(np.isin(g,list(c)),np.ones((T,T),bool));wat=None;yy,xx=np.mgrid[0:h,0:w];S=fein(SW,9);FL=fein(FLR,8);MS=fein(MOS,8);P=fein(PA,8);ICEF=fein(ICE,8,(60,90,140),(255,255,255));isw=g=="#"
     hol=vnoise(h,w,3,rng)
     if th!="temple":
         G=fein(GR[th],9);n=vnoise(h,w,76,rng)*.55+vnoise(h,w,24,rng)*.3+hol*.15;kahl=th in("snow","ash","desert","void")

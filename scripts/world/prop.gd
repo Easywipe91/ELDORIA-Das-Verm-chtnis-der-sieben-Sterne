@@ -59,6 +59,7 @@ func _ready() -> void:
 		"moon": make("moonstone", 2)
 		"moonwall": make("moonwall", 4); solid = false; z_index = -1
 		"glass": make("glass")
+		"hebel": make(args[0], int(Game.sheets.get(args[0], 2))); if args[0] in ["bluete", "seelenspiegel"]: world.light(position + Vector2(0, -14), Color(0.6, 1, 0.7) if args[0] == "bluete" else Color(0.75, 0.7, 1), 0.7, self)
 		"mirror": make("mirror"); world.light(position + Vector2(0, -20), Color(0.6, 0.8, 1), 0.7, self)
 		"altar": make("altar", 2); on = Game.flag(key); spr.frame = int(on)
 		"dig": make("dig", 2); solid = false; z_index = -1; on = Game.flag(key); spr.frame = int(on); visible = Game.flag("pick_map" + key.substr(3))
@@ -159,7 +160,7 @@ func light_up(v: bool) -> void:
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["clue", "raft", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar", "leiter"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
+func can_talk() -> bool: return type in ["clue", "raft", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar", "leiter", "hebel"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	if fort: return

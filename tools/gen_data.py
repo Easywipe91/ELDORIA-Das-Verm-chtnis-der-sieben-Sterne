@@ -764,8 +764,10 @@ ERR=[]
 SOL="THFBL~#XbIlgPoc"
 SKIP=("deco","beast","sentry","stroh","raft")
 for k,m in M.items():
-    t=m["tiles"];W,H=len(t[0]),len(t);seen={tuple(m["start"])};st=list(seen)
-    sol={(e[2],e[3]) for e in m["ent"] if e[0] in("sign","chest","npc","shrine","crystal","brazier","core","vault","cave","lens","prism","goal","moon","glass","altar","dig","mirror")}
+    t=m["tiles"]
+    for v_ in LAGEN.get(k,{}).values(): t=["".join(b if a in "~gl#" and b not in "~gl#" else a for a,b in zip(x_,y_)) for x_,y_ in zip(t,v_)]      # in irgendeinem Zustand begehbar
+    W,H=len(t[0]),len(t);seen={tuple(m["start"])};st=list(seen)
+    sol={(e[2],e[3]) for e in m["ent"] if e[0] in("sign","chest","npc","shrine","crystal","brazier","core","vault","cave","lens","prism","goal","moon","glass","altar","dig","mirror","hebel")}
     while st:
         x,y=st.pop()
         for d in((1,0),(-1,0),(0,1),(0,-1)):

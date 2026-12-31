@@ -472,6 +472,7 @@ func _ground() -> void:
 	var c: String = world.tile_at(tl)
 	if not c in ["~", "l", "g", "v"]: safe = position
 	elif c == "v" and shade > 0: return
+	elif c == "g" and world.m.has("unten") and state != S.DEAD: world.fallen(); return
 	elif (c != "~" or not world.ice.has(tl) and not traegt()) and state != S.DEAD:
 		world.fx("ring", position)
 		Sfx.play("dodge")

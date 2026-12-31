@@ -81,7 +81,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	props.clear(); solids.clear(); cover.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
 	if i != id: lost_i = 0
-	id = i; m = Game.maps[i]; theme = m.theme; tiles = m.tiles; indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; hunt = {}; talking = null; mate = null; dim = 1.0; wave_n = 0; slow_t = 0; fire_t = 0
+	id = i; m = Game.maps[i]; theme = m.theme; tiles = Lage.kacheln(self); indoor = m.has("doors"); ice.clear(); gale = Vector2.ZERO; race = {}; hunt = {}; talking = null; mate = null; dim = 1.0; wave_n = 0; slow_t = 0; fire_t = 0
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
 	freeze = 0; shake_ = 0; touched = false; full = true; beam = null
@@ -89,11 +89,10 @@ func load_map(i: String, pos: Vector2) -> void:
 	Game.s.map = id; Game.s.pos = [pos.x, pos.y]; Game.s.visited[id] = true
 	mod = CanvasModulate.new(); add_child(mod)
 	var g := Sprite2D.new()
-	g.texture = Game.tex("maps/" + id); g.centered = false; g.z_index = -5; add_child(g)      # Druckplatten und Knöpfe liegen bei -1 darüber
+	boden = g
+	g.texture = Game.tex("maps/" + Lage.bild(self)); g.centered = false; g.z_index = -5; add_child(g)      # Druckplatten und Knöpfe liegen bei -1 darüber
 	water = null
-	if ResourceLoader.exists("res://assets/maps/%s_w.png" % id):
-		water = Sprite2D.new(); water.texture = Game.tex("maps/%s_w" % id); water.centered = false; water.z_index = -5; add_child(water)
-	if fancy: _wellen()
+	glitzern = null; wasser_setzen()
 	floor_ = Node2D.new(); add_child(floor_)
 	torches.clear(); shad = null; fxl = null
 	if fancy: shad = CanvasGroup.new(); add_child(shad)
@@ -136,6 +135,8 @@ func load_map(i: String, pos: Vector2) -> void:
 	for dr in m.get("doors", {}): _make_gate(dr, m.doors[dr])
 	if solved: _apply_solved(true)
 	_moon_walls()
+	Lage.tauchen(self); Lage.hebel(self)
+	if m.has("clear_flag") and foes().is_empty() and age == 0 and not Game.flag(m.clear_flag): Game.set_flag(m.clear_flag); update_gates()
 	if props.any(func(p): return p.type == "lens"): _beam()
 	if m.has("waves") and not arena and not Game.flag("waves_" + id): arena = true; update_gates(); _next_wave()
 	_light_color()
@@ -151,6 +152,20 @@ func load_map(i: String, pos: Vector2) -> void:
 		else: Game.s.erase("turm")
 	elif id == "hainfurt" and Game.quest("main8") == "done" and not Game.flag("turm_da") and player.visible: Game.set_flag("turm_da"); goal.emit("turm_da")
 	weg_ = Begegnung.wuerfeln(self)
+
+var boden: Sprite2D
+var glitzern: Node2D
+## Wasserbild und Glitzern passend zum jetzigen Zustand des Raums
+func wasser_setzen(blende := 0.0) -> void:
+	var b := Lage.bild(self)
+	if ResourceLoader.exists("res://assets/maps/%s_w.png" % b):
+		water = Sprite2D.new(); water.texture = Game.tex("maps/%s_w" % b); water.centered = false; water.z_index = -5; add_child(water); move_child(water, boden.get_index() + 1)
+		if blende > 0: water.modulate.a = 0; create_tween().tween_property(water, "modulate:a", 1.0, blende)
+	if is_instance_valid(glitzern): glitzern.queue_free()
+	glitzern = null
+	if fancy: tiles = Lage.kacheln(self); _wellen()
+func weg_blenden(n: CanvasItem, dauer: float) -> void:
+	var tw := create_tween(); tw.tween_property(n, "modulate:a", 0.0, dauer); tw.tween_callback(n.queue_free)
 
 func _spawn_ent(e: Array) -> void:
 	var tl := Vector2i(int(e[2]), int(e[3]))
@@ -356,6 +371,7 @@ func gate_flag(dr: String) -> String: return "door_%s_%s" % [id, dr]
 func _update_gate(dr: String) -> void:
 	var g: Dictionary = gates[dr]
 	var locked: bool = g.kind != "open" and not Game.flag(gate_flag(dr))
+	if g.kind.begins_with("wenn:"): locked = not Game.check(g.kind.substr(5))
 	g.closed = locked or arena
 	g.node.visible = g.closed
 	var row: int = {"key": 0, "switch": 1, "boss": 2}.get(g.kind, 1) if locked else 1
@@ -406,7 +422,7 @@ func blocked(tl: Vector2i, kind: int, bare := false) -> bool:
 ## Wind- und Laufbandzonen aus den Kartendaten: [x, y, b, h, dx, dy]
 func wind_at(p: Vector2) -> Vector2:
 	var v := Vector2.ZERO
-	for z in m.get("wind", []):
+	for z in m.get("wind", []) + m.get("winde", {}).get(str(Lage.jetzt(self)), []):
 		if Rect2(z[0] * 16, z[1] * 16, z[2] * 16, z[3] * 16).has_point(p + Vector2(0, -3)): v += Vector2(z[4], z[5])
 	return v + gale
 
@@ -607,6 +623,15 @@ func _apply_cam() -> void:
 
 func shake(a: float) -> void: shake_ = maxf(shake_, a)
 
+## Durch ein Loch ein Stockwerk tiefer, an dieselbe Stelle
+func fallen() -> void:
+	if player.state == Player.S.HURT and freeze > 90: return
+	var k: String = m.unten; var tl := Vector2i(((player.position - Vector2(0, 3)) / 16).floor()); var t: Array = Game.lagen.get(k, {}).get(str(Lage.wert(Game.maps[k].get("dz", ""))), Game.maps[k].tiles)
+	var ziel := player.position; var bd := 999.0
+	for y in range(1, t.size() - 1): for x in range(1, t[0].length() - 1):
+		if t[y][x] == "." and not Game.maps[k].ent.any(func(e): return e[2] == x and e[3] == y) and Vector2(x, y).distance_to(tl) < bd: bd = Vector2(x, y).distance_to(tl); ziel = Vector2(x * 16 + 8, y * 16 + 12)
+	Sfx.play("dodge"); fx("ring", player.position); player.visible = false; player.safe = player.position; leave.emit(k, ziel, Vector2.DOWN); player.position = player.safe; sturz = true
+static var sturz := false
 func _check_exit() -> void:
 	if story and not story.ride.is_empty(): return
 	var p := player.position
@@ -713,6 +738,9 @@ func interact() -> void:
 			if not Game.s.visited.has("shrine_" + id): Game.stat("shrine")
 			if id == "forest" and (Game.s.clock > 23 or Game.s.clock < 1): Game.stat("stars")
 			Game.s.hp = Game.s.max_hp; Game.s.mp = float(Game.s.max_mp); Game.s.visited["shrine_" + id] = true; talk.emit("", [], ["shrine"])
+		"hebel":
+			if p.args.size() < 5: Lage.ziehe(self, p)
+			else: talk.emit("", [p.args[3]], [])
 		"mirror": talk.emit("", [], ["mirror"]) if Game.s.best.size() > 0 or Game.enemies.keys().any(func(b): return Game.enemies[b].ai == "boss" and Game.flag("boss_" + b)) else talk.emit("", ["mirror_none"], [])
 		"altar":
 			if Game.quest("stars") != "0": talk.emit("", ["altar_done" if p.on else "altar_day"], [])
@@ -758,6 +786,7 @@ func _try_gate(dr: String) -> void:
 				Sfx.play("no"); talk.emit("", ["forge_door"], [])
 				for n in Game.forge_needs(): if n[1] < n[2]: Game.toast.emit("%s %d/%d" % [Game.t(n[0]), n[1], n[2]])
 		"switch": Sfx.play("no"); talk.emit("", ["locked_gate"], [])
+		_: if gates[dr].closed: Sfx.play("no"); talk.emit("", [m.get("tortext", {}).get(dr, "locked_gate")], [])
 
 func _open_chest(p: Prop) -> void:
 	var it: String = p.args[0]
@@ -809,6 +838,7 @@ func refresh() -> void:
 			var on := Game.check(e[5] if e[0] == "clue" else e[6] if e[0] == "pick" else e[4])
 			if on and had.is_empty(): _spawn_ent(e)
 			elif not on and not had.is_empty(): solids.erase(had[0].tile); props.erase(had[0]); had[0].queue_free()
+	if m.has("dz") or m.has("tortext"): update_gates()
 	tick_goal()
 	for q in props: if q.type == "dig" and Game.flag("pick_map" + q.key.substr(3)): q.visible = true
 	for p in props.duplicate():
@@ -923,6 +953,7 @@ func strike(r: Rect2, dmg: int, from: Vector2, kb: float, how: String, done: Arr
 			if q < 0.1: drop("heart", p.position)
 			elif q < 0.28: drop("coin", p.position)
 		elif p.type == "crystal": done.append(p); hit_crystal(p)
+		elif p.type == "hebel" and p.args.size() > 4 and p.visible: done.append(p); Lage.ziehe(self, p)
 		elif p.breakable(): done.append(p); smash(p)
 
 ## Fässer, Kisten und Töpfe gehen zu Bruch. Beim nächsten Betreten stehen sie wieder da.
@@ -944,6 +975,7 @@ func light_hit(r: Rect2, how := "light") -> bool:
 			else: _clear_tile(p); Sfx.play("grass")
 			return true
 		if p.type == "crystal" and r.grow(3).intersects(Rect2(p.position + Vector2(-7, -24), Vector2(14, 24))): hit_crystal(p); return true
+		if p.type == "hebel" and p.args.size() > 4 and p.visible and r.grow(3).intersects(Rect2(p.position + Vector2(-8, -24), Vector2(16, 24))): Lage.ziehe(self, p); return true
 	return false
 
 ## Blitze springen von einem getroffenen Gegner auf die nächsten über
@@ -1086,7 +1118,13 @@ func enemy_died(e) -> void:
 		talk.emit("", m.victory_say, m.victory)
 	if foes().filter(func(x): return x != e).is_empty():
 		if m.has("waves") and arena: _next_wave()
-		else: _reveal("clear")
+		else: _reveal("clear"); geraeumt()
+
+## Raum ist leer gekämpft: manche Räume merken sich das (öffnet Türen anderswo), dazu ein Zuruf
+func geraeumt() -> void:
+	if not m.has("clear_flag") or Game.flag(m.clear_flag): return
+	Game.set_flag(m.clear_flag); Sfx.jingle("j_secret"); update_gates()
+	if m.has("clear_ruf"): bark.emit(m.clear_ruf[0], m.clear_ruf[1])
 
 ## Arena: Wellen aus den Kartendaten
 func _next_wave() -> void:
@@ -1259,7 +1297,7 @@ func _wellen() -> void:
 	var q := Node2D.new(); q.z_index = -5; q.material = _welle
 	var c := Color(1.0, 0.55, 0.15, 0.4) if theme == "ash" else Color(0.65, 0.9, 1.0, 0.25)
 	q.draw.connect(func(): for r in fl: q.draw_rect(r, c))
-	add_child(q)
+	add_child(q); glitzern = q; if boden: move_child(q, boden.get_index() + 1)
 const WIND := """shader_type canvas_item; uniform float stark = 1.0;
 void vertex(){ vec2 o=(MODEL_MATRIX*vec4(0.0,0.0,0.0,1.0)).xy; float b=sin(TIME*0.9-o.x*0.018+o.y*0.007)*0.5+0.5; float s=sin(TIME*2.1+o.x*0.21+o.y*0.13);
 	VERTEX.x+=(1.0-UV.y)*(b*1.5+s*0.55*(0.4+b))*stark; }"""

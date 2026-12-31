@@ -486,7 +486,7 @@ func playthrough() -> void:
 	leave("e", "t_mini"); leave("n", "t_boss"); boss_fight(); ok(Game.flag("boss_dorngar") and Game.quest("main") == "2", "Dorngar besiegt")
 	ok(Game.count("seal_light") == 1 and Game.s.max_hp == 10, "Siegel und neues Herz")
 	step(90)
-	route("hainfurt")
+	travel("hainfurt")
 	talk_to("elira"); ok(Game.quest("main") == "done", "Kapitel 1 abgeschlossen")
 	chapter2()
 	chapter3()
@@ -657,7 +657,7 @@ func chapter2() -> void:
 	leave("s", "c_fire"); leave("e", "c_mid"); clear_room(); leave("n", "c_shell"); clear_room(); cast("fire", Vector2i(9, 6), Vector2.UP); cast("fire", Vector2i(10, 6), Vector2.UP)
 	leave("n", "c_boss"); aion_fight(); ok(Game.flag("boss_aion") and Game.count("chrono") == 1 and Game.count("seal_time") == 1, "Aion besiegt, Chronokristall")
 	step(90)
-	route("frostpfad"); clear_room()
+	travel("frostpfad"); clear_room()
 	leave("n", "winterfels"); talk_to("eldrin"); ok(Game.quest("main2") == "done" and Game.quest("main3") == "0", "Kapitel 2 abgeschlossen")
 
 func chapter3() -> void:
@@ -668,24 +668,33 @@ func chapter3() -> void:
 	for i in 3: pick("shell%d" % (i + 1))
 	talk_to("taria"); ok(Game.quest("shells") == "done", "Muscheln abgegeben")
 	walk(Vector2i(24, 13)); step(25); ok(W.id == "w_entry", "Wassertempel betreten")
-	clear_room(); leave("n", "w_hall"); clear_room(); leave("w", "w_plate"); clear_room(); blocks([[Vector2i(7, 6), 3], [Vector2i(12, 6), 3]], "e", "w", "w_hall"); ok(W.solved, "Blöcke am Wasser"); use(ent("chest", "c3_k1")); use(ent("chest", "c3_map"))
-	leave("e", "w_hall"); leave("e", "w_shell"); clear_room(); step(30); use(ent("chest", "c3_k2")); use(ent("chest", "c3_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
-	leave("w", "w_hall"); leave("n", "w_mid"); clear_room(); leave("e", "w_mini"); mini_fight(); step(60); use(ent("chest", "c3_frost")); ok(Game.count("frost") == 1, "Panzerkrabbe besiegt, Eisgeschoss")
-	leave("w", "w_mid"); clear_room(); leave("w", "w_frost"); Game.s.mp = 20.0; cast("frost", Vector2i(16, 5), Vector2.LEFT); walk(Vector2i(10, 5)); ok(ptile().x < 12, "Eisweg überquert")
-	clear_room(); use(ent("chest", "c3_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel"); leave("n", "w_order")
-	for q in [["sun", Vector2i(10, 6)], ["star", Vector2i(15, 6)], ["moon", Vector2i(5, 6)]]: Game.s.mp = 20.0; cast("lightbow", q[1], Vector2.UP); step(30)
-	ok(W.solved, "Kristalle über dem Wasser"); use(ent("chest", "c3_hp")); use(ent("chest", "c3_iron"))
-	leave("s", "w_frost"); Game.s.mp = 20.0; cast("frost", Vector2i(10, 5), Vector2.RIGHT); leave("e", "w_mid"); clear_room(); leave("n", "w_bridge")
-	for i in 5:
-		Game.s.mp = 20.0; cast("frost", Vector2i(9, 8), Vector2.UP); walk(Vector2i(9, 2), 400)
-		if ptile().y < 4: break
-	leave("n", "w_boss"); neryx_fight(); ok(Game.flag("boss_neryx") and Game.count("tide_boots") == 1, "Neryx gerettet, Gezeitenstiefel")
+	tempel_wasser()
 	step(90)
-	route("aqualis"); clear_room()
+	travel("aqualis"); clear_room()
 	for c in ["c3_i1", "c3_i2", "c3_i3"]: use(ent("chest", c))
 	ok(Game.flag("chest_c3_i1") and Game.flag("chest_c3_i2") and Game.flag("chest_c3_i3"), "Inseltruhen mit Gezeitenstiefeln erreicht")
 	talk_to("nym"); talk_to("seren"); ok(Game.quest("main3") == "done", "Kapitel 3 abgeschlossen")
 	print("    Quests offen: %s, Herzen: %d, Münzen: %d" % [Game.s.quests.keys().filter(func(q): return Game.quest(q) != "done"), Game.s.max_hp / 2, Game.s.coins])
+
+# ------------------------------------------------------------------ Tempel (ab 2.7.0 jeder mit eigener Mechanik)
+func dz(k: String, z: int, was: String) -> void: step(70); ok(Lage.wert(k) == z, was)
+func eis(at: Vector2i, dr: Vector2) -> void: Game.s.mp = float(Game.s.max_mp); cast("frost", at, dr)
+func tempel_wasser() -> void:
+	clear_room(); leave("n", "w_hall"); clear_room(); leave("w", "w_plate"); clear_room(); use(Vector2i(17, 3)); ok(Lage.wert("w") == 0, "Hebel klemmt ohne Platten"); while M.dialog.open: tap("interact")
+	blocks([[Vector2i(12, 6), 3], [Vector2i(15, 6), 3]], "e", "w", "w_hall"); ok(W.solved, "Platten am Wasser"); use(Vector2i(17, 3)); dz("w", 1, "Wasser sinkt")
+	use(ent("chest", "c3_map")); leave("e", "w_hall"); clear_room(); leave("n", "w_mid"); clear_room(); use(ent("sign", "sign_grund")); while M.dialog.open: tap("interact")
+	use(ent("chest", "c3_pot")); leave("s", "w_hall"); clear_room(); leave("e", "w_shell"); clear_room(); use(ent("chest", "c3_compass")); leave("e", "w_frost"); clear_room(); use(ent("chest", "c3_iron")); leave("n", "w_mini"); mini_fight(); step(60); use(ent("chest", "c3_frost")); ok(Game.count("frost") == 1, "Panzerkrabbe besiegt, Eisgeschoss")
+	leave("s", "w_frost"); clear_room(); leave("w", "w_shell"); clear_room(); leave("n", "w_order")
+	for q in [["star", Vector2i(15, 6)], ["moon", Vector2i(5, 6)], ["sun", Vector2i(10, 6)]]: Game.s.mp = 20.0; cast("lightbow", q[1], Vector2.UP); step(30)
+	ok(W.solved, "Kristalle nach dem Schild vom Grund"); use(ent("chest", "c3_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel")
+	for i in 4: if not Game.flag("chest_c3_hp"): eis(Vector2i(7, 6), Vector2.UP); use(ent("chest", "c3_hp"))
+	ok(Game.flag("chest_c3_hp"), "Herzteil übers Eis erreicht")
+	leave("s", "w_shell"); clear_room(); leave("w", "w_hall"); clear_room(); leave("n", "w_mid"); clear_room(); leave("w", "w_bridge"); clear_room(); ok(W.tile_at(Vector2i(9, 3)) == "g", "Schlucht ohne Wasser"); leave("e", "w_mid"); clear_room(); use(Vector2i(17, 2)); dz("w", 0, "Wasser steigt"); ok(not W.props.any(func(q): return q.key == "sign_grund" and q.visible), "Schild ist überflutet")
+	leave("w", "w_bridge"); clear_room()
+	for i in 5:
+		eis(Vector2i(9, 6), Vector2.UP); walk(Vector2i(9, 1), 400)
+		if ptile().y < 2: break
+	leave("n", "w_boss"); neryx_fight(); ok(Game.flag("boss_neryx") and Game.count("tide_boots") == 1, "Neryx gerettet, Gezeitenstiefel")
 
 # ------------------------------------------------------------------ Kapitel 4 bis 6
 func start_at(k: int) -> void:
@@ -874,11 +883,11 @@ func chapter6() -> void:
 	for i in 8:
 		if ptile().y < 3: leap(Vector2i(10, 2), "down", 1)
 		if ptile().y < 6: leap(Vector2i(10, 5), "down", 1)
-	route("himmel"); clear_room()
+	travel("himmel"); clear_room()
 	for i in 4: if Game.count("feather") < 3: leap(Vector2i(19, 9), "up"); pick("feather3"); leap(Vector2i(18, 6), "down")
 	for i in 4: if not Game.flag("pick_hp_glide"): leap(Vector2i(21, 22), "up"); pick("hp_glide"); leap(Vector2i(21, 19), "down")
 	print("    Federn: ", Game.count("feather"))
-	route("aerion"); talk_to("aeris"); talk_to("talia"); ok(Game.quest("main6") == "done" and Game.quest("feathers") == "done", "Kapitel 6 abgeschlossen, Federn abgegeben")
+	travel("aerion"); talk_to("aeris"); talk_to("talia"); ok(Game.quest("main6") == "done" and Game.quest("feathers") == "done", "Kapitel 6 abgeschlossen, Federn abgegeben")
 
 ## Als Schatten durch einen Schleier gehen
 func veil(at: Vector2i, dr: String, hold := 60) -> void:
