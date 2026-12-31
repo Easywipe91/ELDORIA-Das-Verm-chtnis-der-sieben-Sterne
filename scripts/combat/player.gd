@@ -397,14 +397,15 @@ const DURCH := 1.9
 ## Handpunkte (x, Höhe) je Blick (vorn, hinten, Seite) und Pose, dieselben Werte wie HAND in tools/stil2/rig.py
 const HAND := [[[6.4, 14.2], [7.8, 10.6], [1.8, 5.4], [-3.4, 6.0], [-4.8, 8.6], [0.6, 6.2], [0.3, 4.6], [6.6, 11.0], [-4.8, 7.8]],
 	[[-6.6, 9.6], [-7.8, 12.4], [-1.6, 18.6], [4.8, 17.0], [6.0, 11.8], [-0.6, 18.0], [-0.4, 16.8], [-6.6, 9.2], [6.0, 11.0]],
-	[[-5.6, 13.6], [5.4, 18.2], [10.6, 11.4], [8.2, 7.6], [4.0, 6.4], [9.4, 12.4], [9.6, 7.6], [-5.8, 11.4], [3.4, 6.4]]]
+	[[-5.6, 13.6], [5.4, 18.2], [10.6, 11.4], [9.8, 8.8], [8.0, 7.2], [9.4, 12.4], [9.6, 7.6], [-5.8, 11.4], [7.2, 7.8]]]
 const POSEN := [-2.2, -1.3, -0.05, 0.95, 1.9]      # Klingenwinkel der gezeichneten Posen (kael*_hieb.png, rig.py hieb)
+const POSEN_SEITE := [-2.2, -1.3, -0.2, 0.35, 0.7]
 func hieb_k() -> float:
 	var ab: float = active()[0]
 	var bis: float = active()[1] * 0.85
 	return 1.0 - pow(1.0 - clampf((t - ab) / (bis - ab), 0, 1), 2.2)
-## Von der Seite endet der Hieb tief hinter der Hüfte statt senkrecht vor den Beinen
-func _durch() -> float: return 2.5 if absf(face.x) > absf(face.y) else DURCH
+## Von der Seite endet der Hieb vorn unten, die Klinge zeigt schräg nach vorn und kreuzt nie die Beine
+func _durch() -> float: return 0.7 if absf(face.x) > absf(face.y) else DURCH
 func klinge() -> float:
 	var m := -1.0 if face.x < 0 else 1.0
 	if state == S.ATTACK and mode != "slash":      # Sprungdrehung, der Wirbel macht zwei; endet mit dem Schlag nach vorn
@@ -448,7 +449,8 @@ func _visual() -> void:
 			else:
 				var wk := wrapf((kl - face.angle()) * (-1.0 if face.x < 0 else 1.0), -PI, PI)
 				f = 0
-				for i in 5: if absf(POSEN[i] - wk) < absf(POSEN[f] - wk): f = i
+				var posen: Array = POSEN_SEITE if absf(face.x) > absf(face.y) else POSEN
+				for i in 5: if absf(posen[i] - wk) < absf(posen[f] - wk): f = i
 				vorstoss = -1.5 if t < active()[0] else lerpf(-1.5, 4.0, hieb_k()) * clampf((swing_time() + w().recover - t) / 0.08, 0, 1)
 		S.BLOCK: f = 23 + posmod(int(walk / 4.0) * (-1 if vel.dot(face) < -1 else 1), 8) if vel.length() > 8 else 14      # rückwärts laufen die Beine rückwärts
 		S.DODGE: f = 3 if gl < GLIDE - 0.03 and has("wind_cloak") else 17 + int(t / DODGE_TIME * 4) % 4
