@@ -50,7 +50,7 @@ func run() -> void:
 	if a.has("--ton"): await ton_test()
 	if a.has("--lade"): await lade_test()
 	if a.has("--fuss"): fuss_liste()
-	if a.has("--neu"): v26_test(); turm_test(); turm_kampf()
+	if a.has("--neu"): v26_test(); turm_test(); protokoll_test(); turm_kampf()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -1728,6 +1728,8 @@ func _nach(q: PackedStringArray) -> void:
 			M.enter(q[2], Vector2(160, 140)); M.dialog.open = false; p = W.player
 			if q.size() > 3: W.turm._geschafft(); p.position = W.turm.wahl[1][0].position + Vector2(0, 18); p.face = Vector2.UP
 		"tormenu": M._turm("tor")
+		"rueck": Game.s.flags["pro_done"] = true; W.cine = null; M.dialog.open = false; M.rueckblick(); print("RUECK ", M.dialog.open)
+		"einst": M.menu.push("settings"); M.menu.top().i = int(q[1])
 		"stern": W.weg_.t = 0; W.weg_.teil = 1
 		"elite": var e: Enemy = W.spawn(q[1], p.position + Vector2(int(q[3]), int(q[4]))); e.veredeln(q[2])
 		"zorn": W.boss.phase = 3; W.boss.hp = int(W.boss.max_hp * 0.15); p.inv = 99; W.boss._zorn_start(); W.boss.tm -= 2.6 * int(q[1])
@@ -2239,6 +2241,19 @@ func turm_kampf() -> void:
 			for r in 6: if W.turm.teil < 2: clear_room(); step(70)
 			print("  Stufe %d Stockwerk %d: %.0f s, %d halbe Herzen, fertig %s %s" % [dg, e, (frames - f0) / 60.0, 4000 - Game.s.hp, W.turm.teil >= 2, W.foes().map(func(q): return [q.id, q.st, q.position])])
 	in_cine = false
+func protokoll_test() -> void:
+	Protokoll.ordner = "user://pruefprotokoll/"; Protokoll.pruefung = true; DirAccess.remove_absolute(Protokoll.datei())
+	var p := arena_("forest", Vector2(150, 220)); Protokoll.beginn(true); M.enter("forest", Vector2(150, 220)); p = W.player; step(80); M.dialog.open = false
+	var e: Enemy = W.spawn("wolf", p.position + Vector2(10, 0)); p.inv = 0; p.take_hit(1, e.position, {"block": false}); step(20); M.enter("hainfurt", Vector2(300, 300)); step(10)
+	M.fade_dir = 0; W.cine = null; M.enter("t_boss", Vector2(160, 140)); M.dialog.open = false; step(30); Game.s.inv.erase("revive"); Game.s.hp = 1; W.player.inv = 0; W.player.take_hit(5, W.boss.position, {"block": false}); step(10)
+	Protokoll.schluss(); var x := FileAccess.get_file_as_string(Protokoll.datei()); print(x)
+	ok("NEUES SPIEL" in x and "Karte; forest" in x and "Schaden 1" in x and "Boss beginnt; t_boss; dorngar" in x and "GESTORBEN" in x and "BEENDET" in x, "Spielprotokoll schreibt mit")
+	Protokoll.pruefung = false; Protokoll.ordner = "user://protokoll/"
+	for i in range(0, 9):
+		arena_("hainfurt", Vector2(300, 300)); M.over_t = -1; Game.s.flags["pro_done"] = true; Game.s.quests = {}
+		for k in range(1, i + 1): Game.s.quests["main" if k == 1 else "main%d" % k] = -1
+		if i < 8: Game.s.quests["main" if i == 0 else "main%d" % (i + 1)] = 0
+		M.dialog.open = false; W.cine = null; M.rueckblick(); ok(M.dialog.open and M.dialog.lines.all(func(q): return not "rec_" in q and not "q_main" in q), "Rückblick %d: %s" % [i, M.dialog.lines]); M.dialog.open = false
 func turm_test() -> void:
 	in_cine = true
 	var p := arena_("hainfurt", Vector2(20 * 16 + 8, 5 * 16 + 14)); Game.s.quests = {"main": -1, "main8": -1}; Game.s.flags["pro_done"] = true; W.load_map("hainfurt", p.position); p = W.player; step(5)

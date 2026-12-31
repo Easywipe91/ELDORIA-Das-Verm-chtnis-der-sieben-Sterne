@@ -1,6 +1,7 @@
 # Entwicklungsstand 2.5.1
 
 **2.6.0:** Perfekter Block (späte Parade betäubt, wirft Geschosse zurück, nächster Hieb doppelt). Eigene Wirkung für vier Schwerter. Alle 14 Bosse: Betäubung lässt nur begrenzt Schaden zu, bei 16 % Leben ein letztes Aufbäumen; Dorngar, Zephar, Veyra, Morvath und Lunara gegen Tricks gesichert. Fünf Arten Elitegegner ab dem Waldtempel. Feuer verbrennt Gras, Eis hält auf Nassen länger, Funken springen weiter. Fünf Begegnungen unterwegs (`begegnung.gd`), nicht während Geschichte. Sternenturm nach dem Ende (`turm.gd`, Lauf in `s.turm`, Bestwert in `s.turm_best`).
+Neues Logo (E mit Stern) für Fenster und Exe (`tools/logo/`). Spielprotokoll (`protokoll.gd`): schreibt nur lokal nach `user://protokoll/`, Einstellungen → Spielprotokoll zeigen. Rückblick beim Laden nach acht Stunden Pause.
 Geprüft: `--test`, `--neu` (Turm bis Stockwerk 32, Speichern im Lauf), Kapitel 2 bis 8, Nebenquests, Nebentempel. Bekannt: Der Prüfspieler bleibt in Kapitel 7 manchmal an der Schleierbrücke hängen (auch vor 2.6.0). Nicht prüfbar: echter Controller, Klang, Windows-Start.
 
 **2.5.1:** Rückmeldungen zu 2.5.0.

@@ -411,6 +411,7 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	if soak >= 1: n -= 1; soak -= 1
 	if opts.get("cold", false) and Game.gear("warm") <= 0 and not has("frost_boots"): chill = 2.0
 	Game.s.hp = maxi(0, int(Game.s.hp) - n)
+	if not Protokoll.aus(): Protokoll.treffer(n, _wer(from, opts))
 	charge = 0
 	knock = d * 190
 	vel = Vector2.ZERO
@@ -430,7 +431,13 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	if Game.s.hp <= 0: set_state(S.DEAD); world.player_died()
 	return "hit"
 
+## Name des Angreifers fürs Spielprotokoll
+func _wer(from: Vector2, opts: Dictionary) -> String:
+	var best := 26.0; var wer := "Geschoss" if opts.get("shot", false) else "Falle " + String(opts.get("el", ""))
+	for e in world.foes(): if e is Enemy and e.position.distance_to(from) < best: best = e.position.distance_to(from); wer = e.id + ("/" + e.elite if e.elite != "" else "")
+	return (world.boss.id + " (Fernangriff)" if best == 26.0 and is_instance_valid(world.boss) else wer.strip_edges())
 func _perfekt(from: Vector2, opts: Dictionary) -> String:
+	Protokoll.paraden += 1
 	knock = Vector2.ZERO; bump = 0.2; inv = 0.22; konter = 1.8; frisch = false; geblockt = 0
 	Sfx.play("block"); Sfx.play("save", 0); world.freeze = 0.09; world.shake(3); Controls.rumble(0.5, 0.6, 0.14); Game.stat("parry"); Game.stat("block")
 	if Game.items[Game.s.shield].stats.has("star"): Game.s.mp = minf(Game.s.max_mp, Game.s.mp + 4)

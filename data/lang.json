@@ -6867,6 +6867,22 @@
   "Letztes Aufbäumen: Ausweichen!",
   "A final fury: dodge!"
  ],
+ "protokoll": [
+  "Spielprotokoll zeigen",
+  "Show play log"
+ ],
+ "rec_titel": [
+  "Was bisher geschah:",
+  "The story so far:"
+ ],
+ "rec_jetzt": [
+  "Dein nächster Schritt:",
+  "Your next step:"
+ ],
+ "rec_vor": [
+  "Ein Stern fiel auf Hainfurt, und Morvath nahm Mira mit.",
+  "A star fell on Hainfurt, and Morvath took Mira away."
+ ],
  "n_weg_jaro": [
   "Jaro",
   "Jaro"

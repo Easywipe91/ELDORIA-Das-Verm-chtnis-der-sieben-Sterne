@@ -1050,6 +1050,7 @@ func _ice(dt: float) -> void:
 			for q in props: if q.type == "brazier": q.light_up(false)
 
 func enemy_died(e) -> void:
+	if e == boss: Protokoll.sieg()
 	if e.has_meta("weg") and is_instance_valid(weg_) and weg_.besiegt(e): return
 	if turm and turm.besiegt(e): return
 	if e.has_meta("nr"):
@@ -1128,6 +1129,7 @@ func musik() -> String:
 	return m.music_n if m.has("music_n") and Game.is_night() else m.music
 
 func player_died() -> void:
+	Protokoll.tod()
 	if turm: Sfx.music(""); turm.gefallen(); return
 	Sfx.music(""); Sfx.jingle("j_over"); died.emit()
 

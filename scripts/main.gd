@@ -46,6 +46,7 @@ func title() -> void:
 	playing = false
 	world.replay = ""
 	hud.visible = false
+	Protokoll.schluss()
 	# Nächtliches Hainfurt als Kulisse
 	Game.new_state()
 	Game.s.clock = 22.0
@@ -56,6 +57,7 @@ func title() -> void:
 	menu.close(); menu.in_game = false; menu.push("title")
 	Sfx.music("title"); Sfx.ambience("")
 
+func _notification(was: int) -> void: if was == NOTIFICATION_WM_CLOSE_REQUEST: Protokoll.schluss()
 func _physics_process(dt: float) -> void: if auto_step: step(dt)
 
 func step(dt: float) -> void:
@@ -92,6 +94,7 @@ func step(dt: float) -> void:
 		if Controls.just("inventory"): menu.push("inv"); return
 		if Controls.just("map"): menu.push("map"); return
 	world.tick(dt)
+	Protokoll.tick(get_process_delta_time(), world.goal_seen)
 
 ## Ein Bildwechsel beginnt dort, wo das Schwarz schon ist
 var hold := 0.0
@@ -124,12 +127,14 @@ func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
 	hud.visible = true
 	menu.close()
 	menu.in_game = true
+	Protokoll.ort(m)
 	world.load_map(m, pos)
 	world.player.face = dir
 	hud.bark = []
 	world.story.dark_start()
 	hud.show_area(Game.maps[m].area)
 	if world.arena and world.boss:
+		Protokoll.kampf(world.boss.id)
 		hud.ghost_hp = world.boss.hp
 		dialog.start("", ["intro_" + world.boss.id], [])
 		Sfx.play("roar")
@@ -170,19 +175,34 @@ func _cmd(c: String, a: int) -> void:
 			Game.s.diff = a % 10
 			Game.slot = a / 10
 			menu.close(); menu.intro_i = 0; menu.push("intro")
-		"intro_done": do_fade(func(): Game.s.clock = 18.6; enter("haus0", Vector2(160, 100)); Game.save_game(); Game.toast.emit(Game.t("hint_controls")), 1.1)      # das letzte Bild bleibt stehen, bis es schwarz ist
+		"intro_done": do_fade(func(): Game.s.clock = 18.6; Protokoll.beginn(true); enter("haus0", Vector2(160, 100)); Game.save_game(); Game.toast.emit(Game.t("hint_controls")), 1.1)      # das letzte Bild bleibt stehen, bis es schwarz ist
 		"continue": _load(Game.last_slot())
 		"load": _load(a)
 		"retry": _load(Game.slot)
 		"to_menu": do_fade(title)
-		"quit": get_tree().quit()
+		"quit": Protokoll.schluss(); get_tree().quit()
 
 func _load(i: int) -> void:
 	world.replay = ""
 	do_fade(func():
 		if not Game.load_game(i): title(); return
+		var pause := Time.get_unix_time_from_system() - FileAccess.get_modified_time(Game.path(i)) if FileAccess.file_exists(Game.path(i)) else 0.0
+		Protokoll.beginn(false)
 		Game.s.hp = maxi(int(Game.s.hp), mini(8, int(Game.s.max_hp)))
-		enter(Game.s.map, Vector2(Game.s.pos[0], Game.s.pos[1])))
+		enter(Game.s.map, Vector2(Game.s.pos[0], Game.s.pos[1]))
+		if pause > PAUSE: rueckblick())
+
+## Was bisher geschah: nach längerer Pause zwei Sätze zur Geschichte und das nächste Ziel
+const PAUSE := 8 * 3600.0
+func rueckblick() -> void:
+	if dialog.open or world.cine or world.arena or Turm.laeuft() or not Game.flag("pro_done"): return
+	var letztes := "rec_vor"
+	for i in range(1, 9):
+		var q := "main" if i == 1 else "main%d" % i
+		if Game.quest(q) == "done": letztes = "rec_" + q
+	var z := [Game.t("rec_titel") + " " + Game.t(letztes)]; var g: Dictionary = Game.goal()
+	if g.has("t"): z.append(Game.t("rec_jetzt") + " " + Game.t(g.t))
+	dialog.start("", z, [])
 
 func _after_talk(acts: Array) -> void:
 	for a in acts:
