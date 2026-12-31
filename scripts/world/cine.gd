@@ -35,7 +35,7 @@ func start(w: World, i_: String, liste := []) -> void:
 func who(n: String) -> Puppet:
 	if puppets.has(n): return puppets[n]
 	var p: Puppet = null
-	if n == "kael": p = Puppet.new(Game.kael()); p.position = world.player.position; p.face = world.player.face; world.player.visible = false
+	if n == "kael": p = Puppet.new(Game.kael()); p.position = world.player.position; p.face = Actor.four(world.player.face); world.player.visible = false
 	elif world.mate and world.mate.id == n: p = Puppet.new(n); p.position = world.mate.position; p.face = world.mate.face; world.mate.visible = false
 	else:
 		for q in world.props: if q.type == "npc" and q.key == n: p = Puppet.new("dog" if n.begins_with("dog") else Game.npcs[n].look); p.position = q.position + Vector2(0, -2); p.face = q.face; q.visible = false; p.src = q; break

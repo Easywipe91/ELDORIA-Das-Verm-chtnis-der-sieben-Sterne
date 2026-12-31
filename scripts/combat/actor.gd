@@ -72,6 +72,12 @@ func _exit_tree() -> void:
 
 func dir_row() -> int: return 1 if face.y < 0 else (0 if face.y > 0 else 2)
 func hurt_rect() -> Rect2: return Rect2(position.x - hw, position.y - 14 - z, hw * 2, 14)
+## Eine von acht Richtungen. Achsen sind exakt, Schrägen haben die Länge 1. Hält die alte Richtung etwas länger fest, damit das Bild an der Grenze nicht flackert.
+static func acht(v: Vector2, keep := Vector2.ZERO) -> Vector2:
+	if v == Vector2.ZERO: return keep if keep != Vector2.ZERO else Vector2.DOWN
+	if keep != Vector2.ZERO and absf(keep.angle_to(v)) < PI / 8 + 0.12: return keep
+	var i := posmod(roundi(v.angle() / (PI / 4)), 8)
+	return [Vector2(1, 0), Vector2(1, 1).normalized(), Vector2(0, 1), Vector2(-1, 1).normalized(), Vector2(-1, 0), Vector2(-1, -1).normalized(), Vector2(0, -1), Vector2(1, -1).normalized()][i]
 static func four(v: Vector2, keep := Vector2.ZERO) -> Vector2:
 	if v == Vector2.ZERO: return keep if keep != Vector2.ZERO else Vector2.DOWN
 	if keep != Vector2.ZERO and absf(absf(v.x) - absf(v.y)) < 0.25 and keep.dot(v) > 0.3: return keep

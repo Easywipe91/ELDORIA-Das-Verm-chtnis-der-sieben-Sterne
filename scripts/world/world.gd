@@ -1043,7 +1043,7 @@ func player_died() -> void: Sfx.music(""); Sfx.jingle("j_over"); died.emit()
 func try_push(p: Player, v: Vector2, dt: float) -> void:
 	var tl := Vector2i(floori((p.position.x + p.face.x * 9) / 16), floori((p.position.y - 4 + p.face.y * 8) / 16))
 	var b = solids.get(tl)
-	if b == null or b.type != "block" or v == Vector2.ZERO or v.normalized().dot(p.face) < 0.9 or b.slide != Vector2.ZERO or solved: push_t = 0; return
+	if b == null or b.type != "block" or v == Vector2.ZERO or p.face.x * p.face.y != 0 or v.normalized().dot(p.face) < 0.9 or b.slide != Vector2.ZERO or solved: push_t = 0; return
 	push_t += dt
 	if push_t < 0.28: return
 	push_t = 0

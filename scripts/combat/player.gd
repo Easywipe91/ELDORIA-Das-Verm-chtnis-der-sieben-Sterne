@@ -72,7 +72,7 @@ func _init() -> void:
 	geraet = Enemy.waffe_neu(15); geraet.visible = false; add_child(geraet)
 	add_child(blade)
 	worn = Sprite2D.new()       # Schild: auf dem Rücken, beim Blocken vor dem Körper
-	worn.texture = Game.tex("sprites/worn"); worn.hframes = 6; worn.vframes = 5; worn.centered = false
+	worn.texture = Game.tex("sprites/worn"); worn.hframes = 10; worn.vframes = 5; worn.centered = false
 	worn.offset = Vector2(-16, -31)
 	add_child(worn)
 	trail = Node2D.new()
@@ -154,11 +154,18 @@ func _assist(v: Vector2, dt: float) -> void:
 				move(side.normalized() * SPEED * 0.7 * dt)
 				return
 
+## Blick in acht Richtungen. Beim Loslassen von zwei Tasten kommt oft kurz nur noch eine an: dann bleibt die Schräge stehen.
+var schraeg_t := 0.0
+func _dreh(v: Vector2, dt: float) -> void:
+	var n := acht(v, face)
+	schraeg_t = schraeg_t + dt if n != face and face.x * face.y != 0 and n.dot(face) > 0.6 else 0.0
+	if schraeg_t == 0.0 or schraeg_t > 0.06: face = n; schraeg_t = 0.0
+
 func _move(dt: float) -> void:
 	var charging := charge > 0.0
 	rennt = Controls.held("dodge") and not charging and not Controls.held("aim") and world.push_t <= 0.0 and Controls.vec().length() > 0.5
 	var v := _steer(dt, SPEED * (0.62 if charging else (1.4 if rennt else 1.0)))
-	if v != Vector2.ZERO and not charging and not Controls.held("aim"): face = four(v, face)
+	if v != Vector2.ZERO and not charging and not Controls.held("aim"): _dreh(v, dt)
 	world.try_push(self, v, dt)
 	var full: bool = not w().is_empty() and charge >= charge_need()
 	if charging and not Controls.held("attack"):
@@ -205,6 +212,9 @@ func hit_rect() -> Rect2:
 		return Rect2(c - Vector2(q, q), Vector2(q, q) * 2)
 	var wd: float = w().width + (6.0 if mode == "charged" else 0.0)
 	var m := c + face * (5 + r / 2.0)
+	if face.x * face.y != 0:      # schräg: Quadrat mit gleicher Fläche
+		var q := sqrt((r + 4) * wd * 1.5)
+		return Rect2(m - Vector2(q, q) / 2, Vector2(q, q))
 	var sz := Vector2(r + 4, wd * 1.5) if face.x != 0 else Vector2(wd * 1.5, r + 4)
 	return Rect2(m - sz / 2, sz)
 
@@ -225,7 +235,7 @@ func _attack(dt: float) -> void:
 
 func _block(dt: float) -> void:
 	var v := _steer(dt, 38)
-	if v != Vector2.ZERO and not Controls.held("aim"): face = four(v, face)     # mitdrehen, sonst zeigt der Schild ins Leere
+	if v != Vector2.ZERO and not Controls.held("aim"): _dreh(v, dt)     # mitdrehen, sonst zeigt der Schild ins Leere
 	if not Controls.held("shield"): set_state(S.MOVE)
 	elif Controls.just("dodge") and dodge_cd <= 0: _start_dodge(Controls.vec())
 	elif buffer > 0 and not w().is_empty(): buffer = 0; _swing("slash")
@@ -394,21 +404,26 @@ func hold_up(id: String) -> void: got_icon = id; face = Vector2.DOWN; vel = Vect
 
 ## Hieb fürs Auge: ausholen, durchziehen, nachschwingen. Winkel der Klinge zur Blickrichtung; jeder zweite Hieb läuft als Rückhand.
 const AUS := -2.2
-const DURCH := 1.9
-## Handpunkte (x, Höhe) je Blick (vorn, hinten, Seite) und Pose, dieselben Werte wie HAND in tools/stil2/rig.py
+## Handpunkte (x, Höhe) je Blick (vorn, hinten, Seite, schräg vorn, schräg hinten) und Pose, dieselben Werte wie HAND in tools/stil2/rig.py und HQ in schraeg.py
 const HAND := [[[6.4, 14.2], [7.8, 10.6], [1.8, 5.4], [-3.4, 6.0], [-4.8, 8.6], [0.6, 6.2], [0.3, 4.6], [6.4, 14.6], [-4.8, 7.8]],
 	[[-6.6, 9.6], [-7.8, 12.4], [-1.6, 18.6], [4.8, 17.0], [6.0, 11.8], [-0.6, 18.0], [-0.4, 16.8], [-6.6, 15.4], [6.0, 11.0]],
-	[[-5.6, 13.6], [5.4, 18.2], [10.6, 11.4], [9.8, 8.8], [8.0, 7.2], [9.4, 12.4], [9.6, 7.6], [-4.6, 15.2], [7.2, 7.8]]]
-const POSEN := [-2.2, -1.3, -0.05, 0.95, 1.9]      # Klingenwinkel der gezeichneten Posen (kael*_hieb.png, rig.py hieb)
-const POSEN_SEITE := [-2.2, -1.3, -0.2, 0.35, 0.7]
-## Beim Aufladen hält er das Schwert hoch: Klingenwinkel von vorn, von hinten, von der Seite
-func _auf() -> float: return -1.95 if absf(face.x) > absf(face.y) else (-2.5 if face.y > 0 else -0.65)
+	[[-5.6, 13.6], [5.4, 18.2], [10.6, 11.4], [9.8, 8.8], [8.0, 7.2], [9.4, 12.4], [9.6, 7.6], [-4.6, 15.2], [7.2, 7.8]],
+	[[-6.2, 14.0], [4.2, 12.2], [6.6, 9.8], [1.0, 6.4], [-5.6, 8.2], [5.2, 10.6], [5.4, 7.0], [-6.2, 14.8], [-5.4, 7.8]],
+	[[-7.2, 11.2], [-4.8, 17.2], [5.6, 17.4], [8.0, 13.8], [7.8, 10.2], [5.6, 16.8], [7.4, 13.6], [-6.4, 15.2], [7.6, 10.4]]]
+const POSEN := [[-2.2, -1.3, -0.05, 0.95, 1.9], [-2.2, -1.3, -0.05, 0.95, 1.9], [-2.2, -1.3, -0.2, 0.35, 0.7], [-2.2, -1.2, -0.05, 0.95, 1.9], [-2.2, -1.3, -0.05, 0.45, 1.15]]      # Klingenwinkel der gezeichneten Posen (kael*_hieb.png, rig.py hieb)
+## Ansicht zu einer Richtung: 0 vorn, 1 hinten, 2 Seite, 3 schräg vorn, 4 schräg hinten
+static func blick(v: Vector2) -> int:
+	if v.x * v.y != 0: return 3 if v.y > 0 else 4
+	return 1 if v.y < 0 else (0 if v.y > 0 else 2)
+## Beim Aufladen hält er das Schwert hoch: Klingenwinkel je Ansicht
+const AUF := [-2.5, -0.65, -1.95, -2.53, -1.41]
+func _auf() -> float: return AUF[blick(face)]
 func hieb_k() -> float:
 	var ab: float = active()[0]
 	var bis: float = active()[1] * 0.85
 	return 1.0 - pow(1.0 - clampf((t - ab) / (bis - ab), 0, 1), 2.2)
 ## Von der Seite endet der Hieb vorn unten, die Klinge zeigt schräg nach vorn und kreuzt nie die Beine
-func _durch() -> float: return 0.7 if absf(face.x) > absf(face.y) else DURCH
+func _durch() -> float: return POSEN[blick(face)][4]
 func klinge() -> float:
 	var m := -1.0 if face.x < 0 else 1.0
 	if state == S.ATTACK and mode != "slash":      # Sprungdrehung, der Wirbel macht zwei; endet mit dem Schlag nach vorn
@@ -427,7 +442,7 @@ var gelandet := false
 func _pose(kl: float) -> int:
 	var wk := wrapf((kl - face.angle()) * (-1.0 if face.x < 0 else 1.0), -PI, PI)
 	var f := 0
-	var posen: Array = POSEN_SEITE if absf(face.x) > absf(face.y) else POSEN
+	var posen: Array = POSEN[blick(face)]
 	for i in 5: if absf(posen[i] - wk) < absf(posen[f] - wk): f = i
 	return f
 
@@ -446,7 +461,7 @@ func _visual() -> void:
 			if mode != "slash":
 				var ende: float = active()[1] - 0.04
 				if t < 0.05: f = 7 + int(halte > 0.5)
-				elif t < ende: f = 5; dr = four(Vector2.from_angle(kl))
+				elif t < ende: f = 5; dr = acht(Vector2.from_angle(kl))
 				else: f = 6
 				hub = sin(clampf((t - 0.05) / (ende - 0.05), 0, 1) * PI) * (9.0 if mode == "charged" else 4.0)
 				vorstoss = lerpf(-1.5, 3.0, clampf((t - 0.05) / (ende - 0.05), 0, 1)) * clampf((swing_time() + 0.04 - t) / 0.1, 0, 1)
@@ -478,24 +493,24 @@ func _visual() -> void:
 	var trag := state == S.MOVE and not zielt and moving and charge > 0.0 and not w().is_empty()      # Klinge erhoben: eigene Laufbilder
 	var lauf: bool = state == S.MOVE and not zielt and moving and rennt and not trag and world.push_t <= 0.06
 	if hiebbild and state == S.MOVE: f = 7 if halte <= 0.02 else (8 if halte > 0.9 else _pose(klinge()))
-	var acht: bool = trag or lauf or hiebbild      # Blätter mit nur acht Bildern
-	var look := Game.tex("sprites/" + Game.kael() + ("_hieb" if hiebbild else ("_laden" if trag else ("_rennen" if lauf else ""))))
+	var row := blick(dr)
+	var look := Game.tex("sprites/" + Game.kael() + ("_schraeg" if row > 2 else "_hieb" if hiebbild else "_laden" if trag else "_rennen" if lauf else ""))
 	if spr.texture != look:
-		for q in [spr, cast_]: if is_instance_valid(q): q.frame = 0; q.texture = look; q.hframes = 9 if hiebbild else 16 if trag else (8 if acht else Game.FIG)
-	var row := 1 if dr.y < 0 else (0 if dr.y > 0 else 2)
-	spr.frame_coords = Vector2i(f if hiebbild else (f - 1 + (8 if trag and halte > 0.5 else 0) if acht else f), row)
+		for q in [spr, cast_]: if is_instance_valid(q): q.frame = 0; q.texture = look; q.vframes = 2 if row > 2 else 3; q.hframes = 64 if row > 2 else 9 if hiebbild else 16 if trag else 8 if lauf else Game.FIG
+	if row > 2: spr.frame_coords = Vector2i(55 + f if hiebbild else (30 + f + (16 if halte > 0.5 else 0) if trag else 38 + f if lauf else f), row - 3)      # alles in einem Blatt, siehe tools/stil2/schraeg.py
+	else: spr.frame_coords = Vector2i(f if hiebbild else (f - 1 + (8 if trag and halte > 0.5 else 0) if trag or lauf else f), row)
 	spr.scale.x = -1 if dr.x < 0 else 1
 	spr.rotation = (PI / 2 if state == S.DEAD else 0.0)
 	visible = state in [S.DEAD, S.HURT, S.ATTACK] or inv <= 0 or fmod(inv, 0.12) < 0.08
 	# Schild
 	var blk := state == S.BLOCK
 	worn.visible = Game.s.shield != "" and not state in [S.DODGE, S.DEAD]
-	worn.frame_coords = Vector2i(row + (3 if blk else 0), {"shield": 0, "mirror_shield": 2, "steel_shield": 3, "star_shield": 4}.get(Game.s.shield, 1))
+	worn.frame_coords = Vector2i((row + (3 if blk else 0)) if row < 3 else (row + 3 + (2 if blk else 0)), {"shield": 0, "mirror_shield": 2, "steel_shield": 3, "star_shield": 4}.get(Game.s.shield, 1))
 	worn.scale.x = spr.scale.x
-	worn.show_behind_parent = row == 1 if blk else row == 0 or row == 2 and not "_cape" in Game.kael()
+	worn.show_behind_parent = row in [1, 4] if blk else row in [0, 3] or row == 2 and not "_cape" in Game.kael()
 	var auf := 0.0      # Schild wippt mit dem Oberkörper
 	if f in range(1, 9): auf = ([0.0, 1.0, 0.0, -1.0] if lauf else [0.0, 0.5, 0.0, -0.5])[(f - 1) % 4]
-	elif f > 22: auf = -0.5 if ((f - 23) % 4 != 0 if row == 2 else (f - 23) % 4 == 2) else 0.0
+	elif f > 22: auf = -0.5 if ((f - 23) % 4 != 0 if row >= 2 else (f - 23) % 4 == 2) else 0.0
 	worn.position = (-dr * bump * 22 if blk else Vector2(dr.x * 0.5 if lauf else 0.0, -z)) + Vector2(0, auf - hub) + face * vorstoss
 	var full: bool = not w().is_empty() and charge >= charge_need()
 	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
@@ -516,7 +531,7 @@ func _visual() -> void:
 		var pose: int = f if hiebbild else 7 + int(halte > 0.5)
 		var hd: Array = HAND[row][pose]
 		blade.position = Vector2(hd[0] * spr.scale.x, -hd[1] - hub) + face * vorstoss
-		blade.show_behind_parent = row == 1 and pose in [1, 2, 3, 5, 6]
+		blade.show_behind_parent = row == 1 and pose in [1, 2, 3, 5, 6] or row == 4 and pose in [1, 2, 3, 4, 5, 6, 8]
 		faust.position = blade.position; faust.rotation = blade.rotation; faust.show_behind_parent = blade.show_behind_parent
 		if row == 2: worn.show_behind_parent = true      # Schwertarm liegt vor dem Schild
 		blade.modulate = Color(1.5, 1.7, 2.0) if full or mode != "slash" and state == S.ATTACK else Color.WHITE

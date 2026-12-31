@@ -1891,6 +1891,23 @@ func neu_test() -> void:
 	var gz := func() -> int: return int(Game.all_true(Game.npcs.gerlind.get("show", []))) + int(Game.all_true(Game.npcs.gerlind_i.get("show", [])))
 	Game.s.quests["main2"] = 0; Game.set_flag("lawine"); Game.set_flag("sc_k2_huette"); ok(gz.call() == 1, "Gerlind nach der Huettenszene nur einmal da")
 	Game.s.quests["main2"] = 1; ok(gz.call() == 1, "Gerlind spaeter nur einmal da")
+	# Acht Richtungen: Blick, Bild, Treffer, Schild, Schuss
+	for q in [["right", "down", Vector2(1, 1)], ["right", "up", Vector2(1, -1)], ["left", "down", Vector2(-1, 1)], ["left", "up", Vector2(-1, -1)]]:
+		var pq := arena_(); Game.give("sword"); Game.s.weapon = "sword"; Game.give("iron_shield"); Game.s.shield = "iron_shield"; var dq: Vector2 = q[2].normalized(); var nm: String = q[0] + "/" + q[1]
+		pq.position = Vector2(160, 100); step(12, [q[0], q[1]])
+		ok(pq.face.distance_to(dq) < 0.01 and pq.spr.vframes == 2 and pq.spr.frame_coords.y == (0 if dq.y > 0 else 1) and (pq.spr.scale.x > 0) == (dq.x > 0), "blickt schräg " + nm)
+		step(2, [q[0]]); step(20); ok(pq.face.distance_to(dq) < 0.01, "bleibt schräg stehen, wenn eine Taste etwas später losgelassen wird " + nm)
+		pq.position = Vector2(160, 100); pq.set_state(Player.S.MOVE); W.age = -99
+		var eq := W.spawn("guard", pq.position + dq * 22); eq.st = "rest"; eq.tm = 9; eq.inv = 0; eq.face = dq; var hinten := W.spawn("guard", pq.position - dq * 26); hinten.st = "rest"; hinten.tm = 9; hinten.inv = 0
+		var hv: float = eq.hp; var hh: float = hinten.hp; tap("attack"); step(14)
+		ok(eq.hp < hv, "Hieb trifft schräg " + nm); ok(hinten.hp == hh, "Hieb trifft nicht nach hinten " + nm)
+		eq.queue_free(); hinten.queue_free(); step(30); pq.face = dq; pq.inv = 0; step(4, ["shield"])
+		ok(pq.take_hit(1, pq.position + dq * 12) == "block", "Schild hält schräg " + nm); step(30, ["shield"]); pq.inv = 0; pq.face = dq
+		ok(pq.take_hit(1, pq.position - dq * 12) == "hit", "Schild hält schräg nicht nach hinten " + nm); step(90); pq.face = dq
+		Game.give("fire"); Game.s.item = "fire"; Game.s.mp = 20; pq.item_cd = 0; tap("item"); var sh = W.ents.get_children().filter(func(o): return o is Shot and o.mine)
+		ok(not sh.is_empty() and sh[0].v.normalized().distance_to(dq) < 0.02, "Zauber fliegt schräg " + nm); W.clear_shots()
+	ok(Actor.acht(Vector2(1, 0.2)) == Vector2.RIGHT and Actor.acht(Vector2(0.1, -1)) == Vector2.UP, "gerade Richtungen bleiben exakt")
+	ok(Actor.acht(Vector2(1, 0.48), Vector2.RIGHT) == Vector2.RIGHT and Actor.acht(Vector2(1, 0.48), Vector2(1, 1).normalized()) != Vector2.RIGHT, "Blick flackert an der Grenze nicht")
 	# Rennen: gehaltenes Ausweichen
 	M.enter("duenenmeer", Vector2(19 * 16, 14 * 16)); step(5); for e_ in W.foes(): e_.position = Vector2(-900, -900)
 	W.player.inv = 9.0; step(30, ["right"]); var v1: float = W.player.vel.length(); step(40, ["right", "dodge"]); ok(W.player.rennt and W.player.vel.length() > v1 * 1.25, "Rennen ist schneller als Gehen (%d zu %d)" % [W.player.vel.length(), v1])

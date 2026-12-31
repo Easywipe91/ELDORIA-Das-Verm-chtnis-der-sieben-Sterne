@@ -1,5 +1,5 @@
 """Kaels Schilde (worn.png) und die Lichtpfeile. Spalten: Rücken von vorn, von hinten, von der Seite; Block vorn, hinten, Seite. Zeilen: fünf Schilde."""
-import figuren as fg,puppe,tiere,os
+import figuren as fg,puppe,tiere,os,schraeg
 from rig import *
 from PIL import Image
 AUS="assets/hd/sprites/";HO=ramp5("5c341c","8c5830","c89458");ST=ramp5("3c4868","7c88a8","c0cce0");GO=ramp5("9c6018","e0a830","ffe070")
@@ -25,8 +25,15 @@ def worn():
             if c==4: flaeche(s,a,Sh-3.6)
             if c==5: kante(s,a,5.6,Sh-4,1)
             z.append(raster(s.z,2))
+        # schräg: Rücken von vorn und von hinten, Block von vorn und von hinten
+        for h,cx,cy,k,m in((0,-3.0,-3.6,0,.74),(1,-1.5,-3.9,1,.84),(0,3.4,-4.8,2,.84),(1,4.2,-2.8,3,.8)):
+            q=schraeg.neu("",0,0);q.h=h;q.ri=h;q.z=Puppe();q.st=[];q.dx=0;q.dy=-.6 if k>1 else 0;q.haende=[];g=(.09 if k in(0,3) else -.09)
+            q._w=lambda P,cx=cx,m=m,g=g,y0=Sh+cy:[(x*m+cx,y+x*g) for x,y in P]
+            flaeche(q,a,Sh+cy)
+            if k==1: del q._w;q.schal(0)
+            z.append(raster(q.z,2))
         Z.append(np.concatenate(z,1))
-    Image.fromarray(np.concatenate(Z,0)).save(AUS+"worn.png",optimize=True)
+    W=np.concatenate(Z,0);Image.fromarray(W).save(AUS+"worn.png",optimize=True);Image.fromarray(W[::2,::2]).save("assets/sprites/worn.png")
 def pfeil(art,i):
     puppe.W,puppe.H,puppe.S=28,16,8;z=tiere.T();y=6;f=sin(i*pi/2);L=[["1c58c0","48a8f8","a8ecff","ffffff"],["b06808","f0b020","ffec80","ffffff"],["3870c0","78c0f0","d0f4ff","ffffff"]][art];sp=[["2868d0","58b4f8","a8ecff"],["c07810","f8c030","fff0a0"],["4888d0","90d0f8","e0faff"]][art]
     for k,(o,l) in enumerate(((0,12.6),(2.1,8.6),(-2.1,9.4))): z.L([(-1-(k>0)*1.5,y+o*.5),(-l*.6,y+o+f*.5*(1 if k%2 else -1)),(-l-f*.6,y+o*1.2-f*.6)],[1.5-(k>0)*.5,1-(k>0)*.3,.2],sp,rund=.6,kontur=False,schatten=0,ton=-.05)
