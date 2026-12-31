@@ -67,7 +67,10 @@ func _strike() -> void:
 	tint.a = 0; Sfx.play("spin"); world.shake(3)
 	world.fx("ring", position + aim * 24)
 	if to_p().length() < REACH and (to_p().normalized().dot(aim) > 0.2 or to_p().length() < 16):
-		if pl().take_hit(int(d.damage) + 1, position, {}) == "block": world.fx("spark", pl().position + pl().face * 10 + Vector2(0, -10)); stun(3.8); return
+		if pl().take_hit(int(d.damage) + 1, position, {}) == "block":
+			world.fx("spark", pl().position + pl().face * 10 + Vector2(0, -10))
+			if phase == 1 or int(Game.s.diff) == 0 or pl().perfekt: stun(3.8); return      # ab Phase 2 zählt nur noch der perfekte Block
+			pl().knock = to_p().normalized() * 230; denied += 1; Sfx.play("no")
 	go("rest", 0.7)
 
 func on_phase() -> void: modulate.a = 1

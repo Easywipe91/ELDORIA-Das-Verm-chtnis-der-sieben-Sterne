@@ -77,6 +77,6 @@ func tick(dt: float) -> void:
 
 func take(dmg: int, from: Vector2, _kb: float, how: String) -> String:
 	if not alive or inv > 0: return ""
-	if how == "light" and st == "gaze" and absf(from.x - position.x) < 27: stun([3.4, 3.0, 2.7][phase - 1])
+	if how == "light" and st == "gaze" and tm < [2.0, 1.7, 1.45][phase - 1] - 0.4 and absf(from.x - position.x) < 27: stun([3.4, 3.0, 2.7][phase - 1])
 	elif st != "stun": return deny(from)
 	return hurt(dmg)

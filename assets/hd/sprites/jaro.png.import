@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bd7wlu4lbmykq"
+path="res://.godot/imported/jaro.png-f97e70a9e3217931de7e336a5d0ef168.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/jaro.png"
+dest_files=["res://.godot/imported/jaro.png-f97e70a9e3217931de7e336a5d0ef168.image"]
+
+[params]
+

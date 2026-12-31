@@ -60,10 +60,10 @@ func play(n: String, vary := 0.06) -> void:
 
 ## Gemurmel beim Sprechen: jede Figur hat ihre Stimmlage und ihre eigene Tonhöhe.
 const VOICES := {
-	"tief": ["brom", "ulf", "borin", "torben", "orlan", "boreas", "doran", "korb", "malik", "veit"],
+	"tief": ["brom", "ulf", "borin", "torben", "orlan", "boreas", "doran", "korb", "malik", "veit", "jaro"],
 	"alt": ["eldrin", "fiete", "friedl", "oskar", "greta", "orwin", "alma", "alma2", "magus", "trude", "moosbart", "jafar"],
-	"kind": ["fynn", "finn", "ida", "lasse", "pip", "lumi", "timo", "mika", "keno", "kett", "nym", "cirrus"],
-	"frau": ["lina", "berta", "gerlind", "elira", "hilda", "liora", "seren", "aeris", "samira", "asha", "pyra", "zahra", "talia", "edda", "sella", "taria", "selene", "maren", "nara", "enna", "mira", "elenya", "maga", "hanne", "rosa", "halima", "wanda", "ilse", "koenigin"],
+	"kind": ["fynn", "finn", "ida", "lasse", "pip", "lumi", "timo", "mika", "keno", "kett", "nym", "cirrus", "pim"],
+	"frau": ["lina", "berta", "gerlind", "elira", "hilda", "liora", "seren", "aeris", "samira", "asha", "pyra", "zahra", "talia", "edda", "sella", "taria", "selene", "maren", "nara", "enna", "mira", "elenya", "maga", "hanne", "rosa", "halima", "wanda", "ilse", "koenigin", "wilma", "kira"],
 	"dunkel": ["fuerst", "mordain", "schattenkael"], "geist": ["shademage"]}
 func voice(npc: String) -> void:
 	if not Game.set_.get("voice", true): return

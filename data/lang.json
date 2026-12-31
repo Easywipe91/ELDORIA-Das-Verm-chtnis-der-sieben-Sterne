@@ -2216,16 +2216,16 @@
   "Wooden Sword"
  ],
  "id_sword": [
-  "Deine erste Klinge.",
-  "Your first blade."
+  "Deine erste Klinge. Leicht und ehrlich.",
+  "Your first blade. Light and honest."
  ],
  "i_iron_sword": [
   "Eisenschwert",
   "Iron Sword"
  ],
  "id_iron_sword": [
-  "Stärker und weiter.",
-  "Stronger, longer."
+  "Wucht: Jeder dritte Treffer betäubt.",
+  "Impact: every third hit stuns."
  ],
  "i_shield": [
   "Holzschild",
@@ -2312,8 +2312,8 @@
   "Star Blade"
  ],
  "id_star_blade": [
-  "Geschmiedet aus dem Licht der sieben Sterne.",
-  "Forged from the light of the seven stars."
+  "Jeder Treffer gibt Magie zurück. Besiegte Gegner heilen dich manchmal.",
+  "Every hit restores magic. Defeated foes sometimes heal you."
  ],
  "i_moonflower": [
   "Mondblume",
@@ -2472,8 +2472,8 @@
   "Star Sword"
  ],
  "id_star_sword": [
-  "Geschmiedet aus Sternensplittern.",
-  "Forged from star shards."
+  "Funken springen auf Gegner in der Nähe über, auf nasse noch weiter.",
+  "Sparks leap to nearby foes, and even further to wet ones."
  ],
  "i_spice": [
   "Gewürzbeutel",
@@ -2664,8 +2664,8 @@
   "Sun Blade"
  ],
  "id_sun_blade": [
-  "Aufgeladen schießt sie einen Lichtbogen. Stark gegen Schatten.",
-  "Charged, it fires an arc of light. Strong against shadow."
+  "Setzt Gegner in Brand. Aufgeladen schießt sie einen Lichtbogen. Stark gegen Schatten.",
+  "Sets foes ablaze. Charged, it fires an arc of light. Strong against shadows."
  ],
  "i_star_bow": [
   "Sternenbogen",
@@ -3984,16 +3984,16 @@
   "Hit each hand with the earth hammer while it lies on the ground. When both break, the head falls."
  ],
  "tip_zephar": [
-  "Landet er auf einem Podest, gleite mit gehaltenem Ausweichen hinüber und schlag zu.",
-  "When he lands on a platform, hold dodge to glide across and strike."
+  "Frisch gelandet steht er unter Strom. Warte, bis die Blitze verlöschen, dann schlag zu.",
+  "Freshly landed, he crackles with lightning. Wait until it fades, then strike."
  ],
  "tip_veyra": [
-  "Benutze den Schattenmantel und schlag zu, solange du ein Schatten bist.",
-  "Use the shadow cloak and strike while you are a shadow."
+  "Nur in Schattengestalt dringst du durch den Schleier. Leuchtet er rosa, ist er zu dicht.",
+  "Only in shadow form can you pass the veil. While it glows pink it is too dense."
  ],
  "tip_morvath": [
-  "Hebt er das Schwert, halte im letzten Moment den Schild davor. Dann ist er offen.",
-  "When he raises his sword, bring up your shield at the last moment. Then he is open."
+  "Fang seinen schweren Hieb mit dem Schild ab. Später zählt nur der perfekte Block: Schild erst im letzten Moment heben.",
+  "Catch his heavy blow with your shield. Later only a perfect block will do: raise it at the last moment."
  ],
  "tip_vaelkor": [
   "Sammle alle gefallenen Sterne ein. Ihr Licht bricht seine Schatten.",
@@ -6858,6 +6858,138 @@
  "boots_leer": [
   "Die Stiefel verlieren ihre Kraft. Schnell ans Ufer!",
   "The boots are losing their power. Quick, to the shore!"
+ ],
+ "tip_block": [
+  "Tipp: Schild erst im letzten Moment heben, das betäubt den Angreifer!",
+  "Tip: raise your shield at the last moment to stun the attacker!"
+ ],
+ "tip_zorn": [
+  "Letztes Aufbäumen: Ausweichen!",
+  "A final fury: dodge!"
+ ],
+ "n_weg_jaro": [
+  "Jaro",
+  "Jaro"
+ ],
+ "n_weg_pim": [
+  "Pim",
+  "Pim"
+ ],
+ "n_weg_wilma": [
+  "Wilma",
+  "Wilma"
+ ],
+ "n_weg_kira": [
+  "Kira",
+  "Kira"
+ ],
+ "weg_hilfe": [
+  "„Hilfe! Diebe!“",
+  "'Help! Thieves!'"
+ ],
+ "weg_dank": [
+  "Der Händler winkt dir zu.",
+  "The merchant waves at you."
+ ],
+ "weg_ruft": [
+  "„Mamaaa!“",
+  "'Mamaaa!'"
+ ],
+ "weg_stern": [
+  "Eine Sternschnuppe!",
+  "A shooting star!"
+ ],
+ "weg_aus": [
+  "Der Stern ist erloschen.",
+  "The star has gone out."
+ ],
+ "weg_gold": [
+  "Ein Goldschleim! Schnapp ihn dir!",
+  "A golden slime! Catch it!"
+ ],
+ "weg_fort": [
+  "Der Goldschleim ist entwischt.",
+  "The golden slime got away."
+ ],
+ "weg_los": [
+  "Duell!",
+  "Duel!"
+ ],
+ "weg_jaro1": [
+  "Hinter dir! Nein, hinter mir! Überall!",
+  "Behind you! No, behind me! Everywhere!"
+ ],
+ "weg_jaro2": [
+  "Weg sind sie! Meine Knie zittern noch, aber die Ware ist heil.",
+  "They're gone! My knees are still shaking, but the goods are safe."
+ ],
+ "weg_jaro3": [
+  "Hier, das hätten sonst die da bekommen. Bei dir ist es besser aufgehoben.",
+  "Here, those thugs would have had it otherwise. It's in better hands with you."
+ ],
+ "weg_jaro4": [
+  "Falls du meinen Esel siehst: Er war schneller weg als ich.",
+  "If you see my donkey: he was gone faster than I was."
+ ],
+ "weg_pim1": [
+  "Ich hab einen Käfer verfolgt, und dann war Mama weg. Bringst du mich hin?",
+  "I was following a beetle, and then Mama was gone. Will you take me to her?"
+ ],
+ "weg_pim_n": [
+  "Sie war im Norden, glaube ich.",
+  "She was to the north, I think."
+ ],
+ "weg_pim_s": [
+  "Sie war im Süden, glaube ich.",
+  "She was to the south, I think."
+ ],
+ "weg_pim_o": [
+  "Sie war im Osten, glaube ich.",
+  "She was to the east, I think."
+ ],
+ "weg_pim_w": [
+  "Sie war im Westen, glaube ich.",
+  "She was to the west, I think."
+ ],
+ "weg_pim2": [
+  "Mama! Der Käfer war sooo groß! Und er da hat ein Schwert!",
+  "Mama! The beetle was sooo big! And he has a sword!"
+ ],
+ "weg_wilma1": [
+  "Pim? Pim! Hast du einen Jungen mit gelbem Halstuch gesehen?",
+  "Pim? Pim! Have you seen a boy with a yellow scarf?"
+ ],
+ "weg_wilma2": [
+  "Pim! Ich habe überall gesucht. Danke, dass du auf ihn aufgepasst hast.",
+  "Pim! I looked everywhere. Thank you for watching over him."
+ ],
+ "weg_wilma3": [
+  "Ab jetzt wird an der Hand gegangen. Auch bei Käfern.",
+  "From now on we hold hands. Even around beetles."
+ ],
+ "weg_kira1": [
+  "Du trägst dein Schwert, als könntest du damit umgehen. Beweis es! Bis einer nicht mehr mag.",
+  "You carry that sword like you know how to use it. Prove it! Until one of us has had enough."
+ ],
+ "weg_kira2": [
+  "So angeschlagen? Nein. Iss was, dann kämpfen wir.",
+  "In that state? No. Eat something, then we'll fight."
+ ],
+ "weg_kira3": [
+  "Autsch. Gut, sehr gut! Das Preisgeld gehört dir. Beim nächsten Mal gewinne ich.",
+  "Ouch. Good, very good! The prize money is yours. Next time I'll win."
+ ],
+ "weg_kira4": [
+  "Genug! Ich will dich besiegen, nicht begraben. Heb den Schild später, dann erwischst du mich.",
+  "Enough! I want to beat you, not bury you. Raise your shield later, then you'll catch me."
+ ],
+ "weg_kira5": [
+  "Ich übe jetzt. An einem Baum. Der schlägt nicht zurück.",
+  "I'm training now. On a tree. It doesn't hit back."
+ ],
+ "weg_kira6": [
+  "Wir sehen uns unterwegs, Schwertträger.",
+  "See you on the road, swordbearer."
  ],
  "look_sternesse": [
   "Blaues Feuer. Es ist kalt, bis man hineinfasst.",

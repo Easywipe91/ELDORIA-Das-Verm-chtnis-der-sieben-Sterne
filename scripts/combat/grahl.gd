@@ -7,7 +7,7 @@ func setup() -> void:
 	shadow = 0; kind = 1
 	position = Vector2(160, 84)
 
-func up() -> bool: return st in ["rise", "gape", "spit", "stun", "dying", "sleep"]
+func up() -> bool: return st in ["rise", "gape", "spit", "stun", "dying", "sleep", "zorn"]
 func eye() -> Vector2: return position + Vector2(0, -48)
 func hurt_rect() -> Rect2: return Rect2(position.x - 19, position.y - 60, 38, 62) if up() else Rect2(-99, -99, 1, 1)
 

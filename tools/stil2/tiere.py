@@ -53,6 +53,9 @@ def d_glut(z,i,b,h):
 def d_wolke(z,i,b,h):
     for x,y,r in((-b*.72,h*.42,2.4),(b*.72,h*.42,2.4),(-b*.4,h*.84,2.2),(b*.4,h*.82,2.2)): z.E(x,y,r,r*.85,["8898c8","c0d0f0","f0f6ff","ffffff"],rund=1.8,schatten=.2)
 variante("iceslime","slime",f=["204888","3c84c8","7cc4f0","c0f0ff","ffffff"],deko=d_eis);variante("emberslime","slime",f=["601008","b02c10","f06820","ffb040","fff0a0"],deko=d_glut);variante("cloudslime","slime",f=["6c80b8","a0b8e0","d8e4f8","ffffff","ffffff"],deko=d_wolke)
+def d_krone(z,i,b,h):
+    z.A([(-2.9,h*.9),(-3.3,h+2.6),(-1.5,h+1.3),(0,h+3.4),(1.5,h+1.3),(3.3,h+2.6),(2.9,h*.9)],["a86810","e8b030","ffe880","fffbe0"],rund=.8,ton=.05);z.P(0,h+1.2,1,1,"d03050")
+variante("goldslime","slime",f=["7c4408","c88818","f8c838","ffec90","fffbe0"],deko=d_krone)
 # ------------------------------------------------------------ Wölfe
 @wesen("wolf",28,17,3,F=["14101f","2a2540","484068","70689c","a49cc8"],e="ff4838")
 def wolf(z,i,F,e,eis=0):

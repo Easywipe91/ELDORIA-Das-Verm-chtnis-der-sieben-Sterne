@@ -75,14 +75,14 @@ func on_phase() -> void: ice = true
 
 func take(dmg: int, from: Vector2, _kb: float, how: String) -> String:
 	if not alive or inv > 0: return ""
-	if how == "fire" and ice:
+	if how == "fire" and ice and st != "zorn":
 		ice = false
 		tint.a = 0
 		Sfx.play("boom")
 		world.fx("boom", eye())
 		inv = 0.3
 		return "hit"
-	if how == "time" and not ice: stun(3.4); return hurt(3)
+	if how == "time" and not ice and st != "zorn": stun(3.4); return hurt(3)
 	if st != "stun": return deny(from)
 	return hurt(dmg)
 

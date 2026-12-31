@@ -2,6 +2,7 @@ class_name Zephar extends Boss
 ## Sturmfürst. Landet auf einem Eckpodest und lädt sich auf. Kael muss hinübergleiten und zuschlagen.
 const PERCH := [Vector2(56, 62), Vector2(264, 62), Vector2(56, 142), Vector2(264, 142)]
 var perch := 0
+var geladen := 0.0          # frisch gelandet steht er unter Strom
 var goal := Vector2(160, 70)
 
 func setup() -> void:
@@ -46,9 +47,10 @@ func tick(dt: float) -> void:
 			elif n > 0:
 				if fmod(anim, 0.6) < dt: world.thorn(pl().position, 0.7)
 				if tm <= 0: world.gale = Vector2.ZERO; go("idle", 0.5)
-		"land": if position.distance_to(goal) < 3: position = goal; go("perched", 5.4 - phase * 0.5); Sfx.play("charge", 0)
+		"land": if position.distance_to(goal) < 3: position = goal; go("perched", 5.2 - phase * 0.5); geladen = 1.1; world.fx("ring", position); Sfx.play("charge", 0)
 		"perched":
-			tint = Color(1, 1, 0.5, 0.35 if fmod(tm, 0.24) < 0.12 else 0.0)
+			geladen = maxf(0, geladen - dt)
+			tint = Color(0.5, 0.7, 1, 0.7 if fmod(anim, 0.08) < 0.04 else 0.3) if geladen > 0 else Color(1, 1, 0.5, 0.35 if fmod(tm, 0.24) < 0.12 else 0.0)
 			if tm <= 0:
 				tint.a = 0; Sfx.play("boom"); world.wave(position, 90)
 				for i in 8: world.shoot("bolt", position + Vector2(0, -14), Vector2.from_angle(i * TAU / 8) * 80, 1, false)
@@ -64,6 +66,9 @@ func on_phase() -> void: world.gale = Vector2.ZERO
 
 func take(dmg: int, from: Vector2, _kb: float, how: String) -> String:
 	if not alive or inv > 0: return ""
+	if st == "perched" and geladen > 0 and how in ["slash", "charged", "spin"]:
+		if from.distance_to(position) < 44: world.einschlag("bolt", position + Vector2(0, -16)); pl().take_hit(1, position, {"block": false})
+		return deny(from)
 	if st == "perched" and how in ["slash", "charged", "spin", "hammer"]: stun(3.8); return hurt(dmg)
 	if st != "stun": return deny(from)
 	return hurt(dmg)

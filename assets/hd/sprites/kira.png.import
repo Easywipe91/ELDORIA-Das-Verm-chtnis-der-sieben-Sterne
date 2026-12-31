@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://qorxcfhdhbf7"
+path="res://.godot/imported/kira.png-387bc9d215ff95c7d52efbdd1a6d5554.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/kira.png"
+dest_files=["res://.godot/imported/kira.png-387bc9d215ff95c7d52efbdd1a6d5554.image"]
+
+[params]
+

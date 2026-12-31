@@ -12,7 +12,7 @@ func _ready() -> void: run.call_deferred()
 func run() -> void:
 	M = get_parent(); W = M.world
 	seed(12345)
-	Controls.use_bot = true
+	Controls.use_bot = true; World.elite_an = false; Begegnung.an = false
 	get_tree().physics_interpolation = false
 	Game.save_dir = "user://test%d_" % OS.get_process_id()
 	var keep := Game.set_.duplicate(true)
@@ -50,6 +50,7 @@ func run() -> void:
 	if a.has("--ton"): await ton_test()
 	if a.has("--lade"): await lade_test()
 	if a.has("--fuss"): fuss_liste()
+	if a.has("--neu"): v26_test()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -731,6 +732,7 @@ func later() -> void:
 		p = arena_(bi[1], Vector2(160, 140)); W.load_map(bi[1], Vector2(160, 140)); p = W.player; Game.s.max_hp = 9999; Game.s.hp = 9999
 		var b: Boss = W.boss; var seen := {}
 		for ph in 3:
+			b.zorn_da = true
 			for i in 2000: step(); seen[b.st] = 1
 			b.inv = 0; b.st = "idle"; b.tm = 9
 			if ph == 0: ok(b.take(3, p.position, 0, "slash") == "block", bi[0] + " geschützt"); b.inv = 0
@@ -738,11 +740,11 @@ func later() -> void:
 				"ignar": b.st = "stuck"; b.take(1, p.position, 0, "hook")
 				"kharum":
 					for h in 2: b.hi = h; b.st = "down"; b.tm = 2; b.hammered(b.hpos[h])
-				"morvath": b.position = Vector2(160, 90); b.aim = Vector2.DOWN; p.position = b.position + Vector2(0, 26); p.face = Vector2.UP; p.inv = 0; p.set_state(Player.S.BLOCK); b._strike()
+				"morvath": b.position = Vector2(160, 90); b.aim = Vector2.DOWN; p.position = b.position + Vector2(0, 26); p.face = Vector2.UP; p.inv = 0; p.set_state(Player.S.BLOCK); p.frisch = true; b._strike()
 				"vaelkor":
 					b.stars = [Vector2(40, 140)]; b.go("stars", 9); p.position = Vector2(40, 140); step(2)
-				"veyra": p.shade = 1; b.take(1, p.position, 0, "slash")
-				"zephar": b.st = "perched"; b.take(1, p.position, 0, "slash")
+				"veyra": p.shade = 1; b.dicht = 0; b.take(1, p.position, 0, "slash")
+				"zephar": b.st = "perched"; b.geladen = 0; b.take(1, p.position, 0, "slash")
 			if ph == 0: ok(b.st == "stun", bi[0] + " wird mit der richtigen Mechanik betäubt")
 			b.inv = 0
 			if ph < 2: b.take(int(b.max_hp / 3.0) + 1, p.position, 0, "slash"); ok(b.phase == ph + 2, "%s Phase %d" % [bi[0], ph + 2])
@@ -1716,6 +1718,16 @@ func do_step(g: Dictionary) -> void:
 		"irrweg": travel("wisperwald")
 		"tempel": temple_reached = g.map
 	step(10); while M.dialog.open: tap("interact")
+## Aufbauten für Bilder: nach.elite.<gegner>.<art>.<dx>.<dy>, nach.zorn.<teil>, nach.brand, nach.zaubert, nach.block
+func _nach(q: PackedStringArray) -> void:
+	var p := W.player
+	match q[0]:
+		"weg": W.weg_ = Begegnung.neu(W, q[1]); if q.size() > 2: p.position = W.near_free(W.weg_.ort + Vector2(int(q[2]), int(q[3]))); W.weg_.t = 1.3
+		"stern": W.weg_.t = 0; W.weg_.teil = 1
+		"elite": var e: Enemy = W.spawn(q[1], p.position + Vector2(int(q[3]), int(q[4]))); e.veredeln(q[2])
+		"zorn": W.boss.phase = 3; W.boss.hp = int(W.boss.max_hp * 0.15); p.inv = 99; W.boss._zorn_start(); W.boss.tm -= 2.6 * int(q[1])
+		"brand": for k in W.props.duplicate(): if k.type == "grass" and k.position.distance_to(p.position) < 90: k.entzuenden(); break
+		"block": var e: Enemy = W.spawn(q[1], p.position + Vector2(20, 0)); p.face = Vector2.RIGHT; e.st = "swing"; e.tm = 1; e.struck = true; p.set_state(Player.S.BLOCK); p.frisch = true; p.inv = 0; p.take_hit(1, e.position)
 ## Einzelbilder aus Szenen: SZ="name|karte|x|y|Aktionen,…|Schritte,…;…"
 func bilder() -> void:
 	get_window().mode = Window.MODE_WINDOWED; get_window().size = Vector2i(1280, 720); await get_tree().process_frame; await get_tree().process_frame
@@ -1727,12 +1739,13 @@ func bilder() -> void:
 		for x in a[4].split(",", false):
 			if x.begins_with("zeit:"): Game.s.clock = float(x.substr(5))
 			elif x.begins_with("wetter:"): Game.force_weather = x.substr(7)
-			elif x == "allein" or x == "leer" or x.begins_with("szene:") or x.begins_with("rast"): pass
+			elif x == "allein" or x == "leer" or x.begins_with("szene:") or x.begins_with("rast") or x.begins_with("nach."): pass
 			elif x.begins_with("item:"): Game.give(x.substr(5)); Game.s.item = x.substr(5); Game.s.mp = 20.0; Game.s.max_mp = 20
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
 			else: Game.act(x)
 		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
 		for x in a[4].split(",", false): if x.begins_with("szene:"): M._after_talk(["scene:" + x.substr(6)])
+		for x in a[4].split(",", false): if x.begins_with("nach."): _nach(x.substr(5).split("."))
 		for x in a[4].split(",", false): if x.begins_with("rast"): Game.s.hp = 3; M._after_talk([x])
 		var k := 0
 		if "allein" in a[4]: Game.s.comp = ""; Game.s.guest = ""; if W.mate: W.mate.queue_free(); W.mate = null
@@ -2208,6 +2221,68 @@ func lade_test() -> void:
 		printerr("    Bilder: ", bz)
 
 ## Schreibt die Breite aller Standflächen nach data/foot.json, damit das Spiel sie nicht aus den Bildern messen muss.
+## Neuerungen ab 2.6.0, eigener Lauf mit --neu
+func v26_test() -> void:
+	in_cine = true
+	# 2.6.0: perfekter Block, Klingen, Elemente, Elite, Bosse
+	for sg in [0, 1, 2]:
+		var pb := arena_(); Game.s.diff = sg; pb.face = Vector2.RIGHT; step(40); var sk: Enemy = W.spawn("skeleton", pb.position + Vector2(20, 0)); sk.st = "swing"; sk.tm = 9; sk.struck = true; step(6, ["shield"])
+		pb.inv = 0; ok(pb.take_hit(1, sk.position) == "block" and pb.konter > 0 and sk.st == "stun", "perfekter Block betäubt (Stufe %d)" % sg); var kh := sk.hp; sk.knock = Vector2.ZERO; sk.position = pb.position + Vector2(20, 0); step(12, ["shield"]); sk.inv = 0; tap("attack"); step(14)
+		ok(kh - sk.hp == 4 or not is_instance_valid(sk), "Konterschlag trifft doppelt (Stufe %d)" % sg); if is_instance_valid(sk): sk.queue_free()
+		step(60); step(40, ["shield"]); pb.inv = 0; pb.konter = 0; ok(pb.take_hit(1, pb.position + Vector2(12, 0)) == "block" and pb.konter == 0, "später Block bleibt gewöhnlich (Stufe %d)" % sg)
+	var pk := arena_(); step(40); pk.face = Vector2.RIGHT; W.age = -99; step(3, ["shield"]); W.shoot("arrow", pk.position + Vector2(9, -7), Vector2(-90, 0), 1, false); step(5, ["shield"]); ok(W.ents.get_children().any(func(q): return q is Shot and q.mine and q.v.x > 0), "perfekter Block wirft Geschoss zurück"); W.clear_shots(); for q in W.ents.get_children(): if q is Shot: q.queue_free()
+	var el_ := func(i: String, at: Vector2) -> Enemy: var q: Enemy = W.spawn(i, at); q.hp = 60; q.tm = 9; return q
+	pk = arena_(); W.age = -99; var g1: Enemy = el_.call("mummy", pk.position + Vector2(20, 0)); var g2: Enemy = el_.call("mummy", pk.position + Vector2(48, 0)); Game.give("star_sword"); Game.s.weapon = "star_sword"; pk.face = Vector2.RIGHT; step(4); tap("attack"); step(14); ok(g2.hp < 60, "Sternenschwert: Funken springen über (%d)" % g2.hp)
+	Game.give("sun_blade"); Game.s.weapon = "sun_blade"; g1.position = pk.position + Vector2(20, 0); g1.inv = 0; step(20); tap("attack"); step(14); var b1 := g1.hp; ok(g1.brennt > 0, "Sonnenklinge setzt in Brand"); step(100); ok(g1.hp < b1, "Brand schadet weiter")
+	Game.give("star_blade"); Game.s.weapon = "star_blade"; Game.s.mp = 3.0; g1.position = pk.position + Vector2(20, 0); g1.inv = 0; tap("attack"); step(14); ok(Game.s.mp > 3.9, "Sternenklinge gibt Magie (%.1f)" % Game.s.mp)
+	Game.give("iron_sword"); Game.s.weapon = "iron_sword"; pk.wucht = 2; g1.position = pk.position + Vector2(20, 0); g1.inv = 0; g1.st = "idle"; step(20); tap("attack"); step(12); ok(g1.st == "stun", "Eisenschwert: dritter Treffer betäubt"); step(120); ok(g1.st != "stun", "Betäubung endet")
+	g1.queue_free(); g2.queue_free(); step(2); g1 = el_.call("bandit", pk.position + Vector2(60, 0)); g2 = el_.call("bandit", pk.position + Vector2(84, 0)); g1.nass = 5; g2.nass = 5; g1.take(1, pk.position, 0, "frost"); ok(g1.st == "frozen" and g2.st == "frozen" and g1.tm > 4, "Eis friert nasse Gegner zusammen ein"); g1.inv = 0; var fh := g1.hp; g1.take(4, pk.position, 0, "fire"); ok(fh - g1.hp == 8 and g1.st != "frozen", "Feuer auf Eis: Dampfstoß")
+	pk = arena_("hainfurt", Vector2(270, 200)); Game.set_flag("pro_done"); Game.force_weather = "clear"; Game.raining = false; var gr := Vector2i(17, 13); for k in 4: W.add_prop(Prop.new("grass", gr + Vector2i(k, 0)))
+	W.light_hit(Rect2(Vector2(gr) * 16, Vector2(16, 16)), "fire"); step(260); var verbrannt := W.props.filter(func(q): return q.type == "grass" and q.tile.y == 13 and q.tile.x in range(17, 21) and q.on).size(); ok(verbrannt >= 2, "Gras brennt und steckt Nachbarn an (%d)" % verbrannt); Game.force_weather = ""
+	for ea in Enemy.ELITE:
+		pk = arena_(); Game.s.max_hp = 999; Game.s.hp = 999; W.age = 5; var ew: Enemy = W.spawn("bandit", pk.position + Vector2(70, 0)); var eh := ew.hp; ew.veredeln(ea); step(500); ew.huelle = false; ew.el_t = 9; ew.inv = 0; var nv: int = W.foes().size(); ok(ew.max_hp > eh * 2, "Elite %s hält mehr aus" % ea); ew.take(999, pk.position, 0, "slash"); step(3)
+		ok(not is_instance_valid(ew) or not ew.alive, "Elite %s besiegbar" % ea); if ea == "teilt": ok(W.foes().size() == nv + 1, "Elite teilt sich")
+	for bz in [["dorngar", "t_boss"], ["aion", "c_boss"], ["neryx", "w_boss"], ["ignar", "f_boss"], ["kharum", "p_boss"], ["zephar", "s_boss"], ["veyra", "v_boss"], ["morvath", "m_throne"], ["vaelkor", "m_core"], ["vitra", "k_boss"], ["nefrun", "g_boss"], ["grahl", "n_boss"], ["lunara", "b_boss"], ["astraios", "y_boss"]]:
+		if not Game.maps.has(bz[1]): ok(false, "Bossraum fehlt " + bz[1]); continue
+		pk = arena_(bz[1], Vector2(160, 140)); W.load_map(bz[1], Vector2(160, 140)); pk = W.player; Game.s.max_hp = 9999; Game.s.hp = 9999; var bo: Boss = W.boss; M.dialog.open = false; step(30); bo.zorn_da = true; bo.phase = 1; bo.stun(4.0); var bh := bo.hp; var bn := 0
+		while bo.st == "stun" and bn < 400: step(); bn += 1; bo.inv = 0; if bn % 10 == 0: bo.take(maxi(1, bo.max_hp / 60), pk.position, 0, "slash")
+		ok(float(bh - bo.hp) / bo.max_hp < 0.36 and bo.phase == 1, "%s reißt sich los (%d %%)" % [bz[0], 100 * (bh - bo.hp) / bo.max_hp])
+		bo.zorn_da = false; bo.phase = 3; bo.hp = int(bo.max_hp * 0.17) + 1; bo.stun(4.0); bo.inv = 0; bo.take(int(bo.max_hp * 0.02) + 2, pk.position, 0, "slash"); var za := bo.st == "zorn"; var zh := bo.hp; Game.s.hp = 9999; var zn := 0
+		while bo.st == "zorn" and zn < 900: bo.inv = 0; bo.take(5, pk.position, 0, "slash"); step(); zn += 1
+		ok(za and zn < 900 and bo.hp == zh and Game.s.hp < 9999, "%s bäumt sich auf (%.1f s, %d Treffer)" % [bz[0], zn / 60.0, 9999 - Game.s.hp])
+	# Begegnungen unterwegs
+	for k in Game.maps:
+		if Game.maps[k].has("doors") or not Game.maps[k].has("exits"): continue
+		var na := 0; var gut := 0
+		var ap: Array = Game.maps[k].get("start", [10, 10]); pk = arena_(k, Vector2(ap[0] * 16 + 8, ap[1] * 16 + 12)); Game.s.flags["pro_done"] = true; Game.s.quests["main"] = -1; W.load_map(k, pk.position); pk = W.player
+		if not Begegnung.NIE.has(k) and Game.maps[k].ent.filter(func(q): return q[0] == "enemy").size() >= 3:
+			for ba in Begegnung.ARTEN: for zz in 3:
+				na += 1; var bg := Begegnung.neu(W, ba)
+				if bg: gut += 1; bg.queue_free(); for q in W.props.duplicate(): if q.type == "npc" and q.key.begins_with("weg_"): W.solids.erase(q.tile); W.props.erase(q); q.queue_free()
+				for q in W.foes(): if q.has_meta("weg"): q.alive = false; q.queue_free()
+				step(1)
+			ok(gut >= na - 3, "%s: Platz für Begegnungen (%d/%d)" % [k, gut, na])
+	var los := func(ka: String, ba: String) -> Begegnung:
+		var ap: Array = Game.maps[ka].start; arena_(ka, Vector2(ap[0] * 16 + 8, ap[1] * 16 + 12)); Game.s.flags["pro_done"] = true; Game.s.quests["main"] = -1; W.load_map(ka, W.player.position); Game.s.max_hp = 40; Game.s.hp = 40; W.weg_ = Begegnung.neu(W, ba); step(100); return W.weg_
+	var bw: Begegnung = los.call("sahran", "ueberfall"); var c1: int = Game.s.coins; ok(bw.gegner.size() == 3, "Überfall: drei Räuber"); for q in bw.gegner.duplicate(): q.inv = 0; q.take(999, q.position + Vector2(5, 0), 0, "slash")
+	step(5); ok(bw.teil == 1, "Überfall: Räuber besiegt"); W.player.position = bw.wer.position + Vector2(0, 14); W.player.face = Vector2.UP; step(3); tap("interact"); step(3); while M.dialog.open: tap("interact")
+	step(3); ok(Game.s.coins > c1 and bw.teil == 99, "Überfall: Belohnung vom Händler (+%d)" % (Game.s.coins - c1))
+	bw = los.call("forest", "kind"); c1 = Game.s.coins; W.player.position = bw.wer.position + Vector2(0, 14); W.player.face = Vector2.UP; step(3); tap("interact"); step(3); while M.dialog.open: tap("interact")
+	step(3); ok(bw.teil == 1 and is_instance_valid(bw.kind_), "Kind kommt mit"); W.player.position = bw.ort + Vector2(0, 20); step(8); while M.dialog.open: tap("interact")
+	step(3); ok(Game.s.coins > c1 and bw.teil == 99, "Kind bei der Mutter (+%d)" % (Game.s.coins - c1))
+	bw = los.call("himmel", "stern"); c1 = Game.s.coins; step(80); ok(bw.teil == 2, "Sternschnuppe schlägt ein"); W.player.position = bw.ort; step(4); ok(bw.teil == 99 and Game.s.coins > c1, "Stern eingesammelt (+%d)" % (Game.s.coins - c1))
+	bw = los.call("himmel", "stern"); step(80); step(1500); ok(bw.teil == 99, "Stern erlischt")
+	bw = los.call("forest", "gold"); var gs: Enemy = bw.gegner[0]; W.player.position = gs.position + Vector2(40, 0); var wo := gs.position; step(200); ok(is_instance_valid(gs) and gs.position.distance_to(wo) > 30, "Goldschleim flieht"); for i in 6: if is_instance_valid(gs) and gs.alive: gs.inv = 0; gs.take(9, W.player.position, 0, "slash"); step(12)
+	ok(bw.teil == 99, "Goldschleim erwischt"); bw = los.call("forest", "gold"); W.player.position = bw.ort + Vector2(40, 0); step(1300); ok(bw.teil == 99 and W.foes().filter(func(q): return q.id == "goldslime").is_empty(), "Goldschleim entwischt")
+	for sieg in [true, false]:
+		bw = los.call("forest", "duell"); c1 = Game.s.coins; W.player.position = bw.wer.position + Vector2(0, 14); W.player.face = Vector2.UP; step(3); tap("interact"); step(3); while M.dialog.open: tap("interact")
+		step(3); ok(bw.teil == 1 and bw.gegner.size() == 1, "Duell beginnt")
+		if sieg: bw.gegner[0].inv = 0; bw.gegner[0].take(999, W.player.position, 0, "slash")
+		else: Game.s.hp = 1
+		step(5); while M.dialog.open: tap("interact")
+		step(3); ok(bw.teil == 99 and Game.s.hp >= 40 and (Game.s.coins > c1) == sieg and W.props.any(func(q): return q.key == "weg_kira") and W.foes().filter(func(q): return q.id == "duellant").is_empty(), "Duell %s" % ("gewonnen" if sieg else "abgebrochen, ohne Tod"))
+	in_cine = false
+
 func fuss_liste() -> void:
 	Prop.foot.clear(); start_at(8)
 	for k in Game.maps: arena_(k, Vector2(150, 130)); for q in W.props: q.box()

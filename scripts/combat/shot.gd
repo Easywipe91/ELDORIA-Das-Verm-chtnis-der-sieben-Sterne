@@ -98,7 +98,7 @@ func tick(dt: float) -> void:
 				world.einschlag("lorb", position - Vector2(0, z), 0.6)
 	elif rect().intersects(world.player.hurt_rect()):
 		var r: String = world.player.take_hit(dmg, position, {"block": true, "magic": id in MAGIC, "shot": true, "el": id})
-		if r == "block" and float(Game.items[Game.s.shield].stats.get("mirror", 0)) > 0: mine = true; v = -v * 1.4; dmg += 2; life = 2; Game.stat("reflect")   # Spiegelschild
+		if r == "block" and (world.player.perfekt or float(Game.items[Game.s.shield].stats.get("mirror", 0)) > 0): mine = true; v = -v * 1.4; dmg += 2; life = 2; Game.stat("reflect")   # Spiegelschild
 		elif r != "": _treffer()
 
 func _treffer() -> void:

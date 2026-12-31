@@ -20,7 +20,7 @@ func tick(dt: float) -> void:
 	var up: bool = not st in ["stun", "dying"]
 	z = 6 + sin(anim * 2) * 2 if up else maxf(0, z - 30 * dt)
 	spr.modulate.a = move_toward(spr.modulate.a, 1.0 if not up else 0.45 + 0.13 * lit().size(), dt * 2)
-	if up and lit().size() >= need(): dash = Vector2.ZERO; prey = null; stun(5.2); return
+	if up and st != "zorn" and lit().size() >= need(): dash = Vector2.ZERO; prey = null; stun(5.2); return
 	if up and st != "scythe": position = position.move_toward(goal, (26 + phase * 6) * dt)
 	match st:
 		"sleep": if tm <= 0: go("idle", 0.6)

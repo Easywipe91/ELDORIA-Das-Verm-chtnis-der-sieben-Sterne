@@ -5,7 +5,6 @@ const HOLES := [Vector2(72, 66), Vector2(248, 66), Vector2(72, 146), Vector2(248
 var hole := 4
 var falsch := -1              # zweites Becken mit Blasen, dort taucht sie nicht auf
 var frost := 0                # Eistreffer seit dem Auftauchen
-var genommen := 0             # Schaden in dieser Starre
 func offen() -> bool: return st in ["spit", "wave", "rain", "rest"]
 func braucht() -> int: return 1 if phase == 1 or int(Game.s.diff) == 0 else 2
 
@@ -20,7 +19,7 @@ func setup() -> void:
 
 func eye() -> Vector2: return position + Vector2(0, -30)
 func hurt_rect() -> Rect2: return Rect2(position.x - 15, position.y - 46, 30, 46)
-func up() -> bool: return st in ["rise", "idle", "spit", "wave", "stun", "dying", "rain", "rest"]
+func up() -> bool: return st in ["rise", "idle", "spit", "wave", "stun", "dying", "rain", "rest", "zorn"]
 
 func tick(dt: float) -> void:
 	boss_tick(dt)

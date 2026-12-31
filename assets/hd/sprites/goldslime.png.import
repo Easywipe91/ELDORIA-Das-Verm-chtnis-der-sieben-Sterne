@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dshj3j46k8vir"
+path="res://.godot/imported/goldslime.png-8ebe860655e751f81f61a99b61cec3b4.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/goldslime.png"
+dest_files=["res://.godot/imported/goldslime.png-8ebe860655e751f81f61a99b61cec3b4.image"]
+
+[params]
+

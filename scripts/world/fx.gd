@@ -67,6 +67,9 @@ func tick(dt: float) -> void:
 	elif type == "burst":
 		queue_redraw()
 		if t > 0.38: queue_free()
+	elif type == "zack" or type == "licht":
+		queue_redraw()
+		if t > (0.2 if type == "zack" else 0.45): queue_free()
 	elif type == "beam":
 		queue_redraw()
 		if t > 0.42: queue_free()
@@ -143,6 +146,13 @@ func _draw() -> void:
 	if type == "ring":
 		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.6))
 		draw_arc(Vector2.ZERO, 10 + t * 75, 0, TAU, 32, Color(1, 0.9, 0.7, 1 - t * 2.8), 3)
+	elif type == "zack":      # Blitz zum nächsten Gegner
+		var pts := PackedVector2Array([Vector2.ZERO]); var n := maxi(2, int(vel.length() / 8))
+		for i in range(1, n): pts.append(vel * i / n + vel.normalized().orthogonal() * randf_range(-5, 5))
+		pts.append(vel); draw_polyline(pts, Color(0.4, 0.6, 1, 0.5), 4); draw_polyline(pts, Color(0.92, 0.97, 1), 1.5)
+	elif type == "licht":      # Sternenlicht fließt zu Kael
+		var zu: Vector2 = world.player.position + Vector2(0, -10) - position; var u := t / 0.45
+		for i in 4: draw_circle(zu * clampf(u * 1.3 - i * 0.1, 0, 1) + Vector2.from_angle(i * 1.6 + t * 9) * (1 - u) * 9, 1.4, Color(1, 0.95, 0.65, 1 - u * 0.6))
 	elif type == "ripple":      # leuchtender Ring unter den Gezeitenstiefeln
 		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.5))
 		for i in 2:

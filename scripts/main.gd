@@ -38,7 +38,7 @@ func _ready() -> void:
 	title()
 	if DisplayServer.get_name() != "headless": Game.vorladen()
 	var a := OS.get_cmdline_user_args()
-	if Array(a).any(func(x): return x.begins_with("--o") or x in ["--q", "--hang", "--lade", "--ton", "--fuss", "--reise", "--bilder", "--s", "--atlas", "--trailer"]) or a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
+	if Array(a).any(func(x): return x.begins_with("--o") or x in ["--q", "--hang", "--lade", "--ton", "--fuss", "--neu", "--reise", "--bilder", "--s", "--atlas", "--trailer"]) or a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
 		auto_step = false
 		add_child(load("res://tests/runner.gd").new())
 
@@ -198,6 +198,7 @@ func _after_talk(acts: Array) -> void:
 			"race": world.start_race()
 			"scene": world.play_scene(p[1])
 			"rast": _rast(p[1])
+			"weg": if is_instance_valid(world.weg_): world.weg_.nach(p[1])
 			"heim": do_fade(func(): enter(heim[0], heim[1], heim[2]); Game.save_game(), 0.4)
 			"defend": world.story.start_fight(p[1])
 			"goto": _leave(p[1], Vector2(int(p[2]) * 16 + 8, int(p[3]) * 16 + 12), Vector2.UP if p.size() < 5 else Puppet.DIR[p[4]])

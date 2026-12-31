@@ -71,7 +71,7 @@ func on_phase() -> void: shards = 2 + phase; ray = Vector2.ZERO; world.drop("man
 func take(dmg: int, from: Vector2, _kb: float, how: String) -> String:
 	if not alive or inv > 0: return ""
 	if st == "stun": return hurt(dmg)
-	if shards > 0 and how in ["light", "nova"]:
+	if shards > 0 and st != "zorn" and how in ["light", "nova"]:
 		shards -= 1; inv = 0.25; flash = 0.08; Sfx.play("coin")
 		for i in 4: world.fx("spark", position + Vector2(randf_range(-30, 30), randf_range(-46, -10)))
 		if shards == 0: ray = Vector2.ZERO; stun(4.4)

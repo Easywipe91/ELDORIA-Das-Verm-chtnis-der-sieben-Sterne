@@ -70,7 +70,7 @@ func tick(dt: float) -> void:
 		"stun":
 			tint = Color(0.85, 0.92, 1, 0.3 if fmod(anim, 0.2) < 0.1 else 0.0)
 			if tm <= 0: tint.a = 0; _shuffle(); for i in 5: at[i] = at[real]
-			if tm <= 0: go("idle", 1.0)
+			if tm <= 0: inv = 1.3; go("idle", 1.0)
 	if light: light.enabled = st == "stun"; light.energy = 0.35
 	queue_redraw()
 
@@ -80,6 +80,7 @@ func take(dmg: int, from: Vector2, _kb: float, _how: String) -> String:
 	if not alive or inv > 0: return ""
 	if st == "stun": return hurt(dmg)
 	if st == "sleep": return ""
+	if st == "zorn": return deny(from)
 	if pick == real:
 		for i in 5: if i != real and not gone[i]: world.fx("poof", at[i] + Vector2(0, -20))
 		stun(4.4); return hurt(dmg)

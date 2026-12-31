@@ -3366,5 +3366,33 @@
     "do": []
    }
   ]
+ },
+ "weg_jaro": {
+  "look": "jaro",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
+ },
+ "weg_pim": {
+  "look": "pim",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
+ },
+ "weg_wilma": {
+  "look": "wilma",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
+ },
+ "weg_kira": {
+  "look": "kira",
+  "rules": [],
+  "show": [
+   "flag:nie"
+  ]
  }
 }

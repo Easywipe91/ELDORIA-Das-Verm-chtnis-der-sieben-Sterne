@@ -333,6 +333,11 @@ fig("mika",P(("1c1820","3c3040","645464","988898"),("345c74","5890ac","98cce0"),
 fig("halima",P(("a83c20","dc6c34","f8a858","ffe0a0"),("3c2c64","644c9c","a088d4"),("a87c28","e8c048","fff4a0"),skin=("70442c","a87048","dca878")),LD,LU,LS_)
 fig("wanda",P(("6c1c2c","b03444","e8606c","ffb0a8"),("2c4054","4c6c88","88acc4"),("c0a038","f0d868","fffcc0")),LD,LU,LS_)
 fig("ilse",P(("a090b8","ccc0e0","f0e8fc","ffffff"),("4c3870","7c60a8","b89ce0"),("e09030","ffc860","fff0b0")),LD|AP,LU,LS_)
+# Leute unterwegs (Begegnungen)
+fig("jaro",P(("4c3420","7c5830","ac8450","d8b478"),("5c3c1c","946430","cc9c54"),("a83020","d85838","f89868")),LD|AP,LU,LS_)
+fig("pim",P(("7c3410","b85c1c","e89040","ffc878"),("2c6c4c","48a070","90d8a0"),("d8a020","f8d048","fff098")),LD,LU,LS_)
+fig("wilma",P(("6c2c10","a4501c","d88040","f8b878"),("34588c","5488c0","98c4ec"),("a87830","dcac50","f8dc90")),LD|AP,LU,LS_)
+fig("kira",P(("5c1420","a02430","e05048","ff9c80"),("28304c","445078","7c8cb8"),("1c7c84","38b0b0","90e8dc")),LD,LU,LS_)
 fig("trude",P(("a8a4b0","d4d0d8","f4f0f4","ffffff"),("7c4c60","a87c90","d8b0c0"),("5c7850","8cac78","c4dcac")),LD|AP,LU,LS_)
 fig("alma2",P(("a8b0c0","d4d8e4","f4f8ff","ffffff"),("3c4870","6474a8","a0b0dc"),("70442c","a87450","dcac80")),LD,LU,LS_)
 # Eigene Gesichter für Leute, die bisher wie jemand anderes aussahen

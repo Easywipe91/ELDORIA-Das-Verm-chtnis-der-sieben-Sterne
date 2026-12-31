@@ -77,7 +77,7 @@ func cast(src: Sprite2D, at: Vector2) -> Sprite2D:
 
 func load_map(i: String, pos: Vector2) -> void:
 	for c in get_children(): c.free()
-	cine = null
+	cine = null; weg_ = null
 	props.clear(); solids.clear(); cover.clear(); gates.clear(); night_lights.clear(); order.clear()
 	fancy = Game.set_.light
 	if i != id: lost_i = 0
@@ -126,6 +126,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	faden = Faden.new(self); over.add_child(faden); glide = Vector2.ZERO
 	feind_i = 0; mehr = []
 	for e in m.ent: _spawn_ent(e)
+	_elite()
 	nacht = Game.is_night(); if nacht: _heimkehrer()
 	scheiben = []
 	if indoor and m.has("home"):      # Fensterscheiben, nachts dunkel
@@ -145,6 +146,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	_verstaerkung()
 	if not arena: Sfx.music(musik())
 	tick_goal()
+	weg_ = Begegnung.wuerfeln(self)
 
 func _spawn_ent(e: Array) -> void:
 	var tl := Vector2i(int(e[2]), int(e[3]))
@@ -182,6 +184,7 @@ func _spawn_ent(e: Array) -> void:
 		"pick": if not Game.flag("pick_" + e[1]) and (e.size() < 7 or Game.check(e[6])): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
 		_: add_prop(Prop.new(e[0], tl, e[1], e.slice(4)))
 
+var weg_: Begegnung            # zufällige Begegnung auf dieser Karte
 var nacht := false
 var scheiben := []
 ## Leute, die nachts in diesem Haus sind
@@ -212,6 +215,14 @@ func _verstaerkung() -> void:
 				if not indoor: f.set_meta("nr", q[2])
 				break
 	mehr = []
+
+## Ab und zu ist unter den Gegnern einer Karte ein Elitegegner
+static var elite_an := true
+func _elite() -> void:
+	if not elite_an or arena or not Game.flag("boss_dorngar") or m.has("sneak") or randf() > [0.16, 0.24, 0.36][int(Game.s.diff)]: return
+	var da := foes().filter(func(e): return e is Enemy and not e.is_mini() and not e.d.ai in ["nest", "sentry", "puppe", "worm", "naga", "gear", "cactus", "snail"] and e.position.distance_to(player.position) > 60)
+	if da.is_empty(): return
+	da.pick_random().veredeln(Enemy.ELITE.keys().pick_random())
 
 func add_prop(p: Prop) -> void:
 	p.world = self
@@ -541,6 +552,7 @@ func tick(dt: float) -> void:
 	cam = _cam_target()   # direkt folgen, sonst zittert die Figur um einen Pixel
 	_apply_cam()
 	_check_exit()
+	if weg_ and is_instance_valid(weg_) and cine == null and not still: weg_.tick(dt)
 	if story and cine == null and not still: story.tick(dt)
 
 func _light_color() -> void:
@@ -716,6 +728,7 @@ func interact() -> void:
 		"fish":
 			if Game.count("rod") == 0: talk.emit("", ["rod_found"], ["give:rod:1", "fish"])
 			else: talk.emit("", [], ["fish"])
+		"npc" when p.key.begins_with("weg_"): weg_.rede(p)
 		"npc":
 			var r := Game.rule_for(p.key)
 			if p.key == "dog_home": Game.stat("feed"); fx("spark", p.position + Vector2(0, -14))
@@ -889,6 +902,7 @@ func strike(r: Rect2, dmg: int, from: Vector2, kb: float, how: String, done: Arr
 		var res: String = e.take(dmg, from, kb, how)
 		if res == "": continue
 		done.append(e)
+		if res == "hit": player.getroffen(e, how)
 		if res == "hit": freeze = 0.045 if how == "slash" else 0.08; shake(1.5 if how == "slash" else 3.0); Controls.rumble(0.3, 0.2, 0.08)
 		else: player.knock = (from - e.position).normalized() * 110
 	for p in props.duplicate():
@@ -916,12 +930,28 @@ func smash(p: Prop) -> void:
 
 func light_hit(r: Rect2, how := "light") -> bool:
 	for p in props.duplicate():
+		if how == "fire" and p.type == "grass" and not p.on and r.grow(2).intersects(Rect2(Vector2(p.tile) * 16, Vector2(16, 16))): p.entzuenden(); continue
 		if how == "fire" and p.type in ["brazier", "iceblock"] and r.grow(3).intersects(Rect2(p.position + Vector2(-8, -18), Vector2(16, 18))):
 			if p.type == "brazier": _ignite(p)
 			else: _clear_tile(p); Sfx.play("grass")
 			return true
 		if p.type == "crystal" and r.grow(3).intersects(Rect2(p.position + Vector2(-7, -24), Vector2(14, 24))): hit_crystal(p); return true
 	return false
+
+## Blitze springen von einem getroffenen Gegner auf die nächsten über
+func funken(von: Actor, dmg: int) -> void:
+	var da := [von]; var ort: Vector2 = von.hurt_rect().get_center(); var nass: bool = von is Enemy and von.ist_nass()
+	for i in (4 if nass else 2):
+		var best = null; var bd := 104.0 if nass else 62.0
+		for e in foes():
+			if e in da or e is Boss or not e.visible: continue
+			var dd: float = e.hurt_rect().get_center().distance_to(ort) * (0.6 if nass and e.ist_nass() else 1.0)
+			if dd < bd: bd = dd; best = e
+		if best == null: break
+		var z: Vector2 = best.hurt_rect().get_center(); var f := fx("zack", ort); f.vel = z - ort
+		da.append(best); best.take(dmg * (2 if best.ist_nass() else 1), ort, 40, "bolt"); ort = z
+	if da.size() > 1: Sfx.play("magic")
+func regnet() -> bool: return not indoor and Game.raining
 
 func hit_crystal(p: Prop) -> void:
 	if p.on or solved: return
@@ -1012,9 +1042,14 @@ func _ice(dt: float) -> void:
 			for q in props: if q.type == "brazier": q.light_up(false)
 
 func enemy_died(e) -> void:
+	if e.has_meta("weg") and is_instance_valid(weg_) and weg_.besiegt(e): return
 	if e.has_meta("nr"):
 		if not Game.s.has("slain"): Game.s["slain"] = {}
 		Game.s.slain[e.get_meta("nr")] = float(Game.s.time)
+	if e is Enemy and e.elite != "":
+		Game.stat("elite"); Sfx.jingle("j_secret"); shake(3); fx("ring", e.position)
+		for i in randi_range(6, 9): drop("coin", e.position)
+		drop(["potion_s", "mana_s", "star_ore", "magic_crystal", "steel", "potion_l"][[0, 0, 1, 1, 2, 3, 3, 4, 5].pick_random()], e.position); drop("heart", e.position)
 	if e is Enemy and not e.is_mini():
 		if randf() < float(e.d.get("chance", 0)) * (1.5 if Game.gear("luck") > 0 else 1.0): drop(e.d.drop, e.position)
 		var d2: Array = e.d.get("drop2", [])

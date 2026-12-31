@@ -1,6 +1,7 @@
 class_name Veyra extends Boss
 ## Hüterin der verlorenen Seelen. Ein Nebelschleier schützt sie: Nur in Schattengestalt dringt Kael hindurch.
 var goal := Vector2(160, 88)
+var dicht := 0.0              # nach dem Erwachen ist der Schleier eine Weile undurchdringlich
 
 func setup() -> void:
 	make_sprite("veyra", 4)
@@ -13,6 +14,7 @@ func veil() -> bool: return not st in ["stun", "dying"]
 
 func tick(dt: float) -> void:
 	boss_tick(dt)
+	dicht = maxf(0, dicht - dt)
 	z = 8 + sin(anim * 2) * 3 if veil() else maxf(0, z - 40 * dt)
 	if veil(): position = position.move_toward(goal, (30 + phase * 8) * dt)
 	match st:
@@ -54,7 +56,7 @@ func tick(dt: float) -> void:
 				go("idle", 0.6)
 		"stun":
 			tint = Color(0.8, 0.8, 1, 0.3 if fmod(anim, 0.2) < 0.1 else 0.0)
-			if tm <= 0: tint.a = 0; go("idle", 0.7)
+			if tm <= 0: tint.a = 0; dicht = 3.5; go("idle", 0.7)
 	if veil() and pl().shade <= 0 and (pl().position + Vector2(0, -6)).distance_to(position + Vector2(0, -12)) < 25: pl().take_hit(1, position, {"block": false})
 	spr.frame = 3 if not veil() else (2 if st in ["souls", "lament", "graves"] else int(anim * 2) % 2)
 	if light: light.enabled = true; light.energy = 0.22; light.color = Color(0.7, 0.5, 1)
@@ -64,7 +66,7 @@ func on_phase() -> void: modulate.a = 1; world.drop("mana_s", world.near_free(Ve
 
 func take(dmg: int, from: Vector2, _kb: float, how: String) -> String:
 	if not alive or inv > 0: return ""
-	if veil() and pl().shade > 0 and how in ["slash", "charged", "spin", "hammer"]: modulate.a = 1; stun(3.8); return hurt(dmg)
+	if veil() and pl().shade > 0 and dicht <= 0 and st != "zorn" and how in ["slash", "charged", "spin", "hammer"]: modulate.a = 1; stun(3.8); return hurt(dmg)
 	if veil(): return deny(from)
 	return hurt(dmg)
 
@@ -73,5 +75,5 @@ func _draw() -> void:
 	draw_set_transform(Vector2(0, -16 - z), 0, Vector2(1, 0.9))
 	if veil(): for i in 9:
 		var a := anim * 1.7 + i * TAU / 9
-		draw_circle(Vector2.from_angle(a) * 28, 6 + 2 * sin(anim * 3 + i), Color(0.55, 0.3, 0.85, 0.4))
+		draw_circle(Vector2.from_angle(a) * 28, 6 + 2 * sin(anim * 3 + i), Color(0.55, 0.3, 0.85, 0.4) if dicht <= 0 and st != "zorn" else Color(0.95, 0.4, 0.75, 0.6))
 		draw_circle(Vector2.from_angle(-a * 0.8) * 24, 4, Color(0.8, 0.6, 1, 0.35))

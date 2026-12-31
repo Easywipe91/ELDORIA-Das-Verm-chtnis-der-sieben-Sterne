@@ -19,7 +19,41 @@ var bare := false
 var shield_spr: Sprite2D
 var waffe: Sprite2D
 var waffen_nr := -1
-const WAFFE := {"skeleton": 0, "guard": 1, "raider": 2, "pirate": 2, "bandit": 2, "clockman": 3, "skyguard": 4, "soulknight": 5, "shadeguard": 5, "shadeling": 5, "wache": 5, "schattenkael": 6, "schatten": 6,
+var brennt := 0.0              # Sonnenklinge und Feuer: Schaden über Zeit
+var brenn_t := 0.0
+var nass := 0.0                # Eis hält länger, Blitze springen weiter
+const TROPF := ["crab", "jelly", "naga"]
+func ist_nass() -> bool: return nass > 0 or d.ai in TROPF or world.regnet() and kind != 2 or world.tile_at(Vector2i((position / 16).floor())) == "~"
+func pariert(von: Vector2) -> void:
+	tint.a = 0; knock = (position - von).normalized() * 120
+	if is_mini() or d.ai in ["gear", "puppe", "sentry"]: return
+	z = 0 if kind != 2 else z; go("stun", 1.7)
+## Elite: leuchtet, hält mehr aus, hat eine Zusatzfähigkeit und lässt Gutes fallen
+const ELITE := {"glut": "ff7828", "frost": "78d0ff", "sturm": "b8ff90", "schild": "ffd860", "teilt": "d878ff"}
+var elite := ""
+var el_t := 2.0
+var huelle := true
+var max_hp := 1
+func veredeln(art: String) -> void:
+	elite = art; d = d.duplicate(); hp = int(ceilf(hp * 2.2)) + 3; max_hp = hp; scale = Vector2(1.2, 1.2); shadow *= 1.1
+	if art == "sturm" and d.has("speed"): d.speed *= 1.35
+	if art == "glut": d["immune"] = "fire"; if d.get("weak", "") == "fire": d.weak = "frost"
+	if art == "frost": d["cold"] = true
+	world.light(position + Vector2(0, -8), Color(ELITE[art]), 0.75, self)
+func _elite(dt: float) -> void:
+	el_t -= dt * (1.4 if elite == "sturm" else 1.0); queue_redraw()
+	if elite == "sturm" and st in ["idle", "rest", "chase", "keep", "side", "after"]: tm -= dt * 0.4
+	if el_t > 0 or not visible or st in ["frozen", "stun"]: return
+	match elite:
+		"glut": el_t = 0.5; if sees() and kind != 2: world.fx("glut", position)
+		"frost":
+			el_t = 4.5
+			if sees(): Sfx.play("magic"); for i in 6: world.shoot("snow", position + Vector2(0, -8), Vector2.from_angle(i * TAU / 6 + anim) * 70, 1, false)
+		"sturm":
+			el_t = 3.6
+			if sees() and to_p().length() > 36: world.fx("poof", position + Vector2(0, -8)); var q := position + to_p().normalized().rotated(randf_range(-0.9, 0.9)) * 30; if world.free_at(q, hw, bh, kind): position = q; world.fx("poof", position + Vector2(0, -8))
+		"schild": el_t = 4.0; if not huelle: huelle = true; world.fx("ring", position); Sfx.play("coin")
+const WAFFE := {"skeleton": 0, "guard": 1, "raider": 2, "pirate": 2, "bandit": 2, "clockman": 3, "skyguard": 4, "soulknight": 5, "shadeguard": 5, "shadeling": 5, "wache": 5, "schattenkael": 6, "duellant": 6, "schatten": 6,
 	"mummy": 7, "mage": 8, "frostmage": 9, "firemage": 10, "windmage": 11, "wraith": 12, "shademage": 12, "archer": 13}      # Zeile im Waffenblatt
 const SCHILD := {"clockman": 1, "skyguard": 2, "soulknight": 3, "shadeguard": 4, "shadeling": 4}
 static func waffe_neu(nr: int) -> Sprite2D:
@@ -33,7 +67,7 @@ func setup(i: String) -> void:
 	d = Game.enemies[i]
 	if int(Game.s.diff) != 1 and d.has("speed"): d = d.duplicate(); d.speed *= [0.88, 1.0, 1.12][int(Game.s.diff)]
 	hp = int(ceilf(d.hp * [0.75, 1.0, 1.35][int(Game.s.diff)] * (1 + 0.5 * int(Game.s.ng))))
-	tm = randf_range(0.4, 1.1)
+	tm = randf_range(0.4, 1.1); max_hp = hp
 	if d.get("flying", false): kind = 2; z = 12
 	if id in HUMAN or d.has("human"): make_sprite(d.get("look", id), 9, 3)
 	elif id == "mini": make_sprite("mini", 3); hw = 9; bh = 9; shadow = 13
@@ -77,6 +111,15 @@ func tick(dt: float) -> void:
 	inv = maxf(0, inv - dt)
 	tm -= dt
 	anim += dt
+	nass = maxf(0, nass - dt)
+	if elite != "": _elite(dt)
+	if brennt > 0:
+		brennt -= dt; brenn_t -= dt
+		if ist_nass(): brennt = 0; world.fx("poof", position + Vector2(0, -10))
+		elif brenn_t <= 0:
+			brenn_t = 0.7; hp -= 1; flash = 0.05; world.einschlag("ember", hurt_rect().get_center() + Vector2(randf_range(-4, 4), 0), 0.55)
+			if hp <= 0: die(); return
+	if st == "stun" and tm <= 0 and not is_mini() and not d.ai in ["guard", "knight", "ghost", "sentry"]: go("idle", 0.2)
 	if st == "frozen":
 		tint = Color(0.6, 0.88, 1, 0.65)
 		if tm <= 0: tint.a = 0; go("idle", 0.3)
@@ -86,6 +129,7 @@ func tick(dt: float) -> void:
 	_visual()
 
 func _touch() -> void:
+	if d.ai == "gold": return
 	if st in ["stun", "gone", "under", "bubble", "frozen", "dizzy", "inhale"] or d.ai == "ghost" and st != "dash": return
 	if hurt_rect().grow(-2).intersects(world.player.hurt_rect()):
 		var r: String = world.player.take_hit(int(d.damage), position, {"block": not st in ["charge", "spin"] and not hazard(), "cold": d.get("cold", false)})
@@ -118,6 +162,27 @@ func _ai_hop(dt: float) -> void:
 			z = sin(clampf(1 - tm / 0.42, 0, 1) * PI) * 13
 			move(aim * d.speed * dt)
 			if tm <= 0: z = 0; go("idle", randf_range(0.35, 0.8))
+
+# Goldschleim: greift nie an, hüpft davon und sucht sich freie Bahn
+func _ai_gold(dt: float) -> void:
+	match st:
+		"idle":
+			z = 0
+			if tm <= 0:
+				if to_p().length() > 96 and hp == max_hp: aim = Vector2.from_angle(randf() * TAU) * 0.4; go("hop", 0.4); return
+				var best := -999.0
+				for i in 12:
+					var v := Vector2.from_angle(i * TAU / 12 + randf() * 0.4); var frei := 0
+					while frei < 4 and world.free_at(position + v * 13 * (frei + 1), 6, 6, 1): frei += 1
+					var wert: float = frei * 12 - v.dot(to_p().normalized()) * 26 + randf() * 8
+					if wert > best: best = wert; aim = v
+				go("hop", 0.42)
+		"hop":
+			z = sin(clampf(1 - tm / 0.42, 0, 1) * PI) * 11
+			move(aim * d.speed * dt)
+			if fmod(anim, 0.15) < dt: world.fx("spark", position + Vector2(0, -5 - z))
+			if tm <= 0: z = 0; go("idle", randf_range(0.1, 0.32))
+		"stun": pass
 
 # Wolf: umkreisen, ducken, anspringen
 func _ai_lunge(dt: float) -> void:
@@ -547,6 +612,14 @@ func take(dmg: int, from: Vector2, kb: float, how: String) -> String:
 	if d.ai == "ghost" and st == "idle": return ""
 	if hazard(): inv = 0.2; Sfx.play("block"); return "block"
 	if st == "shock" and how in ["slash", "charged", "spin"]: world.player.take_hit(1, position, {"block": false}); return ""
+	if elite == "schild" and huelle and how != "bomb": huelle = false; el_t = 4.0; inv = 0.25; Sfx.play("bruch"); world.fx("ring", position); return "block"
+	if d.ai == "gold":
+		dmg = 1; for i in 3: world.drop("coin", position)
+	if how == "fire" and st == "frozen" and not is_mini():      # Hitze auf Eis: Dampfstoß
+		dmg *= 2; st = "idle"; tm = 0.5; tint.a = 0; Sfx.play("bruch")
+		for i in 4: world.fx("poof", position + Vector2.from_angle(i * TAU / 4) * 12 + Vector2(0, -8))
+		for e in world.foes(): if e != self and e is Enemy and e.position.distance_to(position) < 40: e.take(3, position, 90, "dampf"); e.nass = 5.0
+	if how == "bolt" and ist_nass(): dmg = int(ceilf(dmg * 1.5))
 	if how == "frost" and not is_mini() and not d.get("cold", false): dmg = 1
 	if Game.s.weapon == "sun_blade" and how in ["slash", "charged", "spin"] and d.get("weak", "") == "light": dmg = int(dmg * 1.6)
 	if Game.s.weapon == "broken_blade" and how in ["slash", "charged", "spin"]: Game.s.mp = minf(Game.s.max_mp, Game.s.mp + 2)
@@ -567,7 +640,10 @@ func take(dmg: int, from: Vector2, kb: float, how: String) -> String:
 	flash = 0.09
 	tint.a = 0
 	if how in ["hook", "hammer"] and not is_mini() and hp > 0 and kind != 2: go("stun", 1.6 if how == "hook" else 1.0)
-	if how == "frost" and not is_mini() and hp > 0: go("frozen", 3.0); visible = true
+	if how == "fire" and not is_mini() and not ist_nass(): brennt = 2.4; brenn_t = 0.7
+	if how == "frost" and not is_mini() and hp > 0:
+		brennt = 0; var w := ist_nass(); go("frozen", 4.6 if w else 3.0); visible = true
+		if w: for e in world.foes(): if e != self and e is Enemy and not e.is_mini() and e.d.get("immune", "") != "frost" and e.position.distance_to(position) < 46 and e.ist_nass() and not e.st in ["frozen", "gone", "under", "bubble"]: e.brennt = 0; e.go("frozen", 2.6); world.einschlag("frost", e.hurt_rect().get_center(), 0.7)
 	elif not is_mini() and not d.ai in ["naga", "worm"]:
 		knock = (position - from).normalized() * kb
 		if st in ["wind", "crouch", "cast", "dash", "hop"]: z = 0 if kind != 2 else z; go("idle", 0.35)
@@ -580,6 +656,10 @@ func is_mini() -> bool: return d.get("mini", false)
 
 func die() -> void:
 	alive = false
+	if elite == "teilt":
+		for s in [-1, 1]:
+			var k: Enemy = world.spawn(id, world.near_free(position + Vector2(14 * s, 2))); k.inv = 0.4; world.fx("poof", k.position + Vector2(0, -8))
+	elif elite == "frost": world.wave(position, 70)
 	Sfx.play("die")
 	world.fx("poof", position + Vector2(0, -8 - z))
 	Game.s.kills = int(Game.s.kills) + 1
@@ -660,6 +740,12 @@ func _halten(c: int, row: int) -> void:
 func _draw() -> void:
 	super()
 	draw_set_transform(Vector2.ZERO)
+	if elite != "" and visible:
+		var c := Color(ELITE[elite]); var h := hurt_rect().size.y + 8
+		draw_set_transform(Vector2(0, -1), 0, Vector2(1, 0.45)); draw_circle(Vector2.ZERO, 11 + sin(anim * 4), Color(c, 0.3)); draw_arc(Vector2.ZERO, 11 + sin(anim * 4), 0, TAU, 28, Color(c, 0.75), 1.6); draw_set_transform(Vector2.ZERO)
+		for i in 9: var u := fmod(anim * 0.7 + i * 0.111, 1.0); draw_rect(Rect2(cos(i * 2.4 + anim) * 10 - 0.9, -u * (h + 4) - 0.9 - z, 1.8, 1.8), Color(c, 1 - u))
+		if elite == "schild" and huelle: draw_arc(Vector2(0, -h * 0.45 - z), h * 0.5 + 2, 0, TAU, 28, Color(c, 0.55 + 0.2 * sin(anim * 6)), 1.4)
+		var b := 20.0; draw_rect(Rect2(-b / 2 - 1, -h - 9 - z, b + 2, 3.4), Color(0.05, 0.04, 0.1, 0.85)); draw_rect(Rect2(-b / 2, -h - 8.3 - z, b * clampf(float(hp) / max_hp, 0, 1), 2), c)
 	if d.ai in ["sword", "guard"] and st in ["wind", "swing"]:
 		var k := 0.0 if st == "wind" else clampf(1 - tm / 0.16, 0, 1)
 		var a := face.angle() + lerpf(-1.9, 1.45, k) * (-1 if face.x < 0 else 1)      # gleiche Winkel wie im Figurenblatt

@@ -38,6 +38,16 @@ var combo := 0                     # abwechselnd von links und von rechts
 var slash_t := 9.0                 # Zeit seit dem Hieb, Schweif klingt nach
 var bump := 0.0                    # Schild federt nach einem Block
 var rip := 0.0
+## Perfekter Block: Schild im letzten Moment gehoben. Betäubt den Angreifer, wirft Geschosse zurück und macht den nächsten Hieb doppelt stark.
+const FENSTER := [0.26, 0.18, 0.14]      # leicht, normal, schwer
+var schild_aus := 9.0          # Zeit seit dem letzten Senken, gegen Dauertippen
+var frisch := false
+var perfekt := false           # gilt für den Treffer, der gerade geprüft wird
+var konter := 0.0              # so lange ist der Konterschlag bereit
+var konter_hieb := false
+var geblockt := 0              # gewöhnliche Blocks bis zum Hinweis
+var wucht := 0                 # Treffer mit dem Eisenschwert
+var funken_t := 0.0
 var hidden_t := 0.0                # Rauch: Gegner sehen Kael nicht
 var lamp_l: PointLight2D
 var hold_t := 0.0
@@ -95,6 +105,8 @@ func tick(dt: float) -> void:
 	Game.tick_buffs(dt)
 	chill = maxf(0, chill - dt)
 	hidden_t = maxf(0, hidden_t - dt)
+	konter = maxf(0, konter - dt); funken_t = maxf(0, funken_t - dt)
+	if state != S.BLOCK: schild_aus += dt
 	_lamp()
 	shade = maxf(0, shade - dt)
 	_ground()
@@ -193,7 +205,7 @@ func _move(dt: float) -> void:
 		if full and Game.count("spin_scroll") > 0: charge = 0; _swing("spin"); return
 		if dodge_cd <= 0: _start_dodge(v); return
 	if buffer > 0 and not w().is_empty() and not charging: buffer = 0; _swing("slash"); return
-	if Controls.held("shield") and Game.s.shield != "": charge = 0; set_state(S.BLOCK); return
+	if Controls.held("shield") and Game.s.shield != "": charge = 0; frisch = schild_aus > 0.3; schild_aus = 0; set_state(S.BLOCK); return
 	if Controls.just("item"): _use_item()
 	if Controls.just("interact"): world.interact()
 
@@ -202,6 +214,8 @@ func _swing(m: String) -> void:
 	struck = []
 	combo = combo + 1 if slash_t < 0.35 else 0
 	slash_t = 0
+	konter_hieb = konter > 0; konter = 0
+	if konter_hieb: Sfx.play("charge", 0)
 	set_state(S.ATTACK)
 	Sfx.play("swing" if m == "slash" else "spin")
 	if m != "slash":
@@ -230,7 +244,7 @@ func hit_rect() -> Rect2:
 	var sz := Vector2(r + 4, wd * 1.5) if face.x != 0 else Vector2(wd * 1.5, r + 4)
 	return Rect2(m - sz / 2, sz)
 
-func damage() -> int: return int(roundf((w().damage + Game.gear("atk") + (2 if has("whet1") else 0)) * (1.0 if mode == "slash" else w().charge_mult if mode == "charged" else w().spin_mult)))
+func damage() -> int: return (2 if konter_hieb else 1) * int(roundf((w().damage + Game.gear("atk") + (2 if has("whet1") else 0)) * (1.0 if mode == "slash" else w().charge_mult if mode == "charged" else w().spin_mult)))
 
 func _attack(dt: float) -> void:
 	if mode == "spin":          # der Wirbel läuft mit und trifft je Umdrehung einmal
@@ -238,7 +252,7 @@ func _attack(dt: float) -> void:
 		if t > 0.3 and t - dt <= 0.3: struck = []; Sfx.play("spin")
 	else: vel = vel.move_toward(Vector2.ZERO, ACCEL * 0.8 * dt)
 	if vel != Vector2.ZERO: move(vel * dt)
-	if is_active(): world.strike(hit_rect(), damage(), position, w().knock * (1.3 if mode != "slash" else 1.0), mode, struck)
+	if is_active(): world.strike(hit_rect(), damage(), position, w().knock * (1.3 if mode != "slash" or konter_hieb else 1.0), mode, struck)
 	if t >= swing_time() + w().recover:
 		halte = 1.0 - float(combo % 2) if mode == "slash" else 0.0      # dort, wo der Hieb geendet hat
 		set_state(S.MOVE)
@@ -376,6 +390,10 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	var d := position - from
 	d = d.normalized() if d.length() > 0.1 else -face
 	if state == S.BLOCK and opts.get("block", true) and face.dot(-d) > 0.05 and (not opts.get("magic", false) or int(Game.items[Game.s.shield].stats.get("magic", 0)) > 0):
+		perfekt = frisch and t < FENSTER[int(Game.s.diff)]
+		if perfekt: return _perfekt(from, opts)
+		geblockt += 1
+		if geblockt == 4 and not Game.flag("tip_block"): Game.set_flag("tip_block"); Game.toast.emit(Game.t("tip_block"))
 		Sfx.play("block")
 		var sg: Dictionary = Game.items[Game.s.shield].stats
 		knock = d * 90 * (1 - float(sg.get("stab", 0)))
@@ -410,6 +428,31 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 	if Game.gear("time") > 0 and Game.s.hp > 0: world.slow_t = maxf(world.slow_t, 1.5)
 	if Game.s.hp <= 0: set_state(S.DEAD); world.player_died()
 	return "hit"
+
+func _perfekt(from: Vector2, opts: Dictionary) -> String:
+	knock = Vector2.ZERO; bump = 0.2; inv = 0.22; konter = 1.8; frisch = false; geblockt = 0
+	Sfx.play("block"); Sfx.play("save", 0); world.freeze = 0.09; world.shake(3); Controls.rumble(0.5, 0.6, 0.14); Game.stat("parry"); Game.stat("block")
+	if Game.items[Game.s.shield].stats.has("star"): Game.s.mp = minf(Game.s.max_mp, Game.s.mp + 4)
+	var ort := position + face * 11 + Vector2(0, -9)
+	world.fx("ring", position + face * 8); world.einschlag("lorb", ort, 0.9, Color(1.2, 1.1, 0.7))
+	for i in 5: world.fx("spark", ort + Vector2.from_angle(i * TAU / 5) * 9)
+	if not opts.get("shot", false): for e in world.foes(): if e is Enemy and e.position.distance_to(from) < 4: e.pariert(position)
+	return "block"
+
+## Eigene Wirkung jeder Klinge, nach einem Treffer mit Schaden
+func getroffen(e: Actor, how: String) -> void:
+	if not how in ["slash", "charged", "spin"]: return
+	if konter_hieb: world.einschlag("lorb", e.hurt_rect().get_center(), 1.1); world.shake(3)
+	match Game.s.weapon:
+		"iron_sword":      # Wucht: jeder dritte Treffer betäubt
+			wucht += 1
+			if wucht % 3 == 0 and e is Enemy and not e.is_mini() and e.alive: e.go("stun", 0.9); Sfx.play("block"); world.fx("ring", e.position)
+		"star_sword":      # Funken springen auf die Nachbarn über, auf nasse weiter und stärker
+			if funken_t <= 0: funken_t = 0.22; world.funken(e, 2)
+		"sun_blade": if e is Enemy: e.brennt = 3.0
+		"star_blade":      # saugt Sternenlicht
+			Game.s.mp = minf(Game.s.max_mp, Game.s.mp + (1.0 if how == "slash" else 2.5)); world.fx("licht", e.hurt_rect().get_center())
+			if not e.alive and randf() < 0.14: Game.heal(1)
 
 ## Merkt festen Boden. Taut Eis unter Kael, geht es dorthin zurück.
 func _ground() -> void:
@@ -540,7 +583,7 @@ func _visual() -> void:
 	elif f > 22: auf = -0.5 if ((f - 23) % 4 != 0 if row >= 2 else (f - 23) % 4 == 2) else 0.0
 	worn.position = (-dr * bump * 22 if blk else Vector2(dr.x * 0.5 if lauf else 0.0, -z)) + Vector2(0, auf - hub) + face * vorstoss
 	var full: bool = not w().is_empty() and charge >= charge_need()
-	tint = Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
+	tint = Color(1, 0.88, 0.4, 0.5 if fmod(konter, 0.2) < 0.1 else 0.2) if konter > 0 else Color(0.6, 0.85, 1, 0.45 if fmod(charge, 0.16) < 0.08 else 0.1) if full else (Color(0.5, 0.8, 1, 0.4) if chill > 0 else Color(1, 1, 1, 0))
 	# Klinge sitzt in der Hand: gleiche Bahn wie der gezeichnete Arm
 	geraet.visible = zielt and bogen_t > 0 or state == S.HAMMER
 	if geraet.visible:
@@ -561,7 +604,7 @@ func _visual() -> void:
 		blade.show_behind_parent = row == 1 and pose in [1, 2, 3, 5, 6] or row == 4 and pose in [1, 2, 3, 4, 5, 6, 8]
 		faust.position = blade.position; faust.rotation = blade.rotation; faust.show_behind_parent = blade.show_behind_parent
 		if row == 2: worn.show_behind_parent = true      # Schwertarm liegt vor dem Schild
-		blade.modulate = Color(1.5, 1.7, 2.0) if full or mode != "slash" and state == S.ATTACK else Color.WHITE
+		blade.modulate = Color(2.0, 1.7, 0.8) if konter_hieb and state == S.ATTACK else Color(1.5, 1.7, 2.0) if full or mode != "slash" and state == S.ATTACK else Color.WHITE
 	modulate = Color(0.55, 0.4, 0.9, 0.5 if shade > 0.7 or fmod(shade, 0.16) < 0.08 else 0.8) if shade > 0 else (Color(0.75, 0.75, 0.8, 0.55) if hidden_t > 0 else Color.WHITE)
 	trail.queue_redraw()
 	if got_icon != "" or state == S.GET: queue_redraw()

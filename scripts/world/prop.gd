@@ -166,6 +166,7 @@ func tick(dt: float) -> void:
 	anim += dt
 	match type:
 		"shrine": spr.frame = int(anim * 2) % 2
+		"grass": if brand >= 0: _brennen(dt)
 		"plate": spr.modulate = Color.WHITE if on else Color.WHITE * (1.15 + 0.3 * sin(anim * 3)); spr.modulate.a = 1
 		"veil": spr.frame = int(anim * 5) % 3; spr.modulate.a = 0.75 + 0.2 * sin(anim * 2)
 		"ship": spr.position.y = roundf(sin(anim * 1.3) * 1.5)
@@ -207,6 +208,22 @@ func tick(dt: float) -> void:
 		"house": _see_through(dt, 0.45)
 
 var versuche := 0
+## Gras brennt: springt auf Nachbarn über, versengt jeden, der darin steht. Bei Regen zischt es nur.
+var brand := -1.0
+func entzuenden() -> void:
+	if on or brand >= 0: return
+	if world.regnet(): world.fx("poof", position + Vector2(0, -6)); return
+	brand = 0.0; Sfx.play("feuer"); var f := Sprite2D.new(); f.texture = Game.tex("sprites/flame"); f.hframes = 4; f.position = Vector2(0, -8); f.name = "f"; f.scale = Vector2(1.3, 1.3); add_child(f)
+	world.light(position + Vector2(0, -8), Color(1, 0.6, 0.25), 0.8, self).name = "l"
+func _brennen(dt: float) -> void:
+	var alt := brand; brand += dt
+	get_node("f").frame = int(brand * 10) % 4
+	if alt < 0.35 and brand >= 0.35: for q in world.props: if q.type == "grass" and absi(q.tile.x - tile.x) + absi(q.tile.y - tile.y) == 1 and randf() < 0.85: q.entzuenden()
+	if fmod(brand, 0.45) < dt:
+		for e in world.foes(): if e is Enemy and e.kind != 2 and e.position.distance_to(position) < 12: e.take(2, position, 30, "fire")
+		if world.player.position.distance_to(position) < 9: world.player.take_hit(1, position, {"block": false, "el": "fire"})
+	if brand > 1.5: brand = -1; on = true; spr.frame = 1; spr.modulate = Color(0.45, 0.38, 0.36); get_node("f").queue_free(); get_node("l").queue_free()
+
 var fort := false
 ## Verschwindet durch die Tür oder kommt heraus
 func geht() -> void:
@@ -215,6 +232,10 @@ func geht() -> void:
 	var tw := create_tween(); tw.tween_property(spr, "modulate:a", 0.0, 0.35); tw.tween_callback(queue_free)
 	if is_instance_valid(sh): var ts := create_tween(); ts.tween_property(sh, "modulate:a", 0.0, 0.3)
 	if not world.indoor and position.distance_to(world.player.position) < 150: Sfx.play("door")
+func weg_sofort() -> void:
+	fort = true; solid = false; visible = false
+	if is_instance_valid(sh): sh.queue_free()
+	queue_free()
 func kommt() -> void: spr.modulate.a = 0.0; create_tween().tween_property(spr, "modulate:a", 1.0, 0.4)
 
 ## Bäume und Häuser werden durchsichtig, sobald sie Kael, Gegner, Leute, Truhen oder Fundstücke verdecken.

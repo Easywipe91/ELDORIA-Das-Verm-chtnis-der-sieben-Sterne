@@ -71,7 +71,7 @@ func on_phase() -> void: modulate.a = 1; _next(); world.drop("mana_s", world.nea
 func take(dmg: int, from: Vector2, _kb: float, how: String) -> String:
 	if not alive or inv > 0: return ""
 	if st == "stun": return hurt(dmg)
-	if how in WEAK[aura]:
+	if how in WEAK[aura] and st != "zorn":
 		shell -= 1; inv = 0.3; flash = 0.08; Sfx.play("coin"); world.fx("ring", position)
 		if shell <= 0: modulate.a = 1; stun(4.4)
 		return "hit"

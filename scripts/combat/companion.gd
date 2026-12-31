@@ -6,6 +6,8 @@ var dist := 0.0
 var cd := 6.0
 var act := 0.0
 var sniffed := {}
+var abstand := 23.0
+var steht := false
 
 func _init(i: String) -> void:
 	id = i; kind = 2; hw = 3
@@ -22,7 +24,7 @@ func tick(dt: float) -> void:
 	var gap := position.distance_to(p.position)
 	var going := false
 	if gap > 150: position = p.position - p.face * 14; trail.clear()
-	elif gap > 23 and not trail.is_empty():
+	elif gap > abstand and not steht and not trail.is_empty():
 		var t := trail[0]
 		var sp := 76.0 + maxf(0, gap - 30) * 3
 		var was := position
