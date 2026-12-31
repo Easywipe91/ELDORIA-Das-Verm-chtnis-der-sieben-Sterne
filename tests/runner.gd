@@ -602,6 +602,15 @@ func fish_once() -> bool:
 	return false
 
 func talk_to(x: String) -> void:
+	if not W.props.any(func(p): return p.type == "npc" and p.key == x):      # steht drinnen in seinem Laden
+		var hier: String = W.id
+		for q in W.m.get("inside", {}):
+			var rid: String = W.m.inside[q][0]
+			if Game.maps[rid].ent.any(func(e): return e[0] == "npc" and e[1] == x):
+				var tl := Vector2i(int(q.split(",")[0]), int(q.split(",")[1])); use(tl); step(60)
+				if W.id == rid: talk_to(x)
+				if W.id == rid: leave("s", hier)
+				return
 	for p in W.props: if p.type == "npc" and p.key == x: p.path.clear(); p.wait = 60; p.position = Vector2(p.tile) * 16 + Vector2(8, 16)
 	use(ent("npc", x))
 
@@ -1876,7 +1885,7 @@ func neu_test() -> void:
 	var wo: Enemy = W.spawn("wolf", pg.position + Vector2(75, 0)); var wv := wo.position; step(50); ok(wo.position != wv, "Wolf läuft"); pg.hold_up("coin"); pg.inv = 0; var wp := wo.position; var hp0 := int(Game.s.hp); step(50)
 	ok(wo.position == wp and int(Game.s.hp) == hp0, "beim Einsammeln stehen auch die Gegner still"); step(100); ok(not is_instance_valid(wo) or wo.position != wp, "danach geht es weiter")
 	var weg := W.route(Vector2(5 * 16 + 8, 15 * 16 + 14), Vector2(18 * 16 + 8, 14 * 16)); ok(weg.size() >= 1, "Figuren finden ihren Weg")
-	arena_("h_hain_0", Vector2(152, 120)); var kis: Array = W.props.filter(func(q): return q.type == "deco" and q.key == "kiste"); var bettn: Array = W.props.filter(func(q): return q.type == "deco" and q.key.begins_with("bett"))
+	arena_("h_glut_15", Vector2(152, 120)); var kis: Array = W.props.filter(func(q): return q.type == "deco" and q.key == "kiste"); var bettn: Array = W.props.filter(func(q): return q.type == "deco" and q.key.begins_with("bett"))
 	ok(kis.size() > 0 and bettn.size() > 0 and bettn[0].box().size.y > 20 and bettn[0].box().size.x > 24, "Bett ist so groß wie sein Bild")
 	W.player.position = Vector2(bettn[0].box().position.x - 6, bettn[0].box().get_center().y + 4); W.player.face = Vector2.RIGHT; step(2); var bx := W.player.position.x; step(20, ["right"]); ok(W.player.position.x - bx < 2, "man läuft nicht durchs Bett")
 	tap("interact"); step(3); ok(M.dialog.open and Game.lang.has(M.dialog.lines[0]), "Bett untersuchen"); M.dialog.open = false
@@ -1908,6 +1917,16 @@ func neu_test() -> void:
 		ok(not sh.is_empty() and sh[0].v.normalized().distance_to(dq) < 0.02, "Zauber fliegt schräg " + nm); W.clear_shots()
 	ok(Actor.acht(Vector2(1, 0.2)) == Vector2.RIGHT and Actor.acht(Vector2(0.1, -1)) == Vector2.UP, "gerade Richtungen bleiben exakt")
 	ok(Actor.acht(Vector2(1, 0.48), Vector2.RIGHT) == Vector2.RIGHT and Actor.acht(Vector2(1, 0.48), Vector2(1, 1).normalized()) != Vector2.RIGHT, "Blick flackert an der Grenze nicht")
+	# Leitern, Theke, Begleiter
+	var pl := arena_("h_hain_2", Vector2(15 * 16 + 8, 70)); in_cine = true; pl.face = Vector2.UP; var lt = W.props.filter(func(o): return o.type == "leiter")[0]; pl.position = Vector2(lt.position.x, lt.position.y + 10); step(3); tap("interact"); step(8); ok(pl.state == Player.S.KLETTERN, "Kael steigt auf die Leiter")
+	step(150); ok(W.id == "dach_h_hain_2" and W.player.state == Player.S.MOVE and W.player.z == 0, "Leiter führt auf den Dachboden (%s)" % W.id); W.player.face = Vector2.UP; step(2); tap("interact"); step(170); ok(W.id == "h_hain_2" and W.free_at(W.player.position, 5, 7, 0), "und wieder hinunter (%s)" % W.id)
+	for k in Game.maps: for lq in Game.maps[k].ent: if lq[0] == "leiter": var zl: PackedStringArray = lq[4].split(":"); ok(Game.maps.has(zl[0]) and Game.maps[zl[0]].ent.any(func(o): return o[0] == "leiter" and o[4].begins_with(k + ":")), "Leiter %s hin und zurück" % k)
+	for ld in [["h_hain_0", "brom", 11], ["h_hain_1", "greta", 8]]:
+		pl = arena_(ld[0], Vector2(ld[2] * 16 + 8, 7 * 16 + 12)); step(40, ["up"]); var zn = W.target(); ok(zn != null and zn.key == ld[1], "Gespräch über die Theke mit " + ld[1])
+	pl = arena_("hainfurt", Vector2(270, 200)); Game.set_flag("pro_done"); Game.s.guest = "elira"; W.sync_mate(); step(5)
+	W.mate.position = pl.position + Vector2(18, 0); pl.face = Vector2.LEFT; ok(not W._schaut_an(W.mate), "Begleiter schweigt, wenn Kael wegschaut"); pl.face = Vector2.RIGHT; ok(W._schaut_an(W.mate), "Begleiter antwortet, wenn Kael ihn ansieht"); W.mate.position = pl.position + Vector2(40, 0); ok(not W._schaut_an(W.mate), "Begleiter schweigt aus der Ferne")
+	for qn in [["taria1", "shells", "shell"], ["nara1", "flowers", "moonflower"], ["talia1", "feathers", "feather"]]: ok(str(int(Game.quests[qn[1]].need[qn[2]])) in Game.lang[qn[0]][0] and str(int(Game.quests[qn[1]].need[qn[2]])) in Game.lang[qn[0]][1], "Bitte nennt die richtige Menge: " + qn[1])
+	in_cine = false
 	# Rennen: gehaltenes Ausweichen
 	M.enter("duenenmeer", Vector2(19 * 16, 14 * 16)); step(5); for e_ in W.foes(): e_.position = Vector2(-900, -900)
 	W.player.inv = 9.0; step(30, ["right"]); var v1: float = W.player.vel.length(); step(40, ["right", "dodge"]); ok(W.player.rennt and W.player.vel.length() > v1 * 1.25, "Rennen ist schneller als Gehen (%d zu %d)" % [W.player.vel.length(), v1])

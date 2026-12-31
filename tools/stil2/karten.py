@@ -216,10 +216,13 @@ def eisflaeche(a,im,F,rng,h,w,xx,yy):
 def stube(k,m):
     """Wohnraum: Dielen mit Maserung, verputzte Wände, Balken, Fenster, Tür unten."""
     rng=np.random.default_rng(sum(map(ord,k)));r0=np.random.default_rng(sum(map(ord,k)));r0.random();h,w=352,640;a=new(w,h);a[...,3]=255;yy,xx=np.mgrid[0:h,0:w];D=fein(ramp("6c4430","8c5c3c","a87048","c08858"),9)
-    i=int(r0.integers(5)) if k!="haus0" else 0;PZ=[ramp("b8a07c","dcc8a0","f0e4c4"),ramp("8ca0a8","b8ccd0","dcecec"),ramp("b89080","dcb8a0","f4dcc8"),ramp("94a07c","bcc89c","e0e8c4"),ramp("9488ac","bcb0d0","e0d8ec")][i];PZ=fein(PZ,8);B=fein(ramp("38241c","5c3c28","84583c","a87c54"),8)
+    i=int(r0.integers(5)) if k!="haus0" else 0;i=5 if m.get("dach") else i;PZ=[ramp("b8a07c","dcc8a0","f0e4c4"),ramp("8ca0a8","b8ccd0","dcecec"),ramp("b89080","dcb8a0","f4dcc8"),ramp("94a07c","bcc89c","e0e8c4"),ramp("9488ac","bcb0d0","e0d8ec"),ramp("503424","6c4830","8a6242")][i];PZ=fein(PZ,8);B=fein(ramp("38241c","5c3c28","84583c","a87c54"),8)
     r=yy//16;q=xx+(r*74)%128;b=q//128;Z=rng.random((40,12));t=Z[r%40,b%12];fy,fx=yy%16,q%128;n=vnoise(h,w,4,rng);ma=np.sin((yy+np.sin(xx*.045+t*9)*2.6)*1.5+t*20);v=.44+(t-.5)*.2+(ma>.86)*-.1+(n-.5)*.05
     v=np.where(fy==1,v+.14,v);v=np.where(fx==1,v+.1,v);v=np.where((fy==15)|(fx==127),v-.13,v);v=np.where((fy==0)|(fx==0),.07,v);v=np.where(((fx==4)|(fx==123))&((fy==4)|(fy==11)),.1,v);mal(a,np.ones((h,w),bool),D,v)
-    for _ in range(26): x,y=int(rng.integers(40,w-50)),int(rng.integers(5,20))*16+8;e=((xx-x)/4.4)**2+((yy-y)/2.4)**2;a[e<1,:3]=D[2];a[e<.4,:3]=D[1]
+    if m.get("boden")=="stein":      # Werkstatt: Steinplatten statt Dielen
+        S_=fein(ramp("3a3a46","54565f","70727a","8c8e94"),9);r=yy//32;q=xx+(r%2)*36;b=q//72;t=Z[r%40,b%12];fy,fx=yy%32,q%72;n=vnoise(h,w,9,rng)*.6+vnoise(h,w,3,rng)*.4;v=.42+(t-.5)*.2+(n-.5)*.24;v=np.where((fy<3)|(fx<3),v+.12,v);v=np.where((fy>29)|(fx>69),v-.14,v);v=np.where((fy==0)|(fx==0),.06,v);mal(a,np.ones((h,w),bool),S_,v)
+    else:
+     for _ in range(26): x,y=int(rng.integers(40,w-50)),int(rng.integers(5,20))*16+8;e=((xx-x)/4.4)**2+((yy-y)/2.4)**2;a[e<1,:3]=D[2];a[e<.4,:3]=D[1]
     def bal(x,y,b_,h_,F=B,t=0): x1,y1=max(0,x),max(0,y);s=np.s_[y1:y+h_,x1:x+b_];a[s][...,:3]=F[4+t];m_=(np.sin((xx[s]*.09 if b_>h_ else yy[s]*.09)+(yy[s] if b_>h_ else xx[s])*1.7)>.8);a[s][m_,:3]=F[3+t];a[y1:y1+2,x1:x+b_,:3]=F[6];a[y1:y+h_,x1:x1+1,:3]=F[6];a[y+h_-2:y+h_,x1:x+b_,:3]=F[1];a[y1:y+h_,x+b_-2:x+b_,:3]=F[2]
     s=yy<60;n=vnoise(h,w,26,rng)*.6+vnoise(h,w,6,rng)*.4;mal(a,s,PZ,.55+(n-.5)*.5);dunkel(a,10,18,0,w,.7);dunkel(a,18,24,0,w,.86);bal(0,0,w,11);bal(0,46,w,14);dunkel(a,60,68,0,w,.52);dunkel(a,68,76,0,w,.76)
     for x in range(28,w,80): bal(x,10,10,37)
@@ -228,6 +231,10 @@ def stube(k,m):
         for j in range(16,41): a[j,x+6+(40-j)//2:x+9+(40-j)//2,:3]=(236,250,255)
         e=(yy>76)&(yy<190)&(abs(xx-(x+26)-(yy-76)*.32)<26+(yy-76)*.1);a[e,:3]=np.clip(a[e,:3]*1.0+np.array([20,15,3])*(1-(yy[e]-76)/114)[:,None]*1.3,0,255).astype(np.uint8)
     bal(0,0,24,h);bal(w-24,0,24,h);dunkel(a,60,h,24,30,.7);dunkel(a,60,h,30,34,.86);bal(0,h-28,w,28)
+    if m.get("dach"):      # Dachboden: schräge Sparren, keine Haustür
+        for q in range(-40,w+40,84):
+            for j in range(62): x1=q+int(j*.55*(1 if q>=w//2 else -1));a[j,max(0,x1):max(0,min(w,x1+12)),:3]=B[4 if j%9 else 3];a[j,max(0,x1):max(0,min(w,x1+2)),:3]=B[6];a[j,max(0,x1+10):max(0,min(w,x1+12)),:3]=B[1]
+        bal(0,46,w,14);bal(0,0,24,h);bal(w-24,0,24,h);bal(0,h-28,w,28);sichern(a,k);return
     a[h-28:,288:352,:3]=D[5];a[h-14:,288:352,:3]=(255,236,180);a[h-15,288:352,:3]=D[1];bal(281,h-30,8,30,B,1);bal(351,h-30,8,30,B,1)
     x,y=296,h-46;a[y:y+20,x:x+48,:3]=(112,32,48);a[y+1:y+19,x+1:x+47,:3]=(168,60,76);a[y+4:y+16,x+4:x+44,:3]=(224,176,96);a[y+5:y+15,x+5:x+43,:3]=(184,72,84)
     for q in(10,19,28,37): e=(abs(xx-x-q)+abs(yy-y-9.5)*1.2)<4;a[e,:3]=(248,220,150)

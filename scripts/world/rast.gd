@@ -2,7 +2,7 @@ class_name Rast
 ## Rast bei Leuten oder zu Hause: baut die Befehle für eine kurze gespielte Szene (Cine).
 ## Tags gibt es eine Suppe am Tisch, nachts ein Bett bis zum Morgen.
 const ORT := {      # Wirt -> [Haus, Tisch, Herd, Bett oder leer]
-	"hilda": ["h_wint_3", [10, 5], [6, 3], [3, 5]], "greta": ["h_hain_1", [10, 6], [8, 3], []], "samira": ["h_oase_19", [10, 5], [6, 3], [3, 5]],
+	"hilda": ["h_wint_3", [10, 5], [6, 3], [3, 5]], "greta": ["h_hain_1", [15, 6], [16, 3], []], "samira": ["h_oase_19", [10, 5], [6, 3], [3, 5]],
 	"mira_z": ["haus0", [9, 5], [12, 3], [3, 5]], "": ["haus0", [9, 5], [12, 3], [3, 5]]}
 
 static func befehle(wirt: String, nacht: bool) -> Array:

@@ -65,9 +65,12 @@ func _ready() -> void:
 		"core": make("core", 3); world.light(position + Vector2(0, -22), Color(1, 0.6, 0.8), 0.32, self)
 		"veil": make("veil", 3)
 		"ship": make("ship"); solid = false
+		"leiter": make(key)
 		"deco":
 			make(key, int(args[1]) if args.size() > 1 else 1); solid = int(args[0]) == 1
 			if int(args[0]) == 2: z_index = -1
+			if key == "esse": world.light(position + Vector2(0, -16), Color(1, 0.55, 0.22), 1.35, self)
+			if key == "kessel": world.light(position + Vector2(0, -20), Color(0.55, 1, 0.45), 0.8, self)
 			if key in ["campfire", "stove", "lantern", "candle", "wreath"]: world.light(position + Vector2(0, -10), Color(1, 0.7, 0.36), 1.0, self)
 		"clue":
 			if args[0] != "": make(args[0], int(Game.sheets.get(args[0], 1)))
@@ -113,7 +116,7 @@ func _draw() -> void:
 	draw_line(c - Vector2(r, 0), c + Vector2(r, 0), Color(1, 0.97, 0.7), 1); draw_line(c - Vector2(0, r), c + Vector2(0, r), Color(1, 0.97, 0.7), 1)
 
 ## Standfläche in Weltkoordinaten: Breite aus dem unteren Rand des Bildes gemessen, Tiefe je Art.
-const DEEP := {"bett": 27, "bett2": 27, "bett3": 27, "tisch": 17, "boot": 14, "muehle": 22, "wrack": 20, "moosbart": 14, "zelt": 16, "zelt2": 16, "zelt3": 16, "stove": 14, "karren": 13, "heu": 13, "campfire": 11}
+const DEEP := {"bett": 27, "bett2": 27, "bett3": 27, "tisch": 17, "boot": 14, "muehle": 22, "wrack": 20, "moosbart": 14, "zelt": 16, "zelt2": 16, "zelt3": 16, "stove": 14, "esse": 14, "waffenstand": 9, "kraeuter": 2, "kohle": 11, "luke": 14, "leiter": 6, "theke_schmied": 13, "theke_kraut": 13, "karren": 13, "heu": 13, "campfire": 11}
 const WHOLE := ["block", "crack", "iceblock", "peg", "veil", "housedoor", "raft", "fence", "cave", "barrier", "fish", "npc_"]
 static var foot := {}      # Bild -> [links, rechts]
 var _box := Rect2()
@@ -140,7 +143,7 @@ func box() -> Rect2:
 	_box = Rect2(base.x + 8 + a, base.y + 16 - d, b - a, d)
 	return _box
 
-const LOOK := ["bett", "bett2", "bett3", "tisch", "regal", "regal2", "stove", "topf", "pflanze", "webstuhl", "amboss", "saecke", "kiste", "stuhl", "leiter", "banner", "statue", "statue2", "grab", "obelisk", "scheuche", "schneemann", "schaedel", "fernrohr", "karren", "heu", "boot", "zelt", "zelt2", "zelt3", "wrack", "campfire", "netz", "koralle", "leuchtpilz", "muehle", "candle"]
+const LOOK := ["bett", "bett2", "bett3", "tisch", "regal", "regal2", "stove", "topf", "pflanze", "webstuhl", "amboss", "esse", "kohle", "waffenstand", "ruestung", "schleifstein", "loeschfass", "kessel", "saecke", "kiste", "stuhl", "leiter", "banner", "statue", "statue2", "grab", "obelisk", "scheuche", "schneemann", "schaedel", "fernrohr", "karren", "heu", "boot", "zelt", "zelt2", "zelt3", "wrack", "campfire", "netz", "koralle", "leuchtpilz", "muehle", "candle"]
 func can_look() -> bool: return solid and (type == "deco" and key in LOOK or type in ["barrel", "cactus"])
 func look_text() -> String:
 	var k := (key if type == "deco" else type).trim_suffix("2").trim_suffix("3")
@@ -153,7 +156,7 @@ func light_up(v: bool) -> void:
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["clue", "raft", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
+func can_talk() -> bool: return type in ["clue", "raft", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar", "leiter"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	anim += dt

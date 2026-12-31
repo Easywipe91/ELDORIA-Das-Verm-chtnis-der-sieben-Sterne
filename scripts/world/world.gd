@@ -593,6 +593,7 @@ func _check_exit() -> void:
 # --- Interaktion ------------------------------------------------------------------
 ## Womit Kael gerade etwas tun kann: das nächste Objekt vor ihm, gemessen an der Standfläche statt an der Feldmitte.
 func target(looks := false) -> Prop:
+	if player.state == Player.S.KLETTERN: return null
 	var best: Prop = null
 	var bd := 8.0
 	var f: Vector2 = player.position + Vector2(0, -4) + player.face * 8
@@ -600,6 +601,7 @@ func target(looks := false) -> Prop:
 		if not is_instance_valid(p) or p.type == "crystal" or not (p.can_look() if looks else p.can_talk()): continue
 		if absf(p.position.x - f.x) > 70 or absf(p.position.y - f.y) > 60: continue
 		var q: Rect2 = p.box()
+		if p.type == "npc": var th = solids.get(p.tile + Vector2i(0, 1)); if th is Prop and th.type == "deco" and th.key.begins_with("theke"): q = q.merge(th.box())      # über die Theke hinweg
 		var dd := f.distance_to(f.clamp(q.position, q.end)) + f.distance_to(q.get_center()) * 0.02
 		if dd < bd: bd = dd; best = p
 	return best
@@ -620,6 +622,11 @@ func pet(e: Actor) -> void:
 	Game.stat("pet")
 	if not Game.flag("pet_" + e.id): Game.set_flag("pet_" + e.id); Game.toast.emit(Game.t("pet_" + e.id))
 
+## Begleiter antworten nur, wenn Kael neben ihnen steht und sie ansieht
+func _schaut_an(e: Actor) -> bool:
+	var d := e.position - player.position
+	return d.length() < 26 and (d.length() < 3 or player.face.dot(d.normalized()) > 0.6)
+
 func front_gate() -> String:
 	var q := player.position + Vector2(0, -4) + player.face * 12
 	return gate_at(Vector2i(floori(q.x / 16), floori(q.y / 16)))
@@ -632,8 +639,8 @@ func interact() -> void:
 		if not hunt.is_empty(): _hunt_dig(); return
 		var tier := pet_target()
 		if tier: pet(tier); return
-		if mate and Game.s.guest != "" and mate.position.distance_to(player.position) < 30: Sfx.play("ok"); talk.emit(mate.id, [Game.guest_line()], []); return
-		if mate and mate.position.distance_to(player.position) < 30 and foes().filter(func(e): return e.position.distance_to(player.position) < 120).is_empty(): Sfx.play("ok"); talk.emit("" if mate.id == "dog" else mate.id, ["bye_" + mate.id], ["comp:" + mate.id]); return
+		if mate and Game.s.guest != "" and _schaut_an(mate): Sfx.play("ok"); talk.emit(mate.id, [Game.guest_line()], []); return
+		if mate and _schaut_an(mate) and foes().filter(func(e): return e.position.distance_to(player.position) < 120).is_empty(): Sfx.play("ok"); talk.emit("" if mate.id == "dog" else mate.id, ["bye_" + mate.id], ["comp:" + mate.id]); return
 		p = target(true)      # Möbel und Kleinkram: ein kurzer Gedanke
 		if p: Sfx.play("ui"); talk.emit("", [p.look_text()], [])
 		return
@@ -673,6 +680,7 @@ func interact() -> void:
 			if not Game.room_for(p.args[0], int(p.args[1])): Sfx.play("no"); talk.emit("", ["full"], []); return
 			p.on = true; p.spr.frame = 1; Game.set_flag(p.key); Game.give(p.args[0], int(p.args[1])); Sfx.play("grass"); Sfx.jingle("j_item"); player.hold_up(p.args[0]); fx("poof", p.position)
 			Game.toast.emit("%s: %s%s" % [Game.t("got"), Game.t("i_" + p.args[0]), " ×%d" % p.args[1] if p.args[1] > 1 else ""])
+		"leiter": player.klettern(p)
 		"housedoor":
 			var ik := "%d,%d" % [p.tile.x, p.tile.y]
 			if m.get("inside", {}).has(ik) and Game.check(m.inside[ik][1]): Sfx.play("door"); talk.emit("", [], ["goto:%s:9:8" % m.inside[ik][0]]); return

@@ -1,6 +1,6 @@
 class_name Player extends Actor
 ## Kael. Zustandsautomat: MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD.
-enum S { MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD, HOOK, HAMMER, PET }
+enum S { MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD, HOOK, HAMMER, PET, KLETTERN }
 const SPEED := 86.0
 const ACCEL := 1100.0
 const DODGE_TIME := 0.27
@@ -117,6 +117,7 @@ func tick(dt: float) -> void:
 		S.HAMMER: _hammer()
 		S.HURT: if t > 0.2: set_state(S.MOVE)
 		S.PET: vel = Vector2.ZERO; if t > 1.0: set_state(S.MOVE)
+		S.KLETTERN: _klettern(dt)
 		S.GET: if t > 1.1: got_icon = ""; set_state(S.MOVE); if world.foes().any(func(e): return e.position.distance_to(position) < 70): inv = maxf(inv, 0.6)      # kurzer Schutz, wenn jemand daneben steht
 	base_tick(dt)
 	_visual()
@@ -333,6 +334,20 @@ func _hook(dt: float) -> void:
 			position = position.move_toward(land, 250 * dt)
 			if position.distance_to(land) < 1 or t > 1.6: position = world.near_free(land); set_state(S.MOVE); vel = Vector2.ZERO
 
+## Leiter hoch oder durch die Luke hinunter, dann wechselt die Karte
+var leiter: Prop
+func klettern(p: Prop) -> void:
+	leiter = p; vel = Vector2.ZERO; charge = 0; face = Vector2.UP; set_state(S.KLETTERN); Sfx.play("step_holz")
+func _klettern(dt: float) -> void:
+	var hoch: bool = leiter.key == "leiter"
+	var fuss := Vector2(leiter.position.x, leiter.position.y + (2.0 if hoch else 3.0))
+	if t < 0.16: position = position.move_toward(fuss, 160 * dt); return
+	if hoch: z = (t - 0.16) * 44.0
+	else: position.y = move_toward(position.y, leiter.position.y - 8, 26 * dt); z = -(t - 0.16) * 14.0
+	if fmod(t, 0.2) < dt: Sfx.play("step_holz")
+	if t > 0.62 and leiter.args.size() > 0: var ziel: String = leiter.args[0]; leiter.args = []; world.talk.emit("", [], ["goto:" + ziel])
+	if t > 2.0: z = 0; set_state(S.MOVE)      # Sicherheitsnetz, falls kein Wechsel kommt
+
 func _hammer() -> void:
 	if t >= 0.26 and struck.is_empty():
 		struck = [1]
@@ -342,7 +357,7 @@ func _hammer() -> void:
 func airborne() -> bool: return state == S.HOOK and hook_st == "pull" or state == S.DODGE and Game.count("wind_cloak") > 0
 
 func invulnerable() -> bool:
-	return inv > 0 or state in [S.DEAD, S.GET] or (state == S.HOOK and hook_st == "pull") or (state == S.DODGE and t >= DODGE_INV[0] and (t <= DODGE_INV[1] or has("light_cloak")))
+	return inv > 0 or state in [S.DEAD, S.GET, S.KLETTERN] or (state == S.HOOK and hook_st == "pull") or (state == S.DODGE and t >= DODGE_INV[0] and (t <= DODGE_INV[1] or has("light_cloak")))
 
 ## opts: block (Schild hilft), magic (nur Eisenschild hilft). Rückgabe "", "hit" oder "block".
 func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
@@ -388,7 +403,7 @@ func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
 ## Merkt festen Boden. Taut Eis unter Kael, geht es dorthin zurück.
 func _ground() -> void:
 	var tl := Vector2i(floori(position.x / 16), floori((position.y - 3) / 16))
-	if airborne() or world.story and not world.story.ride.is_empty(): return
+	if airborne() or state == S.KLETTERN or world.story and not world.story.ride.is_empty(): return
 	if state == S.MOVE and not world.free_at(position, hw, bh, 0): position = world.unstick(position)
 	var c: String = world.tile_at(tl)
 	if not c in ["~", "l", "g", "v"]: safe = position
@@ -478,6 +493,7 @@ func _visual() -> void:
 		S.BLOCK: f = 23 + posmod(int(walk / 4.0) * (-1 if vel.dot(face) < -1 else 1), 8) if vel.length() > 8 else 14      # rückwärts laufen die Beine rückwärts
 		S.DODGE: f = 3 if gl < GLIDE - 0.03 and has("wind_cloak") else 17 + int(t / DODGE_TIME * 4) % 4
 		S.HURT: f = 16
+		S.KLETTERN: f = 1 + int(t * 11) % 8
 		S.PET: f = 14; lean = float(int(t * 6) % 2)      # beugt sich vor und streicht übers Fell
 		S.GET: f = 15
 		S.HOOK: f = 11
@@ -501,7 +517,7 @@ func _visual() -> void:
 	else: spr.frame_coords = Vector2i(f if hiebbild else (f - 1 + (8 if trag and halte > 0.5 else 0) if trag or lauf else f), row)
 	spr.scale.x = -1 if dr.x < 0 else 1
 	spr.rotation = (PI / 2 if state == S.DEAD else 0.0)
-	visible = state in [S.DEAD, S.HURT, S.ATTACK] or inv <= 0 or fmod(inv, 0.12) < 0.08
+	visible = state in [S.DEAD, S.HURT, S.ATTACK, S.KLETTERN] or inv <= 0 or fmod(inv, 0.12) < 0.08
 	# Schild
 	var blk := state == S.BLOCK
 	worn.visible = Game.s.shield != "" and not state in [S.DODGE, S.DEAD]

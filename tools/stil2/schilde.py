@@ -19,18 +19,19 @@ def worn():
         for c in range(6):
             s.z=Puppe();s.st=[];s.dx=0;s.dy=-.6 if c>2 else 0;s.ri=c%3
             if c==0: flaeche(s,a,Sh-3.4)
-            if c==1: flaeche(s,a,Sh-3.9);s.schal(0)
+            if c==1: flaeche(s,a,Sh-4.9);Y=s.SH;s.L([(-.8,Y-1.0),(-1.3,Y-3.6),(-1.2,Y-6.2)],[1.6,1.9,.9],"tuch",ton=-.05);s.L([(.7,Y-1.0),(1.1,Y-3.1),(1.4,Y-5.0)],[1.4,1.6,.8],"tuch",ton=.03);s.E(0,Y-.7,1.5,1.2,"tuch",rund=1,ton=.08)
             if c==2: kante(s,a,-4.,Sh-3.5,-1)
             if c==3: flaeche(s,a,Sh-4.6)
             if c==4: flaeche(s,a,Sh-3.6)
             if c==5: kante(s,a,5.6,Sh-4,1)
             z.append(raster(s.z,2))
         # schräg: Rücken von vorn und von hinten, Block von vorn und von hinten
-        for h,cx,cy,k,m in((0,-3.0,-3.6,0,.74),(1,-1.5,-3.9,1,.84),(0,3.4,-4.8,2,.84),(1,4.2,-2.8,3,.8)):
+        for h,cx,cy,k,m in((0,-3.0,-3.6,0,.74),(1,-1.4,-5.2,1,.8),(0,3.4,-4.8,2,.84),(1,4.2,-2.8,3,.8)):
             q=schraeg.neu("",0,0);q.h=h;q.ri=h;q.z=Puppe();q.st=[];q.dx=0;q.dy=-.6 if k>1 else 0;q.haende=[];g=(.09 if k in(0,3) else -.09)
             q._w=lambda P,cx=cx,m=m,g=g,y0=Sh+cy:[(x*m+cx,y+x*g) for x,y in P]
             flaeche(q,a,Sh+cy)
-            if k==1: del q._w;q.schal(0)
+            if k==1:      # Schal: Knoten am Hals, nur die Enden hängen über den Schild
+                del q._w;Y=s.SH;q.L([(-1.5,Y-1.0),(-2.3,Y-3.6),(-2.7,Y-6.2)],[1.6,1.9,.9],"tuch",ton=-.05);q.L([(-.7,Y-1.0),(-.9,Y-3.1),(-.6,Y-5.0)],[1.4,1.6,.8],"tuch",ton=.03);q.E(-1.1,Y-.7,1.5,1.2,"tuch",rund=1,ton=.08)
             z.append(raster(q.z,2))
         Z.append(np.concatenate(z,1))
     W=np.concatenate(Z,0);Image.fromarray(W).save(AUS+"worn.png",optimize=True);Image.fromarray(W[::2,::2]).save("assets/sprites/worn.png")

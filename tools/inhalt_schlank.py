@@ -208,6 +208,7 @@ _r("rast_morgen","Guten Morgen! Du hast geschlafen wie ein Stein.","Good morning
 L["home_rest"]=["Zuhause. Kael legt sich hin und schläft sich aus.","Home. Kael lies down and sleeps it off."]
 for e_ in M["haus0"]["ent"]:
     if e_[0]=="clue" and e_[1]=="h0_bett": e_[-1]=["rast:"]
+exec(open("tools/inhalt_laeden.py").read())
 _o={}      # gleiches Aussehen auf zwei Karten ohne Bedingung ist ein Fehler
 for k_,m_ in M.items():
     for e_ in m_["ent"]:

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dmrn32ow1d8bk"
+path="res://.godot/imported/luke.png-544aa2701118f401c7888ba65e365217.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/luke.png"
+dest_files=["res://.godot/imported/luke.png-544aa2701118f401c7888ba65e365217.image"]
+
+[params]
+

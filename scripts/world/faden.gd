@@ -92,6 +92,7 @@ static func wege(k: String) -> Array:      # [Zielkarte, Art, Ort]
 	for d in m.get("doors", {}): o.append([m.doors[d][0], "door", d])
 	for q in m.get("warp", {}): var p: PackedStringArray = q.split(","); o.append([m.warp[q][0], "feld", Vector2(int(p[0]), int(p[1]))])
 	for q in m.get("inside", {}): var p: PackedStringArray = q.split(","); if Game.check(m.inside[q][1]): o.append([m.inside[q][0], "feld", Vector2(int(p[0]), int(p[1]) + 1)])
+	for e in m.ent: if e[0] == "leiter": o.append([e[4].split(":")[0], "feld", Vector2(e[2], e[3] + 1)])
 	for e in m.ent: if e[0] == "portal" and Game.check(e[4]): o.append([m.portals[e[1]][0], "feld", Vector2(e[2], e[3] + 1)])
 	return o
 

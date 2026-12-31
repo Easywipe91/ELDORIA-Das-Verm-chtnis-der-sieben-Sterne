@@ -89,6 +89,7 @@ func _do(c: Array, fast: bool) -> void:
 	match c[0]:
 		"say": if not fast: mode = "talk"; world.talk.emit(c[1], c.slice(2), [])
 		"add":
+			for q in world.props: if q.type == "npc" and q.key == c[1]: q.visible = false; hidden.append(q)      # steht schon hier: nicht doppelt zeigen
 			var p := Puppet.new(c[2]); p.position = at(c[3], c[4]); p.face = Puppet.DIR[c[5] if c.size() > 5 else "s"]; put(c[1], p)
 		"walk", "run", "go":      # go: läuft los, die Szene geht weiter
 			var p := who(c[1])

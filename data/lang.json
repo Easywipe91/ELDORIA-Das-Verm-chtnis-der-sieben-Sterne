@@ -964,8 +964,8 @@
   "Fishing calms you. And they bite better in the rain."
  ],
  "taria1": [
-  "Ich sammle Muscheln. Am Ufer liegen 4 besonders schöne.",
-  "I collect shells. There are 4 especially pretty ones along the shore."
+  "Ich sammle Muscheln. Am Ufer liegen 3 besonders schöne.",
+  "I collect shells. There are 3 especially pretty ones along the shore."
  ],
  "taria_wait": [
   "Hast du alle drei?",
@@ -1204,8 +1204,8 @@
   "All seven seals are shining. Morvath will feel it."
  ],
  "nara1": [
-  "Mondblumen blühen nur, wo der Wald träumt. Bringst du mir 4?",
-  "Moonflowers bloom only where the forest dreams. Will you bring me 4?"
+  "Mondblumen blühen nur, wo der Wald träumt. Bringst du mir 3?",
+  "Moonflowers only bloom where the forest dreams. Will you bring me 3?"
  ],
  "nara_wait": [
   "Sie leuchten blau, abseits der Wege.",
@@ -2012,8 +2012,8 @@
   "Star shards sing when you forge them. Bring me four and I'll show you."
  ],
  "talia1": [
-  "Zephars Sturm hat 4 goldene Federn verstreut. Hilfst du mir?",
-  "Zephar's storm scattered 4 golden feathers. Will you help me?"
+  "Zephars Sturm hat 3 goldene Federn verstreut. Hilfst du mir?",
+  "Zephar's storm scattered 3 golden feathers. Will you help me?"
  ],
  "talia_wait": [
   "Manche liegen auf kleinen Inseln. Dafür brauchst du Flügel, oder einen Mantel.",
@@ -6676,8 +6676,8 @@
   "No time to sit down right now."
  ],
  "look_leiter": [
-  "Oben ist nur noch mehr Staub.",
-  "There is only more dust up there."
+  "Eine Leiter nach oben.",
+  "A ladder leading up."
  ],
  "look_banner": [
   "Ein altes Banner. Die Farben sind verblasst.",
@@ -6854,5 +6854,89 @@
  "rast_morgen": [
   "Guten Morgen! Du hast geschlafen wie ein Stein.",
   "Good morning! You slept like a log."
+ ],
+ "look_esse": [
+  "Die Glut summt. Hier wird aus Eisen etwas Besseres.",
+  "The embers hum. This is where iron becomes something better."
+ ],
+ "look_kohle": [
+  "Kohle. Danach sind die Hände schwarz und das Gesicht auch.",
+  "Coal. Afterwards your hands are black, and so is your face."
+ ],
+ "look_waffenstand": [
+  "Alles frisch geschliffen. Die Preisschilder auch.",
+  "All freshly sharpened. The price tags, too."
+ ],
+ "look_ruestung": [
+  "Die Rüstung steht so gerade, dass man fast grüßen möchte.",
+  "The armour stands so straight you almost want to salute."
+ ],
+ "look_schleifstein": [
+  "Der Schleifstein dreht sich noch ein wenig.",
+  "The grindstone is still turning a little."
+ ],
+ "look_loeschfass": [
+  "Das Wasser zischt, wenn ein Funke hineinfällt.",
+  "The water hisses whenever a spark falls in."
+ ],
+ "look_kessel": [
+  "Es blubbert grün. Rühren auf eigene Gefahr.",
+  "It bubbles green. Stir at your own risk."
+ ],
+ "dach": [
+  "Dachboden",
+  "Attic"
+ ],
+ "t_dach_h_aeri_22": [
+  "Wolken in Einmachgläsern, nach Jahrgang sortiert.",
+  "Clouds in jam jars, sorted by vintage."
+ ],
+ "t_dach_h_aqua_10": [
+  "Hier wohnen die Krabben, die nicht zurückgenommen wurden.",
+  "This is where the crabs live that couldn't be returned."
+ ],
+ "t_dach_h_aqua_11": [
+  "Orlans Trophäen: ein Stiefel, ein Stiefel, ein Hut.",
+  "Orlan's trophies: a boot, a boot, a hat."
+ ],
+ "t_dach_h_aqua_9": [
+  "Alte Notenblätter. Die Mäuse haben die hohen Töne gefressen.",
+  "Old sheet music. The mice ate the high notes."
+ ],
+ "t_dach_h_glut_13": [
+  "Ein Kinderbett aus Schmiedeeisen. „Ignar“ steht am Kopfende.",
+  "A child's bed of wrought iron. The headboard reads 'Ignar'."
+ ],
+ "t_dach_h_hain_2": [
+  "Torbens Reserve: elf Kisten „Notfall-Käse“.",
+  "Torben's reserve: eleven crates of 'emergency cheese'."
+ ],
+ "t_dach_h_mond_31": [
+  "Eine dritte Tasse. Sie ist winzig und noch in Papier gewickelt.",
+  "A third cup. It is tiny and still wrapped in paper."
+ ],
+ "t_dach_h_oase_17": [
+  "Der Pfeffervorrat. Du niest siebenmal.",
+  "The pepper supply. You sneeze seven times."
+ ],
+ "t_dach_h_oase_21": [
+  "Kenos Startlinie. Mit Kreide gezogen, direkt vor dem Fenster.",
+  "Keno's starting line. Drawn in chalk, right in front of the window."
+ ],
+ "t_dach_h_silb_32": [
+  "Das wahre Lager. Hier steht alles, was Kett „nie gesehen“ hat.",
+  "The real store. Here is everything Kett has 'never seen'."
+ ],
+ "t_dach_h_silb_35": [
+  "Marens Geheimzutat steht hier fässerweise. Es ist Salz.",
+  "Maren's secret ingredient is kept here by the barrel. It's salt."
+ ],
+ "t_dach_h_wint_4": [
+  "Borins erste Schwerter. Eines ist ein Löffel.",
+  "Borin's first swords. One of them is a spoon."
+ ],
+ "t_dach_huette": [
+  "Schneeschuhe für Riesen. Oder ein sehr ehrgeiziger Mensch.",
+  "Snowshoes for giants. Or one very ambitious person."
  ]
 }
