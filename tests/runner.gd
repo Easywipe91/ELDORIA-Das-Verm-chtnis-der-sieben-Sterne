@@ -1946,10 +1946,14 @@ func neu_test() -> void:
 		W.shoot(sh, W.player.position + Vector2(0, -7), Vector2(120, 0), 1, true); step(4)
 	step(200); print("REST ", W.ents.get_children().filter(func(q): return q is Shot).map(func(q): return [q.id, q.mine, q.life, q.position, q.v]), W.over.get_children().filter(func(q): return q is Fx).map(func(q): return [q.type, q.t]))
 	ok(W.ents.get_children().filter(func(q): return q is Shot and q.mine and not q.is_queued_for_deletion()).is_empty() and W.over.get_children().filter(func(q): return q is Fx and q.type == "einschlag" and not q.is_queued_for_deletion()).is_empty(), "alle Geschosse und Einschläge räumen sich auf")
-	# Nach dem Hieb bleibt die Klinge beim Aufladen dort, wo sie gelandet ist
+	# Nach dem Hieb hebt Kael die Klinge ohne Sprung hoch und lädt oben auf
 	Game.give("sword"); Game.s.weapon = "sword"; W.player.set_state(Player.S.MOVE); step(40); var hz := 0; step(1, ["attack"])
 	while W.player.state == Player.S.ATTACK and hz < 90: step(1, ["attack"]); hz += 1
-	var b0: float = W.player.blade.rotation; step(6, ["attack"]); ok(W.player.charge > 0 and W.player.blade.visible and absf(wrapf(W.player.blade.rotation - b0, -PI, PI)) < 0.5, "Klinge springt beim Aufladen nicht zurück (%.2f)" % absf(wrapf(W.player.blade.rotation - b0, -PI, PI))); step(5)
+	var b0: float = W.player.blade.rotation; var sprung := 0.0
+	for i in 24:
+		step(1, ["attack"]); sprung = maxf(sprung, absf(wrapf(W.player.blade.rotation - b0, -PI, PI))); b0 = W.player.blade.rotation
+	ok(W.player.charge > 0 and W.player.blade.visible and sprung < 0.6, "Klinge springt beim Aufladen nicht (%.2f je Bild)" % sprung)
+	ok(sin(b0) < -0.4, "beim Aufladen zeigt die Klinge nach oben (%.2f)" % sin(b0)); step(5)
 	# Roter Faden: aus, immer, auf Knopfdruck
 	arena_("hainfurt", Vector2(380, 180)); Game.s.quests["main"] = 0; W.player.inv = 99.0; W.faden.t = 99.0
 	Game.set_.thread = 2; step(900); ok(W.faden.pts.is_empty(), "Faden auf Knopfdruck kommt nicht von selbst"); step(2, ["guide"]); ok(W.faden.pts.size() > 3 and not M.hud.goal.is_empty(), "Taste zeigt Faden und Ziel")

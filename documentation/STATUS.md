@@ -1,4 +1,8 @@
-# Entwicklungsstand 2.3.0
+# Entwicklungsstand 2.4.0
+
+**2.4.0:** Schlag und aufgeladener Schlag neu gezeichnet (`Fig.hieb` in `tools/stil2/rig.py`, Blätter `kael*_hieb.png`, Schweif `tools/stil2/schweif.py`): Ausholen, Ausfallschritt, Durchziehen, Nachschwung; der aufgeladene Schlag ist eine Drehung im Sprung mit Einschlag bei der Landung. Reichweite und Schaden bleiben gleich.
+- Hand und Klinge bewegen sich getrennt (`HAND` und Klingenwinkel in `player.gd`, gleiche Werte wie in `rig.py`), die Faust liegt über dem Griff.
+- Aufladen: Nach dem Schlag hebt Kael das Schwert in 0,24 s hoch und lädt oben auf. Entscheidung nach Jans Rückmeldung.
 
 **2.3.0:** Die Schwierigkeit ändert jetzt auch den Kampf. Gegnerzahl über alle Karten 209 / 316 / 432 (leicht / normal / schwer; die Verstärkung auf schwer erscheint nie in der Wand oder direkt bei Kael), Lauftempo ×0,88 / 1 / 1,12, Geschosse ×0,72 / 1 / 1,25, Vorwarnung ×1,3 / 1 / 0,85, Pausen ×1,4 / 1 / 0,75, Verteidigungswellen einer weniger / mehr. Auf leicht greifen Gegner nacheinander an. Bosse: Pausen und Betäubung länger oder kürzer. Lebenspunkte und Schaden wie bisher. Beschreibung im Auswahlmenü. Tests: 328 ohne Fehler, Geschichte Kapitel 1 und 2 auf leicht und schwer durchgespielt (Tempel übersprungen).
 
