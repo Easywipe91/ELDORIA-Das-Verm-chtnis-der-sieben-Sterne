@@ -26,6 +26,7 @@ var geraet: Sprite2D          # Bogen und Hammer in der Hand
 var bogen_t := 0.0
 var halter: Node2D            # staucht den Schweif in die Draufsicht
 var sichel: Sprite2D
+var faust: Sprite2D            # Finger liegen über dem Griff
 var vorstoss := 0.0           # der Körper geht mit dem Hieb nach vorn (nur Bild)
 var wirk_t := 0.0                    # streckt beim Zaubern die Hand aus
 var trail: Node2D
@@ -62,11 +63,12 @@ func _init() -> void:
 	blade.texture = Game.tex("sprites/blade")
 	blade.vframes = BLADES.size()
 	blade.centered = false
-	blade.offset = Vector2(-3, -4)
+	blade.offset = Vector2(-3.5, -3.5)
 	blade.visible = false
 	halter = Node2D.new(); halter.scale = Vector2(1, 0.86); halter.z_index = 1; add_child(halter)
 	sichel = Sprite2D.new(); sichel.texture = Game.tex("sprites/hieb"); sichel.hframes = 6; sichel.vframes = 3; sichel.visible = false; halter.add_child(sichel)
 	for q in [halter, sichel]: q.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	faust = Sprite2D.new(); faust.texture = Game.tex("sprites/faust"); faust.visible = false; faust.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(faust)
 	geraet = Enemy.waffe_neu(15); geraet.visible = false; add_child(geraet)
 	add_child(blade)
 	worn = Sprite2D.new()       # Schild: auf dem Rücken, beim Blocken vor dem Körper
@@ -390,25 +392,30 @@ func _ground() -> void:
 func hold_up(id: String) -> void: got_icon = id; face = Vector2.DOWN; vel = Vector2.ZERO; set_state(S.GET); queue_redraw()
 
 ## Hieb fürs Auge: ausholen, durchziehen, nachschwingen. Winkel der Klinge zur Blickrichtung; jeder zweite Hieb läuft als Rückhand.
-const AUS := -2.25
-const DURCH := 1.7
-const POSEN := [-2.25, -1.35, -0.05, 1.0, 1.7]      # Klingenwinkel der gezeichneten Posen (kael*_hieb.png, rig.py hieb)
+const AUS := -2.2
+const DURCH := 1.9
+## Handpunkte (x, Höhe) je Blick (vorn, hinten, Seite) und Pose, dieselben Werte wie HAND in tools/stil2/rig.py
+const HAND := [[[6.4, 14.2], [7.8, 10.6], [1.8, 5.4], [-3.4, 6.0], [-4.8, 8.6], [0.6, 6.2], [0.3, 4.6], [6.6, 11.0], [-4.8, 7.8]],
+	[[-6.6, 9.6], [-7.8, 12.4], [-1.6, 18.6], [4.8, 17.0], [6.0, 11.8], [-0.6, 18.0], [-0.4, 16.8], [-6.6, 9.2], [6.0, 11.0]],
+	[[-5.6, 13.6], [5.4, 18.2], [10.6, 11.4], [8.2, 7.6], [4.0, 6.4], [9.4, 12.4], [9.6, 7.6], [-5.8, 11.4], [3.4, 6.4]]]
+const POSEN := [-2.2, -1.3, -0.05, 0.95, 1.9]      # Klingenwinkel der gezeichneten Posen (kael*_hieb.png, rig.py hieb)
 func hieb_k() -> float:
 	var ab: float = active()[0]
 	var bis: float = active()[1] * 0.85
 	return 1.0 - pow(1.0 - clampf((t - ab) / (bis - ab), 0, 1), 2.2)
+## Von der Seite endet der Hieb tief hinter der Hüfte statt senkrecht vor den Beinen
+func _durch() -> float: return 2.5 if absf(face.x) > absf(face.y) else DURCH
 func klinge() -> float:
 	var m := -1.0 if face.x < 0 else 1.0
 	if state == S.ATTACK and mode != "slash":      # Sprungdrehung, der Wirbel macht zwei; endet mit dem Schlag nach vorn
-		var von := lerpf(AUS, DURCH, halte)
-		var um := (TAU * (2 if mode == "spin" else 1) + 0.12) * (1.0 if halte < 0.5 else -1.0)
+		var von := lerpf(AUS, _durch(), halte)
+		var um := (TAU * (2 if mode == "spin" else 1) + 0.25) * (1.0 if halte < 0.5 else -1.0)
 		var e := clampf((t - 0.05) / (active()[1] - 0.09), 0, 1)
 		return face.angle() + lerpf(von, um, e * e * (3 - 2 * e)) * m
 	if state == S.ATTACK:
 		var k := hieb_k()
-		return face.angle() + (lerpf(DURCH, AUS, k) if combo % 2 == 1 else lerpf(AUS, DURCH, k)) * m
-	if vel.length() > 8: return face.angle() + lerpf(SW0, SW1, halte) * m      # im Gehen eigene Bilder
-	return face.angle() + lerpf(AUS, DURCH, halte) * m
+		return face.angle() + (lerpf(_durch(), AUS, k) if combo % 2 == 1 else lerpf(AUS, _durch(), k)) * m
+	return face.angle() + lerpf(AUS, _durch(), halte) * m
 var hub := 0.0                # Sprunghöhe beim aufgeladenen Schlag
 var gelandet := false
 
@@ -489,21 +496,24 @@ func _visual() -> void:
 		if state == S.HAMMER: geraet.frame = 17
 		geraet.position = Vector2(cos(ga) * 8.4, -13 + sin(ga) * 6.6); geraet.rotation = face.angle() if zielt else ga
 		geraet.show_behind_parent = sin(ga) < -0.15 if dr.y != 0 else sin(ga) < -0.6
-	_schweif()
 	blade.visible = state == S.ATTACK or charge > 0.0 and state == S.MOVE and not w().is_empty()
 	if blade.visible:
 		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
 		var a := klinge()
 		if state == S.MOVE: a += (0.16 * minf(1, charge / 0.25) * (1.0 if halte > 0.5 else -1.0) + sin(charge * 55) * 0.05 * minf(1, charge / charge_need())) * (-1.0 if face.x < 0 else 1.0)      # holt nach und zittert vor Kraft
 		blade.rotation = a
-		var weit: bool = hiebbild and f in [1, 2, 3]
-		blade.position = Vector2(cos(a) * (9.0 if weit else 8.4), -13 + sin(a) * (7.2 if hiebbild and f == 2 and row == 0 else 6.6) - hub) + face * vorstoss
-		if hiebbild and row == 2 and f in [2, 6]: blade.position.x += 1.2 * spr.scale.x
-		blade.show_behind_parent = sin(a) < -0.15 if dr.y != 0 else sin(a) < -0.6
+		var pose: int = f if hiebbild else 7 + int(halte > 0.5)
+		var hd: Array = HAND[row][pose]
+		blade.position = Vector2(hd[0] * spr.scale.x, -hd[1] - hub) + face * vorstoss
+		blade.show_behind_parent = row == 1 and pose in [1, 2, 3, 5, 6]
+		faust.position = blade.position; faust.rotation = blade.rotation; faust.show_behind_parent = blade.show_behind_parent
+		if row == 2: worn.show_behind_parent = true      # Schwertarm liegt vor dem Schild
 		blade.modulate = Color(1.5, 1.7, 2.0) if full or mode != "slash" and state == S.ATTACK else Color.WHITE
 	modulate = Color(0.55, 0.4, 0.9, 0.5 if shade > 0.7 or fmod(shade, 0.16) < 0.08 else 0.8) if shade > 0 else (Color(0.75, 0.75, 0.8, 0.55) if hidden_t > 0 else Color.WHITE)
 	trail.queue_redraw()
 	if got_icon != "" or state == S.GET: queue_redraw()
+	faust.visible = blade.visible
+	_schweif()
 
 func _draw_trail() -> void:
 	if state == S.HOOK:
@@ -547,6 +557,7 @@ func _schweif() -> void:
 	sichel.frame_coords = Vector2i(b, zeile)
 	var r: float = w().reach + (4.0 if has("long") else 0.0) + 13 + (w().charge_reach if mode != "slash" else 0.0)
 	sichel.scale = Vector2(1, m) * r / 30.0
-	sichel.rotation = klinge() - KOPF[zeile][b] * m
+	var spitze: Vector2 = blade.position + Vector2.from_angle(blade.rotation) * (w().reach + 6.0) - halter.position      # der Kopf der Sichel zeigt zur Schwertspitze
+	sichel.rotation = Vector2(spitze.x, spitze.y / 0.86).angle() - KOPF[zeile][b] * m
 	sichel.modulate = {"sun_blade": Color(1.15, 0.92, 0.5), "star_blade": Color(1.1, 1.0, 0.68), "star_sword": Color(1.0, 0.85, 1.12)}.get(Game.s.weapon, Color.WHITE)
 	halter.position = Vector2(0, -13 - hub) + face * vorstoss

@@ -176,6 +176,8 @@ class Fig:
             elif la:
                 w=(pi/2 if ri==0 else -pi/2)+SW0+(SW1-SW0)*k;h=(cos(w)*8.4-tw*0,12-sin(w)*6.6-s.dy);sg=1 if cos(w)>0 else -1;w0=(sg*sw*.9,Sh);fern=sin(w)<-.15
                 m=((w0[0]+h[0])/2+sg*.9,(w0[1]+h[1])/2-.3);AR=[((w0,m,(h[0]-tw,h[1])),-1 if fern else 2),(ruhe(-sg),-1 if ri==1 else 1)]
+                if f>=31:      # Aufladen im Gehen: gleiche Haltung wie im Stand
+                    H=s.HAND[ri][8 if f>=47 else 7];vz=1 if ri==0 else -1;S0=(vz*sw*.9,Sh);h=(H[0]-tw,H[1]-s.dy);AR=[((S0,s.knick(S0,h,(1 if f>=47 else -1)*vz),h),2),(ruhe(-vz),-1 if ri==1 else 1)]
             elif sc: AR=[(((-sw,Sh),(-sw-.7,Sh-2.8),(-1.9,Sh-4.2)),2 if ri==0 else -1),(((sw,Sh),(sw+.7,Sh-2.8),(1.9,Sh-4.2)),2 if ri==0 else -1)] if ri==0 else [(((-sw,Sh),(-sw-1,Sh-1.8),(-3.4,Sh+.6)),-1),(((sw,Sh),(sw+1,Sh-1.8),(3.4,Sh+.6)),-1)]
             elif f==15: AR=[(((-sw,Sh),(-sw-2,Sh+2.6),(-sw-2,Sh+7.4)),-1),(((sw,Sh),(sw+2,Sh+2.6),(sw+2,Sh+7.4)),-1)]
             elif f==16: AR=[(((-sw,Sh),(-sw-2.6,Sh-.3),(-sw-4.2,Sh+2.2)),1),(((sw,Sh),(sw+2.6,Sh-.3),(sw+4.2,Sh+2.2)),1)]
@@ -214,12 +216,13 @@ class Fig:
             elif 9<=f<=13: s.bein_s(.8,.6,.3)
             elif f in(14,16): s.bein_s(.7,.46 if f==14 else .6,.25)
             else: s.bein_s(.4,.08,.02)
-            s.wind=.3 if ruh else 1. if geh else .35 if 9<=f<=16 else 0.;s.dx=lx;w=SW0+(SW1-SW0)*k;fern=la and sin(w)<-.6
+            s.wind=.3 if ruh else 1. if geh else .35 if 9<=f<=16 else 0.;s.dx=lx;w=SW0+(SW1-SW0)*k;fern=la and sin(w)<-.6 and f<31
             if s.fr in HINTEN: HINTEN[s.fr](s,weh=ph,seite=True)
             if fern: h=(cos(w)*8.4-lx,12-sin(w)*6.6-s.dy);s.arm((0,Sh),(h[0]*.5-.6,(Sh+h[1])/2),h,ton=-.05)
             if f==15: s.arm((.5,Sh),(2.4,Sh+2.6),(2.6,Sh+7.2),ton=-.2)
             s.rumpf_s(-(.4 if ruh else 1.2)*(geh)*(.6+.4*sin(ph)));s.schal(ph*1. if geh else f*.8 if f==21 else 0);s.dy+=kd;s.dx=lx+(.38 if ren else 0);s.kopf(s.zu,ph if geh else 0);s.dy-=kd;s.dx=lx
             if ruh or ren: e,h=ew(ph+pi);s.arm((-.2,Sh),(e[0]-.2,e[1]),h)
+            elif f>=31 and la: H=s.HAND[2][8 if f>=47 else 7];h=(H[0]-lx,H[1]-s.dy);s.arm((0,Sh),s.knick((0,Sh),h,-1 if f>=47 else 1),h)
             elif la and not fern: h=(cos(w)*8.4-lx,12-sin(w)*6.6-s.dy);s.arm((0,Sh),(h[0]*.5-.5,(Sh+h[1])/2-.7),h)
             elif sc: s.arm((0,Sh),(1.6,Sh-2.6),(4.6,Sh-3))
             elif f==15: s.arm((-.3,Sh),(1.4,Sh+2.8),(1.4,Sh+7.4))
@@ -229,7 +232,14 @@ class Fig:
         for x,y,w,h,c,al in s.st: px(a,x,y,w,h,c,al)
         return a
     # Hieb: 0 Ausholen, 1 Lösen, 2 Ausfallschritt, 3 Durchziehen, 4 Nachschwung, 5 Drehung im Sprung, 6 Landung mit Schlag, 7/8 Aufladen (Klinge hinten / vorn durch)
-    HIEB=(-2.25,-1.35,-.05,1.0,1.7,0.,.12,-2.25,1.7)      # Winkel der Klinge zur Blickrichtung
+    HIEB=(-2.2,-1.3,-.05,.95,1.9,0.,.25,-2.2,1.9)      # Winkel der Klinge zur Blickrichtung
+    # Handpunkte (x, Höhe über dem Boden) je Blick und Pose; player.gd HAND benutzt dieselben Werte
+    HAND=(((6.4,14.2),(7.8,10.6),(1.8,5.4),(-3.4,6.),(-4.8,8.6),(.6,6.2),(.3,4.6),(6.6,11.),(-4.8,7.8)),
+          ((-6.6,9.6),(-7.8,12.4),(-1.6,18.6),(4.8,17.),(6.,11.8),(-.6,18.),(-.4,16.8),(-6.6,9.2),(6.,11.)),
+          ((-5.6,13.6),(5.4,18.2),(10.6,11.4),(8.2,7.6),(4.,6.4),(9.4,12.4),(9.6,7.6),(-5.8,11.4),(3.4,6.4)))
+    @staticmethod
+    def knick(S,H,seite,l=3.35):      # Ellbogen aus zwei gleich langen Knochen; seite wählt, wohin er zeigt
+        dx,dy=H[0]-S[0],H[1]-S[1];d=max(.01,np.hypot(dx,dy));h=np.sqrt(max(0,l*l-d*d/4));return ((S[0]+H[0])/2-dy/d*h*seite,(S[1]+H[1])/2+dx/d*h*seite)
     def hieb(s,ri,i):
         s.haende=[];s.ri=ri;s.z=Puppe();s.dx=s.dy=0.;s.st=[];s.zu=False;Sh=s.SH-.75;sw=s.sw;w=s.HIEB[i]
         dreh=(1.9,1.1,-.2,-1.3,-1.8,0,0,2.1,-2.0)[i]      # Schulterdrehung
@@ -243,9 +253,9 @@ class Fig:
             if v[0]<0: s.dy=tief;s.bein(-1,0,v[1])
             else: s.bein(-1,v[0],v[1])
             s.dx=tw;r=8.9 if i in(1,2,3) else 8.4
-            H=(cos(W)*r,12-sin(W)*(6.6 if i!=2 else 7.2));sg=1 if cos(W)>=0 else -1;sg=vz if i in(0,1,7) else -vz if i in(4,8) else sg
-            hy=H[1]-s.dy;hinten=sin(W)<-.12;S0=(vz*sw*(.9 if i<4 or i>4 else .7),Sh+(.35 if i in(0,7) else -.2))
-            m=((S0[0]+H[0]-tw)/2+(1.0 if i<3 else -.4)*vz*(1 if i not in(4,8) else -1),(S0[1]+hy)/2-(.2 if i in(0,1,7) else .9))
+            H=s.HAND[ri][i];sg=1 if cos(W)>=0 else -1;sg=vz if i in(0,1,7) else -vz if i in(4,8) else sg
+            hy=H[1]-s.dy;hinten=ri==1 and i in(1,2,3,5,6);S0=(vz*sw*(.9 if i<4 or i>4 else .7),Sh+(.35 if i in(0,7) else -.2))
+            m=s.knick(S0,(H[0]-tw,hy),(-1 if i in(0,1,7,2,5,6) else 1)*vz*(1 if ri==0 else 1))
             frei={0:((-vz*sw,Sh),(-vz*(sw+.5),Sh-2.6),(-vz*1.4,Sh-3.4)),1:((-vz*sw,Sh),(-vz*(sw+1.1),Sh-2.6),(-vz*(sw-.6),Sh-4.4)),7:((-vz*sw,Sh),(-vz*(sw+.4),Sh-2.6),(-vz*1.0,Sh-3.8))}.get(i,((-vz*sw,Sh),(-vz*(sw+2.3),Sh-1.7),(-vz*(sw+3.9),Sh-(3.4 if i!=5 else .2))))
             if i in(4,8): frei=((-vz*sw,Sh-.2),(-vz*(sw+1.8),Sh-2.3),(-vz*(sw+2.4),Sh-5))
             beide=i==6
@@ -264,14 +274,14 @@ class Fig:
         else:
             s.dy=tief;lx=(-1.5,-.7,2.3,2.5,1.9,.4,3.0,-1.7,.6)[i]
             hinterbein,vorbein=(((-.6,-.45,.25),(.8,.35,.3)),((-.6,-.6,.1),(.8,.6,.55)),((-.8,-1.02,.12),(1.0,1.0,.95)),((-.8,-1.02,.15),(1.0,.98,.95)),((-.7,-.85,.2),(.9,.8,.8)),((-.4,.35,1.75),(.6,1.15,1.9)),((-1.0,-1.12,.35),(1.1,1.25,1.5)),((-.9,-.7,.5),(.8,.75,.95)),((-.9,-.7,.5),(.8,.75,.95)))[i]
-            s.bein_s(*hinterbein,ton=-.2);s.bein_s(*vorbein);s.wind=(.2,.5,1.2,1.,.6,1.2,1.,.3,.3)[i];s.dx=lx;r=9. if i in(1,2,3) else 8.4;H=(cos(w)*r+(1.2 if i in(2,6) else 0),12-sin(w)*6.6);hinten=sin(w)<-.6;h=(H[0]-lx,H[1]-s.dy)
+            s.bein_s(*hinterbein,ton=-.2);s.bein_s(*vorbein);s.wind=(.2,.5,1.2,1.,.6,1.2,1.,.3,.3)[i];s.dx=lx;H=s.HAND[2][i];hinten=False;h=(H[0]-lx,H[1]-s.dy)
             if s.fr in HINTEN: HINTEN[s.fr](s,weh=-dreh,seite=True)
             # freier Arm: beim Ausholen vor der Brust, im Hieb nach hinten gerissen
             fa={0:((.5,Sh),(2.6,Sh-1.8),(4.6,Sh-1.6)),1:((.5,Sh),(2.6,Sh-2.2),(4,Sh-3)),7:((.5,Sh),(2.6,Sh-2),(4.4,Sh-2.4)),5:((-.3,Sh),(-2.8,Sh-.8),(-4.8,Sh+.6)),6:((.6,Sh),(2.6,Sh-2.4),(h[0]-1.2,h[1]+.4))}.get(i,((-.3,Sh),(-2.6,Sh-1.4),(-4.8,Sh-1.4)))
             s.arm(*fa,ton=-.22)
             if hinten: s.arm((-.4,Sh+.2),(h[0]*.55-.8,(Sh+h[1])/2+.2),h,ton=-.05)
             s.rumpf_s((.9,.3,-1.5,-1.4,-.9,-.6,-1.6,.6,-.2)[i]);s.schal(-dreh);kx=s.dx;s.dx=lx+(-.2,.1,.9,.9,.6,.3,1.1,.2,.5)[i];s.dy+=(0,0,-.3,-.4,-.2,0,-.7,-.2,-.2)[i];s.kopf(False,-dreh*.4);s.dx=kx;s.dy=tief
-            if not hinten: s.arm((0,Sh),(h[0]*.5-(.4 if i<4 else -.2),(Sh+h[1])/2-.8),h)
+            if not hinten: s.arm((0,Sh),s.knick((0,Sh),h,1 if i in(0,7) else -1),h)
         a=raster(s.z,2)
         for x,y,w_,h_,c,al in s.st: px(a,x,y,w_,h_,c,al)
         return a

@@ -1714,7 +1714,7 @@ func bilder() -> void:
 		for x in a[4].split(",", false): if x.begins_with("szene:"): M._after_talk(["scene:" + x.substr(6)])
 		for x in a[4].split(",", false): if x.begins_with("rast"): Game.s.hp = 3; M._after_talk([x])
 		var k := 0
-		if "allein" in a[4] and W.mate: W.mate.queue_free(); W.mate = null
+		if "allein" in a[4]: Game.s.comp = ""; Game.s.guest = ""; if W.mate: W.mate.queue_free(); W.mate = null
 		M.hud.visible = not ("leer" in a[4] or "allein" in a[4]); W.player.scale = Vector2.ONE * (0.001 if "leer" in a[4] else 1.0)
 		for n_ in a[5].split(","):
 			if n_ == "flaeche":
