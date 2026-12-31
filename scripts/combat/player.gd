@@ -168,6 +168,7 @@ func _move(dt: float) -> void:
 	if charging:
 		var before := charge
 		charge += dt
+		halte = maxf(0, halte - dt / 0.24)      # hebt das Schwert nach dem Hieb hoch und lädt oben auf
 		if before < charge_need() and charge >= charge_need(): Sfx.play("charge", 0); world.fx("spark", position + Vector2(0, -12))
 	if Controls.just("dodge"):
 		if full and Game.count("spin_scroll") > 0: charge = 0; _swing("spin"); return
@@ -395,11 +396,13 @@ func hold_up(id: String) -> void: got_icon = id; face = Vector2.DOWN; vel = Vect
 const AUS := -2.2
 const DURCH := 1.9
 ## Handpunkte (x, Höhe) je Blick (vorn, hinten, Seite) und Pose, dieselben Werte wie HAND in tools/stil2/rig.py
-const HAND := [[[6.4, 14.2], [7.8, 10.6], [1.8, 5.4], [-3.4, 6.0], [-4.8, 8.6], [0.6, 6.2], [0.3, 4.6], [6.6, 11.0], [-4.8, 7.8]],
-	[[-6.6, 9.6], [-7.8, 12.4], [-1.6, 18.6], [4.8, 17.0], [6.0, 11.8], [-0.6, 18.0], [-0.4, 16.8], [-6.6, 9.2], [6.0, 11.0]],
-	[[-5.6, 13.6], [5.4, 18.2], [10.6, 11.4], [9.8, 8.8], [8.0, 7.2], [9.4, 12.4], [9.6, 7.6], [-5.8, 11.4], [7.2, 7.8]]]
+const HAND := [[[6.4, 14.2], [7.8, 10.6], [1.8, 5.4], [-3.4, 6.0], [-4.8, 8.6], [0.6, 6.2], [0.3, 4.6], [6.4, 14.6], [-4.8, 7.8]],
+	[[-6.6, 9.6], [-7.8, 12.4], [-1.6, 18.6], [4.8, 17.0], [6.0, 11.8], [-0.6, 18.0], [-0.4, 16.8], [-6.6, 15.4], [6.0, 11.0]],
+	[[-5.6, 13.6], [5.4, 18.2], [10.6, 11.4], [9.8, 8.8], [8.0, 7.2], [9.4, 12.4], [9.6, 7.6], [-4.6, 15.2], [7.2, 7.8]]]
 const POSEN := [-2.2, -1.3, -0.05, 0.95, 1.9]      # Klingenwinkel der gezeichneten Posen (kael*_hieb.png, rig.py hieb)
 const POSEN_SEITE := [-2.2, -1.3, -0.2, 0.35, 0.7]
+## Beim Aufladen hält er das Schwert hoch: Klingenwinkel von vorn, von hinten, von der Seite
+func _auf() -> float: return -1.95 if absf(face.x) > absf(face.y) else (-2.5 if face.y > 0 else -0.65)
 func hieb_k() -> float:
 	var ab: float = active()[0]
 	var bis: float = active()[1] * 0.85
@@ -409,16 +412,24 @@ func _durch() -> float: return 0.7 if absf(face.x) > absf(face.y) else DURCH
 func klinge() -> float:
 	var m := -1.0 if face.x < 0 else 1.0
 	if state == S.ATTACK and mode != "slash":      # Sprungdrehung, der Wirbel macht zwei; endet mit dem Schlag nach vorn
-		var von := lerpf(AUS, _durch(), halte)
+		var von := lerpf(_auf(), _durch(), halte)
 		var um := (TAU * (2 if mode == "spin" else 1) + 0.25) * (1.0 if halte < 0.5 else -1.0)
 		var e := clampf((t - 0.05) / (active()[1] - 0.09), 0, 1)
 		return face.angle() + lerpf(von, um, e * e * (3 - 2 * e)) * m
 	if state == S.ATTACK:
 		var k := hieb_k()
 		return face.angle() + (lerpf(_durch(), AUS, k) if combo % 2 == 1 else lerpf(AUS, _durch(), k)) * m
-	return face.angle() + lerpf(AUS, _durch(), halte) * m
+	return face.angle() + lerpf(_auf(), _durch(), smoothstep(0.0, 1.0, halte)) * m
 var hub := 0.0                # Sprunghöhe beim aufgeladenen Schlag
 var gelandet := false
+
+## Gezeichnete Pose, die dem Klingenwinkel am nächsten kommt
+func _pose(kl: float) -> int:
+	var wk := wrapf((kl - face.angle()) * (-1.0 if face.x < 0 else 1.0), -PI, PI)
+	var f := 0
+	var posen: Array = POSEN_SEITE if absf(face.x) > absf(face.y) else POSEN
+	for i in 5: if absf(posen[i] - wk) < absf(posen[f] - wk): f = i
+	return f
 
 func _visual() -> void:
 	bump = maxf(0, bump - 1.0 / 60)
@@ -447,10 +458,7 @@ func _visual() -> void:
 						var st: Fx = world.fx("poof", position + face * 5 + (face.orthogonal() * 15 * i))
 						st.scale = Vector2(0.6, 0.6); st.modulate = Color(1, 1, 1, 0.6)
 			else:
-				var wk := wrapf((kl - face.angle()) * (-1.0 if face.x < 0 else 1.0), -PI, PI)
-				f = 0
-				var posen: Array = POSEN_SEITE if absf(face.x) > absf(face.y) else POSEN
-				for i in 5: if absf(posen[i] - wk) < absf(posen[f] - wk): f = i
+				f = _pose(kl)
 				vorstoss = -1.5 if t < active()[0] else lerpf(-1.5, 4.0, hieb_k()) * clampf((swing_time() + w().recover - t) / 0.08, 0, 1)
 		S.BLOCK: f = 23 + posmod(int(walk / 4.0) * (-1 if vel.dot(face) < -1 else 1), 8) if vel.length() > 8 else 14      # rückwärts laufen die Beine rückwärts
 		S.DODGE: f = 3 if gl < GLIDE - 0.03 and has("wind_cloak") else 17 + int(t / DODGE_TIME * 4) % 4
@@ -465,10 +473,11 @@ func _visual() -> void:
 	if zielt: f = 11
 	spr.position.x = face.x * lean; spr.position.y += face.y * lean
 	if state != S.ATTACK: hub = 0.0; vorstoss = move_toward(vorstoss, 0.0, 0.5); gelandet = false
-	var hiebbild: bool = state == S.ATTACK or state == S.MOVE and not zielt and not moving and charge > 0.0 and not w().is_empty() and world.push_t <= 0.06
+	var hiebbild: bool = state == S.ATTACK or state == S.MOVE and not zielt and (not moving or halte > 0.02) and charge > 0.0 and not w().is_empty() and world.push_t <= 0.06
 	spr.position += face * vorstoss; spr.position.y -= hub
 	var trag := state == S.MOVE and not zielt and moving and charge > 0.0 and not w().is_empty()      # Klinge erhoben: eigene Laufbilder
 	var lauf: bool = state == S.MOVE and not zielt and moving and rennt and not trag and world.push_t <= 0.06
+	if hiebbild and state == S.MOVE: f = 7 if halte <= 0.02 else (8 if halte > 0.9 else _pose(klinge()))
 	var acht: bool = trag or lauf or hiebbild      # Blätter mit nur acht Bildern
 	var look := Game.tex("sprites/" + Game.kael() + ("_hieb" if hiebbild else ("_laden" if trag else ("_rennen" if lauf else ""))))
 	if spr.texture != look:
@@ -502,7 +511,7 @@ func _visual() -> void:
 	if blade.visible:
 		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
 		var a := klinge()
-		if state == S.MOVE: a += (0.16 * minf(1, charge / 0.25) * (1.0 if halte > 0.5 else -1.0) + sin(charge * 55) * 0.05 * minf(1, charge / charge_need())) * (-1.0 if face.x < 0 else 1.0)      # holt nach und zittert vor Kraft
+		if state == S.MOVE: a += (0.16 * minf(1, charge / 0.25) * lerpf(-1.0, 1.0, halte) + sin(charge * 55) * 0.05 * minf(1, charge / charge_need())) * (-1.0 if face.x < 0 else 1.0)      # holt nach und zittert vor Kraft
 		blade.rotation = a
 		var pose: int = f if hiebbild else 7 + int(halte > 0.5)
 		var hd: Array = HAND[row][pose]

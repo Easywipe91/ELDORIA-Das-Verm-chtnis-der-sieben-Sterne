@@ -234,9 +234,9 @@ class Fig:
     # Hieb: 0 Ausholen, 1 Lösen, 2 Ausfallschritt, 3 Durchziehen, 4 Nachschwung, 5 Drehung im Sprung, 6 Landung mit Schlag, 7/8 Aufladen (Klinge hinten / vorn durch)
     HIEB=(-2.2,-1.3,-.05,.95,1.9,0.,.25,-2.2,1.9)      # Winkel der Klinge zur Blickrichtung
     # Handpunkte (x, Höhe über dem Boden) je Blick und Pose; player.gd HAND benutzt dieselben Werte
-    HAND=(((6.4,14.2),(7.8,10.6),(1.8,5.4),(-3.4,6.),(-4.8,8.6),(.6,6.2),(.3,4.6),(6.6,11.),(-4.8,7.8)),
-          ((-6.6,9.6),(-7.8,12.4),(-1.6,18.6),(4.8,17.),(6.,11.8),(-.6,18.),(-.4,16.8),(-6.6,9.2),(6.,11.)),
-          ((-5.6,13.6),(5.4,18.2),(10.6,11.4),(9.8,8.8),(8.,7.2),(9.4,12.4),(9.6,7.6),(-5.8,11.4),(7.2,7.8)))
+    HAND=(((6.4,14.2),(7.8,10.6),(1.8,5.4),(-3.4,6.),(-4.8,8.6),(.6,6.2),(.3,4.6),(6.4,14.6),(-4.8,7.8)),
+          ((-6.6,9.6),(-7.8,12.4),(-1.6,18.6),(4.8,17.),(6.,11.8),(-.6,18.),(-.4,16.8),(-6.6,15.4),(6.,11.)),
+          ((-5.6,13.6),(5.4,18.2),(10.6,11.4),(9.8,8.8),(8.,7.2),(9.4,12.4),(9.6,7.6),(-4.6,15.2),(7.2,7.8)))
     @staticmethod
     def knick(S,H,seite,l=3.35):      # Ellbogen aus zwei gleich langen Knochen; seite wählt, wohin er zeigt
         dx,dy=H[0]-S[0],H[1]-S[1];d=max(.01,np.hypot(dx,dy));h=np.sqrt(max(0,l*l-d*d/4));return ((S[0]+H[0])/2-dy/d*h*seite,(S[1]+H[1])/2+dx/d*h*seite)
