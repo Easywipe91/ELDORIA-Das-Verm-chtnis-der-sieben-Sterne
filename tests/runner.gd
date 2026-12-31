@@ -1706,7 +1706,7 @@ func bilder() -> void:
 		Game.s.quests = {"main": -1}
 		for x in a[4].split(",", false):
 			if x.begins_with("wetter:"): Game.force_weather = x.substr(7)
-			elif x == "leer" or x.begins_with("szene:") or x.begins_with("rast"): pass
+			elif x == "allein" or x == "leer" or x.begins_with("szene:") or x.begins_with("rast"): pass
 			elif x.begins_with("item:"): Game.give(x.substr(5)); Game.s.item = x.substr(5); Game.s.mp = 20.0; Game.s.max_mp = 20
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
 			else: Game.act(x)
@@ -1714,7 +1714,8 @@ func bilder() -> void:
 		for x in a[4].split(",", false): if x.begins_with("szene:"): M._after_talk(["scene:" + x.substr(6)])
 		for x in a[4].split(",", false): if x.begins_with("rast"): Game.s.hp = 3; M._after_talk([x])
 		var k := 0
-		M.hud.visible = not "leer" in a[4]; W.player.scale = Vector2.ONE * (0.001 if "leer" in a[4] else 1.0)
+		if "allein" in a[4] and W.mate: W.mate.queue_free(); W.mate = null
+		M.hud.visible = not ("leer" in a[4] or "allein" in a[4]); W.player.scale = Vector2.ONE * (0.001 if "leer" in a[4] else 1.0)
 		for n_ in a[5].split(","):
 			if n_ == "flaeche":
 				for o in W.props: if o.solid and W.solids.get(o.tile) == o and o.type != "tree":

@@ -152,6 +152,7 @@ class Fig:
     # --- ein Bild
     def bild(s,ri,f):
         s.haende=[];s.ri=ri;s.z=Puppe();s.dx=s.dy=0.;s.st=[];s.zu=f==22;Sh=s.SH-.75;sw=s.sw
+        if f>=60: return s.hieb(ri,f-60)
         if 17<=f<=20: return s.rolle(ri,f-17)
         ph=(f-1)/8*2*pi if 1<=f<=8 else (f-47)/8*2*pi if f>=47 else (f-39)/8*2*pi if f>=39 else (f-31)/8*2*pi if f>=31 else (f-23)/8*2*pi if f>=23 else 0.;geh=1<=f<=8 or f>=23;sc=f==14 or 23<=f<31;la=9<=f<=13 or 31<=f<39 or f>=47;ruh=1<=f<=8;ren=39<=f<47;kd=0      # sc: Schild vorn, la: Klinge in der Hand (ab 31 im Gehen, zum Aufladen)
         if ri<2:
@@ -226,6 +227,53 @@ class Fig:
             elif not la: s.arm((-.1,Sh),(-.6,Sh-3.1),(.1,Sh-6))
         a=raster(s.z,2)
         for x,y,w,h,c,al in s.st: px(a,x,y,w,h,c,al)
+        return a
+    # Hieb: 0 Ausholen, 1 Lösen, 2 Ausfallschritt, 3 Durchziehen, 4 Nachschwung, 5 Drehung im Sprung, 6 Landung mit Schlag, 7/8 Aufladen (Klinge hinten / vorn durch)
+    HIEB=(-2.25,-1.35,-.05,1.0,1.7,0.,.12,-2.25,1.7)      # Winkel der Klinge zur Blickrichtung
+    def hieb(s,ri,i):
+        s.haende=[];s.ri=ri;s.z=Puppe();s.dx=s.dy=0.;s.st=[];s.zu=False;Sh=s.SH-.75;sw=s.sw;w=s.HIEB[i]
+        dreh=(1.9,1.1,-.2,-1.3,-1.8,0,0,2.1,-2.0)[i]      # Schulterdrehung
+        tief=(-.5,-.3,-1.7,-1.5,-1.0,1.0,-3.0,-1.7,-1.7)[i]
+        if ri<2:
+            vz=1 if ri==0 else -1;W=(pi/2 if ri==0 else -pi/2)+w;tw=dreh*.75*vz
+            # Beine: der vordere Fuß setzt weit nach vorn, der hintere drückt ab
+            v,h=((0,.6),(.3,.7),(-1.5,1.3),(-1.4,1.3),(-1.0,1.1),(3.2,.2),(-1.9,2.0),(-.3,1.5),(-.3,1.5))[i],((1.2,.5),(.8,.5),(1.7,1.0),(1.6,1.0),(.9,.9),(2.2,.1),(1.5,1.9),(.2,1.6),(.2,1.6))[i]
+            if ri==1: v,h=h,v
+            s.dy=tief;d0=s.dy;s.bein(1,max(0,h[0]),h[1],ton=-.08 if ri==0 else 0)
+            if v[0]<0: s.dy=tief;s.bein(-1,0,v[1])
+            else: s.bein(-1,v[0],v[1])
+            s.dx=tw;r=8.9 if i in(1,2,3) else 8.4
+            H=(cos(W)*r,12-sin(W)*(6.6 if i!=2 else 7.2));sg=1 if cos(W)>=0 else -1;sg=vz if i in(0,1,7) else -vz if i in(4,8) else sg
+            hy=H[1]-s.dy;hinten=sin(W)<-.12;S0=(vz*sw*(.9 if i<4 or i>4 else .7),Sh+(.35 if i in(0,7) else -.2))
+            m=((S0[0]+H[0]-tw)/2+(1.0 if i<3 else -.4)*vz*(1 if i not in(4,8) else -1),(S0[1]+hy)/2-(.2 if i in(0,1,7) else .9))
+            frei={0:((-vz*sw,Sh),(-vz*(sw+.5),Sh-2.6),(-vz*1.4,Sh-3.4)),1:((-vz*sw,Sh),(-vz*(sw+1.1),Sh-2.6),(-vz*(sw-.6),Sh-4.4)),7:((-vz*sw,Sh),(-vz*(sw+.4),Sh-2.6),(-vz*1.0,Sh-3.8))}.get(i,((-vz*sw,Sh),(-vz*(sw+2.3),Sh-1.7),(-vz*(sw+3.9),Sh-(3.4 if i!=5 else .2))))
+            if i in(4,8): frei=((-vz*sw,Sh-.2),(-vz*(sw+1.8),Sh-2.3),(-vz*(sw+2.4),Sh-5))
+            beide=i==6
+            if beide: frei=((-vz*sw*.9,Sh),(-vz*(sw+.2),Sh-2.8),(H[0]-tw-vz*1.1,hy+.5))
+            if s.o.get("umhang") and ri==0: b=sw+1.6;s.A([(-sw*.8,Sh+1),(sw*.8,Sh+1),(b+.6,Sh-4),(b+1.4-dreh*.9,3.4),(b*.3-dreh,2.6),(-b*.3-dreh,2.6),(-b-1.4-dreh*.9,3.4),(-b-.6,Sh-4)],"umhang",ton=-.22)
+            if s.fr in HINTEN and ri==0: HINTEN[s.fr](s,weh=-dreh)
+            vorn=not hinten and ri==0 or ri==1 and not hinten
+            if not vorn: s.arm(S0,m,(H[0]-tw,hy),ton=-.06)
+            fv=(i in(0,1,7,6))==(ri==0)
+            if not fv: s.arm(*frei,ton=-.14)
+            s.rumpf(-dreh*.75);
+            if fv and i!=6: s.arm(*frei)
+            s.schal(-dreh*.8);kx=s.dx;s.dx=tw*1.25;s.dy+=(-.5 if i in(2,3,6) and ri==0 else 0);s.kopf(False,-dreh*.35);s.dx=kx;s.dy=d0
+            if fv and i==6: s.arm(*frei)
+            if vorn: s.arm(S0,m,(H[0]-tw,hy))
+        else:
+            s.dy=tief;lx=(-1.5,-.7,2.3,2.5,1.9,.4,3.0,-1.7,.6)[i]
+            hinterbein,vorbein=(((-.6,-.45,.25),(.8,.35,.3)),((-.6,-.6,.1),(.8,.6,.55)),((-.8,-1.02,.12),(1.0,1.0,.95)),((-.8,-1.02,.15),(1.0,.98,.95)),((-.7,-.85,.2),(.9,.8,.8)),((-.4,.35,1.75),(.6,1.15,1.9)),((-1.0,-1.12,.35),(1.1,1.25,1.5)),((-.9,-.7,.5),(.8,.75,.95)),((-.9,-.7,.5),(.8,.75,.95)))[i]
+            s.bein_s(*hinterbein,ton=-.2);s.bein_s(*vorbein);s.wind=(.2,.5,1.2,1.,.6,1.2,1.,.3,.3)[i];s.dx=lx;r=9. if i in(1,2,3) else 8.4;H=(cos(w)*r+(1.2 if i in(2,6) else 0),12-sin(w)*6.6);hinten=sin(w)<-.6;h=(H[0]-lx,H[1]-s.dy)
+            if s.fr in HINTEN: HINTEN[s.fr](s,weh=-dreh,seite=True)
+            # freier Arm: beim Ausholen vor der Brust, im Hieb nach hinten gerissen
+            fa={0:((.5,Sh),(2.6,Sh-1.8),(4.6,Sh-1.6)),1:((.5,Sh),(2.6,Sh-2.2),(4,Sh-3)),7:((.5,Sh),(2.6,Sh-2),(4.4,Sh-2.4)),5:((-.3,Sh),(-2.8,Sh-.8),(-4.8,Sh+.6)),6:((.6,Sh),(2.6,Sh-2.4),(h[0]-1.2,h[1]+.4))}.get(i,((-.3,Sh),(-2.6,Sh-1.4),(-4.8,Sh-1.4)))
+            s.arm(*fa,ton=-.22)
+            if hinten: s.arm((-.4,Sh+.2),(h[0]*.55-.8,(Sh+h[1])/2+.2),h,ton=-.05)
+            s.rumpf_s((.9,.3,-1.5,-1.4,-.9,-.6,-1.6,.6,-.2)[i]);s.schal(-dreh);kx=s.dx;s.dx=lx+(-.2,.1,.9,.9,.6,.3,1.1,.2,.5)[i];s.dy+=(0,0,-.3,-.4,-.2,0,-.7,-.2,-.2)[i];s.kopf(False,-dreh*.4);s.dx=kx;s.dy=tief
+            if not hinten: s.arm((0,Sh),(h[0]*.5-(.4 if i<4 else -.2),(Sh+h[1])/2-.8),h)
+        a=raster(s.z,2)
+        for x,y,w_,h_,c,al in s.st: px(a,x,y,w_,h_,c,al)
         return a
     def rolle(s,ri,q):
         """zusammengekauert, überschlägt sich"""

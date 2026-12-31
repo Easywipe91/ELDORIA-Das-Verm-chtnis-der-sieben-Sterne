@@ -76,7 +76,7 @@ def kael(a,tide,cape):
     if z: k["z"]=ramp5(*z)
     return Fig(k,"tunika","zacken",umhang=cape,**o)
 def mach(j):
-    if j[0]=="kael": n="kael"+("_"+j[1] if j[1] else "")+("_tide" if j[2] else "")+("_cape" if j[3] else "");b=blatt(kael(*j[1:]));L=kael(*j[1:]);Image.fromarray(np.concatenate([np.concatenate([L.bild(ri,f) for f in [*range(31,39),*range(47,55)]],1) for ri in range(3)],0)).save(AUS+n+"_laden.png",optimize=True);Image.fromarray(np.concatenate([np.concatenate([L.bild(ri,f) for f in range(39,47)],1) for ri in range(3)],0)).save(AUS+n+"_rennen.png",optimize=True)
+    if j[0]=="kael": n="kael"+("_"+j[1] if j[1] else "")+("_tide" if j[2] else "")+("_cape" if j[3] else "");b=blatt(kael(*j[1:]));L=kael(*j[1:]);Image.fromarray(np.concatenate([np.concatenate([L.bild(ri,f) for f in [*range(31,39),*range(47,55)]],1) for ri in range(3)],0)).save(AUS+n+"_laden.png",optimize=True);Image.fromarray(np.concatenate([np.concatenate([L.bild(ri,f) for f in range(39,47)],1) for ri in range(3)],0)).save(AUS+n+"_rennen.png",optimize=True);Image.fromarray(np.concatenate([np.concatenate([L.bild(ri,60+f) for f in range(9)],1) for ri in range(3)],0)).save(AUS+n+"_hieb.png",optimize=True)
     else: n=j[1];b=blatt(figur(n))
     Image.fromarray(b).save(AUS+n+".png",optimize=True);return n
 if __name__=="__main__":
