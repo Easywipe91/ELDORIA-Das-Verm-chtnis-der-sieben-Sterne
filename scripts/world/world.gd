@@ -136,7 +136,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	_apply_cam()
 	reset_physics_interpolation()
 	Sfx.ambience(m.get("amb", "amb_cave" if indoor else "amb_out"))
-	if not arena: Sfx.music(m.music)
+	if not arena: Sfx.music(musik())
 	tick_goal()
 
 func _spawn_ent(e: Array) -> void:
@@ -474,6 +474,7 @@ func tick(dt: float) -> void:
 	if age > 0.25: warm = []
 	Game.s.time += dt
 	Game.s.clock = fmod(Game.s.clock + dt / 30.0, 24.0)
+	if m.has("music_n") and not cine and not arena and Sfx._cur in [m.music, m.music_n]: Sfx.music(musik())      # Dämmerung blendet um
 	slow_t = maxf(0, slow_t - dt)
 	player.tick(dt)
 	if slow_t > 0: dt *= 0.3   # alles außer Kael läuft langsamer
@@ -957,7 +958,7 @@ func enemy_died(e) -> void:
 		elif q < 0.85: for i in randi_range(1, 3): drop("coin", e.position)
 	elif e is Enemy:
 		Game.set_flag("mini_" + id); arena = false; boss = null; gale = Vector2.ZERO
-		update_gates(); Sfx.play("door"); Sfx.music(m.music); Sfx.jingle("j_secret")
+		update_gates(); Sfx.play("door"); Sfx.music(musik()); Sfx.jingle("j_secret")
 		for i in 3: drop("heart", e.position)
 		_reveal("mini")
 	else:
@@ -1010,6 +1011,10 @@ func _race(dt: float) -> void:
 
 func _reveal(cond: String) -> void:
 	for p in props: if p.type == "chest" and p.hidden_ and p.args[2] == cond: p.appear(); Sfx.jingle("j_secret")
+
+## Musik des Ortes, nachts in den Dörfern die Nachtfassung
+func musik() -> String:
+	return m.music_n if m.has("music_n") and Game.is_night() else m.music
 
 func player_died() -> void: Sfx.music(""); Sfx.jingle("j_over"); died.emit()
 

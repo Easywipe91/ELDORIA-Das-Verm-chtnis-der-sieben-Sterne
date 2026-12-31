@@ -179,6 +179,16 @@ for i,l in dict(still1="ida",still2="lasse",still3="berta",still4="ulf",fiete="f
 N["gerlind"]["show"]=["!flag:lawine|quest:main2=0&!flag:sc_k2_huette"]      # geht mit in die Hütte und bleibt dort
 N["gerlind_i"]["rules"]=[{"if":["quest:main2=0","!flag:sc_k2_huette"],"say":["z141"],"do":[]},{"if":[],"say":["z140","z141"],"do":[]}]
 M["schmiede"]["ent"]=[e_ for e_ in M["schmiede"]["ent"] if e_[1] not in("magus","maga")]      # Altair und Lyra wohnen in Hainfurt und Winterfels
+# Musik je Ort (tools/musik.py): eigene Stücke für Häuser, Wildnis und Nebendungeons, Nachtfassungen für Dörfer
+for k_,m_ in M.items():
+    for v_,n_ in {"h_hain":"haus_hain","haus0":"haus_hain","h_wint":"haus_wint","huette":"haus_wint","h_aqua":"haus_aqua","h_glut":"haus_glut","h_oase":"haus_oase","h_aeri":"haus_aeri","h_mond":"haus_mond","h_silb":"haus_silb"}.items():
+        if k_.startswith(v_): m_["music"]=n_
+    if k_ in("adlerpass","aschenstrasse","duenenmeer","wolkensteg","nebelpfad","schilfufer","klippen","maskental","obsidian","stillstand","lichterhain","sternwarte"): m_["music"]=k_
+    if k_=="warte_i": m_["music"]="sternwarte"
+    if k_[:2] in("k_","g_","y_","n_","b_"): m_["music"]={"k":"kristall","g":"grabmal","y":"pruefung","n":"mine","b":"mondbrunnen"}[k_[0]]
+    if k_.startswith(("dachs_","schmuggler_")): m_["music"]="hoehle"
+    if k_ in("haus","spiegel") or k_.startswith("riss_"): m_["music"]="riss"
+for k_,n_ in dict(hainfurt="village",winterfels="snowtown",aqualis="lake",glutheim="glut",oase="oasis",aerion="aerion",mondhain="moontown",silberhafen="harbor",muehlbach="wiese").items(): M[k_]["music_n"]=n_+"_n"
 # Rast statt sofortiger Heilung (scripts/world/rast.gd)
 def _r(k,de,en): L[k]=[de,en]
 for i,(n,ein,fertig,fit) in {"hilda":("hilda1",("Du bist ja ganz durchgefroren! Komm rein in die Wärme.","You're frozen through! Come in where it's warm."),("So, wieder ganz gesund. Und die Schüssel ist leer, sehr gut.","There, healthy again. And the bowl is empty, very good."),("Rote Wangen, warme Hände. Dir fehlt nichts. Wenn doch, steht die Suppe auf dem Herd.","Rosy cheeks, warm hands. Nothing wrong with you. If there ever is, the soup's on the stove.")),

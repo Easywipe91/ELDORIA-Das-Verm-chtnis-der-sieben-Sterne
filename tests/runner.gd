@@ -47,6 +47,7 @@ func run() -> void:
 	if a.has("--s"): shard_test()
 	if a.has("--objekte"): objects_test()
 	if a.has("--hang"): hang_test()
+	if a.has("--ton"): await ton_test()
 	if a.has("--lade"): await lade_test()
 	if a.has("--fuss"): fuss_liste()
 	if a.has("--atlas"): await atlas()
@@ -1893,6 +1894,14 @@ func neu_test() -> void:
 	M.enter("duenenmeer", Vector2(19 * 16, 14 * 16)); step(5); for e_ in W.foes(): e_.position = Vector2(-900, -900)
 	W.player.inv = 9.0; step(30, ["right"]); var v1: float = W.player.vel.length(); step(40, ["right", "dodge"]); ok(W.player.rennt and W.player.vel.length() > v1 * 1.25, "Rennen ist schneller als Gehen (%d zu %d)" % [W.player.vel.length(), v1])
 	step(10, []); ok(not W.player.rennt, "Loslassen beendet das Rennen")
+	# Musik: jeder Ort hat ein vorhandenes Stück, Dörfer nachts eine eigene Fassung, Häuser klingen anders als draußen
+	var stumm := []
+	for mk in Game.maps:
+		for mf in ["music", "music_n", "boss_music", "mini_music"]:
+			if Game.maps[mk].get(mf, "") != "" and not ResourceLoader.exists("res://assets/audio/%s.ogg" % Game.maps[mk][mf]): stumm.append([mk, mf])
+	ok(stumm.is_empty(), "jeder Ort hat Musik %s" % str(stumm))
+	Game.s.clock = 12.0; M.enter("hainfurt", Vector2(380, 180)); step(5); var mt: String = Sfx._cur; Game.s.clock = 20.5; step(5); ok(mt == "village" and Sfx._cur == "village_n", "Hainfurt wechselt in der Dämmerung zur Nachtfassung (%s, %s)" % [mt, Sfx._cur])
+	M.enter("haus0", Vector2(160, 100)); step(5); ok(Sfx._cur == "haus_hain", "Haus hat eigene Musik"); Game.s.clock = 12.0; M.enter("hainfurt", Vector2(380, 180)); step(5); ok(Sfx._cur == "village", "draußen wieder Dorfmusik")
 	# Geschossblätter teilen sich glatt, jeder Zauber fliegt und schlägt ein
 	ok(Game.tex("sprites/proj").get_width() == 320, "Geschossblatt hat 20 Bilder"); ok(Game.tex("sprites/zauber").get_size() == Vector2(240, 336), "Zauberblatt vollständig")
 	for sh in Shot.FR:
@@ -2098,3 +2107,10 @@ func fuss_liste() -> void:
 	for k in Game.maps: arena_(k, Vector2(150, 130)); for q in W.props: q.box()
 	var o := {}; for k in Prop.foot: if k != "": o[k.trim_prefix("res://assets/sprites/").trim_suffix(".png")] = Prop.foot[k]
 	var f := FileAccess.open("res://data/foot.json", FileAccess.WRITE); f.store_string(JSON.stringify(o)); f.close(); printerr("Standflächen: ", o.size())
+
+## Überblendungen in Echtzeit: Dorf, Haus, zurück, Boss, Stille
+func ton_test() -> void:
+	for x in [["village", 3.0], ["haus_hain", 1.0], ["haus_hain", 2.0], ["village", 2.5], ["haus_hain", 0.3], ["village", 2.5], ["b_dorngar", 1.0], ["", 1.0], ["village_n", 2.5]]:
+		Sfx.music(x[0]); await get_tree().create_timer(x[1]).timeout
+		print("TON %s neu %.1f dB bei %.1f s | alt %s %.1f dB" % [x[0], Sfx._music.volume_db, Sfx._music.get_playback_position(), Sfx._old.playing, Sfx._old.volume_db])
+	get_tree().quit()

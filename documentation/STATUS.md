@@ -1,4 +1,6 @@
-# Entwicklungsstand 2.1.1
+# Entwicklungsstand 2.2.0
+
+**2.2.0:** Musik komplett neu (`tools/musik.py`, Noten in `tools/noten.json`): 80 Stücke und vier Fanfaren mit echten Instrumentenaufnahmen (VSCO 2 CE, CC0) in Stereo. Alle bisherigen Stücke neu instrumentiert, dazu acht Hausmelodien, neun Nachtfassungen, zwölf eigene Stücke für Wildnisgebiete und sieben für Nebendungeons, Höhlen und Erinnerungsorte. Weiche Überblendung, Orte merken sich vier Minuten lang die Stelle ihres Stücks, Dörfer wechseln in der Dämmerung. Tests: 324 ohne Fehler.
 
 **2.1.1:** Alle Zauber und magischen Geschosse neu (`tools/stil2/zauber.py`): je Art sechs bewegte Bilder, eigener Einschlag, Funkenspur und Licht. Behebt den verrutschten Feuerball (Blatt `proj` hatte 19 statt 20 Bilder). Lichtstrahl, Erdspalte, Chronokristall und Schattenmantel mit eigener Wirkung, Kael streckt beim Zaubern die Hand aus. Beim Aufladen bleibt die Klinge auf der Seite, auf der der Hieb geendet hat, und schwingt von dort herum. Tests: 320 ohne Fehler.
 

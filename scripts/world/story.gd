@@ -121,7 +121,7 @@ func _chase(dt: float) -> void:
 	if fmod(t, 0.9) < dt: Sfx.play("boom", 0.3)
 	wall.queue_redraw()
 	if inside(c.goal, p.position):
-		front = -1; wall.queue_redraw(); Game.set_flag(c.flag); Sfx.jingle("j_secret"); Sfx.music(world.m.music); world.talk.emit("", [], c.get("acts", [])); return
+		front = -1; wall.queue_redraw(); Game.set_flag(c.flag); Sfx.jingle("j_secret"); Sfx.music(world.musik()); world.talk.emit("", [], c.get("acts", [])); return
 	if pos < front + 5 and p.state != Player.S.DEAD:
 		front = -1; p.inv = 0
 		p.take_hit(2, p.position - d * 9, {"block": false})
@@ -148,7 +148,7 @@ func _fight() -> void:
 	if world.foes().any(func(e): return e.has_meta("def")): return
 	var f: Dictionary = world.m.defend[fight.id]
 	if fight.n >= f.waves.size():
-		Game.set_flag("def_" + str(fight.id)); fight = {}; Sfx.jingle("j_victory"); Sfx.music(world.m.music); world.talk.emit("", f.get("say", []), f.acts); return
+		Game.set_flag("def_" + str(fight.id)); fight = {}; Sfx.jingle("j_victory"); Sfx.music(world.musik()); world.talk.emit("", f.get("say", []), f.acts); return
 	var i := 0
 	for w in f.waves[fight.n]:
 		var a: Array = f.pts[(i + fight.n) % f.pts.size()]

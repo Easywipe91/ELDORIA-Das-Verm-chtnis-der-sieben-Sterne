@@ -38,7 +38,7 @@ func _ready() -> void:
 	title()
 	if DisplayServer.get_name() != "headless": Game.vorladen()
 	var a := OS.get_cmdline_user_args()
-	if Array(a).any(func(x): return x.begins_with("--o") or x in ["--q", "--hang", "--lade", "--fuss", "--reise", "--bilder", "--s", "--atlas", "--trailer"]) or a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
+	if Array(a).any(func(x): return x.begins_with("--o") or x in ["--q", "--hang", "--lade", "--ton", "--fuss", "--reise", "--bilder", "--s", "--atlas", "--trailer"]) or a.has("--test") or a.has("--shots") or a.has("--shots2") or a.has("--shots3") or a.has("--k2") or a.has("--k3") or a.has("--k4") or a.has("--k5") or a.has("--k6") or a.has("--k7") or a.has("--k8") or a.has("--muster") or a.has("--film") or a.has("--glatt") or a.has("--bot"):
 		auto_step = false
 		add_child(load("res://tests/runner.gd").new())
 
@@ -203,7 +203,7 @@ func _after_talk(acts: Array) -> void:
 			"goto": _leave(p[1], Vector2(int(p[2]) * 16 + 8, int(p[3]) * 16 + 12), Vector2.UP if p.size() < 5 else Puppet.DIR[p[4]])
 			"portal": var d: Array = Game.maps[world.id].portals[p[1]]; Sfx.play("magic"); _leave(d[0], Vector2(d[1] * 16 + 8, d[2] * 16 + 12), Vector2.DOWN)
 			"hide": world.remove_npc(p[1])
-			"victory": world.player.hold_up(p[1]); Sfx.music(world.m.music); Game.save_game()
+			"victory": world.player.hold_up(p[1]); Sfx.music(world.musik()); Game.save_game()
 			"ending": Game.toast.emit(Game.t(p[1])); Game.save_game()
 	world.refresh(); world.sync_mate(); world.talking = null
 	# Nach Quest- und Geschenkgesprächen sofort sichern (nicht in der Arena)

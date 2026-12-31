@@ -84,20 +84,33 @@ func jingle(n: String) -> void:
 	_music.volume_db = -22
 	create_tween().tween_property(_music, "volume_db", 0.0, 1.0).set_delay(1.6)
 
+## Musik blendet weich über. Orte merken sich, wo ihr Stück stand: kurz ins Haus und zurück, und das Dorf spielt weiter.
+var _stand := {}      # Stück -> [Stelle, Zeitpunkt]
+var _blende: Tween
 func music(n: String) -> void:
 	if n == _cur: return
+	var jetzt := Time.get_ticks_msec() / 1000.0
+	if _music.playing and _cur != "": _stand[_cur] = [_music.get_playback_position(), jetzt]
+	var kampf := n.begins_with("b_") or n in ["boss", "boss2", "minikampf", "duell", "flucht", "finale", ""]
 	_cur = n
 	var x := _old
 	_old = _music
 	_music = x
-	create_tween().tween_property(_old, "volume_db", -50.0, 0.7)
+	if _blende: _blende.kill()
+	_blende = create_tween().set_parallel()
+	var von := db_to_linear(_old.volume_db)
+	_blende.tween_method(func(v: float): _old.volume_db = linear_to_db(maxf(v, 0.0001)), von, 0.0, 0.6 if kampf else 2.0)
+	_blende.chain().tween_callback(_old.stop)
 	if n == "": _music.stop(); return
 	var st := _get_s(n)
 	if st is AudioStreamOggVorbis: st.loop = true
 	_music.stream = st
-	_music.volume_db = -30
-	_music.play()
-	create_tween().tween_property(_music, "volume_db", 0.0, 0.7)
+	var ab := 0.0
+	if not kampf and _stand.has(n) and jetzt - _stand[n][1] < 240: ab = _stand[n][0]
+	_music.volume_db = linear_to_db(0.0001)
+	_music.play(ab)
+	var neu := create_tween()
+	neu.tween_method(func(v: float): if _cur == n: _music.volume_db = linear_to_db(maxf(v, 0.0001)), 0.0, 1.0, 0.4 if kampf else 1.8)
 
 func ambience(n: String) -> void:
 	if n == _cur_amb: return

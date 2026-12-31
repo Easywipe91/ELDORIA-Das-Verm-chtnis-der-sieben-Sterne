@@ -427,7 +427,8 @@
     ]
    }
   },
-  "amb": "amb_wiese"
+  "amb": "amb_wiese",
+  "music_n": "village_n"
  },
  "forest": {
   "area": "r_forest",
@@ -1855,7 +1856,8 @@
     "h_wint_7",
     "!flag:nie"
    ]
-  }
+  },
+  "music_n": "snowtown_n"
  },
  "c_entry": {
   "area": "r_chrono",
@@ -2905,7 +2907,8 @@
     "h_aqua_11",
     "!flag:nie"
    ]
-  }
+  },
+  "music_n": "lake_n"
  },
  "w_entry": {
   "area": "r_water",
@@ -3982,7 +3985,8 @@
     "h_glut_16",
     "!flag:nie"
    ]
-  }
+  },
+  "music_n": "glut_n"
  },
  "f_entry": {
   "area": "r_forge",
@@ -5248,7 +5252,8 @@
     "h_oase_21",
     "!flag:nie"
    ]
-  }
+  },
+  "music_n": "oasis_n"
  },
  "p_entry": {
   "area": "r_pyramid",
@@ -6367,7 +6372,8 @@
     "h_aeri_26",
     "!flag:nie"
    ]
-  }
+  },
+  "music_n": "aerion_n"
  },
  "s_entry": {
   "area": "r_storm",
@@ -7527,7 +7533,8 @@
     "h_mond_31",
     "!flag:nie"
    ]
-  }
+  },
+  "music_n": "moontown_n"
  },
  "silberhafen": {
   "area": "r_silber",
@@ -7830,7 +7837,8 @@
     "h_silb_36",
     "!flag:nie"
    ]
-  }
+  },
+  "music_n": "harbor_n"
  },
  "v_entry": {
   "area": "r_soul",
@@ -9596,7 +9604,7 @@
   "area": "r_crys",
   "theme": "temple",
   "pal": "crystal",
-  "music": "deep",
+  "music": "kristall",
   "spike": "icespike",
   "dark": "7078b0",
   "beam": "c0b0ff",
@@ -9660,7 +9668,7 @@
   "area": "r_crys",
   "theme": "temple",
   "pal": "crystal",
-  "music": "deep",
+  "music": "kristall",
   "spike": "icespike",
   "dark": "7078b0",
   "beam": "c0b0ff",
@@ -9732,7 +9740,7 @@
   "area": "r_crys",
   "theme": "temple",
   "pal": "crystal",
-  "music": "deep",
+  "music": "kristall",
   "spike": "icespike",
   "dark": "7078b0",
   "beam": "c0b0ff",
@@ -9844,7 +9852,7 @@
   "area": "r_crys",
   "theme": "temple",
   "pal": "crystal",
-  "music": "deep",
+  "music": "kristall",
   "spike": "icespike",
   "dark": "7078b0",
   "beam": "c0b0ff",
@@ -9946,7 +9954,7 @@
   "area": "r_crys",
   "theme": "temple",
   "pal": "crystal",
-  "music": "deep",
+  "music": "kristall",
   "spike": "icespike",
   "dark": "7078b0",
   "beam": "c0b0ff",
@@ -10001,7 +10009,7 @@
   "area": "r_tomb",
   "theme": "temple",
   "pal": "tomb",
-  "music": "tomb",
+  "music": "grabmal",
   "spike": "sandspike",
   "dark": "786c80",
   "beam": "a08cb0",
@@ -10065,7 +10073,7 @@
   "area": "r_tomb",
   "theme": "temple",
   "pal": "tomb",
-  "music": "tomb",
+  "music": "grabmal",
   "spike": "sandspike",
   "dark": "786c80",
   "beam": "a08cb0",
@@ -10143,7 +10151,7 @@
   "area": "r_tomb",
   "theme": "temple",
   "pal": "tomb",
-  "music": "tomb",
+  "music": "grabmal",
   "spike": "sandspike",
   "dark": "786c80",
   "beam": "a08cb0",
@@ -10237,7 +10245,7 @@
   "area": "r_tomb",
   "theme": "temple",
   "pal": "tomb",
-  "music": "tomb",
+  "music": "grabmal",
   "spike": "sandspike",
   "dark": "181420",
   "beam": "a08cb0",
@@ -10319,7 +10327,7 @@
   "area": "r_tomb",
   "theme": "temple",
   "pal": "tomb",
-  "music": "tomb",
+  "music": "grabmal",
   "spike": "sandspike",
   "dark": "3c3448",
   "beam": "a08cb0",
@@ -10398,7 +10406,7 @@
   "area": "r_mine",
   "theme": "temple",
   "pal": "mine",
-  "music": "forge",
+  "music": "mine",
   "spike": "rockspike",
   "dark": "80746c",
   "beam": "ffc890",
@@ -10462,7 +10470,7 @@
   "area": "r_mine",
   "theme": "temple",
   "pal": "mine",
-  "music": "forge",
+  "music": "mine",
   "spike": "rockspike",
   "dark": "80746c",
   "beam": "ffc890",
@@ -10540,7 +10548,7 @@
   "area": "r_mine",
   "theme": "temple",
   "pal": "mine",
-  "music": "forge",
+  "music": "mine",
   "spike": "rockspike",
   "dark": "80746c",
   "beam": "ffc890",
@@ -10659,7 +10667,7 @@
   "area": "r_mine",
   "theme": "temple",
   "pal": "mine",
-  "music": "forge",
+  "music": "mine",
   "spike": "rockspike",
   "dark": "80746c",
   "beam": "ffc890",
@@ -10743,7 +10751,7 @@
   "area": "r_mine",
   "theme": "temple",
   "pal": "mine",
-  "music": "forge",
+  "music": "mine",
   "spike": "rockspike",
   "dark": "80746c",
   "beam": "ffc890",
@@ -10798,7 +10806,7 @@
   "area": "r_well",
   "theme": "temple",
   "pal": "moon",
-  "music": "moontown",
+  "music": "mondbrunnen",
   "spike": "soulspike",
   "dark": "7c88c8",
   "beam": "d0e0ff",
@@ -10862,7 +10870,7 @@
   "area": "r_well",
   "theme": "temple",
   "pal": "moon",
-  "music": "moontown",
+  "music": "mondbrunnen",
   "spike": "soulspike",
   "dark": "7c88c8",
   "beam": "d0e0ff",
@@ -10940,7 +10948,7 @@
   "area": "r_well",
   "theme": "temple",
   "pal": "moon",
-  "music": "moontown",
+  "music": "mondbrunnen",
   "spike": "soulspike",
   "dark": "7c88c8",
   "beam": "d0e0ff",
@@ -11038,7 +11046,7 @@
   "area": "r_well",
   "theme": "temple",
   "pal": "moon",
-  "music": "moontown",
+  "music": "mondbrunnen",
   "spike": "soulspike",
   "dark": "7c88c8",
   "beam": "d0e0ff",
@@ -11158,7 +11166,7 @@
   "area": "r_well",
   "theme": "temple",
   "pal": "moon",
-  "music": "moontown",
+  "music": "mondbrunnen",
   "spike": "soulspike",
   "dark": "7c88c8",
   "beam": "d0e0ff",
@@ -11214,7 +11222,7 @@
   "area": "r_tower",
   "theme": "temple",
   "pal": "star",
-  "music": "storm",
+  "music": "pruefung",
   "spike": "bolt_spike",
   "dark": "8c90b8",
   "beam": "ffe8b0",
@@ -11280,7 +11288,7 @@
   "area": "r_tower",
   "theme": "temple",
   "pal": "star",
-  "music": "storm",
+  "music": "pruefung",
   "spike": "bolt_spike",
   "dark": "8c90b8",
   "beam": "ffe8b0",
@@ -11355,7 +11363,7 @@
   "area": "r_tower",
   "theme": "temple",
   "pal": "star",
-  "music": "storm",
+  "music": "pruefung",
   "spike": "bolt_spike",
   "dark": "8c90b8",
   "beam": "ffe8b0",
@@ -11462,7 +11470,7 @@
   "area": "r_tower",
   "theme": "temple",
   "pal": "star",
-  "music": "storm",
+  "music": "pruefung",
   "spike": "bolt_spike",
   "dark": "8c90b8",
   "beam": "ffe8b0",
@@ -11546,7 +11554,7 @@
   "area": "r_tower",
   "theme": "temple",
   "pal": "star",
-  "music": "storm",
+  "music": "pruefung",
   "spike": "bolt_spike",
   "dark": "8c90b8",
   "beam": "ffe8b0",
@@ -11627,7 +11635,7 @@
   "area": "r_tower",
   "theme": "temple",
   "pal": "star",
-  "music": "storm",
+  "music": "pruefung",
   "spike": "bolt_spike",
   "dark": "8c90b8",
   "beam": "ffe8b0",
@@ -11682,7 +11690,7 @@
   "area": "r_haus",
   "theme": "temple",
   "pal": "mine",
-  "music": "souls",
+  "music": "riss",
   "spike": "soulspike",
   "dark": "58486c",
   "beam": "a0a0d8",
@@ -11796,7 +11804,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "village",
+  "music": "haus_hain",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -12222,7 +12230,8 @@
   "wpos": [
    160,
    92
-  ]
+  ],
+  "music_n": "wiese_n"
  },
  "moorgrund": {
   "tiles": [
@@ -12672,7 +12681,7 @@
    ]
   },
   "area": "r_pass",
-  "music": "mountain",
+  "music": "adlerpass",
   "amb": "amb_schnee",
   "start": [
    16,
@@ -12737,7 +12746,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "snowtown",
+  "music": "haus_wint",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -13053,7 +13062,7 @@
    ]
   },
   "area": "r_still",
-  "music": "chrono",
+  "music": "stillstand",
   "amb": "amb_schnee",
   "start": [
    2,
@@ -13275,7 +13284,7 @@
   },
   "area": "r_schilf",
   "boots": true,
-  "music": "wiese",
+  "music": "schilfufer",
   "amb": "amb_wasser",
   "start": [
    57,
@@ -13788,7 +13797,7 @@
    ]
   },
   "area": "r_astr",
-  "music": "ash",
+  "music": "aschenstrasse",
   "amb": "",
   "start": [
    2,
@@ -14112,7 +14121,7 @@
    ]
   },
   "area": "r_obs",
-  "music": "fortress",
+  "music": "obsidian",
   "amb": "",
   "start": [
    2,
@@ -14434,7 +14443,7 @@
    ]
   },
   "area": "r_duenen",
-  "music": "desert",
+  "music": "duenenmeer",
   "amb": "amb_wueste",
   "start": [
    24,
@@ -14668,7 +14677,7 @@
    ]
   },
   "area": "r_masken",
-  "music": "tomb",
+  "music": "maskental",
   "amb": "amb_wueste",
   "start": [
    2,
@@ -14877,7 +14886,7 @@
   ],
   "exits": {},
   "area": "r_steg",
-  "music": "sky",
+  "music": "wolkensteg",
   "amb": "amb_himmel",
   "start": [
    21,
@@ -15067,7 +15076,7 @@
    ]
   },
   "area": "r_warte",
-  "music": "aerion",
+  "music": "sternwarte",
   "amb": "amb_himmel",
   "start": [
    2,
@@ -15094,7 +15103,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "moontown",
+  "music": "sternwarte",
   "dark": "98a4d8",
   "amb": "amb_himmel",
   "cond": "flag:k6_buch1&flag:k6_buch2",
@@ -15347,7 +15356,7 @@
    ]
   },
   "area": "r_nebel",
-  "music": "whisper",
+  "music": "nebelpfad",
   "amb": "amb_mystik",
   "start": [
    17,
@@ -15599,7 +15608,7 @@
    ]
   },
   "area": "r_lichter",
-  "music": "moontown",
+  "music": "lichterhain",
   "amb": "amb_mystik",
   "start": [
    2,
@@ -15777,7 +15786,7 @@
    ]
   },
   "area": "r_klippen",
-  "music": "harbor",
+  "music": "klippen",
   "amb": "amb_kueste",
   "start": [
    49,
@@ -15903,7 +15912,7 @@
   ],
   "exits": {},
   "area": "r_spiegel",
-  "music": "souls",
+  "music": "riss",
   "amb": "amb_leere",
   "start": [
    33,
@@ -15991,7 +16000,7 @@
   "area": "r_dachs",
   "theme": "temple",
   "pal": "mine",
-  "music": "deep",
+  "music": "hoehle",
   "dark": "7c7488",
   "beam": "c0d0ff",
   "torch": 0.9,
@@ -16070,7 +16079,7 @@
   "area": "r_dachs",
   "theme": "temple",
   "pal": "mine",
-  "music": "deep",
+  "music": "hoehle",
   "dark": "7c7488",
   "beam": "c0d0ff",
   "torch": 0.9,
@@ -16307,7 +16316,7 @@
   "area": "r_schmuggler",
   "theme": "temple",
   "pal": "mine",
-  "music": "deep",
+  "music": "hoehle",
   "dark": "7c7488",
   "beam": "c0d0ff",
   "torch": 0.9,
@@ -16388,7 +16397,7 @@
   "area": "r_schmuggler",
   "theme": "temple",
   "pal": "mine",
-  "music": "deep",
+  "music": "hoehle",
   "dark": "7c7488",
   "beam": "c0d0ff",
   "torch": 0.9,
@@ -16489,7 +16498,7 @@
   "area": "r_riss",
   "theme": "temple",
   "pal": "soul",
-  "music": "souls",
+  "music": "riss",
   "dark": "60588c",
   "beam": "c0d0ff",
   "torch": 0.9,
@@ -16546,7 +16555,7 @@
   "area": "r_riss",
   "theme": "temple",
   "pal": "soul",
-  "music": "souls",
+  "music": "riss",
   "dark": "60588c",
   "beam": "c0d0ff",
   "torch": 0.9,
@@ -16618,7 +16627,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "village",
+  "music": "haus_hain",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -16733,7 +16742,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "village",
+  "music": "haus_hain",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -16862,7 +16871,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "village",
+  "music": "haus_hain",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -16999,7 +17008,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "snowtown",
+  "music": "haus_wint",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -17128,7 +17137,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "snowtown",
+  "music": "haus_wint",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -17251,7 +17260,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "snowtown",
+  "music": "haus_wint",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -17382,7 +17391,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "snowtown",
+  "music": "haus_wint",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -17513,7 +17522,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "snowtown",
+  "music": "haus_wint",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -17642,7 +17651,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "lake",
+  "music": "haus_aqua",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -17765,7 +17774,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "lake",
+  "music": "haus_aqua",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -17896,7 +17905,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "lake",
+  "music": "haus_aqua",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -18027,7 +18036,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "lake",
+  "music": "haus_aqua",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -18150,7 +18159,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "glut",
+  "music": "haus_glut",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -18273,7 +18282,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "glut",
+  "music": "haus_glut",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -18396,7 +18405,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "glut",
+  "music": "haus_glut",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -18519,7 +18528,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "glut",
+  "music": "haus_glut",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -18642,7 +18651,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "glut",
+  "music": "haus_glut",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -18771,7 +18780,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "oasis",
+  "music": "haus_oase",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -18902,7 +18911,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "oasis",
+  "music": "haus_oase",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -19033,7 +19042,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "oasis",
+  "music": "haus_oase",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -19156,7 +19165,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "oasis",
+  "music": "haus_oase",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -19279,7 +19288,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "oasis",
+  "music": "haus_oase",
   "dark": "d8c8b8",
   "amb": "",
   "tiles": [
@@ -19402,7 +19411,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "aerion",
+  "music": "haus_aeri",
   "dark": "d8c8b8",
   "amb": "amb_himmel",
   "tiles": [
@@ -19531,7 +19540,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "aerion",
+  "music": "haus_aeri",
   "dark": "d8c8b8",
   "amb": "amb_himmel",
   "tiles": [
@@ -19662,7 +19671,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "aerion",
+  "music": "haus_aeri",
   "dark": "d8c8b8",
   "amb": "amb_himmel",
   "tiles": [
@@ -19785,7 +19794,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "aerion",
+  "music": "haus_aeri",
   "dark": "d8c8b8",
   "amb": "amb_himmel",
   "tiles": [
@@ -19908,7 +19917,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "aerion",
+  "music": "haus_aeri",
   "dark": "d8c8b8",
   "amb": "amb_himmel",
   "tiles": [
@@ -20031,7 +20040,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "moontown",
+  "music": "haus_mond",
   "dark": "d8c8b8",
   "amb": "amb_mystik",
   "tiles": [
@@ -20154,7 +20163,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "moontown",
+  "music": "haus_mond",
   "dark": "d8c8b8",
   "amb": "amb_mystik",
   "tiles": [
@@ -20283,7 +20292,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "moontown",
+  "music": "haus_mond",
   "dark": "d8c8b8",
   "amb": "amb_mystik",
   "tiles": [
@@ -20414,7 +20423,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "moontown",
+  "music": "haus_mond",
   "dark": "d8c8b8",
   "amb": "amb_mystik",
   "tiles": [
@@ -20537,7 +20546,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "moontown",
+  "music": "haus_mond",
   "dark": "d8c8b8",
   "amb": "amb_mystik",
   "tiles": [
@@ -20660,7 +20669,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "harbor",
+  "music": "haus_silb",
   "dark": "d8c8b8",
   "amb": "amb_kueste",
   "tiles": [
@@ -20791,7 +20800,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "harbor",
+  "music": "haus_silb",
   "dark": "d8c8b8",
   "amb": "amb_kueste",
   "tiles": [
@@ -20914,7 +20923,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "harbor",
+  "music": "haus_silb",
   "dark": "d8c8b8",
   "amb": "amb_kueste",
   "tiles": [
@@ -21051,7 +21060,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "harbor",
+  "music": "haus_silb",
   "dark": "d8c8b8",
   "amb": "amb_kueste",
   "tiles": [
@@ -21174,7 +21183,7 @@
   "theme": "temple",
   "pal": "home",
   "home": true,
-  "music": "harbor",
+  "music": "haus_silb",
   "dark": "d8c8b8",
   "amb": "amb_kueste",
   "tiles": [
