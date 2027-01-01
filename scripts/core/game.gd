@@ -117,7 +117,7 @@ func new_state() -> void:
 	s = {"map": "hainfurt", "pos": [6 * 16 + 8, 8 * 16], "hp": 8, "max_hp": 8, "mp": 20.0, "max_mp": 20, "coins": 0,
 		"inv": {"amulet": 1, "clothes": 1, "boots": 1}, "weapon": "", "shield": "", "item": "", "amu": "amulet", "fav": [], "stat": {}, "secret": {}, "seen": {}, "best": {}, "comp": "", "guest": "", "ng": 0, "lamp": false, "flags": {"pro_done": true}, "quests": {"main": 0}, "marks": {},
 		"kills": 0, "clock": 8.0, "time": 0.0, "diff": 1, "visited": {},
-		"dung": {}, "armor": "clothes", "ring": "", "buff": {}}
+		"dung": {}, "armor": "clothes", "ring": "", "buff": {}, "lager": {}}
 
 func flag(f: String) -> bool: return s.flags.has(f)
 func set_flag(f: String) -> void: s.flags[f] = true; flag_n += 1
@@ -153,7 +153,33 @@ func bag(id: String) -> Dictionary:
 	if not id in DUNGEON_ITEMS: return s.inv
 	if not s.dung.has(area()): s.dung[area()] = {}
 	return s.dung[area()]
-func count(id: String) -> int: return int(bag(id).get(id, 0))
+## Was Kael besitzt. Ausrüstung und Material in der Lagerkiste zählen mit, damit Schmied und Aufgaben sie finden.
+func count(id: String) -> int: return trage(id) + (int(s.lager.get(id, 0)) if items.has(id) and items[id].category in LAGER_ZAEHLT else 0)
+## Was Kael wirklich bei sich trägt
+func trage(id: String) -> int: return int(bag(id).get(id, 0))
+
+# --- Lagerkiste: ein gemeinsamer Inhalt für alle Kisten
+const LAGER_ZAEHLT := ["weapon", "shield", "armor", "ring", "amulet", "material"]
+func lagerbar(id: String) -> bool: return items[id].category in LAGER_ZAEHLT + ["consumable"] and not id in ["clothes", "boots"]
+## Umlagern. n = 0: so viel wie möglich. Gibt zurück, wie viele Stücke gewandert sind.
+func lager_hin(id: String, n := 0) -> int:
+	if not lagerbar(id) or equipped(id): return 0
+	n = mini(n if n > 0 else 9999, trage(id)); if n <= 0: return 0
+	s.inv[id] = trage(id) - n; if s.inv[id] <= 0: s.inv.erase(id); s.fav.erase(id)
+	s.lager[id] = int(s.lager.get(id, 0)) + n; return n
+func lager_her(id: String, n := 0) -> int:
+	n = mini(mini(n if n > 0 else 9999, int(s.lager.get(id, 0))), cap(id) - trage(id)); if n <= 0: return 0
+	s.lager[id] = int(s.lager[id]) - n; if s.lager[id] <= 0: s.lager.erase(id)
+	s.inv[id] = trage(id) + n; return n
+
+## Sachen, mit denen man nichts mehr tun muss: Siegel, Gesammeltes, dauerhafte Verbesserungen und verbrauchte Questsachen
+const NACH_QUEST := {"old_map": "treasure", "village_key": "ghost", "moonflower": "flowers", "shell": "shells", "feather": "feathers", "spice": "spice", "note": "melody", "letter": "letter", "reply": "letter"}
+func erledigt(id: String) -> bool:
+	return items[id].category in ["collectible", "upgrade"] or id.begins_with("seal_") or id in ["star_seal", "spin_scroll"] or NACH_QUEST.has(id) and quest(NACH_QUEST[id]) == "done"
+
+# --- Andenken im Regal zu Hause: eins je bezwungenem Tempel
+const ANDENKEN := ["dorngar", "aion", "neryx", "ignar", "kharum", "zephar", "veyra"]
+func andenken_offen() -> Array: return ANDENKEN.filter(func(b): return flag("boss_" + b) and not flag("an_" + b))
 
 ## Name des Kael-Bildes zur getragenen Ausrüstung.
 func kael() -> String:
@@ -185,7 +211,7 @@ func equipped(id: String) -> bool: return id in [s.weapon, s.shield, s.item, s.a
 ## Fassungsvermögen: Stapelgröße, durch Köcher und Bombentasche verdoppelt.
 func cap(id: String) -> int:
 	return int(items[id].stack) * (2 if id.begins_with("arrow") and s.inv.has("quiver") or id == "bomb" and s.inv.has("bombbag") else 1)
-func room_for(id: String, n := 1) -> bool: return id == "coin" or count(id) + n <= cap(id)
+func room_for(id: String, n := 1) -> bool: return id == "coin" or (count(id) if int(items[id].stack) == 1 else trage(id)) + n <= cap(id)
 
 ## Zähler für Statistik und versteckte Aufgaben.
 func stat(k: String, v := 1.0) -> void:
@@ -203,7 +229,7 @@ func spell_damage(id: String) -> int: return int(ceilf(weapons[id].damage * (1.3
 func give(id: String, n := 1) -> bool:
 	if id == "coin": s.coins = int(s.coins) + n; return true
 	if not room_for(id, n): return false
-	bag(id)[id] = count(id) + n
+	bag(id)[id] = trage(id) + n
 	s.seen[id] = true
 	if id == "mana_flask": s.max_mp = int(s.max_mp) + 5 * n; s.mp = float(s.max_mp)
 	if items[id].category == "amulet" and s.amu == "": s.amu = id
@@ -223,7 +249,9 @@ func give(id: String, n := 1) -> bool:
 
 func take(id: String, n := 1) -> bool:
 	if count(id) < n: return false
-	bag(id)[id] = count(id) - n
+	var fehlt := n - trage(id)
+	if fehlt > 0: s.lager[id] = int(s.lager[id]) - fehlt; n -= fehlt; if s.lager[id] <= 0: s.lager.erase(id)      # Rest aus der Lagerkiste
+	bag(id)[id] = trage(id) - n
 	if bag(id)[id] <= 0:
 		bag(id).erase(id)
 		if s.weapon == id:      # abgegebene Waffe: nächstbeste in die Hand
@@ -354,6 +382,7 @@ func act(a: String) -> bool:
 		"mark": s.marks[p[1]] = s.kills
 		"unlock": s.visited[p[1]] = true
 		"heal": s.hp = s.max_hp; s.mp = float(s.max_mp)
+		"herz": s.max_hp = int(s.max_hp) + 2; s.hp = s.max_hp; toast.emit(t("heart_up"))
 		_: return false
 	return true
 
@@ -499,7 +528,7 @@ func new_game_plus() -> void:
 	var o := s
 	new_state()
 	for k in o.inv: if items[k].category in ["weapon", "shield", "armor", "ring", "amulet", "boots", "tool", "spell", "upgrade", "consumable", "material"]: s.inv[k] = o.inv[k]
-	for k in ["max_hp", "max_mp", "coins", "weapon", "shield", "armor", "ring", "amu", "item", "fav", "stat", "secret", "seen", "best", "kills", "time", "diff"]: s[k] = o[k]
+	for k in ["max_hp", "max_mp", "coins", "lager", "weapon", "shield", "armor", "ring", "amu", "item", "fav", "stat", "secret", "seen", "best", "kills", "time", "diff"]: s[k] = o[k]
 	if o.has("turm_best"): s["turm_best"] = o.turm_best
 	for e in ["a", "b", "c"]: if o.flags.has("seen_" + e): s.flags["seen_" + e] = true
 	s.inv["spin_scroll"] = 1

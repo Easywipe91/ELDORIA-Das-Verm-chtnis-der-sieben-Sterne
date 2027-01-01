@@ -1,5 +1,7 @@
 # Entwicklungsstand 2.8.3
 
+**2.9.0 (noch nicht veröffentlicht):** Andenken stehen im Regal in Kaels Zuhause statt im Dorf (`andenken.gd`, Flaggen `an_*`, Mira räumt ein, beim siebten ein Herz). Lagerkiste in neun Orten mit gemeinsamem Inhalt (`Game.s.lager`); `count` zählt Ausrüstung und Material in der Kiste mit, `trage` nur die Tasche. Erledigtes hat im Inventar eine eigene Seite (`Game.erledigt`), Balken zeigt weitere Reihen. Neue Dinge brauchen `assets/sprites` (halb so groß) und `assets/hd/sprites` mit `importer="image"`.
+
 **2.8.3:** Nachtlicht begrenzt: Kaels Schein und Laterne nehmen sich neben anderen Lichtern zurück (`licht_da`), Laternen und Glühen nachts schwächer. Nebel wird nicht mehr angestrahlt und kommt als weiche Schwaden aus `light_fx.gd`. Zauberlichter sitzen am Geschoss.
 
 **2.8.2:** Enten schwimmen und gehen an Land (`critter.gd`), steckten im Wasser fest. Übriges Eisfeld im aufgetauten See von Winterfels entfernt. Prüfung „Tiere bewegen sich“ für alle Karten in `--neu`.

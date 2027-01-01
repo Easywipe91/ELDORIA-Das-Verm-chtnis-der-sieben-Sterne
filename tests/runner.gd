@@ -88,7 +88,8 @@ func run() -> void:
 	if a.has("--ton"): await ton_test()
 	if a.has("--lade"): await lade_test()
 	if a.has("--fuss"): fuss_liste()
-	if a.has("--neu"): wandel_test(); funde_test(); v26_test(); turm_test(); protokoll_test(); turm_kampf(); licht_test()
+	if a.has("--neu"): wandel_test(); funde_test(); v26_test(); turm_test(); protokoll_test(); turm_kampf(); licht_test(); lager_test()
+	if a.has("--olager"): lager_test()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -153,6 +154,44 @@ func run_cine() -> void:      # Szenen ganz ablaufen lassen und dabei weiterdrü
 	step(2); in_cine = false
 
 func tap(k: String) -> void: step(1, [k]); step(1)
+func lager_test() -> void:
+	start_at(8); var g := Game.s; g.max_hp = 20; g.hp = 20
+	g.inv = {"amulet": 1, "clothes": 1, "boots": 1, "sword": 1, "star_blade": 1, "iron_shield": 1, "leather": 1, "iron": 7, "potion_s": 3, "seal_time": 1, "seal_water": 1, "star_shard": 4, "focus": 1, "tide_boots": 1, "moonflower": 2, "lantern": 1}; g.weapon = "star_blade"; g.shield = "iron_shield"; g.armor = "clothes"; g.lager = {}
+	ok(Game.lager_hin("star_blade") == 0 and Game.lager_hin("tide_boots") == 0 and Game.lager_hin("seal_time") == 0 and Game.lager_hin("lantern") == 0, "Lager: Getragenes, Stiefel, Siegel und Werkzeug bleiben")
+	ok(Game.lager_hin("sword") == 1 and not g.inv.has("sword") and Game.count("sword") == 1 and not Game.room_for("sword"), "Lager: altes Schwert liegt drin und gilt weiter als Besitz")
+	ok(Game.lager_hin("iron", 1) == 1 and Game.trage("iron") == 6 and Game.lager_hin("iron") == 6 and Game.count("iron") == 7, "Lager: einzeln und alles")
+	ok(Game.take("iron", 5) and Game.count("iron") == 2, "Schmied findet Material in der Kiste"); Game.give("iron", 3); ok(Game.trage("iron") == 3 and Game.take("iron", 4) and Game.trage("iron") == 0 and g.lager.iron == 1, "erst aus der Tasche, dann aus der Kiste"); ok(not Game.take("iron", 2) and Game.count("iron") == 1, "nicht mehr nehmen, als da ist")
+	ok(Game.lager_hin("potion_s") == 3 and Game.count("potion_s") == 0, "Tränke in der Kiste zählen nicht als griffbereit")
+	g.lager.potion_s = 99; var pc := Game.cap("potion_s"); ok(Game.lager_her("potion_s") == pc and Game.trage("potion_s") == pc and Game.lager_her("potion_s") == 0 and g.lager.potion_s == 99 - pc, "zurück nur bis der Stapel voll ist")
+	M.menu.push("inv"); var da: Array = M.menu.rows().map(func(q): return q[4]); ok(not "seal_time" in da and not "focus" in da and not "star_shard" in da and "moonflower" in da and "tide_boots" in da and "star_blade" in da, "Erledigtes belegt keine Felder")
+	M.menu.top()["tab"] = 7; da = M.menu.rows().map(func(q): return q[4]); ok("seal_time" in da and "focus" in da and "star_shard" in da and not "moonflower" in da, "Erledigtes hat eine eigene Seite"); g.quests["flowers"] = -1; ok("moonflower" in M.menu.rows().map(func(q): return q[4]), "Questsachen wandern nach der Quest"); M.menu.close()
+	var alle := 0
+	for k in Game.items: if not k in Game.DUNGEON_ITEMS: g.inv[k] = 1
+	for tb in Menu.TABS.size():
+		M.menu.push("inv", {"tab": tb}); for q in M.menu.rows(): g.seen["t_" + q[4]] = true
+		M.menu.close()
+	for k in Game.items: if not k in Game.DUNGEON_ITEMS and not g.seen.has("t_" + k): alle += 1; print("    nirgends zu sehen: ", k)
+	ok(alle == 0, "jeder Gegenstand ist auf einer Seite zu finden")
+	M.menu.push("lager"); var gr: int = M.menu.rows().size(); for i in 60: Controls.nav = Vector2i(1, 0) if i % 3 == 0 else Vector2i(0, 1); M.menu.tick(0.1); ok_still(M.menu.rows().is_empty() or M.menu.top().i < M.menu.rows().size())
+	for i in 60: Controls.nav = Vector2i(-1, 0) if i % 2 == 0 else Vector2i(0, -1); M.menu.tick(0.1)
+	Controls.nav = Vector2i.ZERO; ok(M.menu.top().get("seite", 0) == 0 and gr > 20, "Lager: Auswahl wandert zwischen den Seiten"); M.menu.close()
+	# Spielstand
+	g.lager = {"iron": 4, "sword": 1}; var o: Dictionary = JSON.parse_string(JSON.stringify(g)); var neu: Dictionary = Game.migrate(o, Game.SAVE_VERSION); ok(int(neu.lager.iron) == 4, "Lager steht im Spielstand")
+	o.erase("lager"); neu = Game.migrate(o, Game.SAVE_VERSION); ok(neu.lager is Dictionary and neu.lager.is_empty(), "alter Spielstand ohne Lager lädt")
+	# Kisten und Regal
+	var n := 0
+	for k in Game.maps: for e in Game.maps[k].ent: if e[0] == "lager": n += 1; arena_(k, Vector2(e[2] * 16 + 8, e[3] * 16 + 29)); W.player.face = Vector2.UP; step(2); var tg := W.target(); ok(tg != null and tg.type == "lager", "Lagerkiste erreichbar: " + k); tap("interact"); step(2); ok(M.menu.open() and M.menu.top().s == "lager", "… und geht auf"); M.menu.close()
+	ok(n == 9, "neun Lagerkisten")
+	for stufe in [["dorngar", "aion", "neryx"], ["ignar"], ["kharum", "zephar", "veyra"]]:
+		if stufe[0] == "dorngar": arena_("hainfurt", Vector2(104, 140)); Game.set_flag("pro_done")
+		for b in stufe: Game.set_flag("boss_" + b)
+		var hp: int = Game.s.max_hp; M._arrive("haus0", Vector2(152, 140), Vector2.UP); ok(W.cine != null, "Mira räumt ein")
+		for i in 3000:
+			if W.cine == null: break
+			step(1); if M.dialog.open: tap("interact")
+		ok(W.cine == null and Game.andenken_offen().is_empty(), "alle offenen Andenken stehen"); ok(Game.s.max_hp == hp + (2 if stufe.size() == 3 and stufe[0] == "kharum" else 0), "ein Herz genau beim siebten")
+	M._arrive("haus0", Vector2(152, 140), Vector2.UP); ok(W.cine == null, "danach keine Szene mehr"); var rg = W.props.filter(func(q): return q.type == "andenken")[0]; ok(rg.get_children().filter(func(q): return str(q.name).begins_with("a") and q is Sprite2D).size() == 7, "sieben Stücke im Regal")
+func ok_still(b: bool) -> void: if not b: ok(false, "Lager: Auswahl außerhalb")
 func licht_test() -> void:
 	arena_("aqualis", Vector2(160, 158)); Game.give("lantern"); Game.s.lamp = true; Game.s.clock = 23.0; step(5); var lz := []
 	for i in 12: M.enter("hainfurt" if i % 2 == 0 else "aqualis", Vector2(408, 440)); step(5); lz.append(W.player.get_children().filter(func(q): return q is PointLight2D).size())
@@ -1891,10 +1930,15 @@ func bilder() -> void:
 			elif x.begins_with("wetter:"): Game.force_weather = x.substr(7)
 			elif x == "allein" or x == "leer" or x.begins_with("szene:") or x.begins_with("rast") or x.begins_with("nach."): pass
 			elif x.begins_with("item:"): Game.give(x.substr(5)); Game.s.item = x.substr(5); Game.s.mp = 20.0; Game.s.max_mp = 20
+			elif x == "voll":
+				for q in Game.items: if not q in Game.DUNGEON_ITEMS: Game.s.inv[q] = mini(7, Game.cap(q))
+				Game.s.lager = {"sword": 1, "iron_sword": 1, "leather": 1, "iron": 24, "hide": 12, "potion_s": 9}
+			elif x == "regalszene": pass
 			elif x == "laterne": Game.give("lantern"); Game.s.lamp = true
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
 			else: Game.act(x)
 		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
+		if "regalszene" in a[4]: W.play_scene("andenken", Andenken.befehle())
 		for x in a[4].split(",", false): if x.begins_with("szene:"): M._after_talk(["scene:" + x.substr(6)])
 		for x in a[4].split(",", false): if x.begins_with("nach."): _nach(x.substr(5).split("."))
 		for x in a[4].split(",", false): if x.begins_with("rast"): Game.s.hp = 3; M._after_talk([x])

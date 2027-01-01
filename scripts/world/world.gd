@@ -764,6 +764,10 @@ func interact() -> void:
 		"hebel":
 			if p.args.size() < 5: Lage.ziehe(self, p)
 			else: talk.emit("", [p.args[3]], [])
+		"lager": p.pulse = 0.5; p.spr.frame = 1; Sfx.play("chest"); talk.emit("", [], ["lager"])
+		"andenken":
+			var da: Array = Game.ANDENKEN.filter(func(b): return Game.flag("an_" + b))
+			talk.emit("", ["an_leer"] if da.is_empty() else da.map(func(b): return "ar_" + b) + (["an_voll"] if Game.flag("an_alle") else []), [])
 		"mirror": talk.emit("", [], ["mirror"]) if Game.s.best.size() > 0 or Game.enemies.keys().any(func(b): return Game.enemies[b].ai == "boss" and Game.flag("boss_" + b)) else talk.emit("", ["mirror_none"], [])
 		"altar":
 			if Game.quest("stars") != "0": talk.emit("", ["altar_done" if p.on else "altar_day"], [])

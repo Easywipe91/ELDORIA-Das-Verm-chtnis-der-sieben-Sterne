@@ -355,132 +355,6 @@
     "sterntor",
     "quest:main8=done",
     []
-   ],
-   [
-    "wenn",
-    "",
-    23,
-    6,
-    "flag:boss_dorngar",
-    [
-     "clue",
-     "wa_h1",
-     23,
-     6,
-     "blumen0",
-     "!flag:nie",
-     [
-      "wn9"
-     ]
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    25,
-    8,
-    "flag:boss_aion",
-    [
-     "clue",
-     "wa_h2",
-     25,
-     8,
-     "krokus",
-     "!flag:nie",
-     [
-      "wn10"
-     ]
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    26,
-    10,
-    "flag:boss_neryx",
-    [
-     "clue",
-     "wa_h3",
-     26,
-     10,
-     "koralle",
-     "!flag:nie",
-     [
-      "wn11"
-     ]
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    13,
-    11,
-    "flag:boss_ignar",
-    [
-     "clue",
-     "wa_h4",
-     13,
-     11,
-     "campfire",
-     "!flag:nie",
-     [
-      "wn12"
-     ]
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    10,
-    15,
-    "flag:boss_kharum",
-    [
-     "clue",
-     "wa_h5",
-     10,
-     15,
-     "cactus",
-     "!flag:nie",
-     [
-      "wn13"
-     ]
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    15,
-    22,
-    "flag:boss_zephar",
-    [
-     "clue",
-     "wa_h6",
-     15,
-     22,
-     "windrad",
-     "!flag:nie",
-     [
-      "wn14"
-     ]
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    8,
-    14,
-    "flag:boss_veyra",
-    [
-     "clue",
-     "wa_h7",
-     8,
-     14,
-     "leuchtpilz",
-     "!flag:nie",
-     [
-      "wn15"
-     ]
-    ]
    ]
   ],
   "inside": {
@@ -2506,6 +2380,12 @@
       "wn3"
      ]
     ]
+   ],
+   [
+    "lager",
+    "",
+    10,
+    12
    ]
   ],
   "inside": {
@@ -3910,6 +3790,12 @@
       "wn4"
      ]
     ]
+   ],
+   [
+    "lager",
+    "",
+    40,
+    9
    ]
   ],
   "inside": {
@@ -5263,6 +5149,12 @@
       "wn5"
      ]
     ]
+   ],
+   [
+    "lager",
+    "",
+    21,
+    14
    ]
   ],
   "area": "r_glutheim",
@@ -6753,6 +6645,12 @@
       "wn6"
      ]
     ]
+   ],
+   [
+    "lager",
+    "",
+    21,
+    14
    ]
   ],
   "area": "r_oase",
@@ -8052,6 +7950,12 @@
       "wn7"
      ]
     ]
+   ],
+   [
+    "lager",
+    "",
+    21,
+    14
    ]
   ],
   "area": "r_aerion",
@@ -9901,6 +9805,12 @@
       "wn8"
      ]
     ]
+   ],
+   [
+    "lager",
+    "",
+    21,
+    14
    ]
   ],
   "area": "r_mond",
@@ -10226,6 +10136,12 @@
     5,
     "old_coin",
     1
+   ],
+   [
+    "lager",
+    "",
+    13,
+    12
    ]
   ],
   "hunt": {
@@ -14565,6 +14481,18 @@
     "mira_p",
     11,
     6
+   ],
+   [
+    "andenken",
+    "",
+    9,
+    2
+   ],
+   [
+    "lager",
+    "",
+    14,
+    2
    ]
   ],
   "start": [
@@ -14796,6 +14724,12 @@
      9,
      8
     ]
+   ],
+   [
+    "lager",
+    "",
+    8,
+    12
    ],
    [
     "house",
@@ -26181,7 +26115,7 @@
     "",
     "!flag:nie",
     [
-     "wn16"
+     "wn9"
     ]
    ],
    [
@@ -26192,7 +26126,7 @@
     "",
     "flag:ot_fertig",
     [
-     "wn17"
+     "wn10"
     ]
    ]
   ]

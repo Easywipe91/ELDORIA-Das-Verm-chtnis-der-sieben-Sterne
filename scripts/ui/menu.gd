@@ -3,7 +3,7 @@ class_name Menu extends UiBase
 signal command(c: String, arg: int)
 const DOCS := ["dmap", "compass", "letter", "note", "spin_scroll"]
 ## Inventarbereiche: [Name, Kategorien, Symbol]
-const TABS := [["tab_all", [], "coin"], ["tab_1", ["weapon", "shield"], "sword"], ["tab_2", ["armor", "ring", "amulet", "boots", "upgrade"], "leather"], ["tab_3", ["tool", "spell"], "lightbow"], ["tab_4", ["consumable"], "potion_s"], ["tab_5", ["material"], "iron"], ["tab_6", ["quest"], "key"], ["tab_7", ["collectible"], "star_shard"], ["tab_8", ["doc"], "scroll"]]
+const TABS := [["tab_all", [], "coin"], ["tab_1", ["weapon", "shield"], "sword"], ["tab_2", ["armor", "ring", "amulet", "boots", "upgrade"], "leather"], ["tab_3", ["tool", "spell"], "lightbow"], ["tab_4", ["consumable"], "potion_s"], ["tab_5", ["material"], "iron"], ["tab_6", ["quest"], "key"], ["tab_7", ["fertig"], "star_shard"], ["tab_8", ["doc"], "scroll"]]
 const CATS := ["weapon", "shield", "armor", "ring", "amulet", "boots", "tool", "spell", "upgrade", "consumable", "material", "quest", "collectible"]
 var sorting := 0
 ## Bilder der Enden: [Karte, Ausschnitt, Tönung, Figuren [Bild, x, y, Reihe, geht], Text]
@@ -104,15 +104,48 @@ func rows() -> Array:
 			var r := []
 			for k in Game.items:
 				var c: String = "doc" if k in DOCS or k.begins_with("map") else Game.items[k].category
-				if Game.count(k) > 0 and (f.is_empty() or c in f): r.append(["i_" + k, "useitem:" + k, "", "", k])
+				var fertig := Game.erledigt(k)      # hat seine eigene Seite und belegt sonst keine Felder
+				if Game.trage(k) > 0 and (fertig and ("fertig" in f or c in f and c != "quest") or not fertig and (f.is_empty() or c in f)): r.append(["i_" + k, "useitem:" + k, "", "", k])
 			r.sort_custom(_before)
 			return r
+		"lager": return _lager_reihe(int(top().get("seite", 0)))
 		"quests":
 			var r := []
 			for k in Game.s.quests: if Game.quest(k) != "done": r.append(["q_" + k, "none", "", "", k])
 			for k in Game.s.quests: if Game.quest(k) == "done": r.append(["q_" + k, "none", "", "", k])
 			return r
 	return []
+
+## Lagerkiste: links (0) was Kael trägt, rechts (1) was in der Kiste liegt
+func _lager_reihe(seite: int) -> Array:
+	var r := []
+	for k in Game.items:
+		if seite == 0 and Game.lagerbar(k) and Game.trage(k) > 0 or seite == 1 and int(Game.s.lager.get(k, 0)) > 0: r.append(["i_" + k, "lager:" + k, "", "", k])
+	r.sort_custom(_before); return r
+const LS := 6      # Spalten je Seite
+func _lager_tick(r: Array) -> void:
+	var tp := top(); var n := Controls.nav; var o: int = tp.i; var so: int = tp.get("seite", 0)
+	tp.i = clampi(tp.i, 0, maxi(0, r.size() - 1))
+	if n.x != 0:
+		var sp: int = tp.i % LS + n.x
+		if (sp < 0 or sp >= LS or tp.i + n.x >= r.size()) and (so == 0) == (n.x > 0): _lager_seite(tp.i / LS, 0 if n.x > 0 else LS - 1)
+		elif sp >= 0 and sp < LS and tp.i + n.x < r.size(): tp.i += n.x
+	elif n.y != 0 and tp.i + n.y * LS >= 0:
+		if tp.i + n.y * LS < r.size(): tp.i += n.y * LS
+		elif tp.i / LS < (r.size() - 1) / LS: tp.i = r.size() - 1      # letzte, nicht volle Reihe
+	if o != tp.i or so != tp.get("seite", 0): Sfx.play("ui")
+	if Controls.just("aim"): sorting = (sorting + 1) % 3; Sfx.play("ui"); say("sort_%d" % sorting)
+	if Controls.just("cycle"): _lager_seite(0, 0); Sfx.play("ui")
+	elif Controls.just("item") and r.size() > 0: _umlagern(r[mini(tp.i, r.size() - 1)][4], 1)
+func _lager_seite(reihe: int, spalte: int) -> void:
+	var tp := top(); tp["seite"] = 1 - int(tp.get("seite", 0)); var z := _lager_reihe(tp.seite).size()
+	tp.i = clampi(mini(reihe, maxi(0, z - 1) / LS) * LS + spalte, 0, maxi(0, z - 1))
+func _umlagern(k: String, n: int) -> void:
+	var hin: bool = int(top().get("seite", 0)) == 0
+	if hin and Game.equipped(k): say("lager_traegt"); Sfx.play("no"); return
+	if (Game.lager_hin(k, n) if hin else Game.lager_her(k, n)) > 0: Sfx.play("pickup")
+	else: say("full"); Sfx.play("no")
+	top().i = clampi(top().i, 0, maxi(0, rows().size() - 1))
 
 func _before(a: Array, b: Array) -> bool:
 	var x: Dictionary = Game.items[a[4]]
@@ -139,8 +172,9 @@ func tick(dt: float) -> void:
 		return
 	var r := rows()
 	var n := Controls.nav
+	if tp.s == "lager": _lager_tick(r); r = rows()
 	var cols := 8 if tp.s == "inv" else 12 if tp.s == "quick" else 1
-	if r.size() > 0:
+	if r.size() > 0 and tp.s != "lager":
 		var o: int = tp.i
 		tp.i = clampi(tp.i, 0, r.size() - 1)
 		if cols > 1: tp.i = clampi(tp.i + n.x + (n.y * cols if tp.i + n.y * cols >= 0 and tp.i + n.y * cols < r.size() else 0), 0, r.size() - 1)
@@ -217,6 +251,7 @@ func _do(a: String) -> void:
 			else: Game.buy(q); Sfx.play("block" if top().id == "brom" else "coin"); say("forged" if top().id == "brom" else "got")
 		"sell": Game.sell(p[1]); Sfx.play("coin")
 		"useitem": _use(p[1])
+		"lager": _umlagern(p[1], 0)
 		_: command.emit(p[0], 0)
 
 func _use(k: String) -> void:
@@ -276,6 +311,7 @@ func _draw() -> void:
 		"over": center(70, Game.t("game_over"), Color("f07080"), 19); panel(Rect2(84, 92, 152, 36)); _list(94, 106, 132, r)
 		"pause": panel(Rect2(96, 18, 128, 138)); center(33, Game.t("act_pause"), GOLD); _list(108, 48, 104, r, 9, 12)
 		"inv": _inv(r)
+		"lager": _lager()
 		"map": _map()
 		"stats": _stats(r)
 		"quick": _quick(r)
@@ -295,7 +331,7 @@ func _draw() -> void:
 	if msg_t > 0:
 		var w := width(msg) + 16
 		panel(Rect2(160 - w / 2, 156, w, 18)); center(168, msg, GOLD)
-	if not tp.s in ["title", "intro", "over", "ending"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]] + ([["item", "drop"], ["aim", "sort"]] if tp.s == "inv" else []))
+	if not tp.s in ["title", "intro", "over", "ending"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]] + ([["item", "drop"], ["aim", "sort"]] if tp.s == "inv" else [["item", "lager_eins"], ["cycle", "lager_seite"]] if tp.s == "lager" else []))
 
 func _update(r: Array) -> void:
 	panel(Rect2(40, 24, 240, 132)); center(40, Game.t("update"), GOLD)
@@ -445,8 +481,9 @@ func _inv(r: Array) -> void:
 			var k: String = r[i][4]
 			if Game.equipped(k): draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 18)), Color("38406c"))
 			icon(p + Vector2(2, 2), k)
-			if Game.count(k) > 1: text(p + Vector2(0, 19), str(Game.count(k)), INK, 10, HORIZONTAL_ALIGNMENT_RIGHT, 19)
+			if Game.trage(k) > 1: text(p + Vector2(0, 19), str(Game.trage(k)), INK, 10, HORIZONTAL_ALIGNMENT_RIGHT, 19)
 		if i == tp.i and r.size() > 0: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
+	_balken(199.5, 32, 64, row0, 3, (r.size() + 7) / 8)
 	panel(Rect2(204, 30, 96, 68))
 	var st := [["damage", str(int(Game.weapons[Game.s.weapon].damage)) if Game.s.weapon != "" else "-"], ["time", Game.time_text(Game.s.time)]]
 	draw_texture_rect_region(Game.tex("sprites/" + Game.kael()), Rect2(207, 32, 40, 50), Rect2((1 + int(t * 8) % 8) * 32 + 3.5, 0, 25, 31.2))
@@ -460,6 +497,38 @@ func _inv(r: Array) -> void:
 		var y := 127.0
 		for l in wrapt(Game.t("id_" + k), 270): text(Vector2(22, y), l); y += 11
 		if Game.equipped(k): text(Vector2(22, 151), Game.t("equipped"), GOLD)
+
+## Balken am Rand: zeigt, dass es ober- oder unterhalb weitergeht
+func _balken(x: float, y: float, h: float, ab: int, sicht: int, alle: int) -> void:
+	if alle <= sicht: return
+	draw_rect(Rect2(x, y, 3, h), Color("14102a")); draw_rect(Rect2(x, y + h * ab / alle, 3, h * sicht / alle), GOLD)
+	if ab + sicht < alle and fmod(t, 1.0) < 0.6: draw_colored_polygon(PackedVector2Array([Vector2(x - 1, y + h + 1), Vector2(x + 4, y + h + 1), Vector2(x + 1.5, y + h + 4)]), GOLD)
+
+func _lager() -> void:
+	var tp := top(); var an: int = tp.get("seite", 0)
+	panel(Rect2(10, 8, 300, 150)); var wahl := ""
+	for s in 2:
+		var r := _lager_reihe(s); var x0 := 20.0 + s * 146; var i0: int = clampi(tp.i, 0, maxi(0, r.size() - 1)) if s == an else 0
+		text(Vector2(x0, 21), Game.t("lager_" + str(s)), GOLD if s == an else DIM)
+		var ab := maxi(0, i0 / LS - 3)
+		if s != an: ab = mini(int(tp.get("ab%d" % s, 0)), maxi(0, (r.size() + LS - 1) / LS - 4))
+		tp["ab%d" % s] = ab
+		for i in range(ab * LS, ab * LS + 4 * LS):
+			var p := Vector2(x0 + i % LS * 21, 26 + (i / LS - ab) * 21)
+			draw_rect(Rect2(p, Vector2(20, 19)), Color("3a3058") if s == an else Color("2a2440")); draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 18)), Color("14102a"))
+			if i < r.size():
+				var k: String = r[i][4]; var z: int = Game.trage(k) if s == 0 else int(Game.s.lager[k])
+				if s == 0 and Game.equipped(k): draw_rect(Rect2(p + Vector2.ONE, Vector2(18, 18)), Color("38406c"))
+				icon(p + Vector2(2, 2), k)
+				if z > 1: text(p + Vector2(0, 19), str(z), INK, 10, HORIZONTAL_ALIGNMENT_RIGHT, 19)
+				if s == an and i == i0: wahl = k
+			if s == an and i == i0: draw_rect(Rect2(p, Vector2(20, 19)), GOLD, false, 1)
+		_balken(x0 + 127.5, 26, 82, ab, 4, (r.size() + LS - 1) / LS)
+	if wahl == "": text(Vector2(20, 125), Game.t("lager_leer"), DIM); return
+	text(Vector2(20, 123), Game.t("i_" + wahl), RAR[int(Game.items[wahl].rarity)])
+	if an == 0 and Game.equipped(wahl): text(Vector2(20, 123), Game.t("equipped"), GOLD, 10, HORIZONTAL_ALIGNMENT_RIGHT, 280)
+	var y := 135.0
+	for l in wrapt(Game.t("id_" + wahl), 278).slice(0, 2): text(Vector2(20, y), l); y += 11
 
 func _quests(r: Array) -> void:
 	panel(Rect2(20, 12, 280, 146)); center(27, Game.t("quests"), GOLD)

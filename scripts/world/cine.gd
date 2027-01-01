@@ -154,7 +154,7 @@ func skip() -> void:
 func finish() -> void:
 	if over: return
 	over = true
-	if id != "rast": Game.set_flag("sc_" + id)
+	if not id in ["rast", "andenken"]: Game.set_flag("sc_" + id)
 	if suppe: suppe.queue_free()
 	var old := world.cam; var dunkel := black > 0.97
 	world.dark_left.emit(black)      # Schwarz bleibt stehen, bis der Kartenwechsel oder das Aufblenden übernimmt

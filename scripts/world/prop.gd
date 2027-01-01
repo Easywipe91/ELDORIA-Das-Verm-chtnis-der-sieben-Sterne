@@ -40,6 +40,9 @@ func _ready() -> void:
 			spr.frame = int(on)
 			if args.size() > 2 and not on: hidden_ = true; solid = false; visible = false
 		"sign": make("sign")
+		"lager": make("lagerkiste", 2)
+		"andenken":
+			make("andenken_regal"); _andenken()
 		"shrine": make("shrine", 2); world.light(position + Vector2(0, -26), Color(0.6, 0.85, 1), 0.7, self)
 		"npc":
 			if key.begins_with("dog"): make("dog", 2)
@@ -116,7 +119,16 @@ func _ready() -> void:
 			world.light(position + Vector2(0, -8), Color(1, 0.72, 0.4), 1.0, self)
 	if type == "house": position.y = (tile.y + 3) * 16; spr.offset.y = -spr.texture.get_height() + 2
 	if World.fancy and not world.indoor and type in ["tree", "bush", "grass"]: spr.material = World.wind({"tree": 1.5, "bush": 0.7, "grass": 1.6}[type])
-	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "grass", "cave", "vault"] and not hidden_: sh = world.cast(spr, position)
+	if World.fancy and type in ["tree", "house", "lamp", "fence", "barrel", "bush", "sign", "shrine", "npc", "chest", "lager", "grass", "cave", "vault"] and not hidden_: sh = world.cast(spr, position)
+
+## Die Stücke im Regal, oben vier, unten drei. Mit allen sieben leuchtet es.
+const FACH := [Vector2(-15.5, -21), Vector2(-5.2, -21), Vector2(5.2, -21), Vector2(15.5, -21), Vector2(-11, -3), Vector2(0, -3), Vector2(11, -3)]
+func _andenken() -> void:
+	for i in 7:
+		var n := "a%d" % i
+		if has_node(n) or not Game.flag("an_" + Game.ANDENKEN[i]): continue
+		var q := Sprite2D.new(); q.name = n; q.texture = Game.tex("sprites/andenken"); q.hframes = 7; q.frame = i; q.centered = false; q.offset = Vector2(-q.texture.get_width() / 14.0, -q.texture.get_height() + 1); q.position = FACH[i]; add_child(q)
+	if Game.flag("an_alle") and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -22), Color(1, 0.85, 0.55), 0.8, self); l.name = "l"
 
 ## Glitzern auf Dingen, die es noch zu untersuchen gibt
 func _draw() -> void:
@@ -174,13 +186,15 @@ func light_up(v: bool) -> void:
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["clue", "raft", "wagen", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar", "leiter", "hebel"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
+func can_talk() -> bool: return type in ["lager", "andenken", "clue", "raft", "wagen", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar", "leiter", "hebel"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	if fort: return
 	anim += dt
 	match type:
 		"shrine": spr.frame = int(anim * 2) % 2
+		"andenken": _andenken()
+		"lager": pulse = maxf(0, pulse - dt); spr.frame = int(pulse > 0)
 		"uhr": zeiger = lerp_angle(zeiger, [PI / 2, 0.0, PI, -PI / 2][Lage.jetzt(world) % 4], minf(1, dt * 4)); queue_redraw()
 		"grass": if brand >= 0: _brennen(dt)
 		"plate": spr.modulate = Color.WHITE if on else Color.WHITE * (1.15 + 0.3 * sin(anim * 3)); spr.modulate.a = 1

@@ -3136,8 +3136,8 @@
   "Quest items"
  ],
  "tab_7": [
-  "Sammelstücke",
-  "Collectibles"
+  "Erledigt und gesammelt",
+  "Done and collected"
  ],
  "tab_8": [
   "Karten und Dokumente",
@@ -8351,33 +8351,109 @@
   "Viele kleine Kerzen, jede mit einem Namen. Auf der letzten steht: „Für alle, deren Namen keiner mehr weiß.“",
   "Many small candles, each with a name. On the last one: 'For everyone whose name no one remembers.'"
  ],
- "wn9": [
-  "Blumen aus dem Hainwald. Greta gießt sie, Fynn redet mit ihnen.",
-  "Flowers from the forest. Greta waters them, Fynn talks to them."
+ "an_ruf": [
+  "Kael! Komm mal kurz nach Hause, ich habe etwas vorbereitet.",
+  "Kael! Come home for a moment, I've prepared something."
  ],
- "wn10": [
-  "Krokusse aus Winterfels. Sie blühen pünktlich auf die Minute.",
-  "Crocuses from Winterfels. They bloom on the minute."
+ "an_start": [
+  "Ich habe ein Regal freigeräumt. Für das, was du von unterwegs mitbringst.",
+  "I cleared a shelf. For the things you bring back from your travels."
  ],
- "wn11": [
-  "Eine Koralle aus Aqualis. Die Katze ist sicher, dass sie ein Fisch ist.",
-  "A coral from Aqualis. The cat is convinced it's a fish."
+ "an_dorngar": [
+  "Blumen aus dem Hainwald. Fynn hat sie gepflückt. Er sagt, sie haben sich diesmal nicht gewehrt.",
+  "Flowers from the forest. Fynn picked them. He says they didn't fight back this time."
  ],
- "wn12": [
-  "Ein Feuer aus Glutheim. Es ist seit Wochen nicht ausgegangen. Es hat auch niemand Holz nachgelegt.",
-  "A fire from Glutheim. It hasn't gone out in weeks. Nobody has added any wood either."
+ "an_aion": [
+  "Eine Schneekugel aus Winterfels. Wenn man sie schüttelt, schneit es darin kurz nach oben.",
+  "A snow globe from Winterfels. When you shake it, it snows upwards for a moment."
  ],
- "wn13": [
-  "Ein Kaktus aus der Oase. Mira hat ihm eine Mütze gestrickt.",
-  "A cactus from the oasis. Mira knitted it a cap."
+ "an_neryx": [
+  "Ein Korallenästchen aus Aqualis. Die Katze ist sicher, dass es ein Fisch ist.",
+  "A sprig of coral from Aqualis. The cat is convinced it's a fish."
  ],
- "wn14": [
-  "Ein Windrad aus Aerion. Hier unten dreht es sich langsamer, sagt Talia. Aus Rücksicht.",
-  "A pinwheel from Aerion. It turns more slowly down here, says Talia. Out of politeness."
+ "an_ignar": [
+  "Eine Glut aus Glutheim. Sie geht einfach nicht aus. Ich habe aufgehört, Holz nachzulegen.",
+  "An ember from Glutheim. It just won't go out. I've stopped adding wood."
  ],
- "wn15": [
-  "Ein Leuchtpilz aus Mondhain. Lina schläft seitdem ohne Kerze.",
-  "A glowing mushroom from Mondhain. Lina has slept without a candle ever since."
+ "an_kharum": [
+  "Ein Kaktus aus der Oase. Er sah so kahl aus, da habe ich ihm eine Mütze gestrickt.",
+  "A cactus from the oasis. It looked so bare that I knitted it a cap."
+ ],
+ "an_zephar": [
+  "Ein Windrad aus Aerion. Es dreht sich auch, wenn das Fenster zu ist. Ich frage lieber nicht.",
+  "A pinwheel from Aerion. It turns even when the window is shut. I'd rather not ask."
+ ],
+ "an_veyra": [
+  "Ein Leuchtpilz aus Mondhain. Seitdem schlafe ich ohne Kerze.",
+  "A glowing mushroom from Mondhain. I've slept without a candle ever since."
+ ],
+ "an_alle1": [
+  "Sieben Orte auf einem Brett. Und jedes Mal bist du wieder nach Hause gekommen.",
+  "Seven places on one shelf. And every time, you came back home."
+ ],
+ "an_alle2": [
+  "Das ist mir das Liebste daran.",
+  "That is my favourite part of it."
+ ],
+ "an_leer": [
+  "Ein leeres Regal. Hier wäre Platz für Andenken.",
+  "An empty shelf. There would be room for souvenirs here."
+ ],
+ "an_voll": [
+  "Das Regal ist voll. Es leuchtet ein wenig, und dir wird warm.",
+  "The shelf is full. It glows a little, and you feel warm."
+ ],
+ "ar_dorngar": [
+  "Blumen aus dem Hainwald. Sie welken nicht.",
+  "Flowers from the forest. They don't wilt."
+ ],
+ "ar_aion": [
+  "Eine Schneekugel aus Winterfels. Innen ist es immer kurz vor acht.",
+  "A snow globe from Winterfels. Inside, it is always just before eight."
+ ],
+ "ar_neryx": [
+  "Eine Koralle aus Aqualis. Daran kleben drei Katzenhaare.",
+  "A coral from Aqualis. Three cat hairs are stuck to it."
+ ],
+ "ar_ignar": [
+  "Eine Glut aus Glutheim. Sie knistert, wenn man sie ansieht.",
+  "An ember from Glutheim. It crackles when you look at it."
+ ],
+ "ar_kharum": [
+  "Ein Kaktus aus der Oase. Die Mütze steht ihm.",
+  "A cactus from the oasis. The cap suits it."
+ ],
+ "ar_zephar": [
+  "Ein Windrad aus Aerion. Es riecht nach Wolken.",
+  "A pinwheel from Aerion. It smells of clouds."
+ ],
+ "ar_veyra": [
+  "Ein Leuchtpilz aus Mondhain. Er wird heller, wenn jemand lacht.",
+  "A glowing mushroom from Mondhain. It grows brighter when someone laughs."
+ ],
+ "lager_0": [
+  "Bei dir",
+  "With you"
+ ],
+ "lager_1": [
+  "In der Kiste",
+  "In the chest"
+ ],
+ "lager_leer": [
+  "Hier ist nichts.",
+  "Nothing here."
+ ],
+ "lager_traegt": [
+  "Das benutzt du gerade.",
+  "You are using that right now."
+ ],
+ "lager_eins": [
+  "Nur 1",
+  "Just 1"
+ ],
+ "lager_seite": [
+  "Seite",
+  "Side"
  ],
  "r_otto": [
   "Ottokars Häuschen",
@@ -8387,35 +8463,35 @@
   "Hedda und Ottokar. Darunter, frisch gemalt: „Keine Truhen zu verschenken.“",
   "Hedda and Ottokar. Below, freshly painted: 'No chests to give away.'"
  ],
- "wn16": [
+ "wn9": [
   "Eine Kiste voller Zettel. „Leer! Ottokar war hier.“ Hunderte. Er hat auf Vorrat geschrieben.",
   "A crate full of notes. 'Empty! Ottokar was here.' Hundreds of them. He wrote them in advance."
  ],
- "wn17": [
+ "wn10": [
   "An der Wand hängen acht Zettel, glatt gestrichen und gerahmt. Hedda hat sie nach Ländern sortiert.",
   "Eight notes hang on the wall, smoothed out and framed. Hedda has sorted them by country."
  ],
- "wn18": [
+ "wn11": [
   "Komm rein, es zieht. Du hast nicht zufällig meinen Mann gesehen? Groß, Schnurrbart, unglaublich stolz auf nichts?",
   "Come in, there's a draught. You haven't seen my husband, have you? Tall, moustache, incredibly proud of nothing?"
  ],
- "wn19": [
+ "wn12": [
   "Er sucht Schätze. Ich bekomme Zettel. Da steht immer: nach der nächsten Truhe.",
   "He hunts treasure. I get notes. They always say: after the next chest."
  ],
- "wn20": [
+ "wn13": [
   "Falls du einen Zettel von ihm findest: Lass ihn liegen oder bring ihn mit. Hauptsache, er schreibt noch.",
   "If you find a note of his, leave it or bring it along. As long as he's still writing."
  ],
- "wn21": [
+ "wn14": [
   "Er hat gestern eine Truhe gesehen und ist weitergegangen. Ich habe so getan, als hätte ich nichts gemerkt.",
   "Yesterday he saw a chest and walked past it. I pretended not to notice."
  ],
- "wn22": [
+ "wn15": [
   "Setz dich. Es gibt Suppe. Die ist kein Schatz, aber sie ist warm.",
   "Sit down. There's soup. It's no treasure, but it's warm."
  ],
- "wn23": [
+ "wn16": [
   "Er ist seit ein paar Tagen zurück. Er sagt, er hätte sich verlaufen. Siebzehn Jahre lang.",
   "He's been back for a few days. He says he got lost. For seventeen years."
  ],
@@ -8423,27 +8499,27 @@
   "Hedda",
   "Hedda"
  ],
- "wn24": [
+ "wn17": [
   "Ich schreibe übrigens wieder. Diesmal steht drauf, was wir einkaufen müssen.",
   "I'm writing again, by the way. This time it's the shopping."
  ],
- "wn25": [
+ "wn18": [
   "Der Kompass zeigt hierher, egal wie man ihn dreht. Ich dachte immer, er sei kaputt.",
   "The compass points here, whichever way you turn it. I always thought it was broken."
  ],
- "wn26": [
+ "wn19": [
   "Moment. Dieses Gesicht. Du hast meine Zettel gelesen. Alle acht?",
   "Wait. That face. You read my notes. All eight?"
  ],
- "wn27": [
+ "wn20": [
   "Dann weißt du ja, wie dumm ich war. Siebzehn Jahre war ich überall der Erste. Nur hier war ich der Letzte.",
   "Then you know what a fool I was. Seventeen years I was first everywhere. Only here was I last."
  ],
- "wn28": [
+ "wn21": [
   "Ottokar, angenehm. Der Langsame. Sag mal, hast du unterwegs Zettel gefunden? Ein paar müssten noch in Truhen liegen.",
   "Ottokar, pleased to meet you. The Slow. Say, did you find any notes on your way? A few should still be lying in chests."
  ],
- "wn29": [
+ "wn22": [
   "Acht waren es. Die guten jedenfalls. Hedda hätte sie gern. Frag nicht, wie ich das finde.",
   "There were eight. The good ones, anyway. Hedda would like to have them. Don't ask how I feel about that."
  ],
@@ -8451,23 +8527,23 @@
   "Ottokar",
   "Ottokar"
  ],
- "wn30": [
+ "wn23": [
   "Du hast sie alle gelesen? Auch den mit dem Boot?",
   "You read them all? Even the one about the boat?"
  ],
- "wn31": [
+ "wn24": [
   "Den mit dem Boot können wir weglassen.",
   "We can skip the one about the boat."
  ],
- "wn32": [
+ "wn25": [
   "Er hat in jede Truhe der Welt geschaut. Weißt du, was er gesagt hat, als er hier zur Tür hereinkam?",
   "He looked into every chest in the world. Do you know what he said when he came through that door?"
  ],
- "wn33": [
+ "wn26": [
   "Ich habe gesagt: Gefunden.",
   "I said: Found it."
  ],
- "wn34": [
+ "wn27": [
   "Hier. Das ist das Einzige, was ich nie verkauft habe. Ich wusste nur nie, wem es gehört. Jetzt schon.",
   "Here. It's the only thing I never sold. I just never knew whose it was. Now I do."
  ],

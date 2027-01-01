@@ -77,14 +77,33 @@ B="boss_veyra"
 welt("mondhain",B)
 wenn("mondhain","flag:"+B,dk("nachtblume",9,10),dk("nachtblume",25,15),dk("nachtblume",12,18),dk("nachtblume",19,19),dk("nachtblume",30,14),dk("nachtblume",5,15),dk("leuchtpilz",12,16,1),dk("leuchtpilz",32,19,1),dk("leuchtpilz",5,10,1),dk("leuchtpilz",25,8,1),dk("seerose",22,18),dk("seerose",26,19),dk("wimpel",16,19),dk("falter",11,17,0,4),dk("falter",24,15,0,4),
  les("wa_mond",20,16,"candle","!flag:nie",("Viele kleine Kerzen, jede mit einem Namen. Auf der letzten steht: „Für alle, deren Namen keiner mehr weiß.“","Many small candles, each with a name. On the last one: 'For everyone whose name no one remembers.'")))
-# --- Hainfurt: Von jeder Reise bleibt etwas da
-for f,e in (("boss_dorngar",les("wa_h1",23,6,"blumen0","!flag:nie",("Blumen aus dem Hainwald. Greta gießt sie, Fynn redet mit ihnen.","Flowers from the forest. Greta waters them, Fynn talks to them."))),
- ("boss_aion",les("wa_h2",25,8,"krokus","!flag:nie",("Krokusse aus Winterfels. Sie blühen pünktlich auf die Minute.","Crocuses from Winterfels. They bloom on the minute."))),
- ("boss_neryx",les("wa_h3",26,10,"koralle","!flag:nie",("Eine Koralle aus Aqualis. Die Katze ist sicher, dass sie ein Fisch ist.","A coral from Aqualis. The cat is convinced it's a fish."))),
- ("boss_ignar",les("wa_h4",13,11,"brazier" if 0 else "campfire","!flag:nie",("Ein Feuer aus Glutheim. Es ist seit Wochen nicht ausgegangen. Es hat auch niemand Holz nachgelegt.","A fire from Glutheim. It hasn't gone out in weeks. Nobody has added any wood either."))),
- ("boss_kharum",les("wa_h5",10,15,"cactus","!flag:nie",("Ein Kaktus aus der Oase. Mira hat ihm eine Mütze gestrickt.","A cactus from the oasis. Mira knitted it a cap."))),
- ("boss_zephar",les("wa_h6",15,22,"windrad","!flag:nie",("Ein Windrad aus Aerion. Hier unten dreht es sich langsamer, sagt Talia. Aus Rücksicht.","A pinwheel from Aerion. It turns more slowly down here, says Talia. Out of politeness."))),
- ("boss_veyra",les("wa_h7",8,14,"leuchtpilz","!flag:nie",("Ein Leuchtpilz aus Mondhain. Lina schläft seitdem ohne Kerze.","A glowing mushroom from Mondhain. Lina has slept without a candle ever since.")))): wenn("hainfurt","flag:"+f,e)
+# --- Andenken: stehen im Regal in Kaels Zuhause (scripts/world/andenken.gd), nicht mehr im Dorf
+for k_,de,en in (
+ ("an_ruf","Kael! Komm mal kurz nach Hause, ich habe etwas vorbereitet.","Kael! Come home for a moment, I've prepared something."),
+ ("an_start","Ich habe ein Regal freigeräumt. Für das, was du von unterwegs mitbringst.","I cleared a shelf. For the things you bring back from your travels."),
+ ("an_dorngar","Blumen aus dem Hainwald. Fynn hat sie gepflückt. Er sagt, sie haben sich diesmal nicht gewehrt.","Flowers from the forest. Fynn picked them. He says they didn't fight back this time."),
+ ("an_aion","Eine Schneekugel aus Winterfels. Wenn man sie schüttelt, schneit es darin kurz nach oben.","A snow globe from Winterfels. When you shake it, it snows upwards for a moment."),
+ ("an_neryx","Ein Korallenästchen aus Aqualis. Die Katze ist sicher, dass es ein Fisch ist.","A sprig of coral from Aqualis. The cat is convinced it's a fish."),
+ ("an_ignar","Eine Glut aus Glutheim. Sie geht einfach nicht aus. Ich habe aufgehört, Holz nachzulegen.","An ember from Glutheim. It just won't go out. I've stopped adding wood."),
+ ("an_kharum","Ein Kaktus aus der Oase. Er sah so kahl aus, da habe ich ihm eine Mütze gestrickt.","A cactus from the oasis. It looked so bare that I knitted it a cap."),
+ ("an_zephar","Ein Windrad aus Aerion. Es dreht sich auch, wenn das Fenster zu ist. Ich frage lieber nicht.","A pinwheel from Aerion. It turns even when the window is shut. I'd rather not ask."),
+ ("an_veyra","Ein Leuchtpilz aus Mondhain. Seitdem schlafe ich ohne Kerze.","A glowing mushroom from Mondhain. I've slept without a candle ever since."),
+ ("an_alle1","Sieben Orte auf einem Brett. Und jedes Mal bist du wieder nach Hause gekommen.","Seven places on one shelf. And every time, you came back home."),
+ ("an_alle2","Das ist mir das Liebste daran.","That is my favourite part of it."),
+ ("an_leer","Ein leeres Regal. Hier wäre Platz für Andenken.","An empty shelf. There would be room for souvenirs here."),
+ ("an_voll","Das Regal ist voll. Es leuchtet ein wenig, und dir wird warm.","The shelf is full. It glows a little, and you feel warm."),
+ ("ar_dorngar","Blumen aus dem Hainwald. Sie welken nicht.","Flowers from the forest. They don't wilt."),
+ ("ar_aion","Eine Schneekugel aus Winterfels. Innen ist es immer kurz vor acht.","A snow globe from Winterfels. Inside, it is always just before eight."),
+ ("ar_neryx","Eine Koralle aus Aqualis. Daran kleben drei Katzenhaare.","A coral from Aqualis. Three cat hairs are stuck to it."),
+ ("ar_ignar","Eine Glut aus Glutheim. Sie knistert, wenn man sie ansieht.","An ember from Glutheim. It crackles when you look at it."),
+ ("ar_kharum","Ein Kaktus aus der Oase. Die Mütze steht ihm.","A cactus from the oasis. The cap suits it."),
+ ("ar_zephar","Ein Windrad aus Aerion. Es riecht nach Wolken.","A pinwheel from Aerion. It smells of clouds."),
+ ("ar_veyra","Ein Leuchtpilz aus Mondhain. Er wird heller, wenn jemand lacht.","A glowing mushroom from Mondhain. It grows brighter when someone laughs."),
+ ("lager_0","Bei dir","With you"),("lager_1","In der Kiste","In the chest"),("lager_leer","Hier ist nichts.","Nothing here."),("lager_traegt","Das benutzt du gerade.","You are using that right now."),
+ ("lager_eins","Nur 1","Just 1"),("lager_seite","Seite","Side"),("tab_7","Erledigt und gesammelt","Done and collected")): L[k_]=[de,en]
+M["haus0"]["ent"]+=[["andenken","",9,2],["lager","",14,2]]
+for k_,x_,y_ in(("winterfels",10,12),("aqualis",40,9),("glutheim",21,14),("oase",21,14),("aerion",21,14),("mondhain",21,14),("silberhafen",13,12),("muehlbach",8,12)):
+    assert M[k_]["tiles"][y_][x_]==".",(k_,M[k_]["tiles"][y_][x_]);M[k_]["ent"].append(["lager","",x_,y_])
 
 # ================================================================ Ottokar, endlich zu Hause
 ZE=("c_e2","ad1","c3_i1","as2","du2","c6_a2","c7_a2","c8_a2");ALLE8=["flag:chest_"+z for z in ZE]

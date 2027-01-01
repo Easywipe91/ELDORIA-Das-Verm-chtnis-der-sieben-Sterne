@@ -123,6 +123,8 @@ func _arrive(m: String, pos: Vector2, dir: Vector2) -> void:
 	if Player.von_leiter:      # aus einer Luke oder von einer Leiter: dort weiterklettern
 		Player.von_leiter = false
 		for p in world.props: if p.type == "leiter" and p.position.distance_to(pos) < 30: _von_leiter.call_deferred(p); break
+	if Andenken.bereit(world): world.play_scene("andenken", Andenken.befehle())
+	elif m == "hainfurt" and Game.flag("pro_done") and world.cine == null and not Game.andenken_offen().is_empty(): world.bark.emit("mira_z", "an_ruf")
 	if not Game.maps[m].has("waves") and world.replay == "": Game.save_game()   # in der Arena nie speichern, sonst säße man fest
 
 func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:
@@ -220,6 +222,7 @@ func _after_talk(acts: Array) -> void:
 			"choice": menu.push("choice")
 			"hunt": world.start_hunt()
 			"mirror": menu.push("mirror")
+			"lager": menu.push("lager")
 			"end": _cmd(a, 0)
 			"race": world.start_race()
 			"scene": world.play_scene(p[1])
