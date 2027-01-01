@@ -116,8 +116,12 @@ func do_fade(cb: Callable, len_ := 0.16) -> void:
 func _leave(m: String, pos: Vector2, dir: Vector2) -> void:
 	do_fade(_arrive.bind(m, pos, dir))
 
+func _von_leiter(p: Prop) -> void: if is_instance_valid(p): world.player.ankommen(p)
 func _arrive(m: String, pos: Vector2, dir: Vector2) -> void:
 	enter(m, pos, dir)
+	if Player.von_leiter:      # aus einer Luke oder von einer Leiter: dort weiterklettern
+		Player.von_leiter = false
+		for p in world.props: if p.type == "leiter" and p.position.distance_to(pos) < 30: _von_leiter.call_deferred(p); break
 	if not Game.maps[m].has("waves") and world.replay == "": Game.save_game()   # in der Arena nie speichern, sonst säße man fest
 
 func enter(m: String, pos: Vector2, dir := Vector2.DOWN) -> void:

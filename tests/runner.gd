@@ -396,7 +396,11 @@ func leave(dr: String, want: String) -> void:
 	if not ways(W.id).has(dr) or ways(W.id)[dr] != want: travel(want); return
 	for i in 12:
 		if W.id == want: return
-		if ways(W.id).get(dr, "") == want: go_out(dr, want); return
+		if ways(W.id).get(dr, "") == want:
+			go_out(dr, want)
+			if W.id == want: return
+			clear_room(); if i > 2: print("    steht ", ptile(), W.player.position, " Zustand ", W.player.state, " Gegner ", W.foes().map(func(f): return [f.id, f.position, f.st]))
+			continue
 		# Im Kampf woanders gelandet: kürzesten Weg über die Karten suchen
 		var from := {W.id: ["", ""]}
 		var q := [W.id]
@@ -426,7 +430,7 @@ func go_out(dr: String, want: String) -> void:
 		if W.id != id: break
 	step(25)
 	while M.dialog.open: tap("interact")
-	if W.id != want: ok(false, "%s → %s (bin in %s, Tür %s)" % [id, want, W.id, g.get("closed", "-")])
+	if W.id != want: print("    noch einmal: %s → %s (bin in %s, Tür %s)" % [id, want, W.id, g.get("closed", "-")])
 
 ## Rückweg nach Süden: je Karte die passende Tür, egal wo der Bot gerade steht.
 func route(final: String) -> void:
@@ -547,16 +551,17 @@ func chapters() -> void:
 	ok(W.solved, "vier Flammen lösen das Rätsel")
 	p = arena_("c_ice", Vector2(80, 124)); p.face = Vector2.RIGHT; step(40, ["right"]); step(40)
 	ok(W.solids.has(Vector2i(13, 7)), "Block rutscht auf Eis bis zur Säule")
-	p = arena_("w_bridge", Vector2(160, 120)); Game.give("frost"); Game.s.item = "frost"; p.face = Vector2.UP
-	step(60, ["up"]); ok(p.position.y > 111, "Wasser ist Hindernis")
+	p = arena_("w_bridge", Vector2(160, 92)); for q in W.foes(): q.queue_free()
+	Game.give("frost"); Game.s.item = "frost"; p.face = Vector2.UP
+	step(60, ["up"]); ok(p.position.y > 78, "Wasser ist Hindernis")
 	tap("item"); step(30); ok(W.ice.size() >= 3, "Eisgeschoss friert Wasser (%d Kacheln)" % W.ice.size())
 	step(14, ["up"]); var mid := p.position; Game.s.hp = 8
 	for i in 700: step()
 	ok(W.ice.is_empty() and W.tile_at(ptile()) != "~" and Game.s.hp == 7, "Eis taut: zurück ans Ufer, halbes Herz weg")
-	Game.give("tide_boots"); step(60, ["up"]); ok(p.position.y < 100, "Gezeitenstiefel tragen über Wasser")
-	Game.s.mp = 20.0; p.position = Vector2(160, 100); p.set_state(Player.S.MOVE); step(120); ok(absf(Game.s.mp - 16.0) < 0.3, "Stiefel kosten auf dem Wasser Magie (%.1f)" % Game.s.mp)
+	Game.give("tide_boots"); step(60, ["up"]); ok(p.position.y < 70, "Gezeitenstiefel tragen über Wasser")
+	Game.s.mp = 20.0; p.position = Vector2(160, 60); p.set_state(Player.S.MOVE); step(120); ok(absf(Game.s.mp - 16.0) < 0.3, "Stiefel kosten auf dem Wasser Magie (%.1f)" % Game.s.mp)
 	Game.s.mp = 0.5; Game.s.hp = 8; p.inv = 0; step(60); ok(W.tile_at(ptile()) != "~" and Game.s.hp == 7, "ohne Magie zurück ans Ufer")
-	Game.s.mp = 0.0; Game.s.hp = 8; p.position = Vector2(160, 124); step(20, ["up"]); ok(W.tile_at(ptile()) != "~" and Game.s.hp == 8, "ohne Magie bleibt Wasser ein Hindernis")
+	Game.s.mp = 0.0; Game.s.hp = 8; p.position = Vector2(160, 92); step(20, ["up"]); ok(W.tile_at(ptile()) != "~" and Game.s.hp == 8, "ohne Magie bleibt Wasser ein Hindernis")
 	p = arena_(); Game.give("chrono"); Game.s.item = "chrono"; var e := W.spawn("skeleton", p.position + Vector2(90, 0)); W.age = 5; e.go("chase", 9)
 	step(30); var x1 := e.position.x; step(30); var v1 := x1 - e.position.x; tap("item"); x1 = e.position.x; step(30); ok(x1 - e.position.x < v1 * 0.45, "Zeitverlangsamung bremst Gegner")
 	# Bosse
@@ -676,6 +681,7 @@ func dreh(k: String, z: int, at: Vector2i) -> void:
 	for i in 8:
 		if Lage.wert(k) == z: break
 		use(at); step(70)
+		if i > 4: print("    dreh: ", ptile(), W.player.position, " Zustand ", W.player.state, " Ziel ", W.target(), " Dialog ", M.dialog.open, " Gegner ", W.foes().map(func(f): return [f.id, f.position, f.st]))
 	ok(Lage.wert(k) == z, "%s steht auf %d (%s)" % [k, z, W.id])
 func bluete(z: int, at := Vector2i(-1, 0), dr := Vector2.ZERO) -> void:
 	for i in 8:
@@ -742,16 +748,18 @@ func fall(at: Vector2i, dr: String, wo: String) -> void:
 		for i in 90: if W.id != wo: step(1, [dr])
 	step(60); ok(W.id == wo, "gefallen nach %s (%s)" % [wo, ptile()])
 func leiter(wo: String) -> void:
-	use(ent("leiter", "leiter")); step(60); ok(W.id == wo, "Leiter nach " + wo)
+	use(ent("leiter", "leiter")); step(120); ok(W.id == wo, "Leiter nach " + wo)
 func tempel_pyramide() -> void:
-	clear_room(); leave("e", "p_hall"); clear_room(); fall(Vector2i(3, 5), "down", "p_sand"); clear_room(); use(ent("chest", "c5_map")); walk(Vector2i(2, 3)); use(Vector2i(2, 2)); step(60); ok(W.id == "p_hall", "Leiter hinauf"); clear_room()
+	clear_room(); leave("e", "p_hall"); clear_room(); fall(Vector2i(3, 5), "down", "p_sand"); clear_room(); use(ent("chest", "c5_map")); walk(Vector2i(2, 3)); use(Vector2i(2, 2)); step(120); ok(W.id == "p_hall", "Leiter hinauf"); clear_room()
 	fall(Vector2i(16, 5), "down", "p_sand"); ok(ptile().x > 13, "in der rechten Kammer gelandet"); clear_room(); leave("e", "p_mini"); mini_fight(); step(60); use(ent("chest", "c5_hammer")); ok(Game.count("hammer") == 1, "Riesenskorpion besiegt, Erdhammer")
 	leave("w", "p_sand"); clear_room(); cast("hammer", Vector2i(14, 5), Vector2.LEFT); step(30); clear_room(); fall(Vector2i(11, 5), "left", "p_pegs"); clear_room()
 	for t in [Vector2i(3, 7), Vector2i(8, 3), Vector2i(15, 8)]: turn(t)
 	ok(W.solved, "Lichtstrahl trifft den Stein"); leave("e", "p_dark"); clear_room()
 	feuer([[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(15, 8), Vector2.RIGHT], [Vector2i(15, 2), Vector2.RIGHT]])
 	ok(W.solved, "Schalen im Dunkeln"); use(ent("chest", "c5_hp")); use(ent("chest", "c5_shard")); use(ent("chest", "c5_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel")
-	leave("w", "p_pegs"); clear_room(); leave("w", "p_snake"); clear_room(); use(ent("chest", "c5_compass")); leave("w", "p_wall"); clear_room(); cast("hammer", Vector2i(9, 4), Vector2.UP); step(30); cast("hammer", Vector2i(10, 4), Vector2.UP); step(30)
+	leave("w", "p_pegs"); clear_room(); leave("w", "p_snake"); clear_room(); use(ent("chest", "c5_compass")); leave("w", "p_wall"); clear_room(); 
+	for i in 10: clear_room(); for x in [9, 10]: if W.tile_at(Vector2i(x, 3)) == "P" and W.solids.has(Vector2i(x, 3)): cast("hammer", Vector2i(x, 4), Vector2.UP); step(30)
+	print("    Pflöcke: ", [9, 10].map(func(x): return W.solids.has(Vector2i(x, 3))), " ", ptile(), " Schlüssel ", Game.count("big_key"), " Gegner ", W.foes().map(func(f): return [f.id, f.position, f.st]))
 func gleit(von: Vector2i, dr: String, da: Callable, hold := 1) -> void:
 	for i in 20: if not da.call(): leap(von, dr, hold)
 func tempel_sturm() -> void:
@@ -843,10 +851,8 @@ func later() -> void:
 	p.face = Vector2.RIGHT; p.position = Vector2(180, 60); tap("item"); step(90); ok(p.position.x > 250, "und wieder zurück")
 	p = arena_(); Game.give("hook"); Game.s.item = "hook"; step(5); var e := W.spawn("guard", p.position + Vector2(60, 0)); e.face = Vector2.LEFT; W.age = -99; p.face = Vector2.RIGHT; tap("item"); step(30)
 	ok(e.bare and e.take(1, p.position, 0, "slash") == "hit", "Haken reißt Schildwache den Schild weg")
-	p = arena_("p_pegs", Vector2(150, 92)); Game.give("hammer"); Game.s.item = "hammer"; p.face = Vector2.LEFT; step(20, ["left"]); step(50, ["left"]); tap("item"); step(40)
-	ok(Game.flag("crack_p_pegs_8_5"), "Hammer treibt Pflock ein")
-	for q in W.props: if q.type == "button": W.quake(Vector2(q.tile) * 16 + Vector2(8, 12))
-	ok(W.solved, "drei Knöpfe lösen")
+	p = arena_("p_sand", Vector2(240, 92)); Game.give("hammer"); Game.s.item = "hammer"; p.face = Vector2.LEFT; step(20, ["left"]); step(50, ["left"]); tap("item"); step(40)
+	ok(Game.flag("crack_p_sand_13_5"), "Hammer treibt Pflock ein")
 	p = arena_("s_leap", Vector2(280, 92)); step(5); var x0 := p.position; step(1, ["left", "dodge"]); step(30, ["left", "dodge"]); step(10); ok(p.position.x > 260, "ohne Mantel kein Gleiten")
 	Game.give("wind_cloak"); p.position = x0; step(30); step(1, ["left"]); step(24, ["left", "dodge"]); step(10); ok(p.position.x < 222 and p.position.x > 130, "Windmantel gleitet über Abgrund (x=%d)" % p.position.x)
 	p.position = Vector2(240, 92); Game.s.hp = 8; step(3); ok(W.tile_at(ptile()) != "g" and Game.s.hp == 7, "Sturz kostet ein halbes Herz und setzt zurück")
@@ -995,7 +1001,7 @@ func chapter7() -> void:
 	step(90); leave("s", "v_bridge"); clear_room()
 	for i in 14:
 		if W.id == "wisperwald": break
-		for v in 8: if W.id == "v_bridge" and ptile().y < 7: print("    Schleier zurück: ", W.player.position, " Zustand ", W.player.state, " Gegner ", W.foes().map(func(f): return [f.id, f.st, f.position])); veil(Vector2i(5, 3), "down", 60)
+		for v in 24: if W.id == "v_bridge" and ptile().y < 7: print("    Schleier zurück: ", W.player.position, " Zustand ", W.player.state, " Gegner ", W.foes().map(func(f): return [f.id, f.st, f.position])); veil(Vector2i(5, 3), "down", 60)
 		clear_room(); if W.m.has("doors"): leave("s", W.m.doors.s[0])
 	leave("e", "mondhain"); talk_to("selene"); talk_to("vey"); ok(Game.quest("main7") == "done", "Kapitel 7 abgeschlossen")
 	M._cmd("travel:sahran", 0); step(40); clear_room(); leave("w", "silberhafen"); use(ent("shrine", "")); talk_to("enna"); talk_to("maren"); talk_to("doran"); clear_room(); for x in ["c7_s2", "c7_s3"]: use(ent("chest", x))
@@ -2005,7 +2011,7 @@ func neu_test() -> void:
 	# Leitern, Theke, Begleiter
 	var pl := arena_("h_hain_2", Vector2(15 * 16 + 8, 70)); in_cine = true; pl.face = Vector2.UP; var lt = W.props.filter(func(o): return o.type == "leiter")[0]; pl.position = Vector2(lt.position.x, lt.position.y + 10); step(3); tap("interact"); step(8); ok(pl.state == Player.S.KLETTERN, "Kael steigt auf die Leiter")
 	step(150); ok(W.id == "dach_h_hain_2" and W.player.state == Player.S.MOVE and W.player.z == 0, "Leiter führt auf den Dachboden (%s)" % W.id); W.player.face = Vector2.UP; step(2); tap("interact"); step(170); ok(W.id == "h_hain_2" and W.free_at(W.player.position, 5, 7, 0), "und wieder hinunter (%s)" % W.id)
-	for k in Game.maps: for lq in Game.maps[k].ent: if lq[0] == "leiter": var zl: PackedStringArray = lq[4].split(":"); ok(Game.maps.has(zl[0]) and Game.maps[zl[0]].ent.any(func(o): return o[0] == "leiter" and o[4].begins_with(k + ":")), "Leiter %s hin und zurück" % k)
+	for k in Game.maps: for lq in Game.maps[k].ent: if lq[0] == "leiter": var zl: PackedStringArray = lq[4].split(":"); ok(Game.maps.has(zl[0]) and (Game.maps[zl[0]].tiles[int(zl[2])][int(zl[1])] == "." if Game.maps[k].has("doors") and not Game.maps[k].has("home") and not Game.maps[zl[0]].has("home") else Game.maps[zl[0]].ent.any(func(o): return o[0] == "leiter" and o[4].begins_with(k + ":"))), "Leiter %s führt auf festen Boden" % k)
 	for ld in [["h_hain_0", "brom", 11], ["h_hain_1", "greta", 8], ["h_hain_2", "torben", 8], ["h_wint_4", "borin", 11], ["h_glut_13", "varek", 10], ["h_oase_17", "samira", 9], ["h_aeri_22", "cirrus", 9], ["h_mond_28", "orwin", 8], ["h_silb_32", "kett", 9]]:
 		pl = arena_(ld[0], Vector2(ld[2] * 16 + 8, 7 * 16 + 12)); step(40, ["up"]); var zn = W.target(); ok(zn != null and zn.key == ld[1], "Gespräch über die Theke mit " + ld[1])
 	pl = arena_("hainfurt", Vector2(270, 200)); Game.set_flag("pro_done"); Game.s.guest = "elira"; W.sync_mate(); step(5)

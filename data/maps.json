@@ -9071,8 +9071,15 @@
    ],
    [
     "enemy",
-    "ghost",
+    "mushling",
     14,
+    6,
+    "dz:v:0"
+   ],
+   [
+    "enemy",
+    "ghost",
+    13,
     6,
     "dz:v:1"
    ],

@@ -422,7 +422,7 @@ R_("p_wall",[0,2],"""
 #...#..........#...#
 #..................#
 #..................#
-####################""",[["enemy","mummy",6,7],["enemy","scorpion",13,8],["leiter","leiter",17,7,"p_entry:13:7:s"],["chest","c5_pot",3,1,"potion_l",1]],{"e":["p_snake","open"],"n":["p_boss","boss"]},start=[10,7])
+####################""",[["enemy","mummy",6,7],["enemy","scorpion",13,8],["leiter","leiter",1,4,"p_entry:13:7:s"],["chest","c5_pot",3,1,"potion_l",1]],{"e":["p_snake","open"],"n":["p_boss","boss"]},start=[10,7])
 um("p_boss",[0,1],{"s":["p_wall","open"]})
 
 # ================================================================ Sturm: Der Wind ist der Schlüssel. Gegen ihn kommt niemand an, mit ihm überall hin. Zustand s: weht nach 0 Osten, 1 Süden, 2 Westen, 3 Norden
@@ -543,7 +543,7 @@ R_("v_push",[0,1],"""
 #...#..............#
 #...#..............#
 #...#..............#
-#########..#########""",[["block","",7,2],["block","",12,2],["plate","",7,7],["plate","",12,7],sp(16,8),["enemy","ghost",14,6,"dz:v:1"],["chest","c7_big",2,8,"big_key",1,"switch"],["chest","c7_shard",10,1,"star_shard",1]],{"s":["v_veil","open"]},{1:"""
+#########..#########""",[["block","",7,2],["block","",12,2],["plate","",7,7],["plate","",12,7],sp(16,8),["enemy","mushling",14,6,"dz:v:0"],["enemy","ghost",13,6,"dz:v:1"],["chest","c7_big",2,8,"big_key",1,"switch"],["chest","c7_shard",10,1,"star_shard",1]],{"s":["v_veil","open"]},{1:"""
 ####################
 #..................#
 #..................#

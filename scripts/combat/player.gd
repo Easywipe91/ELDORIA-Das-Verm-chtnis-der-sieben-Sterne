@@ -360,19 +360,54 @@ func _hook(dt: float) -> void:
 			position = position.move_toward(land, 250 * dt)
 			if position.distance_to(land) < 1 or t > 1.6: position = world.near_free(land); set_state(S.MOVE); vel = Vector2.ZERO
 
-## Leiter hoch oder durch die Luke hinunter, dann wechselt die Karte
+## Leitern: Sprosse für Sprosse hinauf (1) oder durch die Luke hinunter (-1), drüben oben heraus (2) oder unten an (-2).
 var leiter: Prop
+var steig := 0
+var schatten_ := 0.0
+var sprosse := 0.0                 # wie viele Sprossen schon geschafft sind
+var oben := Vector2.ZERO           # hier steht Kael nach dem Klettern
+static var von_leiter := false     # die nächste Karte beginnt auf der Leiter
+var puppe: Array[Sprite2D] = []    # Kael und sein Schild, an der Lukenkante abgeschnitten
+const TAKT := 0.19
 func klettern(p: Prop) -> void:
-	leiter = p; vel = Vector2.ZERO; charge = 0; face = Vector2.UP; set_state(S.KLETTERN); Sfx.play("step_holz")
+	leiter = p; steig = 1 if p.key == "leiter" else -1; sprosse = 0; vel = Vector2.ZERO; charge = 0; face = Vector2.UP; set_state(S.KLETTERN)
+func ankommen(p: Prop) -> void:
+	leiter = p; steig = -2 if p.key == "leiter" else 2; sprosse = 0; oben = position; vel = Vector2.ZERO; face = Vector2.UP; set_state(S.KLETTERN)
+	position = _fuss(); z = 28.0 * (1 if steig < 0 else -1); spr.position.y = -z; reset_physics_interpolation(); _visual()
+func _fuss() -> Vector2: return Vector2(leiter.position.x, leiter.position.y + (2.0 if leiter.key == "leiter" else 0.5))
 func _klettern(dt: float) -> void:
-	var hoch: bool = leiter.key == "leiter"
-	var fuss := Vector2(leiter.position.x, leiter.position.y + (2.0 if hoch else 3.0))
-	if t < 0.16: position = position.move_toward(fuss, 160 * dt); return
-	if hoch: z = (t - 0.16) * 44.0
-	else: position.y = move_toward(position.y, leiter.position.y - 8, 26 * dt); z = -(t - 0.16) * 14.0
-	if fmod(t, 0.2) < dt: Sfx.play("step_holz")
-	if t > 0.62 and leiter.args.size() > 0: var ziel: String = leiter.args[0]; leiter.args = []; world.talk.emit("", [], ["goto:" + ziel])
-	if t > 2.0: z = 0; set_state(S.MOVE)      # Sicherheitsnetz, falls kein Wechsel kommt
+	if not is_instance_valid(leiter): z = 0; set_state(S.MOVE); return
+	var vor := 0.2 if absi(steig) == 1 else 0.16
+	if t < vor:
+		if absi(steig) == 1: position = position.move_toward(_fuss(), 160 * dt)
+		return
+	var alt := int(sprosse); sprosse = minf(4.0, (t - vor) / TAKT)
+	if int(sprosse) != alt: Sfx.play("step_holz")
+	var hub_ := 7.0 * (floorf(sprosse) + smoothstep(0.1, 0.9, sprosse - floorf(sprosse)))
+	z = {1: hub_, -1: -hub_, 2: hub_ - 28.0, -2: 28.0 - hub_}[steig]
+	if sprosse >= 4.0:
+		if absi(steig) == 2:
+			z = 0; face = Vector2.DOWN; position = position.move_toward(oben, 110 * dt)
+			if position.distance_to(oben) < 0.5 or t > 1.6: position = oben; safe = oben; set_state(S.MOVE)
+		elif leiter.args.size() > 0: var ziel: String = leiter.args[0]; leiter.args = []; von_leiter = true; world.talk.emit("", [], ["goto:" + ziel])
+	if t > 2.4: z = 0; von_leiter = false; set_state(S.MOVE)      # Sicherheitsnetz, falls kein Wechsel kommt
+## Solange Kael klettert, zeichnet ihn eine Puppe: In der Luke verschwindet er von unten her hinter der Kante
+func _puppe() -> void:
+	var an: bool = state == S.KLETTERN and is_instance_valid(leiter) and not (absi(steig) == 2 and sprosse >= 4.0)
+	if not an:
+		if not puppe.is_empty(): for q in puppe: q.queue_free()
+		if not puppe.is_empty(): puppe = []; spr.visible = true; z_index = 0; shadow = schatten_; queue_redraw()
+		return
+	if puppe.is_empty(): schatten_ = shadow; shadow = 0; z_index = 1; queue_redraw()
+	if puppe.is_empty(): for q in [spr, worn]:
+		var n := Sprite2D.new(); n.centered = false; n.region_enabled = true; n.material = q.material; n.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(n); puppe.append(n)
+	var kante := leiter.position.y - position.y - 5.0 if leiter.key == "luke" and absf(z) > 0.01 else 99.0
+	for i in 2:
+		var q: Sprite2D = [spr, worn][i]; var n := puppe[i]
+		var c := Vector2(q.texture.get_width() / float(q.hframes), q.texture.get_height() / float(q.vframes))
+		n.visible = q.visible or i == 0; n.show_behind_parent = q.show_behind_parent; n.texture = q.texture; n.scale = q.scale; n.offset = q.offset; n.position = q.position
+		n.region_rect = Rect2(Vector2(q.frame_coords) * c, Vector2(c.x, clampf(kante - q.position.y - q.offset.y, 0.0, c.y)))
+	spr.visible = false; worn.visible = false
 
 func _hammer() -> void:
 	if t >= 0.26 and struck.is_empty():
@@ -559,7 +594,7 @@ func _visual() -> void:
 		S.BLOCK: f = 23 + posmod(int(walk / 4.0) * (-1 if vel.dot(face) < -1 else 1), 8) if vel.length() > 8 else 14      # rückwärts laufen die Beine rückwärts
 		S.DODGE: f = 3 if gl < GLIDE - 0.03 and has("wind_cloak") else 17 + int(t / DODGE_TIME * 4) % 4
 		S.HURT: f = 16
-		S.KLETTERN: f = 1 + int(t * 11) % 8
+		S.KLETTERN: f = 0 if z == 0 or face == Vector2.DOWN else 12
 		S.PET: f = 14; lean = float(int(t * 6) % 2)      # beugt sich vor und streicht übers Fell
 		S.GET: f = 15
 		S.HOOK: f = 11
@@ -581,7 +616,7 @@ func _visual() -> void:
 		for q in [spr, cast_]: if is_instance_valid(q): q.frame = 0; q.texture = look; q.vframes = 2 if row > 2 else 3; q.hframes = 64 if row > 2 else 9 if hiebbild else 16 if trag else 8 if lauf else Game.FIG
 	if row > 2: spr.frame_coords = Vector2i(55 + f if hiebbild else (30 + f + (16 if halte > 0.5 else 0) if trag else 38 + f if lauf else f), row - 3)      # alles in einem Blatt, siehe tools/stil2/schraeg.py
 	else: spr.frame_coords = Vector2i(f if hiebbild else (f - 1 + (8 if trag and halte > 0.5 else 0) if trag or lauf else f), row)
-	spr.scale.x = -1 if dr.x < 0 else 1
+	spr.scale.x = -1 if dr.x < 0 or state == S.KLETTERN and f == 12 and int(sprosse) % 2 else 1
 	spr.rotation = (PI / 2 if state == S.DEAD else 0.0)
 	visible = state in [S.DEAD, S.HURT, S.ATTACK, S.KLETTERN] or inv <= 0 or fmod(inv, 0.12) < 0.08
 	# Schild
@@ -604,6 +639,7 @@ func _visual() -> void:
 		if state == S.HAMMER: geraet.frame = 17
 		geraet.position = Vector2(cos(ga) * 8.4, -13 + sin(ga) * 6.6); geraet.rotation = face.angle() if zielt else ga
 		geraet.show_behind_parent = sin(ga) < -0.15 if dr.y != 0 else sin(ga) < -0.6
+	_puppe()
 	blade.visible = state == S.ATTACK or charge > 0.0 and state == S.MOVE and not w().is_empty()
 	if blade.visible:
 		blade.frame = maxi(0, BLADES.find(Game.s.weapon))
