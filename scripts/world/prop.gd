@@ -68,9 +68,14 @@ func _ready() -> void:
 		"veil": make("veil", 3)
 		"ship": make("ship"); solid = false
 		"leiter": make(key)
+		"wagen": make("lore")
 		"deco":
 			make(key, int(args[1]) if args.size() > 1 else 1); solid = int(args[0]) == 1
 			if int(args[0]) == 2: z_index = -1
+			if key in ["blumen0", "blumen1", "krokus", "nachtblume", "sprossen"]: spr.scale.x = -1 if (tile.x + tile.y) % 2 else 1
+			if key == "nachtblume": world.light(position + Vector2(0, -6), Color(0.5, 0.8, 1), 0.5, self)
+			if key == "rauch": spr.modulate.a = 0.55; spr.z_index = 1; spr.position = Vector2(0, -14)
+			if key == "falter": spr.z_index = 1
 			if key == "esse": world.light(position + Vector2(0, -16), Color(1, 0.55, 0.22), 1.35, self)
 			if key == "sternesse": world.light(position + Vector2(0, -16), Color(0.45, 0.65, 1), 1.35, self)
 			if key == "kessel2": world.light(position + Vector2(0, -20), Color(0.8, 0.45, 1), 0.8, self)
@@ -132,7 +137,7 @@ static var foot := {}      # Bild -> [links, rechts]
 var _box := Rect2()
 func box() -> Rect2:
 	if type == "npc": return Rect2(position.x - 6, position.y - 10, 12, 9)
-	if type == "block": return Rect2(Vector2(tile) * 16, Vector2(16, 16))
+	if type in ["block", "wagen"]: return Rect2(Vector2(tile) * 16, Vector2(16, 16))
 	if _box.size.x > 0: return _box
 	var base := Vector2(tile) * 16
 	_box = Rect2(base, Vector2(16, 16))
@@ -166,7 +171,7 @@ func light_up(v: bool) -> void:
 	if v and not has_node("l"): var l: PointLight2D = world.light(position + Vector2(0, -18), Color(1, 0.65, 0.35), 1.1, self); l.name = "l"
 	if has_node("l"): get_node("l").enabled = v
 
-func can_talk() -> bool: return type in ["clue", "raft", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar", "leiter", "hebel"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
+func can_talk() -> bool: return type in ["clue", "raft", "wagen", "core", "portal", "barrier", "fish", "sign", "shrine", "npc", "housedoor", "crystal"] or type in ["cave", "prism", "moon", "glass", "mirror", "altar", "leiter", "hebel"] or type == "dig" and visible and not on or (type in ["chest", "vault"] and not on and not hidden_)
 
 func tick(dt: float) -> void:
 	if fort: return
@@ -193,7 +198,10 @@ func tick(dt: float) -> void:
 			if spr and spr.hframes > 1: spr.frame = int(Game.flag(key)) if spr.hframes == 2 else int(anim * 6) % spr.hframes
 			modulate = Color.WHITE * (1 + pulse); modulate.a = 1
 			if not Game.flag(key) and args.size() > 3: queue_redraw()
-		"deco": if spr.hframes > 1: spr.frame = int(anim * 7) % spr.hframes
+		"deco":
+			if spr.hframes > 1: spr.frame = int(anim * (3.5 if key in ["rauch", "windrad"] else 7)) % spr.hframes
+			if key == "falter": spr.position = Vector2(sin(anim * 0.7 + tile.x) * 26 + sin(anim * 1.9) * 7, cos(anim * 0.9 + tile.y) * 12 - 4 + sin(anim * 5) * 2)
+			elif key in ["segelboot", "seerose"]: spr.position.y = roundf(sin(anim * 1.4 + tile.x) * 1.4) * (0.5 if key == "seerose" else 1.0)
 		"raft": spr.position.y = roundf(sin(anim * 2))
 		"torch", "brazier": get_node("f").frame = int(anim * 9) % 4
 		"npc":

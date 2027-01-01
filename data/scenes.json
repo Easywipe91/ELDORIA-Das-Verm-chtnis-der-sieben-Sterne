@@ -5113,5 +5113,91 @@
   "if": [
    "quest:main2=done"
   ]
+ },
+ "ot_ende": {
+  "map": "otto",
+  "cmd": [
+   [
+    "walk",
+    "kael",
+    9,
+    7
+   ],
+   [
+    "face",
+    "ottokar",
+    "kael"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "say",
+    "hedda",
+    "wn30"
+   ],
+   [
+    "face",
+    "hedda",
+    "ottokar"
+   ],
+   [
+    "say",
+    "ottokar",
+    "wn31"
+   ],
+   [
+    "emote",
+    "hedda",
+    "♥"
+   ],
+   [
+    "wait",
+    0.5
+   ],
+   [
+    "say",
+    "hedda",
+    "wn32"
+   ],
+   [
+    "face",
+    "ottokar",
+    "hedda"
+   ],
+   [
+    "say",
+    "ottokar",
+    "wn33"
+   ],
+   [
+    "wait",
+    0.8
+   ],
+   [
+    "emote",
+    "kael",
+    "♥"
+   ],
+   [
+    "face",
+    "ottokar",
+    "kael"
+   ],
+   [
+    "say",
+    "ottokar",
+    "wn34"
+   ],
+   [
+    "act",
+    "give:heart_piece:2",
+    "flag:ot_fertig"
+   ]
+  ],
+  "if": [
+   "flag:nie"
+  ]
  }
 }

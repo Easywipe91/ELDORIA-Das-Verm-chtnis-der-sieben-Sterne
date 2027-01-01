@@ -1,6 +1,7 @@
 """Untergründe aller Karten in Stil 2 (doppelte Auflösung) nach assets/hd/maps. Gleiche Felder und Farben wie gen_maps.py."""
 import os,sys,re,json;D_=os.path.dirname(os.path.abspath(__file__));os.chdir(os.path.join(D_,"..",".."));sys.path[:0]=[D_,"tools"]
 from pix import *
+from PIL import ImageFilter
 from scipy.ndimage import distance_transform_edt as edt,gaussian_filter as gf,label
 from multiprocessing import Pool
 src=open("tools/gen_maps.py").read();exec("\n".join(l for l in src[:src.index("def stone_face")].split("\n") if not l.startswith(("from","import","M=json"))))
@@ -275,8 +276,31 @@ def sichern(a,k):
     im=Image.fromarray(a)
     if k.endswith("_w"): im.save(f"assets/hd/maps/{k}.png",optimize=False)
     else: im.convert("RGB").quantize(256,method=Image.Quantize.FASTOCTREE if False else Image.Quantize.MEDIANCUT,dither=0).save(f"assets/hd/maps/{k}.png",optimize=False)
+# Nach einem Tempel: Wiese breitet sich in Flecken über den alten Boden aus, dazu Blumen. Raum -> (anderes Thema, Anteil, Blumenfarben, Anzahl)
+WELT={"forest":(None,0,["f8a0c0","fff0a0","ffffff","c8a0f8"],420),"winterfels":("village",.34,["a890f8","ffffff","ffe080"],200),"aqualis":(None,0,["ff90b8","fff0a0","ffffff","90c8ff"],380),"glutheim":("forest",.3,["ffb050","ff80a0","fff0a0"],150),"oase":("village",.36,["ffb050","ff80b0","ffffff"],170),"aerion":(None,0,["ffb0d0","fff0a0","ffffff","b0c8ff"],360),"mondhain":(None,0,["80e8ff","c0b0ff","ffffff"],330)}
+def aufleben(k):
+    b=k[:-3];th,ant,F_,n=WELT[b];P="assets/hd/maps/%s.png";a=np.array(Image.open(P%k).convert("RGB"));T_=M[k]["tiles"];H,W=a.shape[:2];R=np.random.default_rng(len(b)*7)
+    frei=np.kron(np.array([[c in ".,bTBLF" for c in r] for r in T_]),np.ones((32,32),bool));f=Image.fromarray((frei*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9));nah=np.array(f)/255.
+    if th:
+        M["zz_"+b]={**M[k],"theme":th};bake("zz_"+b);g=np.array(Image.open(P%("zz_"+b)).convert("RGB"));os.remove(P%("zz_"+b))
+        for w_ in("zz_"+b+"_w",):
+            if os.path.exists(P%w_): os.remove(P%w_)
+        q=np.zeros((H,W))
+        for s,g_ in((150,1.),(60,.5),(16,.22)):
+            z=R.random((H//s+3,W//s+3));q+=g_*np.array(Image.fromarray((z*255).astype(np.uint8)).resize((W+2*s,H+2*s),Image.BICUBIC))[s:s+H,s:s+W]/255.
+        q+=(R.random((H//2+1,W//2+1)).repeat(2,0).repeat(2,1)[:H,:W]-.5)*.05;gr=np.quantile(q[frei],1-ant);m=(q>gr)&(nah>.8);rand=(q>gr-.02)&(nah>.77)&~m;a[rand]=(a[rand]*.78).astype(np.uint8);a[m]=g[m];ok=m
+    else: ok=nah>.85
+    ys,xs=np.nonzero(ok);G=[(20,60,40),(40,110,50)]
+    for _ in range(n//5):
+        i=int(R.integers(len(ys)));c=F_[int(R.integers(len(F_)))]
+        for _ in range(5):
+            x,y=int(xs[i]+R.normal()*15),int(ys[i]+R.normal()*11)
+            if 6<x<W-7 and 6<y<H-9 and ok[y,x]: blume(a,x,y,c,G)
+    sichern(np.dstack([a,np.full((H,W),255,np.uint8)]),k)
 if __name__=="__main__":
     os.makedirs("assets/hd/maps",exist_ok=True);N=sys.argv[1:] or list(M)
     with Pool(os.cpu_count()) as p:
         for _ in p.imap_unordered(bake,N,1): pass
+    for k in N:
+        if k.endswith("__1") and k[:-3] in WELT: aufleben(k)
     print(len(N),"Karten")

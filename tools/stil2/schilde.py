@@ -27,7 +27,7 @@ def worn():
             z.append(raster(s.z,2))
         # schräg: Rücken von vorn und von hinten, Block von vorn und von hinten
         for h,cx,cy,k,m in((0,-3.0,-3.6,0,.74),(1,-1.4,-5.2,1,.8),(0,3.4,-4.8,2,.84),(1,4.2,-2.8,3,.8)):
-            q=schraeg.neu("",0,0);q.h=h;q.ri=h;q.z=Puppe();q.st=[];q.dx=0;q.dy=-.6 if k>1 else 0;q.haende=[];g=(.09 if k in(0,3) else -.09)
+            q=schraeg.neu("",0,0);q.h=h;q.ri=h;q.z=Puppe();q.st=[];q.dx=0;q.dy=-.6 if k>1 else 0;q.haende=[];g=(.09 if k in(0,2) else -.09)      # die ferne Kante liegt im Bild höher: nach vorn blickend rechts, nach hinten links
             q._w=lambda P,cx=cx,m=m,g=g,y0=Sh+cy:[(x*m+cx,y+x*g) for x,y in P]
             flaeche(q,a,Sh+cy)
             z.append(raster(q.z,2))

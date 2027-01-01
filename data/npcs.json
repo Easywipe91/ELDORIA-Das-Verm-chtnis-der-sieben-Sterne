@@ -4521,5 +4521,96 @@
   "show": [
    "flag:nie"
   ]
+ },
+ "hedda": {
+  "look": "hedda",
+  "rules": [
+   {
+    "if": [
+     "!flag:hd_1",
+     "!flag:chest_c8_a2"
+    ],
+    "say": [
+     "wn18",
+     "wn19"
+    ],
+    "do": [
+     "flag:hd_1"
+    ]
+   },
+   {
+    "if": [
+     "!flag:chest_c8_a2"
+    ],
+    "say": [
+     "wn20"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "flag:ot_fertig"
+    ],
+    "say": [
+     "wn21",
+     "wn22"
+    ],
+    "do": [
+     "heal"
+    ]
+   },
+   {
+    "if": [],
+    "say": [
+     "wn23"
+    ],
+    "do": []
+   }
+  ]
+ },
+ "ottokar": {
+  "look": "ottokar",
+  "rules": [
+   {
+    "if": [
+     "flag:ot_fertig"
+    ],
+    "say": [
+     "wn24",
+     "wn25"
+    ],
+    "do": []
+   },
+   {
+    "if": [
+     "flag:chest_c_e2",
+     "flag:chest_ad1",
+     "flag:chest_c3_i1",
+     "flag:chest_as2",
+     "flag:chest_du2",
+     "flag:chest_c6_a2",
+     "flag:chest_c7_a2",
+     "flag:chest_c8_a2"
+    ],
+    "say": [
+     "wn26",
+     "wn27"
+    ],
+    "do": [
+     "scene:ot_ende"
+    ]
+   },
+   {
+    "if": [],
+    "say": [
+     "wn28",
+     "wn29"
+    ],
+    "do": []
+   }
+  ],
+  "show": [
+   "flag:chest_c8_a2"
+  ]
  }
 }

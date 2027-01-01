@@ -85,7 +85,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
 	freeze = 0; shake_ = 0; touched = false; full = true; beam = null
-	fund = null; age = 0; solved = Game.flag("solved_" + id); arena = false; boss = null; push_t = 0
+	fund = null; lore = null; zwilling = null; age = 0; solved = Game.flag("solved_" + id); arena = false; boss = null; push_t = 0
 	Game.s.map = id; Game.s.pos = [pos.x, pos.y]; Game.s.visited[id] = true
 	mod = CanvasModulate.new(); add_child(mod)
 	var g := Sprite2D.new()
@@ -200,6 +200,12 @@ func _spawn_ent(e: Array) -> void:
 			if e[1] in ["sheep", "goat"] and m.has("herd") and Game.flag(m.herd.flag): var g: Array = m.herd.pen; c.position = Vector2(g[0] + 1.5 + randf() * (g[2] - 3), g[1] + 1.5 + randf() * (g[3] - 3)) * 16; c.home = c.position; c.safe = true
 		"clue": if Game.check(e[5]): add_prop(Prop.new("clue", tl, e[1], e.slice(4)))
 		"portal": if Game.check(e[4]): add_prop(Prop.new("portal", tl, e[1]))
+		"wenn": if Game.check(e[4]): _spawn_ent(e[5])      # erscheint erst, wenn die Bedingung gilt (Welt nach einem Tempel)
+		"waechter":
+			var wa := Waechter.new(); wa.world = self; wa.setup(Vector2(tl) * 16 + Vector2(8, 13)); ents.add_child(wa)
+		"zwilling": zwilling = Zwilling.new(); zwilling.world = self; zwilling.achse = int(e[2]) * 16; zwilling.setup(player); ents.add_child(zwilling)
+		"lore":
+			lore = Lore.new(); lore.setup(self, e); add_prop(Prop.new("wagen", tl if lore.standort.x < 0 else lore.standort, e[1]))
 		"barrier": if not Game.check(e[1]): add_prop(Prop.new("barrier", tl, e[4], [e[5] if e.size() > 5 else "barrier", e[1]]))
 		"pick": if not Game.flag("pick_" + e[1]) and (e.size() < 7 or Game.check(e[6])): add_prop(Prop.new("pick", tl, e[1], e.slice(4)))
 		_: add_prop(Prop.new(e[0], tl, e[1], e.slice(4)))
@@ -224,6 +230,8 @@ func _tageswechsel() -> void:
 	for e in m.ent: if e[0] == "npc" and Game.npcs[e[1]].has("heim") and not props.any(func(q): return q.type == "npc" and q.key == e[1]): _spawn_ent(e); if props.back().key == e[1]: props.back().kommt()
 
 var feind_i := 0
+var zwilling: Zwilling      # Spiegelbild in der Kristallhöhle
+var lore: Lore              # Grubenbahn
 var mehr := []
 ## Zusätzliche Gegner auf schwer, neben ihrem Vorbild, nie direkt bei Kael oder in der Wand
 func _verstaerkung() -> void:
@@ -568,6 +576,7 @@ func tick(dt: float) -> void:
 	_ice(dt)
 	if not still: _race(dt); _hunt(dt)
 	if not still and boss is Boss and arena: replay_t += dt
+	if lore: lore.tick(dt)
 	_plates()
 	wt += dt
 	if water: water.visible = fmod(wt, 1.1) < 0.55
@@ -756,6 +765,7 @@ func interact() -> void:
 			p.on = true; p.spr.frame = 1; Game.set_flag(p.key); Game.give(p.args[0], int(p.args[1])); Sfx.play("grass"); Sfx.jingle("j_item"); player.hold_up(p.args[0]); fx("poof", p.position)
 			Game.toast.emit("%s: %s%s" % [Game.t("got"), Game.t("i_" + p.args[0]), " ×%d" % p.args[1] if p.args[1] > 1 else ""])
 		"leiter": player.klettern(p)
+		"wagen": lore.los(p)
 		"housedoor":
 			var ik := "%d,%d" % [p.tile.x, p.tile.y]
 			if m.get("inside", {}).has(ik) and Game.check(m.inside[ik][1]): Sfx.play("door"); talk.emit("", [], ["goto:%s:9:8" % m.inside[ik][0]]); return
@@ -1218,6 +1228,9 @@ func _plates() -> void:
 		n += 1
 		var o = solids.get(p.tile)
 		var down: bool = o != null and o.type == "block" and o.slide == Vector2.ZERO
+		if solved and (zwilling or ents.get_children().any(func(q): return q is Waechter)): down = true
+		elif zwilling: for q in [player, zwilling]: if q.position.distance_to(p.position + Vector2(0, -2)) < 9: down = true
+		for q in ents.get_children(): if q is Waechter and q.fest and q.position.distance_to(p.position) < 6: down = true
 		if down != p.on: p.on = down; p.spr.frame = int(down); Sfx.play("ok")
 		c += int(down)
 	if n > 0 and c == n and not solved: solve()
@@ -1278,7 +1291,9 @@ func _apply_solved(quiet: bool) -> void:
 	if quiet: # Zustand wiederherstellen
 		var pl := props.filter(func(p): return p.type == "plate")
 		var bl := props.filter(func(p): return p.type == "block")
-		for i in pl.size():
+		var wa := ents.get_children().filter(func(q): return q is Waechter)
+		for i in mini(wa.size(), pl.size()): wa[i].fest = true; wa[i].position = pl[i].position + Vector2(0, -1); wa[i].spr.frame = 1; pl[i].on = true; pl[i].spr.frame = 1
+		for i in mini(bl.size(), pl.size()):
 			solids.erase(bl[i].tile); bl[i].tile = pl[i].tile; bl[i].position = Vector2(pl[i].tile) * 16 + Vector2(8, 16); solids[pl[i].tile] = bl[i]
 			pl[i].on = true; pl[i].spr.frame = 1
 		for p in props:
@@ -1320,7 +1335,7 @@ func _wellen() -> void:
 	var q := Node2D.new(); q.z_index = -5; q.material = _welle
 	var c := Color(1.0, 0.55, 0.15, 0.4) if theme == "ash" else Color(0.65, 0.9, 1.0, 0.25)
 	q.draw.connect(func(): for r in fl: q.draw_rect(r, c))
-	add_child(q); glitzern = q; if boden: move_child(q, boden.get_index() + 1)
+	add_child(q); glitzern = q; if boden: move_child(q, (water if water else boden).get_index() + 1)      # über dem Wasserbild, sonst verdeckt es das Glitzern im Takt
 const WIND := """shader_type canvas_item; uniform float stark = 1.0;
 void vertex(){ vec2 o=(MODEL_MATRIX*vec4(0.0,0.0,0.0,1.0)).xy; float b=sin(TIME*0.9-o.x*0.018+o.y*0.007)*0.5+0.5; float s=sin(TIME*2.1+o.x*0.21+o.y*0.13);
 	VERTEX.x+=(1.0-UV.y)*(b*1.5+s*0.55*(0.4+b))*stark; }"""

@@ -1,0 +1,97 @@
+# Was sich nach jedem Tempel in der Welt verändert, und Ottokars Zuhause.
+# ["wenn","",x,y,Bedingung,[Objekt]] erscheint erst, wenn die Bedingung gilt. M[karte]["wandel"]=Flagge: Dann gilt das Bild <karte>__1
+# (andere Kacheln aus LAGEN, Wiesenflecken und Blumen aus tools/stil2/karten.py: WELT).
+_wn=[0]
+def key(t): _wn[0]+=1;k="wn%d"%_wn[0];assert max(len(t[0]),len(t[1]))<=150,(len(t[0]),t[0]);L[k]=list(t);return k
+def Q(cond,texts,do=()): return {"if":[cond] if isinstance(cond,str) else list(cond),"say":[key(t) for t in texts],"do":list(do)}
+def npc(k,look,name,rules,show=()): N[k]={"look":look,"rules":rules,**({"show":list(show)} if show else {})};L["n_"+k]=list(name)
+def say(who,*t): return ["say",who,*[key(x) for x in t]]
+def S_(k,m,cmd,cond=()): SC[k]={"map":m,"cmd":[list(c) for c in cmd],"if":[cond]}
+def deco(s,x,y,solid=1,fr=1): return ["deco",s,x,y,solid,fr]
+SC=S
+def wenn(k,f,*E):
+    for e in E: M[k]["ent"].append(["wenn","",e[2],e[3],f,e])
+def dk(s,x,y,solid=0,fr=1): return ["deco",s,x,y,solid,fr]
+def welt(k,f,**tausch):      # Zeilen "y": (x, Zeichen)
+    t=[list(r) for r in M[k]["tiles"]]
+    for y,(x,z) in tausch.items():
+        for i,c in enumerate(z): t[int(y[1:])][x+i]=c
+    LAGEN[k]={"1":["".join(r) for r in t]};M[k]["wandel"]=f
+def les(k,x,y,spr,f,*T): return ["clue",k,x,y,spr,f,[key(t) for t in T]]
+
+# --- Hainwald: Der Wald atmet auf
+B="boss_dorngar"
+welt("forest",B)
+wenn("forest","flag:"+B,dk("blumen0",22,9),dk("blumen1",15,6),dk("blumen0",31,15),dk("blumen1",26,16),dk("blumen0",36,19),dk("blumen1",8,19),dk("blumen0",15,19),dk("blumen1",39,23),dk("blumen0",27,23),dk("blumen1",38,7),dk("blumen0",11,10),
+ dk("falter",21,8,0,4),dk("falter",34,14,0,4),dk("falter",38,19,0,4),dk("falter",13,18,0,4),dk("falter",36,8,0,4),dk("falter",8,14,0,4),["beast","frog",20,20],["beast","frog",11,24],
+ les("wa_wald",37,10,"sprossen","!flag:nie",("Hier stand ein Dornengestrüpp. Jetzt wächst da eine Eiche. Sie ist zwei Blätter groß und sehr stolz.","There was a bramble here. Now an oak is growing. It is two leaves tall and very proud.")))
+# --- Winterfels: Die Zeit läuft wieder, es taut
+B="boss_aion"
+welt("winterfels",B,y16=(23,"~~~~~~"),y17=(21,"~~~~~~~~~"),y18=(22,"~~~~~~~~~"),y19=(21,"~~~~~~~~~"),y20=(22,"~~~~~~~"))
+wenn("winterfels","flag:"+B,dk("krokus",7,13),dk("krokus",25,10),dk("krokus",12,11),dk("krokus",29,15),dk("krokus",18,21),dk("krokus",13,18),dk("krokus",3,9),dk("krokus",26,21),dk("wimpel",17,10),dk("seerose",24,18),["beast","duck",27,18],["beast","duck",25,19],
+ les("wa_schneemann",11,13,"schneemann","!flag:nie",("Der Schneemann schwitzt. Jemand hat ihm einen Sonnenhut aus Papier aufgesetzt.","The snowman is sweating. Someone has given him a paper sun hat."),("An seinem Bauch hängt ein Schild: „Komme im Winter wieder.“","A sign hangs on his belly: 'Back in winter.'")))
+# --- Aqualis: Boote, Seerosen, Händler
+B="boss_neryx"
+welt("aqualis",B)
+wenn("aqualis","flag:"+B,dk("segelboot",15,21),dk("segelboot",32,23),dk("segelboot",33,17),dk("seerose",13,18),dk("seerose",20,23),dk("seerose",35,11),dk("seerose",30,20),dk("seerose",16,10),dk("seerose",36,17),["beast","duck",18,10],["beast","duck",31,16],["beast","duck",14,19],
+ dk("marktstand",13,29,1),dk("marktstand",33,29,1),dk("wimpel",24,27),dk("blumen0",5,13),dk("blumen1",45,11),dk("blumen0",46,21),dk("blumen1",18,29),
+ les("wa_steg",43,23,"netz","!flag:nie",("Ein Netz zum Trocknen. Zum ersten Mal seit Jahren war etwas darin, das man essen kann.","A net hung out to dry. For the first time in years there was something in it you could eat.")))
+# --- Glutheim: Die Essen brennen wieder ruhig, auf der Asche wächst es
+B="boss_ignar"
+welt("glutheim",B)
+wenn("glutheim","flag:"+B,dk("esse",27,11,1),dk("rauch",28,10,0,4),dk("rauch",14,4,0,4),dk("rauch",7,5,0,4),dk("rauch",22,4,0,4),dk("sprossen",5,15),dk("sprossen",11,15),dk("sprossen",9,9),dk("sprossen",29,16),dk("sprossen",19,18),dk("blumen1",3,17),dk("blumen1",25,14),dk("wimpel",17,10),dk("karren",24,9,1),dk("kohle",29,11,1),dk("marktstand",3,10,1),
+ les("wa_glut",13,18,"sprossen","!flag:nie",("Ein Holzschild im Beet: „Tomaten. Bitte nicht drauftreten. Auch nicht aus Versehen, Korb!“","A wooden sign in the bed: 'Tomatoes. Please don't step on them. Not by accident either, Korb!'")))
+# --- Oase: Das Wasser ist zurück
+B="boss_kharum"
+welt("oase",B,y15=(6,"~~~~"),y16=(5,"~~~~~~~"),y17=(4,"~~~~~~~~~"),y18=(4,"~~~~~~~~~"),y19=(4,"~~~~~~~~~"),y20=(5,"~~~~~~"))
+wenn("oase","flag:"+B,dk("seerose",6,19),dk("seerose",11,18),["beast","duck",8,18],["beast","camel",24,22],["beast","camel",19,22],dk("marktstand",13,15,1),dk("marktstand",27,15,1),dk("blumen1",14,18),dk("blumen0",3,15),dk("blumen1",19,18),dk("blumen0",13,22),dk("gewuerzsack",24,15,1),dk("wimpel",17,10),
+ les("wa_oase",14,20,"boot","!flag:nie",("Ein Boot. In der Wüste. Samira schwört, ihr Großvater habe es genau für diesen Tag gebaut.","A boat. In the desert. Samira swears her grandfather built it for exactly this day.")))
+# --- Aerion: Der Wind ist wieder freundlich
+B="boss_zephar"
+welt("aerion",B)
+wenn("aerion","flag:"+B,dk("windrad",4,9,1,4),dk("windrad",30,14,1,4),dk("windrad",13,17,1,4),dk("windrad",23,20,1,4),dk("windrad",19,8,1,4),dk("wimpel",17,11),dk("blumen0",8,14),dk("blumen1",26,15),dk("blumen0",20,18),dk("blumen1",4,20) if 0 else dk("blumen1",12,20),dk("falter",9,13,0,4),dk("falter",25,14,0,4),dk("falter",21,18,0,4),["beast","sheep",27,22],["beast","sheep",15,21],
+ les("wa_aerion",30,20,"windrad" if 0 else "garbe","!flag:nie",("Hier liegt ein Hut. Auf dem Zettel daran steht: „Vom Wind zurück. Entschuldigung.“","There is a hat lying here. The note on it says: 'Returned by the wind. Sorry.'")))
+# --- Mondhain: Die Seelen ruhen, und der Hain leuchtet
+B="boss_veyra"
+welt("mondhain",B)
+wenn("mondhain","flag:"+B,dk("nachtblume",9,10),dk("nachtblume",25,15),dk("nachtblume",12,18),dk("nachtblume",21,20),dk("nachtblume",30,15),dk("nachtblume",5,15),dk("leuchtpilz",12,16,1),dk("leuchtpilz",31,18,1),dk("leuchtpilz",5,10,1),dk("leuchtpilz",25,8,1),dk("seerose",24,18),dk("seerose",26,19),dk("wimpel",17,11),dk("falter",11,17,0,4),dk("falter",24,15,0,4),
+ les("wa_mond",20,16,"candle","!flag:nie",("Viele kleine Kerzen, jede mit einem Namen. Auf der letzten steht: „Für alle, deren Namen keiner mehr weiß.“","Many small candles, each with a name. On the last one: 'For everyone whose name no one remembers.'")))
+# --- Hainfurt: Von jeder Reise bleibt etwas da
+for f,e in (("boss_dorngar",les("wa_h1",22,7,"blumen0","!flag:nie",("Blumen aus dem Hainwald. Greta gießt sie, Fynn redet mit ihnen.","Flowers from the forest. Greta waters them, Fynn talks to them."))),
+ ("boss_aion",les("wa_h2",24,8,"krokus","!flag:nie",("Krokusse aus Winterfels. Sie blühen pünktlich auf die Minute.","Crocuses from Winterfels. They bloom on the minute."))),
+ ("boss_neryx",les("wa_h3",26,10,"koralle","!flag:nie",("Eine Koralle aus Aqualis. Die Katze ist sicher, dass sie ein Fisch ist.","A coral from Aqualis. The cat is convinced it's a fish."))),
+ ("boss_ignar",les("wa_h4",20,10,"brazier" if 0 else "campfire","!flag:nie",("Ein Feuer aus Glutheim. Es ist seit Wochen nicht ausgegangen. Es hat auch niemand Holz nachgelegt.","A fire from Glutheim. It hasn't gone out in weeks. Nobody has added any wood either."))),
+ ("boss_kharum",les("wa_h5",10,15,"cactus","!flag:nie",("Ein Kaktus aus der Oase. Mira hat ihm eine Mütze gestrickt.","A cactus from the oasis. Mira knitted it a cap."))),
+ ("boss_zephar",les("wa_h6",13,15,"windrad","!flag:nie",("Ein Windrad aus Aerion. Hier unten dreht es sich langsamer, sagt Talia. Aus Rücksicht.","A pinwheel from Aerion. It turns more slowly down here, says Talia. Out of politeness."))),
+ ("boss_veyra",les("wa_h7",8,14,"leuchtpilz","!flag:nie",("Ein Leuchtpilz aus Mondhain. Lina schläft seitdem ohne Kerze.","A glowing mushroom from Mondhain. Lina has slept without a candle ever since.")))): wenn("hainfurt","flag:"+f,e)
+
+# ================================================================ Ottokar, endlich zu Hause
+ZE=("c_e2","ad1","c3_i1","as2","du2","c6_a2","c7_a2","c8_a2");ALLE8=["flag:chest_"+z for z in ZE]
+L["r_otto"]=["Ottokars Häuschen","Ottokar's Cottage"]
+big("muehlbach","house1",42,10,5,4) if 0 else None
+t_=M["muehlbach"]["tiles"]
+for y in(22,23,24): t_[y]=t_[y][:8]+"HHHHH"+t_[y][13:]
+M["muehlbach"]["ent"]+=[["house","house2",8,22],dk("blumen1",7,25),dk("blumen0",14,25),["sign","sign_otto",12,25]]
+tx("sign_otto","Hedda und Ottokar. Darunter, frisch gemalt: „Keine Truhen zu verschenken.“","Hedda and Ottokar. Below, freshly painted: 'No chests to give away.'")
+DUNALT=dict(globals()).get("DUN")
+M["otto"]={k:v for k,v in M["huette"].items() if k not in("ent","doors","tiles","cell")};M["otto"].update(area="r_otto",tiles=list(M["huette"]["tiles"]),doors={"s":["muehlbach","open",9.5,25]},start=[9,8],ent=[
+ deco("teppich2",9.5,6,2),deco("stove",12,3,1,2),deco("bett3",3,4),deco("regal2",6,2),deco("tisch",9,5),deco("pflanze",18,2),deco("kiste",16,3),deco("kiste",17,3),deco("webstuhl",16,8),
+ ["npc","hedda",11,5],["npc","ottokar",7,5],
+ les("ot_kiste",15,4,"","!flag:nie",("Eine Kiste voller Zettel. „Leer! Ottokar war hier.“ Hunderte. Er hat auf Vorrat geschrieben.","A crate full of notes. 'Empty! Ottokar was here.' Hundreds of them. He wrote them in advance.")),
+ les("ot_wand",4,3,"","flag:ot_fertig",("An der Wand hängen acht Zettel, glatt gestrichen und gerahmt. Hedda hat sie nach Ländern sortiert.","Eight notes hang on the wall, smoothed out and framed. Hedda has sorted them by country."))])
+M["muehlbach"].setdefault("inside",{})["10,24"]=["otto","!flag:nie"]
+def zahl(n): return ["flags:zettel_:%d"%n]
+npc("hedda","hedda",["Hedda","Hedda"],[
+ Q(["!flag:hd_1","!"+ALLE8[7]],[("Komm rein, es zieht. Du hast nicht zufällig meinen Mann gesehen? Groß, Schnurrbart, unglaublich stolz auf nichts?","Come in, there's a draught. You haven't seen my husband, have you? Tall, moustache, incredibly proud of nothing?"),("Er sucht Schätze. Ich bekomme Zettel. Da steht immer: nach der nächsten Truhe.","He hunts treasure. I get notes. They always say: after the next chest.")],["flag:hd_1"]),
+ Q(["!"+ALLE8[7]],[("Falls du einen Zettel von ihm findest: Lass ihn liegen oder bring ihn mit. Hauptsache, er schreibt noch.","If you find a note of his, leave it or bring it along. As long as he's still writing.")]),
+ Q(["flag:ot_fertig"],[("Er hat gestern eine Truhe gesehen und ist weitergegangen. Ich habe so getan, als hätte ich nichts gemerkt.","Yesterday he saw a chest and walked past it. I pretended not to notice."),("Setz dich. Es gibt Suppe. Die ist kein Schatz, aber sie ist warm.","Sit down. There's soup. It's no treasure, but it's warm.")],["heal"]),
+ Q([],[("Er ist seit ein paar Tagen zurück. Er sagt, er hätte sich verlaufen. Siebzehn Jahre lang.","He's been back for a few days. He says he got lost. For seventeen years.")])])
+npc("ottokar","ottokar",["Ottokar","Ottokar"],[
+ Q(["flag:ot_fertig"],[("Ich schreibe übrigens wieder. Diesmal steht drauf, was wir einkaufen müssen.","I'm writing again, by the way. This time it's the shopping."),("Der Kompass zeigt hierher, egal wie man ihn dreht. Ich dachte immer, er sei kaputt.","The compass points here, whichever way you turn it. I always thought it was broken.")]),
+ Q(list(ALLE8),[("Moment. Dieses Gesicht. Du hast meine Zettel gelesen. Alle acht?","Wait. That face. You read my notes. All eight?"),("Dann weißt du ja, wie dumm ich war. Siebzehn Jahre war ich überall der Erste. Nur hier war ich der Letzte.","Then you know what a fool I was. Seventeen years I was first everywhere. Only here was I last.")],["scene:ot_ende"]),
+ Q([],[("Ottokar, angenehm. Der Langsame. Sag mal, hast du unterwegs Zettel gefunden? Ein paar müssten noch in Truhen liegen.","Ottokar, pleased to meet you. The Slow. Say, did you find any notes on your way? A few should still be lying in chests."),("Acht waren es. Die guten jedenfalls. Hedda hätte sie gern. Frag nicht, wie ich das finde.","There were eight. The good ones, anyway. Hedda would like to have them. Don't ask how I feel about that.")])],show=[ALLE8[7]])
+S_("ot_ende","otto",[["walk","kael",9,7],["face","ottokar","kael"],["wait",.4],say("hedda",("Du hast sie alle gelesen? Auch den mit dem Boot?","You read them all? Even the one about the boat?")),["face","hedda","ottokar"],say("ottokar",("Den mit dem Boot können wir weglassen.","We can skip the one about the boat.")),["emote","hedda","♥"],["wait",.5],
+ say("hedda",("Er hat in jede Truhe der Welt geschaut. Weißt du, was er gesagt hat, als er hier zur Tür hereinkam?","He looked into every chest in the world. Do you know what he said when he came through that door?")),["face","ottokar","hedda"],say("ottokar",("Ich habe gesagt: Gefunden.","I said: Found it.")),["wait",.8],["emote","kael","♥"],["face","ottokar","kael"],
+ say("ottokar",("Hier. Das ist das Einzige, was ich nie verkauft habe. Ich wusste nur nie, wem es gehört. Jetzt schon.","Here. It's the only thing I never sold. I just never knew whose it was. Now I do.")),["act","give:heart_piece:2","flag:ot_fertig"]],"flag:nie")
+dump("scenes",SC)
+dump("maps",M);dump("npcs",N);dump("lang",L);dump("lagen",LAGEN)

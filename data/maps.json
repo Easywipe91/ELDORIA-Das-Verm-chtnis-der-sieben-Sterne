@@ -355,6 +355,132 @@
     "sterntor",
     "quest:main8=done",
     []
+   ],
+   [
+    "wenn",
+    "",
+    22,
+    7,
+    "flag:boss_dorngar",
+    [
+     "clue",
+     "wa_h1",
+     22,
+     7,
+     "blumen0",
+     "!flag:nie",
+     [
+      "wn9"
+     ]
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    24,
+    8,
+    "flag:boss_aion",
+    [
+     "clue",
+     "wa_h2",
+     24,
+     8,
+     "krokus",
+     "!flag:nie",
+     [
+      "wn10"
+     ]
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    26,
+    10,
+    "flag:boss_neryx",
+    [
+     "clue",
+     "wa_h3",
+     26,
+     10,
+     "koralle",
+     "!flag:nie",
+     [
+      "wn11"
+     ]
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    20,
+    10,
+    "flag:boss_ignar",
+    [
+     "clue",
+     "wa_h4",
+     20,
+     10,
+     "campfire",
+     "!flag:nie",
+     [
+      "wn12"
+     ]
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    10,
+    15,
+    "flag:boss_kharum",
+    [
+     "clue",
+     "wa_h5",
+     10,
+     15,
+     "cactus",
+     "!flag:nie",
+     [
+      "wn13"
+     ]
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    15,
+    "flag:boss_zephar",
+    [
+     "clue",
+     "wa_h6",
+     13,
+     15,
+     "windrad",
+     "!flag:nie",
+     [
+      "wn14"
+     ]
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    8,
+    14,
+    "flag:boss_veyra",
+    [
+     "clue",
+     "wa_h7",
+     8,
+     14,
+     "leuchtpilz",
+     "!flag:nie",
+     [
+      "wn15"
+     ]
+    ]
    ]
   ],
   "inside": {
@@ -736,9 +862,309 @@
     22,
     "old_coin",
     1
+   ],
+   [
+    "wenn",
+    "",
+    22,
+    9,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen0",
+     22,
+     9,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    15,
+    6,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen1",
+     15,
+     6,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    31,
+    15,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen0",
+     31,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    26,
+    16,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen1",
+     26,
+     16,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    36,
+    19,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen0",
+     36,
+     19,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    8,
+    19,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen1",
+     8,
+     19,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    15,
+    19,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen0",
+     15,
+     19,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    39,
+    23,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen1",
+     39,
+     23,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    27,
+    23,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen0",
+     27,
+     23,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    38,
+    7,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen1",
+     38,
+     7,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    11,
+    10,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "blumen0",
+     11,
+     10,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    21,
+    8,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "falter",
+     21,
+     8,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    34,
+    14,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "falter",
+     34,
+     14,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    38,
+    19,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "falter",
+     38,
+     19,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    18,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "falter",
+     13,
+     18,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    36,
+    8,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "falter",
+     36,
+     8,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    8,
+    14,
+    "flag:boss_dorngar",
+    [
+     "deco",
+     "falter",
+     8,
+     14,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    20,
+    20,
+    "flag:boss_dorngar",
+    [
+     "beast",
+     "frog",
+     20,
+     20
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    11,
+    24,
+    "flag:boss_dorngar",
+    [
+     "beast",
+     "frog",
+     11,
+     24
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    37,
+    10,
+    "flag:boss_dorngar",
+    [
+     "clue",
+     "wa_wald",
+     37,
+     10,
+     "sprossen",
+     "!flag:nie",
+     [
+      "wn1"
+     ]
+    ]
    ]
   ],
-  "amb": "amb_wald"
+  "amb": "amb_wald",
+  "wandel": "boss_dorngar"
  },
  "t_entry": {
   "area": "r_temple",
@@ -1885,6 +2311,201 @@
     "maga",
     19,
     18
+   ],
+   [
+    "wenn",
+    "",
+    7,
+    13,
+    "flag:boss_aion",
+    [
+     "deco",
+     "krokus",
+     7,
+     13,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    25,
+    10,
+    "flag:boss_aion",
+    [
+     "deco",
+     "krokus",
+     25,
+     10,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    12,
+    11,
+    "flag:boss_aion",
+    [
+     "deco",
+     "krokus",
+     12,
+     11,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    29,
+    15,
+    "flag:boss_aion",
+    [
+     "deco",
+     "krokus",
+     29,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    18,
+    21,
+    "flag:boss_aion",
+    [
+     "deco",
+     "krokus",
+     18,
+     21,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    18,
+    "flag:boss_aion",
+    [
+     "deco",
+     "krokus",
+     13,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    3,
+    9,
+    "flag:boss_aion",
+    [
+     "deco",
+     "krokus",
+     3,
+     9,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    26,
+    21,
+    "flag:boss_aion",
+    [
+     "deco",
+     "krokus",
+     26,
+     21,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    17,
+    10,
+    "flag:boss_aion",
+    [
+     "deco",
+     "wimpel",
+     17,
+     10,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    24,
+    18,
+    "flag:boss_aion",
+    [
+     "deco",
+     "seerose",
+     24,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    27,
+    18,
+    "flag:boss_aion",
+    [
+     "beast",
+     "duck",
+     27,
+     18
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    25,
+    19,
+    "flag:boss_aion",
+    [
+     "beast",
+     "duck",
+     25,
+     19
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    11,
+    13,
+    "flag:boss_aion",
+    [
+     "clue",
+     "wa_schneemann",
+     11,
+     13,
+     "schneemann",
+     "!flag:nie",
+     [
+      "wn2",
+      "wn3"
+     ]
+    ]
    ]
   ],
   "inside": {
@@ -1909,7 +2530,8 @@
     "!flag:nie"
    ]
   },
-  "music_n": "snowtown_n"
+  "music_n": "snowtown_n",
+  "wandel": "boss_aion"
  },
  "c_entry": {
   "area": "r_chrono",
@@ -2991,6 +3613,303 @@
     "tamo",
     28,
     28
+   ],
+   [
+    "wenn",
+    "",
+    15,
+    21,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "segelboot",
+     15,
+     21,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    32,
+    23,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "segelboot",
+     32,
+     23,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    33,
+    17,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "segelboot",
+     33,
+     17,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    18,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "seerose",
+     13,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    20,
+    23,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "seerose",
+     20,
+     23,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    35,
+    11,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "seerose",
+     35,
+     11,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    30,
+    20,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "seerose",
+     30,
+     20,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    16,
+    10,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "seerose",
+     16,
+     10,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    36,
+    17,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "seerose",
+     36,
+     17,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    18,
+    10,
+    "flag:boss_neryx",
+    [
+     "beast",
+     "duck",
+     18,
+     10
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    31,
+    16,
+    "flag:boss_neryx",
+    [
+     "beast",
+     "duck",
+     31,
+     16
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    14,
+    19,
+    "flag:boss_neryx",
+    [
+     "beast",
+     "duck",
+     14,
+     19
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    29,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "marktstand",
+     13,
+     29,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    33,
+    29,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "marktstand",
+     33,
+     29,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    24,
+    27,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "wimpel",
+     24,
+     27,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    5,
+    13,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "blumen0",
+     5,
+     13,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    45,
+    11,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "blumen1",
+     45,
+     11,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    46,
+    21,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "blumen0",
+     46,
+     21,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    18,
+    29,
+    "flag:boss_neryx",
+    [
+     "deco",
+     "blumen1",
+     18,
+     29,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    43,
+    23,
+    "flag:boss_neryx",
+    [
+     "clue",
+     "wa_steg",
+     43,
+     23,
+     "netz",
+     "!flag:nie",
+     [
+      "wn4"
+     ]
+    ]
    ]
   ],
   "inside": {
@@ -3011,7 +3930,8 @@
     "!flag:nie"
    ]
   },
-  "music_n": "lake_n"
+  "music_n": "lake_n",
+  "wandel": "boss_neryx"
  },
  "w_entry": {
   "area": "r_water",
@@ -4115,6 +5035,264 @@
     "",
     12,
     16
+   ],
+   [
+    "wenn",
+    "",
+    27,
+    11,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "esse",
+     27,
+     11,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    28,
+    10,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "rauch",
+     28,
+     10,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    14,
+    4,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "rauch",
+     14,
+     4,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    7,
+    5,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "rauch",
+     7,
+     5,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    22,
+    4,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "rauch",
+     22,
+     4,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    5,
+    15,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "sprossen",
+     5,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    11,
+    15,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "sprossen",
+     11,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    9,
+    9,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "sprossen",
+     9,
+     9,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    29,
+    16,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "sprossen",
+     29,
+     16,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    19,
+    18,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "sprossen",
+     19,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    3,
+    17,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "blumen1",
+     3,
+     17,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    25,
+    14,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "blumen1",
+     25,
+     14,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    17,
+    10,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "wimpel",
+     17,
+     10,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    24,
+    9,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "karren",
+     24,
+     9,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    29,
+    11,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "kohle",
+     29,
+     11,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    3,
+    10,
+    "flag:boss_ignar",
+    [
+     "deco",
+     "marktstand",
+     3,
+     10,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    18,
+    "flag:boss_ignar",
+    [
+     "clue",
+     "wa_glut",
+     13,
+     18,
+     "sprossen",
+     "!flag:nie",
+     [
+      "wn5"
+     ]
+    ]
    ]
   ],
   "area": "r_glutheim",
@@ -4156,7 +5334,8 @@
     "!flag:nie"
    ]
   },
-  "music_n": "glut_n"
+  "music_n": "glut_n",
+  "wandel": "boss_ignar"
  },
  "f_entry": {
   "area": "r_forge",
@@ -5412,6 +6591,213 @@
     "old_map",
     1,
     "quest:treasure=0"
+   ],
+   [
+    "wenn",
+    "",
+    6,
+    19,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "seerose",
+     6,
+     19,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    11,
+    18,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "seerose",
+     11,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    8,
+    18,
+    "flag:boss_kharum",
+    [
+     "beast",
+     "duck",
+     8,
+     18
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    24,
+    22,
+    "flag:boss_kharum",
+    [
+     "beast",
+     "camel",
+     24,
+     22
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    19,
+    22,
+    "flag:boss_kharum",
+    [
+     "beast",
+     "camel",
+     19,
+     22
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    15,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "marktstand",
+     13,
+     15,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    27,
+    15,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "marktstand",
+     27,
+     15,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    14,
+    18,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "blumen1",
+     14,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    3,
+    15,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "blumen0",
+     3,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    19,
+    18,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "blumen1",
+     19,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    22,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "blumen0",
+     13,
+     22,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    24,
+    15,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "gewuerzsack",
+     24,
+     15,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    17,
+    10,
+    "flag:boss_kharum",
+    [
+     "deco",
+     "wimpel",
+     17,
+     10,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    14,
+    20,
+    "flag:boss_kharum",
+    [
+     "clue",
+     "wa_oase",
+     14,
+     20,
+     "boot",
+     "!flag:nie",
+     [
+      "wn6"
+     ]
+    ]
    ]
   ],
   "area": "r_oase",
@@ -5452,7 +6838,8 @@
     "!flag:nie"
    ]
   },
-  "music_n": "oasis_n"
+  "music_n": "oasis_n",
+  "wandel": "boss_kharum"
  },
  "p_entry": {
   "area": "r_pyramid",
@@ -6486,6 +7873,245 @@
     "old_map",
     1,
     "quest:treasure=0"
+   ],
+   [
+    "wenn",
+    "",
+    4,
+    9,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "windrad",
+     4,
+     9,
+     1,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    30,
+    14,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "windrad",
+     30,
+     14,
+     1,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    13,
+    17,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "windrad",
+     13,
+     17,
+     1,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    23,
+    20,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "windrad",
+     23,
+     20,
+     1,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    19,
+    8,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "windrad",
+     19,
+     8,
+     1,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    17,
+    11,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "wimpel",
+     17,
+     11,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    8,
+    14,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "blumen0",
+     8,
+     14,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    26,
+    15,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "blumen1",
+     26,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    20,
+    18,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "blumen0",
+     20,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    12,
+    20,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "blumen1",
+     12,
+     20,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    9,
+    13,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "falter",
+     9,
+     13,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    25,
+    14,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "falter",
+     25,
+     14,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    21,
+    18,
+    "flag:boss_zephar",
+    [
+     "deco",
+     "falter",
+     21,
+     18,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    27,
+    22,
+    "flag:boss_zephar",
+    [
+     "beast",
+     "sheep",
+     27,
+     22
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    15,
+    21,
+    "flag:boss_zephar",
+    [
+     "beast",
+     "sheep",
+     15,
+     21
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    30,
+    20,
+    "flag:boss_zephar",
+    [
+     "clue",
+     "wa_aerion",
+     30,
+     20,
+     "garbe",
+     "!flag:nie",
+     [
+      "wn7"
+     ]
+    ]
    ]
   ],
   "area": "r_aerion",
@@ -6533,7 +8159,8 @@
     "!flag:nie"
    ]
   },
-  "music_n": "aerion_n"
+  "music_n": "aerion_n",
+  "wandel": "boss_zephar"
  },
  "s_entry": {
   "area": "r_storm",
@@ -8091,6 +9718,249 @@
     27,
     14,
     "!quest:main8=none&flag:k8_flucht|!quest:main8=none&!quest:main8=0"
+   ],
+   [
+    "wenn",
+    "",
+    9,
+    10,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "nachtblume",
+     9,
+     10,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    25,
+    15,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "nachtblume",
+     25,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    12,
+    18,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "nachtblume",
+     12,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    21,
+    20,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "nachtblume",
+     21,
+     20,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    30,
+    15,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "nachtblume",
+     30,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    5,
+    15,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "nachtblume",
+     5,
+     15,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    12,
+    16,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "leuchtpilz",
+     12,
+     16,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    31,
+    18,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "leuchtpilz",
+     31,
+     18,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    5,
+    10,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "leuchtpilz",
+     5,
+     10,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    25,
+    8,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "leuchtpilz",
+     25,
+     8,
+     1,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    24,
+    18,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "seerose",
+     24,
+     18,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    26,
+    19,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "seerose",
+     26,
+     19,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    17,
+    11,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "wimpel",
+     17,
+     11,
+     0,
+     1
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    11,
+    17,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "falter",
+     11,
+     17,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    24,
+    15,
+    "flag:boss_veyra",
+    [
+     "deco",
+     "falter",
+     24,
+     15,
+     0,
+     4
+    ]
+   ],
+   [
+    "wenn",
+    "",
+    20,
+    16,
+    "flag:boss_veyra",
+    [
+     "clue",
+     "wa_mond",
+     20,
+     16,
+     "candle",
+     "!flag:nie",
+     [
+      "wn8"
+     ]
+    ]
    ]
   ],
   "area": "r_mond",
@@ -8146,7 +10016,8 @@
     "!flag:nie"
    ]
   },
-  "music_n": "moontown_n"
+  "music_n": "moontown_n",
+  "wandel": "boss_veyra"
  },
  "silberhafen": {
   "area": "r_silber",
@@ -10377,22 +12248,58 @@
   "beam": "c0b0ff",
   "torch": 0.9,
   "amb": "amb_cave",
-  "cell": [
-   2,
-   2
-  ],
   "tiles": [
    "#########..#########",
    "#..................#",
-   "#..................#",
-   "#...#..........#...#",
-   "#..................#",
-   "....................",
-   "#..................#",
-   "#...#..........#...#",
+   "#........##.....#..#",
+   "#........##........#",
+   "#........##........#",
+   ".........##.........",
+   "#........##........#",
+   "#........##........#",
    "#..................#",
    "#..................#",
    "#########..#########"
+  ],
+  "ent": [
+   [
+    "zwilling",
+    "",
+    10,
+    0
+   ],
+   [
+    "plate",
+    "",
+    3,
+    2
+   ],
+   [
+    "plate",
+    "",
+    16,
+    3
+   ],
+   [
+    "sign",
+    "sign_zwilling",
+    7,
+    8
+   ],
+   [
+    "enemy",
+    "frostmage",
+    13,
+    6
+   ],
+   [
+    "vault",
+    "o1_vault",
+    5,
+    5,
+    "artifact",
+    1
+   ]
   ],
   "doors": {
    "s": [
@@ -10405,38 +12312,20 @@
    ],
    "e": [
     "k_lake",
-    "open"
+    "switch"
    ],
    "n": [
     "k_boss",
     "boss"
    ]
   },
-  "ent": [
-   [
-    "enemy",
-    "golem",
-    7,
-    4
-   ],
-   [
-    "enemy",
-    "frostmage",
-    13,
-    6
-   ],
-   [
-    "vault",
-    "o1_vault",
-    10,
-    5,
-    "artifact",
-    1
-   ]
+  "cell": [
+   2,
+   2
   ],
   "start": [
-   10,
-   4
+   9,
+   8
   ]
  },
  "k_prism": {
@@ -10561,64 +12450,48 @@
   "beam": "c0b0ff",
   "torch": 0.9,
   "amb": "amb_cave",
-  "cell": [
-   3,
-   2
-  ],
   "tiles": [
    "####################",
-   "#..................#",
-   "#....iiiiiiiii.....#",
-   "#....iiiiiiiii#....#",
-   "#....iiiiiiiii.....#",
-   ".....iiiiiiiii.....#",
-   "#....iiiiiiiii.....#",
-   "#....iiiiiiii......#",
-   "#....iiiiiiii......#",
-   "#..................#",
+   "#........##........#",
+   "#.#......##........#",
+   "#....#...##........#",
+   "#........##........#",
+   ".........##......#.#",
+   "#........##.#......#",
+   "#........##........#",
+   "#........##........#",
+   "#........##........#",
    "####################"
   ],
-  "doors": {
-   "w": [
-    "k_hall",
-    "open"
-   ]
-  },
   "ent": [
    [
-    "block",
+    "zwilling",
     "",
-    6,
+    10,
+    0
+   ],
+   [
+    "plate",
+    "",
+    4,
     3
    ],
    [
     "plate",
     "",
     13,
-    7
-   ],
-   [
-    "sign",
-    "sign_block_ice",
-    3,
-    8
-   ],
-   [
-    "enemy",
-    "golem",
-    16,
     6
    ],
    [
-    "enemy",
-    "kobold",
-    15,
-    2
+    "sign",
+    "sign_zwilling2",
+    7,
+    6
    ],
    [
     "chest",
     "o1_big",
-    17,
+    7,
     8,
     "big_key",
     1,
@@ -10627,26 +12500,36 @@
    [
     "chest",
     "o1_flask",
-    17,
-    2,
+    7,
+    1,
     "mana_flask",
     1,
-    "clear"
+    "switch"
    ],
    [
     "chest",
     "o1_shard",
-    3,
-    2,
+    4,
+    1,
     "star_shard",
     1
    ],
    [
     "npc",
     "kid1",
-    18,
+    8,
     4
    ]
+  ],
+  "doors": {
+   "w": [
+    "k_hall",
+    "open"
+   ]
+  },
+  "cell": [
+   3,
+   2
   ],
   "start": [
    2,
@@ -10782,10 +12665,6 @@
   "beam": "a08cb0",
   "torch": 0.7,
   "amb": "amb_cave",
-  "cell": [
-   2,
-   2
-  ],
   "tiles": [
    "#########..#########",
    "#..................#",
@@ -10799,6 +12678,40 @@
    "#..................#",
    "#########..#########"
   ],
+  "ent": [
+   [
+    "waechter",
+    "",
+    10,
+    3
+   ],
+   [
+    "plate",
+    "",
+    14,
+    6
+   ],
+   [
+    "sign",
+    "sign_waechter",
+    7,
+    8
+   ],
+   [
+    "enemy",
+    "mummy",
+    3,
+    8
+   ],
+   [
+    "vault",
+    "o2_vault",
+    3,
+    2,
+    "artifact",
+    1
+   ]
+  ],
   "doors": {
    "s": [
     "g_entry",
@@ -10810,44 +12723,20 @@
    ],
    "e": [
     "g_maze",
-    "open"
+    "switch"
    ],
    "n": [
     "g_boss",
     "boss"
    ]
   },
-  "ent": [
-   [
-    "enemy",
-    "mummy",
-    7,
-    4
-   ],
-   [
-    "enemy",
-    "skeleton",
-    13,
-    6
-   ],
-   [
-    "enemy",
-    "mummy",
-    13,
-    3
-   ],
-   [
-    "vault",
-    "o2_vault",
-    10,
-    5,
-    "artifact",
-    1
-   ]
+  "cell": [
+   2,
+   2
   ],
   "start": [
-   10,
-   4
+   9,
+   8
   ]
  },
  "g_weight": {
@@ -10860,70 +12749,48 @@
   "beam": "a08cb0",
   "torch": 0.7,
   "amb": "amb_cave",
-  "cell": [
-   1,
-   2
-  ],
   "tiles": [
    "####################",
    "#..................#",
    "#..................#",
-   "#.........#........#",
+   "#...#..........#...#",
    "#..................#",
-   "#....#.........#....",
+   "#......#....#.......",
    "#..................#",
-   "#.........#........#",
+   "#...#..........#...#",
    "#..................#",
    "#..................#",
    "####################"
   ],
-  "doors": {
-   "e": [
-    "g_hall",
-    "open"
-   ]
-  },
   "ent": [
    [
-    "block",
+    "waechter",
     "",
-    7,
-    3
-   ],
-   [
-    "block",
-    "",
-    7,
-    7
-   ],
-   [
-    "plate",
-    "",
-    13,
-    3
-   ],
-   [
-    "plate",
-    "",
-    13,
-    7
-   ],
-   [
-    "sign",
-    "sign_block",
-    16,
-    8
-   ],
-   [
-    "enemy",
-    "mummy",
-    12,
+    3,
     5
+   ],
+   [
+    "waechter",
+    "",
+    9,
+    2
+   ],
+   [
+    "plate",
+    "",
+    13,
+    3
+   ],
+   [
+    "plate",
+    "",
+    13,
+    7
    ],
    [
     "chest",
     "o2_blade",
-    3,
+    2,
     2,
     "broken_blade",
     1,
@@ -10932,12 +12799,22 @@
    [
     "chest",
     "o2_big",
-    3,
+    2,
     8,
     "big_key",
     1,
     "switch"
    ]
+  ],
+  "doors": {
+   "e": [
+    "g_hall",
+    "open"
+   ]
+  },
+  "cell": [
+   1,
+   2
   ],
   "start": [
    17,
@@ -10987,12 +12864,6 @@
    [
     "enemy",
     "ghost",
-    7,
-    2
-   ],
-   [
-    "enemy",
-    "ghost",
     12,
     6
    ],
@@ -11019,6 +12890,12 @@
     4,
     "star_shard",
     1
+   ],
+   [
+    "waechter",
+    "",
+    7,
+    2
    ]
   ],
   "start": [
@@ -11179,22 +13056,124 @@
   "beam": "ffc890",
   "torch": 1.0,
   "amb": "amb_cave",
-  "cell": [
-   2,
-   2
-  ],
   "tiles": [
    "#########..#########",
-   "#..................#",
-   "#..................#",
-   "#...#..........#...#",
-   "#..................#",
-   "....................",
-   "#..................#",
-   "#...#..........#...#",
+   "#gggggg#....#gggggg#",
+   "#...ggg#....#ggg...#",
+   "#...ggg#gggg#ggg...#",
+   "#...gggggggggggg...#",
+   "....gggggggggggg....",
+   "#...gggggggggggg...#",
+   "#gggggggggggggggggg#",
    "#..................#",
    "#..................#",
    "#########..#########"
+  ],
+  "ent": [
+   [
+    "lore",
+    "lore",
+    9,
+    8,
+    {
+     "0": [
+      [
+       9,
+       8
+      ],
+      [
+       9,
+       5
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "1": [
+      [
+       9,
+       8
+      ],
+      [
+       9,
+       6
+      ],
+      [
+       15,
+       6
+      ],
+      [
+       15,
+       5
+      ]
+     ],
+     "2": [
+      [
+       9,
+       8
+      ],
+      [
+       9,
+       3
+      ]
+     ]
+    },
+    "n",
+    [
+     [
+      13,
+      6
+     ],
+     [
+      9,
+      4
+     ]
+    ]
+   ],
+   [
+    "hebel",
+    "hn",
+    6,
+    8,
+    "hebel",
+    "n",
+    [
+     [
+      0,
+      ""
+     ],
+     [
+      1,
+      ""
+     ],
+     [
+      2,
+      ""
+     ]
+    ],
+    "hebel_klemmt"
+   ],
+   [
+    "sign",
+    "sign_lore",
+    12,
+    8
+   ],
+   [
+    "enemy",
+    "raider",
+    15,
+    9
+   ],
+   [
+    "vault",
+    "o3_vault",
+    3,
+    9,
+    "artifact",
+    1
+   ]
   ],
   "doors": {
    "s": [
@@ -11214,37 +13193,13 @@
     "boss"
    ]
   },
-  "ent": [
-   [
-    "enemy",
-    "raider",
-    7,
-    4
-   ],
-   [
-    "enemy",
-    "raider",
-    13,
-    6
-   ],
-   [
-    "enemy",
-    "aschekraehe",
-    13,
-    3
-   ],
-   [
-    "vault",
-    "o3_vault",
-    10,
-    5,
-    "artifact",
-    1
-   ]
+  "cell": [
+   2,
+   2
   ],
   "start": [
-   10,
-   4
+   9,
+   9
   ]
  },
  "n_belt": {
@@ -11579,22 +13534,52 @@
   "beam": "d0e0ff",
   "torch": 0.8,
   "amb": "amb_cave",
-  "cell": [
-   2,
-   2
-  ],
   "tiles": [
-   "#########..#########",
+   "####################",
    "#..................#",
-   "#..................#",
-   "#...#..........#...#",
-   "#..................#",
-   "....................",
-   "#..................#",
-   "#...#..........#...#",
+   "#.MMMMM............#",
+   "#.MgggM........#...#",
+   "#.MgggM............#",
+   "..MgggM.............",
+   "#.MMMMM............#",
+   "#..............#...#",
    "#..................#",
    "#..................#",
    "#########..#########"
+  ],
+  "ent": [
+   [
+    "moon",
+    "",
+    10,
+    4
+   ],
+   [
+    "sign",
+    "sign_schacht",
+    8,
+    2
+   ],
+   [
+    "enemy",
+    "soulknight",
+    13,
+    4
+   ],
+   [
+    "enemy",
+    "ghost",
+    13,
+    7
+   ],
+   [
+    "vault",
+    "o4_vault",
+    16,
+    2,
+    "artifact",
+    1
+   ]
   ],
   "doors": {
    "s": [
@@ -11604,47 +13589,17 @@
    "w": [
     "b_phase",
     "open"
-   ],
-   "e": [
-    "b_tide",
-    "open"
-   ],
-   "n": [
-    "b_boss",
-    "boss"
    ]
   },
-  "ent": [
-   [
-    "enemy",
-    "soulknight",
-    7,
-    4
-   ],
-   [
-    "enemy",
-    "ghost",
-    13,
-    6
-   ],
-   [
-    "enemy",
-    "wraith",
-    13,
-    3
-   ],
-   [
-    "vault",
-    "o4_vault",
-    10,
-    5,
-    "artifact",
-    1
-   ]
+  "cell": [
+   2,
+   2
   ],
+  "unten": "b_tide",
+  "loch": 1,
   "start": [
-   10,
-   4
+   9,
+   8
   ]
  },
  "b_phase": {
@@ -11755,71 +13710,74 @@
   "beam": "d0e0ff",
   "torch": 0.8,
   "amb": "amb_cave",
-  "cell": [
-   3,
-   2
-  ],
   "tiles": [
-   "####################",
-   "#........M.........#",
-   "#........M.........#",
-   "#........M.........#",
-   "#........M.........#",
-   "......########.....#",
-   "#........N.........#",
-   "#........N.........#",
-   "#........N.........#",
-   "#........N.........#",
+   "#########..#########",
+   "#......M...........#",
+   "#......M...........#",
+   "#......M...........#",
+   "#......M...........#",
+   "#.....######.......#",
+   "#......N...........#",
+   "#......N...........#",
+   "#......N...........#",
+   "#......N...........#",
    "####################"
   ],
-  "doors": {
-   "w": [
-    "b_hall",
-    "open"
-   ]
-  },
   "ent": [
    [
     "moon",
     "",
-    3,
+    2,
     2
    ],
    [
     "moon",
     "",
-    3,
+    2,
     8
+   ],
+   [
+    "moon",
+    "",
+    15,
+    5
    ],
    [
     "block",
     "",
-    6,
+    5,
     3
    ],
    [
     "block",
     "",
-    6,
+    5,
     7
    ],
    [
     "plate",
     "",
-    12,
+    11,
     3
    ],
    [
     "plate",
     "",
-    12,
+    11,
     7
    ],
    [
     "sign",
     "sign_block",
-    16,
+    13,
     5
+   ],
+   [
+    "leiter",
+    "leiter",
+    1,
+    5,
+    "b_hall:8:7:s"
    ],
    [
     "enemy",
@@ -11860,8 +13818,18 @@
     1
    ]
   ],
-  "start": [
+  "doors": {
+   "n": [
+    "b_boss",
+    "boss"
+   ]
+  },
+  "cell": [
    2,
+   1
+  ],
+  "start": [
+   3,
    5
   ]
  },
@@ -11877,7 +13845,7 @@
   "amb": "amb_cave",
   "cell": [
    2,
-   1
+   0
   ],
   "tiles": [
    "####################",
@@ -11894,7 +13862,7 @@
   ],
   "doors": {
    "s": [
-    "b_hall",
+    "b_tide",
     "open"
    ]
   },
@@ -12688,9 +14656,9 @@
    "TTT................b...~~~....,,,,.............T",
    "TTTT...................~~~....,,,,,...........TT",
    "TTTTT..................~~~....,,.,,..........TTT",
-   "TTTT...................~~~..................TTTT",
-   "TTTTT..................~~~..................TTTT",
-   "TTTTT.............,....~~~.................TTTTT",
+   "TTTT....HHHHH..........~~~..................TTTT",
+   "TTTTT...HHHHH..........~~~..................TTTT",
+   "TTTTT...HHHHH.....,....~~~.................TTTTT",
    "TTTTTT....b............~~~................TTTTTT",
    "TTTTTTTT.............TT~~~T.............TTTTTTTT",
    "TTTTTTTTTT.........TTTTT~TTTTTTTT.TTTTTTTTTTTTTT",
@@ -12888,6 +14856,34 @@
      9,
      8
     ]
+   ],
+   [
+    "house",
+    "house2",
+    8,
+    22
+   ],
+   [
+    "deco",
+    "blumen1",
+    7,
+    25,
+    0,
+    1
+   ],
+   [
+    "deco",
+    "blumen0",
+    14,
+    25,
+    0,
+    1
+   ],
+   [
+    "sign",
+    "sign_otto",
+    12,
+    25
    ]
   ],
   "exits": {
@@ -12934,7 +14930,13 @@
    160,
    92
   ],
-  "music_n": "wiese_n"
+  "music_n": "wiese_n",
+  "inside": {
+   "10,24": [
+    "otto",
+    "!flag:nie"
+   ]
+  }
  },
  "moorgrund": {
   "tiles": [
@@ -24127,6 +26129,148 @@
   "start": [
    5,
    5
+  ]
+ },
+ "otto": {
+  "area": "r_otto",
+  "theme": "temple",
+  "pal": "home",
+  "home": true,
+  "music": "haus_wint",
+  "dark": "d8c8b8",
+  "amb": "",
+  "start": [
+   9,
+   8
+  ],
+  "tiles": [
+   "####################",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#..................#",
+   "#########..#########"
+  ],
+  "doors": {
+   "s": [
+    "muehlbach",
+    "open",
+    9.5,
+    25
+   ]
+  },
+  "ent": [
+   [
+    "deco",
+    "teppich2",
+    9.5,
+    6,
+    2,
+    1
+   ],
+   [
+    "deco",
+    "stove",
+    12,
+    3,
+    1,
+    2
+   ],
+   [
+    "deco",
+    "bett3",
+    3,
+    4,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "regal2",
+    6,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "tisch",
+    9,
+    5,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "pflanze",
+    18,
+    2,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    16,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "kiste",
+    17,
+    3,
+    1,
+    1
+   ],
+   [
+    "deco",
+    "webstuhl",
+    16,
+    8,
+    1,
+    1
+   ],
+   [
+    "npc",
+    "hedda",
+    11,
+    5
+   ],
+   [
+    "npc",
+    "ottokar",
+    7,
+    5
+   ],
+   [
+    "clue",
+    "ot_kiste",
+    15,
+    4,
+    "",
+    "!flag:nie",
+    [
+     "wn16"
+    ]
+   ],
+   [
+    "clue",
+    "ot_wand",
+    4,
+    3,
+    "",
+    "flag:ot_fertig",
+    [
+     "wn17"
+    ]
+   ]
   ]
  }
 }

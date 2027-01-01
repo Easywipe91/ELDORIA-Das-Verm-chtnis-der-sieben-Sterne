@@ -613,5 +613,64 @@ def zeichne2(n):
     if kw.get("voll")==0 or "rand" in kw:   # Kacheln ohne Lücke am Rand
         pass
     return a
+# ------------------------------------------------------------ 2.8.0: Grubenbahn, Wächter und was nach den Tempeln wächst
+def blume_(z,x,y,h,F,g=1.): z.L([(x,y),(x+.3,y+h*.6),(x,y+h)],[.9,.8,.6],LAUB,rund=.5,kontur=False);[z.E(x+cos(q)*1.25*g,y+h+sin(q)*1.05*g,1.05*g,.95*g,F,rund=.9,schatten=.15) for q in np.linspace(0,2*pi,6)[:-1]];z.E(x,y+h,.8*g,.7*g,["d88820","ffd860","fff8c0"],flach=1,schatten=0,kontur=False)
+def beet(name,F):
+    @wesen(name,34,20,1)
+    def f(z,i):
+        R=Rn(name);[z.L([(x,.6),(x+R.uniform(-1,1),R.uniform(3,6))],[1.3,.4],LAUB,rund=.5,ton=-.1,kontur=False) for x in np.linspace(-13,13,15)]
+        for k,(x,y,h) in enumerate(sorted([(-12,1,6),(-7.5,3,8),(-3,.8,7),(1.4,3.4,9),(5.4,1,6.4),(9.4,3,8.4),(13,.8,5.6),(-10,5,8),(6.6,5.4,8.6),(-1,6,8.4)],key=lambda q:-q[1])): blume_(z,x,y,h*.8,F[k%len(F)],1.1+R.uniform(0,.35))
+beet("blumen0",[["a02c50","f06890","ffc0d4","ffffff"],["8848b0","c890f0","f0dcff","ffffff"]]);beet("blumen1",[["b86010","f8a030","ffe080","fffad0"],["a02c50","f06890","ffc0d4","ffffff"]]);beet("krokus",[["4c38a0","8c78e8","c8bcff","ffffff"],["8c98c8","d0dcf8","ffffff","ffffff"]]);beet("nachtblume",[["1c6ca0","40c8f0","b0f8ff","ffffff"],["6c48c0","b090ff","e8dcff","ffffff"]])
+@wesen("falter",22,30,4)
+def falter(z,i):
+    b=(5,3.2,1.4,3.2)[i];y=20+(0,1,1.4,.6)[i]
+    for s in(-1,1): z.A([(s*.4,y),(s*b,y+4.4),(s*(b+1),y+1.4),(s*b*.7,y-.6)],["b85810","ffa830","ffe890"],rund=1.2);z.A([(s*.4,y),(s*b*.8,y-1),(s*b*.6,y-3.6),(s*.5,y-1.6)],["a04010","f08828","ffd070"],rund=1)
+    z.L([(0,y-3),(0,y+2)],[1.1,.9],SW)
+@wesen("seerose",30,16,1)
+def seerose(z,i):
+    G=["0c4838","1c7850","40a868","90dc90"]
+    for x,y,r in((-7,4,5.6),(6,3,6.4),(0,8,5)): z.E(x,y,r,r*.5,G,rund=1.6);z.D([(x,y),(x+r*.8,y+.8)],.6,G,-.4)
+    for a in(-4,-2,0,2,4): z.A([(1+a*.3,5),(1+a*1.1-1,8+2.6-abs(a)*.4),(1+a*1.2,11.4-abs(a)*.5),(1+a*1.1+1,8)],["c04880","f898c0","ffe0ee","ffffff"],True,rund=1)
+    z.E(1,7,1.4,1,GO,rund=.6)
+@wesen("segelboot",54,62,1)
+def segelboot(z,i):
+    z.L([(0,10),(0,56)],[2.2,1.6],BK,rund=1);z.A([(2,54),(20,20),(18,17),(2,18)],["9890b0","d4d0e4","f8f4ff","ffffff"],rund=4);z.A([(-2,48),(-14,20),(-2,19)],R5("1c5098","4898e0","b8e0ff"),rund=3);z.L([(-15,18),(20,17)],1.6,BK,rund=.7);z.A([(0,59),(9,57.4),(0,55)],RO,rund=.9)
+    z.A([(-24,14),(-16,12.6),(16,12.6),(25,16),(19,4),(13,.6),(-13,.6),(-20,5)],HO,rund=4);[z.D([(-20+q*.8,12-q*2.8),(20-q*.5,12-q*2.8)],.5,HO,-.42) for q in(1,2.2,3.2)];z.L([(-24,14.4),(-15,13),(15,13),(25,16.2)],2,GO,rund=.9);z.E(14,6.4,2,2,["305068","70a8c8","d0f0ff"],rund=1)
+@wesen("windrad",30,46,4)
+def windrad(z,i):
+    z.R(-5,0,10,3.4,SN,rund=1.2);z.L([(0,3),(0,30)],[2.4,1.8],BK,rund=1)
+    for k in range(4):
+        g=rad(k*90+i*22.5);X=lambda u,v:(cos(g)*u-sin(g)*v,31+sin(g)*u+cos(g)*v);z.A([X(0,0),X(12,0),X(11,5.4),X(3,4)],[RO,R5("1c5098","4898e0","b8e0ff"),GO,["9890b0","d4d0e4","ffffff"]][k],rund=1.6)
+    z.E(0,31,2,2,GO,rund=1)
+@wesen("rauch",26,54,4)
+def rauch(z,i):
+    for k in range(5):
+        q=(k+i/4)/5;z.E(sin(q*7)*3+q*3,8+q*36,2.6+q*5.4,2.4+q*4.6,["5c5468","847c90","b0a8b8","dcd8e0"] if q<.7 else ["847c90","a8a0b0","ccc8d4","e8e4ec"],rund=3,schatten=.15,kontur=False) if q<.92 else None
+@wesen("wimpel",84,46,1)
+def wimpel(z,i):
+    for x in(-38,38): z.L([(x,0),(x,42)],[2.6,2],BK,rund=1);z.E(x,43,2,2,GO,rund=1)
+    P=[(x,38-10*(1-(x/38)**2)) for x in np.linspace(-38,38,15)];z.L(P,[.9]*15,BK,rund=.4);F=[RO,GO,R5("1c5098","4898e0","b8e0ff"),["1c5434","3c843c","90d860"],["8848b0","c890f0","f0dcff"]]
+    for k in range(1,14): x,y=P[k];z.A([(x-2.5,y),(x+2.5,y),(x,y-6.4)],F[k%5],rund=1)
+@wesen("sprossen",30,18,1)
+def sprossen(z,i):
+    R=Rn("sp");[z.E(x,1.6,5,1.6,["1c1418","342428","4c383c"],rund=1) for x in(-7,4)]
+    for x,h in((-10,7),(-5,10),(0,7.4),(5,11),(10,6.4)): z.L([(x,1),(x+.4,h)],[1.2,.8],LAUB,rund=.6);[z.A([(x,h-1),(x+s*3.6,h+2.4),(x+s*4.4,h+.4)],LAUB,True,rund=1,ton=.1) for s in(-1,1)]
+@wesen("marktstand",56,48,1)
+def marktstand(z,i):
+    for x in(-22,22): z.L([(x,0),(x,34)],[2.4,2.2],BK,rund=1)
+    z.R(-25,8,50,8,HO,rund=1.6);z.R(-25,0,50,8.4,HO,rund=1,ton=-.25);R=Rn("ms")
+    for k,x in enumerate(np.linspace(-20,20,8)): z.E(x,17.6+(k%2),2.9,2.5,[RO,["b86010","f8a030","ffe080"],["3c7028","84c040","d8f088"],["7c2c70","b858a8","f0a8e0"]][k%4],rund=1.4)
+    for k in range(7): x=-28+k*8;z.A([(x+1,42),(x+7,42),(x+8,32),(x+4,29.4),(x,32)],RO if k%2 else ["b0a088","e8dcc4","fff8e8","ffffff"],rund=2)
+@wesen("lore",32,28,1)
+def lore(z,i):
+    for x in(-7.4,7.4): z.E(x,3.4,3.6,3.4,["14141c","343848","6c7488","b0b8c8"],rund=1.4);z.E(x,3.4,1.2,1.2,GO,rund=.6)
+    z.A([(-14,20),(14,20),(11,5),(-11,5)],["2c1c18","5c3c2c","8c6044","bc8c60"],rund=3);z.L([(-14.6,20),(14.6,20)],2.6,SN,rund=1);z.L([(-11.6,6),(11.6,6)],2,SN,rund=.9);[z.L([(x,19),(x*.84,6)],1.5,SN,rund=.7) for x in(-9,9)];[z.E(x,13,.8,.8,GO,rund=.5) for x in(-9,9)];z.A([(-12.6,21.4),(12.6,21.4),(12,23.6),(-12,23.6)],SW,flach=1,schatten=0)
+@wesen("waechter",34,50,2)
+def waechter(z,i):
+    S=["241c2c","4c4054","7c6c7c","b0a0a4","dcd0c8"];z.R(-12,0,24,5,S,rund=1.4);z.A([(-10,5),(10,5),(8.6,24),(11,31),(-11,31),(-8.6,24)],S,rund=5)
+    for s in(-1,1): z.L([(s*9.4,30),(s*9.8,20),(s*3,19)],[5,4.4,3.6],S,rund=2,ton=.04);z.A([(s*3,46),(s*7.6,48),(s*7,40)],S,True,rund=1.4)
+    z.L([(-3,19),(4,33)],[1.8,1.6],GO,rund=.8);z.E(4.6,34,2.4,2.4,GO,rund=1);z.A([(-7,46),(7,46),(8,37),(4,32),(-4,32),(-8,37)],S,rund=4,ton=.06);z.R(-7.6,43.4,15.2,2.2,GO,rund=.8);z.A([(-2.4,37),(2.4,37),(1.4,33),(-1.4,33)],S,True,rund=1.2,ton=-.12)
+    for s in(-1,1): z.E(s*3.4,40,1.9,1.2,["ff6020","ffc040","fff8c0"] if i else SW,flach=1,schatten=0)
+    [z.R(-8,y,16,1,S,ton=-.35,schatten=0,kontur=False) for y in(10,14)]
 if __name__=="__main__":
     z0=tiere.zeichne;zeichne=z0;tiere.zeichne=zeichne2;N=sys.argv[1:] or [n for n in ALLE if n not in NEU];H=[n for n in N if ALLE[n][0]>=80];tiere.alles(H,"/tmp/u1.png",1800) if H else None;tiere.alles([n for n in N if n not in H],"/tmp/u2.png",1800)

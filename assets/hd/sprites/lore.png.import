@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c87yopjdgxa3d"
+path="res://.godot/imported/lore.png-16f8c53148e52c3205ff71400c1a0afd.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/lore.png"
+dest_files=["res://.godot/imported/lore.png-16f8c53148e52c3205ff71400c1a0afd.image"]
+
+[params]
+

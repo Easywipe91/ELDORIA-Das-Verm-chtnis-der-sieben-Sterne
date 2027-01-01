@@ -62,12 +62,16 @@ func run() -> void:
 			if z != "titel": M.menu.up = Update.new(); M.menu.add_child(M.menu.up); M.menu.up.stand = z; M.menu.up.anteil = 0.42; M.menu.up.grund = "up_ordner"; M.menu.up.info = {"version": "2.8.0", "neu": {"de": ["Vier Nebentempel mit eigener Idee", "Die Welt verändert sich nach jedem Tempel", "Ottokar wartet zu Hause auf dich"], "en": []}}; M.menu.push("update")
 			for i in 20: await get_tree().process_frame
 			await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("/tmp/up/%s.png" % z)
+	if a.has("--neu"): for k in ["aqualis", "hainfurt", "w_hall", "winterfels"]: arena_(k, Vector2(160, 158)); ok(W.glitzern == null or W.water == null or W.glitzern.get_index() > W.water.get_index(), "Glitzern liegt über dem Wasser: " + k)
+	if a.has("--olore"):
+		arena_("n_hall", Vector2(160, 158)); for e in W.foes(): e.queue_free()
+		step(5); dreh("n", 0, Vector2i(6, 8)); fahr(); fahr(); print(W.target()); dreh("n", 1, Vector2i(6, 8)); fahr(false); fahr(); fahr(); dreh("n", 2, Vector2i(6, 8)); fahr(); fahr()
 	if a.has("--objekte"): objects_test()
 	if a.has("--hang"): hang_test()
 	if a.has("--ton"): await ton_test()
 	if a.has("--lade"): await lade_test()
 	if a.has("--fuss"): fuss_liste()
-	if a.has("--neu"): funde_test(); v26_test(); turm_test(); protokoll_test(); turm_kampf()
+	if a.has("--neu"): wandel_test(); funde_test(); v26_test(); turm_test(); protokoll_test(); turm_kampf()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -1525,40 +1529,66 @@ func finish(i: int, b: String) -> void:
 func vault_(i: int) -> void:
 	var c0 := Game.count("artifact"); use(ent("vault", "o%d_vault" % i)); ok(Game.count("artifact") == c0 + 1, "Schatzkammer %d geöffnet" % i)
 
+## Kael und sein Spiegelbild: erst verschieben, dann beide auf ihre Platten
+func drueck(dr: String, bis: Callable, l := 300) -> void:
+	for i in l: if not bis.call(): step(1, [dr])
+	step(2)
 func opt1() -> void:
-	into("frostpfad", "cave_ice", "k_entry"); use(ent("vault", "o1_vault")); leave("n", "k_hall"); clear_room(); leave("w", "k_prism"); clear_room()
+	into("frostpfad", "cave_ice", "k_entry"); leave("n", "k_hall"); clear_room(); ok(W.zwilling != null and W.gates.e.closed, "Spiegelbild da, Osttür zu")
+	walk(Vector2i(1, 9)); step(60, ["left", "down"]); ok(absf(W.zwilling.position.x + W.player.position.x - 320) < 3, "in der Ecke wieder gleichauf"); walk(Vector2i(3, 9)); step(4); print("    Zwilling ", W.zwilling.position); drueck("up", func(): return W.solved or ptile().y < 2); ok(W.solved, "Spiegelrätsel in der Halle"); print("    ", W.player.position, W.zwilling.position)
+	leave("w", "k_prism"); clear_room()
 	for t in [Vector2i(9, 2), Vector2i(9, 8), Vector2i(16, 8), Vector2i(16, 4)]: turn(t)
 	ok(W.solved, "Prismenrätsel"); use(ent("chest", "o1_ray")); use(ent("chest", "o1_key")); ok(Game.count("ray") == 1 and Game.count("vault_key") == 1, "Lichtstrahl und Schlüssel")
-	leave("e", "k_hall"); clear_room(); vault_(1); leave("e", "k_lake"); clear_room(); step(30)
-	for i in 4: if not W.solved:
-		if i > 0: leave("w", "k_hall"); leave("e", "k_lake")
-		shove(Vector2i(6, 3), "right"); step(40); shove(Vector2i(13, 3), "down"); step(60)
-		print("    Block: ", W.props.filter(func(q): return q.type == "block").map(func(q): return q.tile))
-	ok(W.solved, "Eisblock"); for x in ["o1_big", "o1_flask", "o1_shard"]: use(ent("chest", x))
+	leave("e", "k_hall"); clear_room(); vault_(1); leave("e", "k_lake")
+	for v in 4:
+		if W.solved: break
+		if v > 0: leave("w", "k_hall"); leave("e", "k_lake")
+		walk(Vector2i(1, 9)); step(60, ["left", "down"]); walk(Vector2i(2, 9)); step(4); drueck("up", func(): return false, 110); print("    oben ", W.player.position, W.zwilling.position); drueck("right", func(): return W.solved, 120); print("    rechts ", W.player.position, W.zwilling.position)
+	ok(W.solved, "Spiegelbild verschoben"); for x in ["o1_big", "o1_flask", "o1_shard"]: use(ent("chest", x))
 	ok(Game.count("mana_flask") >= 1 and Game.count("big_key") == 1, "Magieflasche und Großer Schlüssel"); leave("w", "k_hall"); clear_room(); leave("n", "k_boss"); boss_loop(vitra_step); finish(1, "vitra"); out_("frostpfad")
+## Wächter locken: hinter die Platte stellen, wegsehen und warten, bis er darüber läuft
+func lock_() -> void:
+	for v in 24:
+		if W.solved: break
+		var wa := W.ents.get_children().filter(func(q): return q is Waechter and not q.fest); if wa.is_empty(): break
+		var pl := W.props.filter(func(q): return q.type == "plate" and not q.on); var w: Waechter = wa[0]; pl.sort_custom(func(a, b): return a.position.distance_to(w.position) < b.position.distance_to(w.position))
+		var p: Prop = pl[0]; var d := (p.position - w.position).normalized(); var ziel := p.position + d * 26
+		if not W.free_at(ziel, 5, 7, 0): ziel = W.near_free(ziel)
+		walk(Vector2i((ziel / 16).floor())); Game.s.hp = Game.s.max_hp
+		var weg_: String = ("right" if d.x > 0 else "left") if absf(d.x) > absf(d.y) else ("down" if d.y > 0 else "up")
+		step(2, [weg_]); for i in 420: if not w.fest and W.player.state == Player.S.MOVE: step(1)
+		print("    Wächter ", w.position, " fest ", w.fest, " Platte ", p.position)
 func opt2() -> void:
 	M._cmd("travel:sahran", 0); step(40); clear_room(); for x in ["frag1", "frag2"]: use(ent("chest", x))
 	leave("e", "oase"); use(ent("chest", "frag3")); ok(Game.count("ruin_key") == 1, "Ruinenschlüssel aus drei Teilen")
-	into("sahran", "cave_tomb", "g_entry"); leave("n", "g_hall"); clear_room(); leave("w", "g_weight"); clear_room()
-	for i in 3: if not W.solved:
-		if i > 0: leave("e", "g_hall"); leave("w", "g_weight")
-		shove(Vector2i(7, 3), "down"); shove(Vector2i(7, 4), "right", 6); shove(Vector2i(13, 4), "up")
-		shove(Vector2i(7, 7), "up"); shove(Vector2i(7, 6), "right", 6); shove(Vector2i(13, 6), "down")
-	ok(W.solved, "Gewichte der Könige"); use(ent("chest", "o2_blade")); use(ent("chest", "o2_big")); leave("e", "g_hall"); clear_room(); leave("e", "g_maze"); clear_room()
+	into("sahran", "cave_tomb", "g_entry"); leave("n", "g_hall"); clear_room(); lock_()
+	ok(W.solved, "Wächter steht in der Halle auf seinem Platz"); leave("w", "g_weight"); clear_room(); lock_(); ok(W.solved, "beide Wächter an ihrem Platz")
+	use(ent("chest", "o2_blade")); use(ent("chest", "o2_big")); leave("e", "g_hall"); clear_room(); leave("e", "g_maze"); clear_room()
 	for x in ["o2_shard", "o2_key", "o2_flask"]: use(ent("chest", x))
 	ok(Game.count("vault_key") == 1, "dunkles Labyrinth"); leave("w", "g_hall"); clear_room(); vault_(2); leave("n", "g_boss"); boss_loop(nefrun_step); finish(2, "nefrun"); out_("sahran")
+func fahr(hauen := true) -> void:
+	var wg: Prop = W.props.filter(func(q): return q.type == "wagen")[0]; var seite := Vector2i(0, 1) if not W.blocked(wg.tile + Vector2i(0, 1), 0) and W.tile_at(wg.tile + Vector2i(0, 1)) == "." else (Vector2i(-1, 0) if W.tile_at(wg.tile + Vector2i(-1, 0)) == "." else (Vector2i(1, 0) if W.tile_at(wg.tile + Vector2i(1, 0)) == "." else Vector2i(0, -1)))
+	for v in 6:
+		if not W.lore.fahrt.is_empty(): break
+		walk(wg.tile + seite); step(3, [{Vector2i(0, 1): "up", Vector2i(-1, 0): "right", Vector2i(1, 0): "left", Vector2i(0, -1): "down"}[seite]]); step(1, ["interact"]); step(1)
+	print("    unterwegs ", not W.lore.fahrt.is_empty(), " Gleis ", W.lore.linie, " Ziel ", W.target())
+	for i in 900:
+		if W.lore.fahrt.is_empty(): break
+		if hauen and W.lore.schlag <= 0 and W.lore.kisten.values().any(func(b): return b.position.distance_to(W.player.position) < 55): tap("attack")
+		else: step()
+	step(3); print("    Lore steht bei ", wg.tile, " Kael ", ptile(), " Leben ", Game.s.hp)
 func opt3() -> void:
 	M.enter("hainfurt", Vector2(270, 200)); for i in 3: if Game.count("old_seal") == 0: talk_to("torben")
 	ok(Game.count("old_seal") == 1, "Torben gibt das Siegel")
-	Game.s.visited["shrine_aschenlande"] = true; into("aschenlande", "cave_mine", "n_entry"); leave("n", "n_hall"); clear_room(); leave("w", "n_belt"); clear_room()
+	Game.s.visited["shrine_aschenlande"] = true; into("aschenlande", "cave_mine", "n_entry"); leave("n", "n_hall"); clear_room(); dreh("n", 0, Vector2i(6, 8)); fahr(); ok(ptile().x < 5, "mit der Lore nach Westen"); leave("w", "n_belt"); clear_room()
 	for i in 4: if not W.solved:
 		if i > 0: leave("e", "n_hall"); leave("w", "n_belt")
 		shove(Vector2i(11, 6), "up", 4); shove(Vector2i(8, 4), "down", 4)
 	ok(W.solved, "Förderbänder"); for x in ["o3_key", "o3_shard", "o3_ore"]: use(ent("chest", x))
-	leave("e", "n_hall"); clear_room(); vault_(3); leave("e", "n_crack"); clear_room(); use(ent("chest", "o3_bomb")); cast("bomb", Vector2i(5, 5), Vector2.RIGHT); step(20, ["left"]); step(120)
+	leave("e", "n_hall"); clear_room(); fahr(); ok(ptile().y > 7, "zurück am Anfang"); vault_(3); dreh("n", 1, Vector2i(6, 8)); fahr(false); ok(ptile().y > 7, "Kiste nicht zerschlagen: zurück zum Anfang"); fahr(); ok(ptile().x > 15, "Kiste zerschlagen, im Osten"); leave("e", "n_crack"); clear_room(); use(ent("chest", "o3_bomb")); cast("bomb", Vector2i(5, 5), Vector2.RIGHT); step(20, ["left"]); step(120)
 	clear_room(); use(ent("chest", "o3_earth")); ok(Game.count("earth") == 1, "Erdspalte gefunden")
 	for y in [3, 7]: Game.s.mp = 20.0; cast("earth", Vector2i(9, y), Vector2.RIGHT); step(60)
-	use(ent("chest", "o3_big")); use(ent("chest", "o3_flask")); ok(Game.count("big_key") == 1, "Pflöcke mit der Erdspalte"); leave("w", "n_hall"); clear_room(); leave("n", "n_boss"); boss_loop(grahl_step); finish(3, "grahl"); out_("aschenlande")
+	use(ent("chest", "o3_big")); use(ent("chest", "o3_flask")); ok(Game.count("big_key") == 1, "Pflöcke mit der Erdspalte"); leave("w", "n_hall"); clear_room(); fahr(); dreh("n", 2, Vector2i(6, 8)); fahr(); ok(ptile().y < 4, "auf dem mittleren Gleis"); leave("n", "n_boss"); boss_loop(grahl_step); finish(3, "grahl"); leave("s", "n_hall"); fahr(); ok(ptile().y > 7, "wieder unten"); out_("aschenlande")
 func moon_to(want: bool, then: Vector2i) -> void:
 	for i in 8:
 		if W.full != want:
@@ -1566,21 +1596,28 @@ func moon_to(want: bool, then: Vector2i) -> void:
 			for p in ms: if W.full != want: use(p.tile)
 		if walk(then, 700) and W.full == want: return
 	print("    Mondphase klemmt bei ", ptile(), " voll ", W.full)
+func runter_() -> void:
+	ok(W.id == "b_hall", "oben am Brunnen")
+	for v in 6:
+		if W.id != "b_hall": break
+		if W.full: use(Vector2i(10, 4))
+		walk(Vector2i(7, 4)); for i in 90: if W.id == "b_hall": step(1, ["left"])
+	step(40); ok(W.id == "b_tide", "den Schacht hinunter"); clear_room()
 func opt4() -> void:
 	into("mondhain", "cave_well", "b_entry"); leave("n", "b_hall"); clear_room(); leave("w", "b_phase")
 	moon_to(false, Vector2i(12, 5)); moon_to(true, Vector2i(8, 5)); moon_to(false, Vector2i(4, 5))
 	ok(ptile().x < 10, "Mondphasen"); for x in ["o4_cloak", "o4_key"]: use(ent("chest", x))
 	ok(Game.count("light_cloak") == 1 and Game.count("vault_key") == 1, "Lichtmantel")
 	moon_to(false, Vector2i(8, 5)); moon_to(true, Vector2i(12, 5)); moon_to(false, Vector2i(16, 5))
-	leave("e", "b_hall"); clear_room(); vault_(4); leave("e", "b_tide")
+	leave("e", "b_hall"); clear_room(); vault_(4); runter_()
 	for i in 3: if not W.solved:
-		if i > 0: leave("w", "b_hall"); leave("e", "b_tide")
-		moon_to(false, Vector2i(4, 3)); shove(Vector2i(6, 3), "right", 6); moon_to(true, Vector2i(4, 5)); clear_room(); shove(Vector2i(6, 7), "right", 6)
+		if i > 0: moon_to(true, Vector2i(2, 5)); use(ent("leiter", "leiter")); step(120); clear_room(); runter_()
+		moon_to(false, Vector2i(3, 3)); shove(Vector2i(5, 3), "right", 6); moon_to(true, Vector2i(3, 5)); clear_room(); shove(Vector2i(5, 7), "right", 6)
 		print("    Blöcke ", W.props.filter(func(q): return q.type == "block").map(func(q): return q.tile), W.full, ptile())
 	ok(W.solved, "Blöcke bei Voll- und Neumond"); clear_room()
 	for x in ["o4_big", "o4_flask", "o4_shard"]:
 		if not use(ent("chest", x)): print("    unerreichbar: ", x, " voll: ", W.full, " bei ", ptile())
-	ok(Game.count("big_key") == 1, "Großer Schlüssel"); leave("w", "b_hall"); clear_room(); leave("n", "b_boss"); boss_loop(lunara_step); finish(4, "lunara"); out_("mondhain")
+	ok(Game.count("big_key") == 1, "Großer Schlüssel"); leave("n", "b_boss"); boss_loop(lunara_step); finish(4, "lunara"); leave("s", "b_tide"); clear_room(); moon_to(true, Vector2i(2, 5)); use(ent("leiter", "leiter")); step(120); ok(W.id == "b_hall", "Leiter aus dem Brunnen"); out_("mondhain")
 func opt5() -> void:
 	Game.s.visited["shrine_himmel"] = true; into("himmel", "cave_tower", "y_entry"); leave("n", "y_fight")
 	for i in 30000: if not W.arena and not M.dialog.open: break
@@ -2294,6 +2331,33 @@ func hang_test() -> void:
 	ok(grob == 0, "keine Aussetzer (%d Stellen)" % grob)
 
 ## Misst, wie lange ein Kartenwechsel den Hauptfaden anhält (mit echter Grafik starten).
+## Welt nach den Tempeln: Bild, Kacheln und neue Dinge erst nach dem Boss. Dazu Ottokars Abschluss.
+func wandel_test() -> void:
+	print("Die Welt nach den Tempeln")
+	for k in Game.maps: if Game.maps[k].has("wandel"):
+		var st := Vector2(Game.maps[k].start[0] * 16 + 8, Game.maps[k].start[1] * 16 + 12)
+		arena_(k, st); var a := W.props.size(); ok(Lage.bild(W) == k, k + " vorher alt"); var gv := grid_frei(Vector2i(int(st.x / 16), int(st.y / 16)))
+		Game.set_flag(Game.maps[k].wandel); W.load_map(k, st); step(3)
+		ok(Lage.bild(W) == k + "__1" and ResourceLoader.exists("res://assets/hd/maps/%s__1.png" % k) and W.props.size() > a + 6, "%s danach: %d neue Dinge" % [k, W.props.size() - a])
+		var zu := 0; for p in W.props: if p.type == "npc" and not W.free_at(p.position, 3, 3, 1) and W.tile_at(p.tile) in ["~", "T", "H"]: zu += 1
+		for z in Game.npcs: pass
+		ok(zu == 0, k + ": niemand steht im Wasser"); var gr := grid_frei(Vector2i(int(st.x / 16), int(st.y / 16)))
+		for dr in Game.maps[k].get("exits", {}):
+			var q: Vector2i = {"n": Vector2i(-1, 0), "s": Vector2i(-1, W.size.y - 1), "w": Vector2i(0, -1), "e": Vector2i(W.size.x - 1, -1)}[dr]
+			var da_ := func(g: Dictionary) -> bool: return g.keys().any(func(t): return (q.x < 0 or t.x == q.x) and (q.y < 0 or t.y == q.y))
+			ok(da_.call(gr) == da_.call(gv), "%s: Ausgang %s erreichbar" % [k, dr])
+	arena_("otto", Vector2(150, 130)); ok(W.props.any(func(p): return p.type == "npc" and p.key == "hedda") and not W.props.any(func(p): return p.type == "npc" and p.key == "ottokar"), "Hedda wartet allein")
+	for z in ["c_e2", "ad1", "c3_i1", "as2", "du2", "c6_a2", "c7_a2", "c8_a2"]: ok(Game.funde.has(z), "Zettel " + z); Game.set_flag("chest_" + z)
+	W.load_map("otto", Vector2(150, 130)); step(5); var hp: int = Game.count("heart_piece") + Game.s.max_hp * 2; talk_to("ottokar")
+	for i in 1500: step(); if M.dialog.open and i % 12 == 0: tap("interact")
+	ok(Game.flag("ot_fertig") and Game.count("heart_piece") + Game.s.max_hp * 2 > hp, "Ottokar ist angekommen, Herzsplitter erhalten"); ok(W.cine == null, "Szene zu Ende")
+func grid_frei(von: Vector2i) -> Dictionary:
+	var da := {von: true}; var q := [von]
+	while not q.is_empty():
+		var t: Vector2i = q.pop_back()
+		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]: if not da.has(t + d) and Rect2i(Vector2i.ZERO, W.size).has_point(t + d) and not W.blocked(t + d, 0): da[t + d] = true; q.append(t + d)
+	return da
+
 ## Update-Funktion gegen einen Server auf diesem Rechner: suchen, laden, prüfen, beschädigte Daten ablehnen
 func up_test() -> void:
 	for q in [["2.10.0", "2.9.3", true], ["2.7.0", "2.7.0", false], ["2.6.9", "2.7.0", false], ["3", "2.9", true]]: ok(Update.neuer(q[0], q[1]) == q[2], "%s neuer als %s: %s" % q)
@@ -2303,6 +2367,7 @@ func up_test() -> void:
 		if q[2] != "": await u.lade(); ok(u.stand == q[2], "%s geladen: %s %s, %d KB" % [q[0], u.stand, u.grund, u.geladen / 1000]); ok(FileAccess.file_exists(Update.neu_pfad()) == (q[2] == "fertig"), "Datei danach richtig")
 		if q[0] == "gut": ok(FileAccess.get_sha256(Update.neu_pfad()) == u.info.sha256, "Datei ist Byte für Byte die neue Exe"); print(Update.skript("C:/Spiele 100%/ELDORIA.neu", "C:/Spiele 100%/ELDORIA.exe"))
 		u.queue_free()
+	Update.quelle = Update.QUELLE; Update.proxy = OS.get_environment("PX"); var e := Update.new(); add_child(e); await e.suche(); ok(e.stand in ["aktuell", "neu"], "GitHub selbst: %s %s" % [e.stand, e.grund]); Update.proxy = ""
 	Update.aufraeumen(); ok(not FileAccess.file_exists(Update.neu_pfad()), "aufgeräumt")
 
 ## Jede Truhe mit Überraschung einmal öffnen: Text erscheint, Wirkung tritt ein, Fund ist da

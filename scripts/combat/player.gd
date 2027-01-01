@@ -1,6 +1,6 @@
 class_name Player extends Actor
 ## Kael. Zustandsautomat: MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD.
-enum S { MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD, HOOK, HAMMER, PET, KLETTERN }
+enum S { MOVE, ATTACK, BLOCK, DODGE, HURT, GET, DEAD, HOOK, HAMMER, PET, KLETTERN, FAHREN }
 const SPEED := 86.0
 const ACCEL := 1100.0
 const DODGE_TIME := 0.27
@@ -130,6 +130,7 @@ func tick(dt: float) -> void:
 		S.HURT: if t > 0.2: set_state(S.MOVE)
 		S.PET: vel = Vector2.ZERO; if t > 1.0: set_state(S.MOVE)
 		S.KLETTERN: _klettern(dt)
+		S.FAHREN: vel = Vector2.ZERO; if world.lore == null or world.lore.fahrt.is_empty(): set_state(S.MOVE)
 		S.GET: if t > 1.1: got_icon = ""; set_state(S.MOVE); if world.foes().any(func(e): return e.position.distance_to(position) < 70): inv = maxf(inv, 0.6)      # kurzer Schutz, wenn jemand daneben steht
 	base_tick(dt)
 	_visual()
@@ -418,7 +419,7 @@ func _hammer() -> void:
 func airborne() -> bool: return state == S.HOOK and hook_st == "pull" or state == S.DODGE and Game.count("wind_cloak") > 0
 
 func invulnerable() -> bool:
-	return inv > 0 or state in [S.DEAD, S.GET, S.KLETTERN] or (state == S.HOOK and hook_st == "pull") or (state == S.DODGE and t >= DODGE_INV[0] and (t <= DODGE_INV[1] or has("light_cloak")))
+	return inv > 0 or state in [S.DEAD, S.GET, S.KLETTERN, S.FAHREN] or (state == S.HOOK and hook_st == "pull") or (state == S.DODGE and t >= DODGE_INV[0] and (t <= DODGE_INV[1] or has("light_cloak")))
 
 ## opts: block (Schild hilft), magic (nur Eisenschild hilft). Rückgabe "", "hit" oder "block".
 func take_hit(dmg: int, from: Vector2, opts := {}) -> String:
@@ -503,7 +504,7 @@ func getroffen(e: Actor, how: String) -> void:
 ## Merkt festen Boden. Taut Eis unter Kael, geht es dorthin zurück.
 func _ground() -> void:
 	var tl := Vector2i(floori(position.x / 16), floori((position.y - 3) / 16))
-	if airborne() or state == S.KLETTERN or world.story and not world.story.ride.is_empty(): return
+	if airborne() or state in [S.KLETTERN, S.FAHREN] or world.story and not world.story.ride.is_empty(): return
 	if state == S.MOVE and not world.free_at(position, hw, bh, 0): position = world.unstick(position)
 	var c: String = world.tile_at(tl)
 	if not c in ["~", "l", "g", "v"]: safe = position

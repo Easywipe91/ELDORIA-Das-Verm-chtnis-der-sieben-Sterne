@@ -7487,6 +7487,26 @@
   "Tamo",
   "Tamo"
  ],
+ "sign_zwilling": [
+  "Hier geht niemand allein. Geh du, so geht auch er. Steht ihr beide richtig, öffnet sich das Eis.",
+  "No one walks alone here. Where you go, he goes too. When both of you stand right, the ice will open."
+ ],
+ "sign_zwilling2": [
+  "Er stößt an Dinge, an die du nicht stößt. Das ist sein Pech und dein Glück.",
+  "He bumps into things you don't. That's his bad luck and your good fortune."
+ ],
+ "sign_waechter": [
+  "Sie gehen nur, wenn du nicht hinsiehst. Lass sie gehen. Bis auf ihren Platz.",
+  "They only walk when you are not looking. Let them walk. All the way to their places."
+ ],
+ "sign_lore": [
+  "Hebel stellen, einsteigen, festhalten. Kisten auf dem Gleis? Draufhauen, bevor sie dich hauen!",
+  "Set the lever, climb in, hold on. Crates on the track? Hit them before they hit you!"
+ ],
+ "sign_schacht": [
+  "Der Brunnen hat keinen Boden. Nur einen Mond. Dreh ihn, dann lässt er dich hinab.",
+  "The well has no bottom. Only a moon. Turn it, and it will let you down."
+ ],
  "l_389e00f2": [
   "Ich träume nicht. Ich denke mit geschlossenen Augen.",
   "I'm not dreaming. I'm thinking with my eyes closed."
@@ -8299,6 +8319,158 @@
   "Im Deckel, mit dem Messer: „Arvand war hier.“ Die Schrift ist von früher. Die Hand hat noch nicht gezittert.",
   "Carved in the lid: 'Arvand was here.' The writing is from before. The hand was still steady."
  ],
+ "wn1": [
+  "Hier stand ein Dornengestrüpp. Jetzt wächst da eine Eiche. Sie ist zwei Blätter groß und sehr stolz.",
+  "There was a bramble here. Now an oak is growing. It is two leaves tall and very proud."
+ ],
+ "wn2": [
+  "Der Schneemann schwitzt. Jemand hat ihm einen Sonnenhut aus Papier aufgesetzt.",
+  "The snowman is sweating. Someone has given him a paper sun hat."
+ ],
+ "wn3": [
+  "An seinem Bauch hängt ein Schild: „Komme im Winter wieder.“",
+  "A sign hangs on his belly: 'Back in winter.'"
+ ],
+ "wn4": [
+  "Ein Netz zum Trocknen. Zum ersten Mal seit Jahren war etwas darin, das man essen kann.",
+  "A net hung out to dry. For the first time in years there was something in it you could eat."
+ ],
+ "wn5": [
+  "Ein Holzschild im Beet: „Tomaten. Bitte nicht drauftreten. Auch nicht aus Versehen, Korb!“",
+  "A wooden sign in the bed: 'Tomatoes. Please don't step on them. Not by accident either, Korb!'"
+ ],
+ "wn6": [
+  "Ein Boot. In der Wüste. Samira schwört, ihr Großvater habe es genau für diesen Tag gebaut.",
+  "A boat. In the desert. Samira swears her grandfather built it for exactly this day."
+ ],
+ "wn7": [
+  "Hier liegt ein Hut. Auf dem Zettel daran steht: „Vom Wind zurück. Entschuldigung.“",
+  "There is a hat lying here. The note on it says: 'Returned by the wind. Sorry.'"
+ ],
+ "wn8": [
+  "Viele kleine Kerzen, jede mit einem Namen. Auf der letzten steht: „Für alle, deren Namen keiner mehr weiß.“",
+  "Many small candles, each with a name. On the last one: 'For everyone whose name no one remembers.'"
+ ],
+ "wn9": [
+  "Blumen aus dem Hainwald. Greta gießt sie, Fynn redet mit ihnen.",
+  "Flowers from the forest. Greta waters them, Fynn talks to them."
+ ],
+ "wn10": [
+  "Krokusse aus Winterfels. Sie blühen pünktlich auf die Minute.",
+  "Crocuses from Winterfels. They bloom on the minute."
+ ],
+ "wn11": [
+  "Eine Koralle aus Aqualis. Die Katze ist sicher, dass sie ein Fisch ist.",
+  "A coral from Aqualis. The cat is convinced it's a fish."
+ ],
+ "wn12": [
+  "Ein Feuer aus Glutheim. Es ist seit Wochen nicht ausgegangen. Es hat auch niemand Holz nachgelegt.",
+  "A fire from Glutheim. It hasn't gone out in weeks. Nobody has added any wood either."
+ ],
+ "wn13": [
+  "Ein Kaktus aus der Oase. Mira hat ihm eine Mütze gestrickt.",
+  "A cactus from the oasis. Mira knitted it a cap."
+ ],
+ "wn14": [
+  "Ein Windrad aus Aerion. Hier unten dreht es sich langsamer, sagt Talia. Aus Rücksicht.",
+  "A pinwheel from Aerion. It turns more slowly down here, says Talia. Out of politeness."
+ ],
+ "wn15": [
+  "Ein Leuchtpilz aus Mondhain. Lina schläft seitdem ohne Kerze.",
+  "A glowing mushroom from Mondhain. Lina has slept without a candle ever since."
+ ],
+ "r_otto": [
+  "Ottokars Häuschen",
+  "Ottokar's Cottage"
+ ],
+ "sign_otto": [
+  "Hedda und Ottokar. Darunter, frisch gemalt: „Keine Truhen zu verschenken.“",
+  "Hedda and Ottokar. Below, freshly painted: 'No chests to give away.'"
+ ],
+ "wn16": [
+  "Eine Kiste voller Zettel. „Leer! Ottokar war hier.“ Hunderte. Er hat auf Vorrat geschrieben.",
+  "A crate full of notes. 'Empty! Ottokar was here.' Hundreds of them. He wrote them in advance."
+ ],
+ "wn17": [
+  "An der Wand hängen acht Zettel, glatt gestrichen und gerahmt. Hedda hat sie nach Ländern sortiert.",
+  "Eight notes hang on the wall, smoothed out and framed. Hedda has sorted them by country."
+ ],
+ "wn18": [
+  "Komm rein, es zieht. Du hast nicht zufällig meinen Mann gesehen? Groß, Schnurrbart, unglaublich stolz auf nichts?",
+  "Come in, there's a draught. You haven't seen my husband, have you? Tall, moustache, incredibly proud of nothing?"
+ ],
+ "wn19": [
+  "Er sucht Schätze. Ich bekomme Zettel. Da steht immer: nach der nächsten Truhe.",
+  "He hunts treasure. I get notes. They always say: after the next chest."
+ ],
+ "wn20": [
+  "Falls du einen Zettel von ihm findest: Lass ihn liegen oder bring ihn mit. Hauptsache, er schreibt noch.",
+  "If you find a note of his, leave it or bring it along. As long as he's still writing."
+ ],
+ "wn21": [
+  "Er hat gestern eine Truhe gesehen und ist weitergegangen. Ich habe so getan, als hätte ich nichts gemerkt.",
+  "Yesterday he saw a chest and walked past it. I pretended not to notice."
+ ],
+ "wn22": [
+  "Setz dich. Es gibt Suppe. Die ist kein Schatz, aber sie ist warm.",
+  "Sit down. There's soup. It's no treasure, but it's warm."
+ ],
+ "wn23": [
+  "Er ist seit ein paar Tagen zurück. Er sagt, er hätte sich verlaufen. Siebzehn Jahre lang.",
+  "He's been back for a few days. He says he got lost. For seventeen years."
+ ],
+ "n_hedda": [
+  "Hedda",
+  "Hedda"
+ ],
+ "wn24": [
+  "Ich schreibe übrigens wieder. Diesmal steht drauf, was wir einkaufen müssen.",
+  "I'm writing again, by the way. This time it's the shopping."
+ ],
+ "wn25": [
+  "Der Kompass zeigt hierher, egal wie man ihn dreht. Ich dachte immer, er sei kaputt.",
+  "The compass points here, whichever way you turn it. I always thought it was broken."
+ ],
+ "wn26": [
+  "Moment. Dieses Gesicht. Du hast meine Zettel gelesen. Alle acht?",
+  "Wait. That face. You read my notes. All eight?"
+ ],
+ "wn27": [
+  "Dann weißt du ja, wie dumm ich war. Siebzehn Jahre war ich überall der Erste. Nur hier war ich der Letzte.",
+  "Then you know what a fool I was. Seventeen years I was first everywhere. Only here was I last."
+ ],
+ "wn28": [
+  "Ottokar, angenehm. Der Langsame. Sag mal, hast du unterwegs Zettel gefunden? Ein paar müssten noch in Truhen liegen.",
+  "Ottokar, pleased to meet you. The Slow. Say, did you find any notes on your way? A few should still be lying in chests."
+ ],
+ "wn29": [
+  "Acht waren es. Die guten jedenfalls. Hedda hätte sie gern. Frag nicht, wie ich das finde.",
+  "There were eight. The good ones, anyway. Hedda would like to have them. Don't ask how I feel about that."
+ ],
+ "n_ottokar": [
+  "Ottokar",
+  "Ottokar"
+ ],
+ "wn30": [
+  "Du hast sie alle gelesen? Auch den mit dem Boot?",
+  "You read them all? Even the one about the boat?"
+ ],
+ "wn31": [
+  "Den mit dem Boot können wir weglassen.",
+  "We can skip the one about the boat."
+ ],
+ "wn32": [
+  "Er hat in jede Truhe der Welt geschaut. Weißt du, was er gesagt hat, als er hier zur Tür hereinkam?",
+  "He looked into every chest in the world. Do you know what he said when he came through that door?"
+ ],
+ "wn33": [
+  "Ich habe gesagt: Gefunden.",
+  "I said: Found it."
+ ],
+ "wn34": [
+  "Hier. Das ist das Einzige, was ich nie verkauft habe. Ich wusste nur nie, wem es gehört. Jetzt schon.",
+  "Here. It's the only thing I never sold. I just never knew whose it was. Now I do."
+ ],
  "update": [
   "Nach Updates suchen",
   "Check for updates"
@@ -8342,6 +8514,10 @@
  "up_sicher": [
   "Deine Spielstände bleiben, wie sie sind.",
   "Your saves stay as they are."
+ ],
+ "up_leer": [
+  "Auf GitHub liegt gerade keine Update-Datei. Versuch es später noch einmal.",
+  "There is no update file on GitHub right now. Try again later."
  ],
  "up_netz": [
   "Keine Verbindung zu GitHub. Am Spiel wurde nichts geändert.",

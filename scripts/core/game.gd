@@ -1,7 +1,7 @@
 extends Node
 ## Zentrale Daten, Spielzustand, Quests, Speichern und Sprache.
 signal toast(text: String)
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const SLOTS := 3
 const DUNGEON_ITEMS := ["key", "big_key", "dmap", "compass"]   # zählen je Dungeon getrennt
 var lang := {}
@@ -411,6 +411,9 @@ func migrate(d: Dictionary, _from: int) -> Dictionary:
 	if _from < 2:      # ab 2.7.0 haben die Haupttempel andere Räume: Wer mittendrin gespeichert hat, steht am Eingang. Gefundenes bleibt.
 		var pre: String = String(base.map).get_slice("_", 0)
 		if pre.length() == 1 and pre in "tcwfpsvm" and maps.has(pre + "_entry"): base.map = pre + "_entry"; base.pos = [160.0, 140.0]
+	if _from < 3:      # ab 2.8.0 dasselbe für die umgebauten Nebentempel
+		var pr: String = String(base.map).get_slice("_", 0)
+		if pr.length() == 1 and pr in "kgnb" and maps.has(pr + "_entry"): base.map = pr + "_entry"; base.pos = [160.0, 140.0]
 	_swap_old(base)
 	for k in base.inv: base.seen[k] = true
 	return base

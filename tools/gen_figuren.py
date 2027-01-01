@@ -336,6 +336,8 @@ fig("ilse",P(("a090b8","ccc0e0","f0e8fc","ffffff"),("4c3870","7c60a8","b89ce0"),
 # Leute unterwegs (Begegnungen)
 fig("jaro",P(("4c3420","7c5830","ac8450","d8b478"),("5c3c1c","946430","cc9c54"),("a83020","d85838","f89868")),LD|AP,LU,LS_)
 fig("pim",P(("7c3410","b85c1c","e89040","ffc878"),("2c6c4c","48a070","90d8a0"),("d8a020","f8d048","fff098")),LD,LU,LS_)
+fig("ottokar",P(("5c5860","949098","ccc8cc","f4f0ec"),("6c4420","a8743c","e0b070"),("1c6c5c","38a890","90e0c8"),eye="3c5878"),BD,None,BS)
+fig("hedda",P(("8c3018","c85428","f08c48","ffc890"),("3c4c80","6880bc","a8bce8"),("d8a830","f4d060","fff4b0"),eye="2c6848"),LD|AP,LU,LS_)
 fig("tamo",P(("1c1428","382c4c","64547c","a090b8"),("8c3c1c","cc6c30","f8a860"),("20242c","40485c","707c90"),eye="308858"),LD,LU,LS_)
 fig("wilma",P(("6c2c10","a4501c","d88040","f8b878"),("34588c","5488c0","98c4ec"),("a87830","dcac50","f8dc90")),LD|AP,LU,LS_)
 fig("kira",P(("5c1420","a02430","e05048","ff9c80"),("28304c","445078","7c8cb8"),("1c7c84","38b0b0","90e8dc")),LD,LU,LS_)

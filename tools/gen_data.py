@@ -762,7 +762,7 @@ dump("lang",L)
 # --- Prüfung: jedes Objekt ist von der Karte aus erreichbar
 ERR=[]
 SOL="THFBL~#XbIlgPoc"
-SKIP=("deco","beast","sentry","stroh","raft")
+SKIP=("deco","beast","sentry","stroh","raft","zwilling","wenn")
 for k,m in M.items():
     t=m["tiles"]
     for v_ in LAGEN.get(k,{}).values(): t=["".join(b if a in "~gl#" and b not in "~gl#" else a for a,b in zip(x_,y_)) for x_,y_ in zip(t,v_)]      # in irgendeinem Zustand begehbar
@@ -777,9 +777,16 @@ for k,m in M.items():
     for e in m["ent"]:
         if e[0] in("house","ship") or e[0] in SKIP: continue
         if e[0] in("fish","boss") or e[1] in("naga","jelly","salamander","harpy","spirit","firebat","wasp","puffer","irrlicht","gewitter","aschekraehe","funke","wolkenschaf","splitterling"): continue
+        if e[0]=="plate" and any(q[0]=="zwilling" for q in m["ent"]): continue
         x,y=e[2],e[3]
         if t[y][x] in SOL: ERR.append((k,e[:4],t[y][x]))
         elif not any((x+a,y+b) in seen for a,b in((0,1),(1,0),(-1,0),(0,-1))): ERR.append((k,e[:4],"unerreichbar"))
+for k,m in M.items():
+    t=LAGEN.get(k,{}).get("1",m["tiles"])
+    for e in m["ent"]:
+        if e[0]!="wenn": continue
+        q=e[5];c=t[q[3]][q[2]];wasser=q[1] in("segelboot","seerose","duck")
+        if (c!="~") if wasser and q[1]!="duck" else c in "THFBLb~#g" and q[1] not in("rauch","duck","falter"): ERR.append((k,q[:4],"steht auf "+c))
 for e in ERR: print("FEHLER",e)
 assert not ERR
 print("Karten ok:",len(M))

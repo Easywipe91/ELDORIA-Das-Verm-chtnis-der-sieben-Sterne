@@ -6,6 +6,7 @@ class_name Update extends Node
 const QUELLE := "https://raw.githubusercontent.com/Easywipe91/ELDORIA-Das-Verm-chtnis-der-sieben-Sterne/updates/"
 const SEITE := "https://github.com/Easywipe91/ELDORIA-Das-Verm-chtnis-der-sieben-Sterne"
 static var quelle := QUELLE
+static var proxy := ""             # nur für die Selbstprüfung
 static var probe := ""             # nur für die Selbstprüfung: diese Datei statt der laufenden Exe
 var stand := "sucht"              # sucht, aktuell, neu, laedt, fertig, fehler
 var grund := ""
@@ -14,6 +15,7 @@ var anteil := 0.0
 var geladen := 0
 var http: HTTPRequest
 var lauf := 0
+var code := 0
 
 static func version() -> String: return str(ProjectSettings.get_setting("application/config/version"))
 static func exe() -> String: return probe if probe != "" else OS.get_executable_path()
@@ -36,18 +38,22 @@ static func aufraeumen() -> void:
 
 func _ready() -> void:
 	http = HTTPRequest.new(); http.use_threads = true; http.timeout = 90.0; http.body_size_limit = 24000000; add_child(http)
+	var c := load("res://assets/zertifikate.crt") as X509Certificate      # eigene Liste (Mozilla): Auf manchem Windows fehlt das Stammzertifikat von GitHub
+	if c: http.set_tls_options(TLSOptions.client(c))
+	if proxy != "": http.set_https_proxy(proxy.get_slice(":", 0), int(proxy.get_slice(":", 1)))
 func fehler(k: String) -> void:
 	stand = "fehler"; grund = k
 	if geht() and FileAccess.file_exists(neu_pfad()): DirAccess.remove_absolute(neu_pfad())
 func _hole(n: String) -> PackedByteArray:
+	code = 0
 	if http.request(quelle + n) != OK: return PackedByteArray()
-	var r: Array = await http.request_completed
+	var r: Array = await http.request_completed; code = int(r[1])
 	return r[3] if r[0] == HTTPRequest.RESULT_SUCCESS and int(r[1]) == 200 else PackedByteArray()
 
 func suche() -> void:
 	lauf += 1; stand = "sucht"; info = {}
 	var b := await _hole("neu.json?t=%d" % int(Time.get_unix_time_from_system()))
-	if b.is_empty(): fehler("up_netz"); return
+	if b.is_empty(): fehler("up_leer" if code == 404 else "up_netz"); return
 	var d = JSON.parse_string(b.get_string_from_utf8())
 	if not d is Dictionary or not d.get("version") is String or not d.get("teile") is Array or not _hex(d.get("sha256")) or int(d.get("stueck", 0)) != 8388608 or int(d.get("groesse", 0)) < 1000 or int(d.groesse) > 900000000: fehler("up_kaputt"); return
 	if d.teile.size() != ceili(float(d.groesse) / d.stueck) or not d.teile.all(func(h): return _hex(h)): fehler("up_kaputt"); return

@@ -8,3 +8,5 @@
 | `assets/fonts/eldoria.*` | eigene Schrift, `tools/gen_font.py` | eigenes Material |
 | `assets/fonts/Jersey10-Regular.ttf` | Google Fonts, nur für Titel | SIL OFL 1.1, siehe `OFL.txt` |
 | Godot 4.5.1 | godotengine.org | MIT |
+
+- **Zertifikatsliste** (`assets/zertifikate.crt`): Stammzertifikate von Mozilla aus dem Paket certifi, Mozilla Public License 2.0, https://github.com/certifi/python-certifi

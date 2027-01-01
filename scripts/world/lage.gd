@@ -4,7 +4,7 @@ class_name Lage extends RefCounted
 
 static func key(w: World) -> String: return w.m.get("dz", "")
 static func wert(k: String) -> int: return int(Game.s.get("dz", {}).get(k, 0))
-static func jetzt(w: World) -> int: return wert(key(w)) if key(w) != "" else 0
+static func jetzt(w: World) -> int: return int(Game.flag(w.m.wandel)) if w.m.has("wandel") else wert(key(w)) if key(w) != "" else 0
 static func raum(id: String, z: int) -> String: return "%s__%d" % [id, z] if Game.lagen.get(id, {}).has(str(z)) else id
 static func bild(w: World) -> String: return raum(w.id, jetzt(w))
 static func kacheln(w: World) -> Array: return Game.lagen.get(w.id, {}).get(str(jetzt(w)), w.m.tiles)
@@ -28,6 +28,7 @@ static func stelle(w: World, k: String, z: int) -> void:
 		if not w.free_at(w.player.position, 5, 7, 0) or w.tile_at(Vector2i(((w.player.position - Vector2(0, 3)) / 16).floor())) in ["g", "l", "~"]: w.player.position = w.near_free(w.player.position)
 		w.player.safe = w.player.position
 	tauchen(w); w.update_gates(); hebel(w)
+	if w.lore: w.lore.queue_redraw()
 
 ## Was unter Wasser liegt, ist weder zu sehen noch zu greifen
 static func tauchen(w: World) -> void:
