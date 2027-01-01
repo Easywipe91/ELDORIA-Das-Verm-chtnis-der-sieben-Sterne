@@ -107,8 +107,9 @@ func _stimmung(dt: float, m: ShaderMaterial) -> void:
 		var f := Color(world.stein()); var g := (f.r + f.g + f.b) / 3.0
 		z = _mische(z, [Color(f.r / g, f.g / g, f.b / g), z[1], z[2], z[3], f, z[5], z[6], z[7], z[8]], 0.45)
 	var dn: float = world.dark if not world.indoor else 0.0
-	if dn > 0: z = _mische(z, [Color(0.74, 0.86, 1.3), Color(1.06, 1.0, 0.96), 0.9, 0.3, Color(0.2, 0.28, 0.46), 0.15, 0.8, Color(0.0, 0.01, 0.08), 0.5], dn * 0.8)
+	if dn > 0: z = _mische(z, [Color(0.74, 0.86, 1.3), Color(1.06, 1.0, 0.96), 0.9, 0.3, Color(0.2, 0.28, 0.46), 0.15, 0.8, Color(0.0, 0.01, 0.08), 0.28], dn * 0.8)
 	if world.weather and world.weather.rain > 0: z = _mische(z, [Color(0.84, 0.94, 1.08), Color(0.92, 0.97, 1.02), 0.72, 0.2, Color(0.55, 0.62, 0.7), 0.24, 0.55, Color(0.03, 0.05, 0.1), 0.2], world.weather.rain * 0.7)
+	if world.weather and world.weather.amt.fog > 0: z = _mische(z, [z[0], z[1], 0.82, 0.16, Color(0.8, 0.86, 0.93).lerp(Color(0.34, 0.41, 0.58), dn), 0.62, z[6], z[7], z[8] * 0.6], world.weather.amt.fog)
 	if world.arena and world.boss: z = _mische(z, [z[0] * Color(1.08, 0.94, 0.98), z[1] * Color(1.06, 0.99, 0.94), z[2] + 0.12, 0.5, z[4], z[5], z[6] + 0.35, Color(0.12, 0.0, 0.02), z[8] + 0.12], 0.8)
 	var hp := float(Game.s.hp) / maxf(1, Game.s.max_hp)
 	if hp <= 0.25: z = _mische(z, [Color(1.12, 0.86, 0.9), Color(1.04, 0.92, 0.9), 0.4, 0.42, z[4], z[5], 1.5 + 0.25 * sin(t * 5), Color(0.3, 0.0, 0.02), z[8]], 0.8)

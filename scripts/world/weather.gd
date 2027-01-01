@@ -12,6 +12,7 @@ var pts := []
 
 func _init() -> void:
 	z_index = 20
+	var mt := CanvasItemMaterial.new(); mt.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED; material = mt      # Nebel liegt vor Kael: Von Lampen angestrahlt würde er alles weiß überdecken
 	for i in 110: pts.append(Vector3(randf() * 720, randf() * 360, randf()))
 
 func tick(dt: float) -> void:
@@ -25,6 +26,7 @@ func tick(dt: float) -> void:
 	if kind == "storm":
 		bolt -= dt
 		if bolt <= 0: bolt = randf_range(6, 13); flash = 1.0; Sfx.play("donner", 0.15)
+	var hl := Color.WHITE.lerp(Color(0.4, 0.46, 0.8), world.dark); modulate = Color(hl.r, hl.g, hl.b) * (World.RESERVE if World.fancy else 1.0); modulate.a = 1.0      # dunkelt mit der Nacht ab, wird aber nicht angestrahlt
 	queue_redraw()
 
 func _draw() -> void:
@@ -39,7 +41,7 @@ func _draw() -> void:
 			draw_line(Vector2(x, y), Vector2(x - 2, y + 7), Color(0.75, 0.85, 1, 0.6 * rain), 1)
 	if amt.storm > 0: draw_rect(Rect2(Vector2.ZERO, Game.view), Color(0.05, 0.06, 0.2, 0.1 * amt.storm))
 	if flash > 0 and Game.set_.flash: draw_rect(Rect2(Vector2.ZERO, Game.view), Color(0.85, 0.9, 1, 0.35 * flash))
-	if amt.fog > 0:      # ziehende Nebelbänke; die Mitte bleibt klarer
+	if amt.fog > 0 and not World.fancy:      # mit Lichteffekten macht light_fx die Schwaden. Ziehende Nebelbänke; die Mitte bleibt klarer
 		for i in 14:
 			var q := Vector2(fposmod(pts[i].x * 1.3 + t * (5 + i % 4 * 3) - c.x * 0.6, vw + 160) - 80, fposmod(pts[i].y - c.y * 0.6, vh + 80) - 40)
 			for w in 3: draw_set_transform(q, 0, Vector2(1, 0.45)); draw_circle(Vector2.ZERO, 90 - w * 24, Color(0.82, 0.87, 0.95, 0.1 * amt.fog))

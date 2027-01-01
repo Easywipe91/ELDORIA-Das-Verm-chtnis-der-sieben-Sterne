@@ -291,9 +291,16 @@ func light(p: Vector2, c: Color, en: float, parent: Node2D, night := false) -> P
 		if parent is Prop and parent.type == "torch": l.texture_scale = 1.5; l.color = Color(1, 0.58, 0.24); l.energy = 1.5; l.shadow_enabled = true; torches.append(l)
 		if parent is Prop and parent.type == "lamp": l.texture_scale = 0.95; l.color = Color(1, 0.66, 0.32)
 		if parent is Player: l.texture_scale = 0.8; l.color = Color(0.7, 0.8, 1); l.energy = 0.34
-	parent.add_child(l)
+	parent.add_child(l); lichter.append(l)
 	if night: night_lights.append(l)
 	return l
+## Wie hell es an einer Stelle durch fremde Lichter schon ist. Kaels eigenes Licht nimmt sich dort zurück, sonst addiert sich alles zu Weiß.
+var lichter := []
+func licht_da(p: Vector2) -> float:
+	var s := 0.0; lichter = lichter.filter(func(l): return is_instance_valid(l))
+	for l in lichter:
+		if l.enabled and l.is_inside_tree() and l.get_parent() != player: s += l.energy / (RESERVE if fancy else 1.0) * pow(maxf(0, 1 - p.distance_to(l.get_parent().position + l.position) / (l.texture_scale * 115)), 2)
+	return s
 
 # --- Türen --------------------------------------------------------------------
 func _make_gate(dr: String, def: Array) -> void:
@@ -619,7 +626,7 @@ func _light_color() -> void:
 	if slow_t > 0: c = c.lerp(Color(0.6, 0.75, 1.1), 0.5)
 	if fancy: c = Color(c.r * RESERVE, c.g * RESERVE, c.b * RESERVE)
 	mod.color = c
-	for l in night_lights: l.enabled = n > 0.15; l.energy = n * (1.1 * RESERVE if fancy else 0.95)
+	for l in night_lights: l.enabled = n > 0.15; l.energy = n * (0.85 * RESERVE if fancy else 0.95) if l.get_parent() != player else n * (0.0 if player.lamp_l and player.lamp_l.enabled else 0.45) * (RESERVE if fancy else 1.0) * clampf(1 - licht_da(player.position) * 0.9, 0.2, 1)
 
 func _cam_target() -> Vector2:
 	var b := Vector2(size) * 16

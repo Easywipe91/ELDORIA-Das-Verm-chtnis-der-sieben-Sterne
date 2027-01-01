@@ -62,10 +62,10 @@ func tick(dt: float) -> void:
 	if id in ZAUBER:
 		spr.frame_coords.x = int(life * 15) % 6 if id != "bolt" else int(life * 24) % 6
 		if ZAUBER[id].size() < 3: spr.rotation = v.angle()
-		if schein == null and id != "earth": schein = world.light(Vector2(0, -z), Color(ZAUBER[id][1]), 0.6, self)
+		if schein == null and id != "earth": schein = world.light(position + Vector2(0, -z), Color(ZAUBER[id][1]), 0.6, self)
 	if spr.vframes == 3:
 		spr.frame_coords.x = int(life * 16) % 4
-		if schein == null: schein = world.light(Vector2(0, -z), Color(1, 0.85, 0.45) if id == "sarrow" else Color(0.45, 0.8, 1), 0.55, self)
+		if schein == null: schein = world.light(position + Vector2(0, -z), Color(1, 0.85, 0.45) if id == "sarrow" else Color(0.45, 0.8, 1), 0.55, self)
 	if id == "seed": spr.rotation += dt * 6
 	if id == "shadow" and mine:      # sucht den nächsten Gegner
 		var best = null

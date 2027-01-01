@@ -88,7 +88,7 @@ func run() -> void:
 	if a.has("--ton"): await ton_test()
 	if a.has("--lade"): await lade_test()
 	if a.has("--fuss"): fuss_liste()
-	if a.has("--neu"): wandel_test(); funde_test(); v26_test(); turm_test(); protokoll_test(); turm_kampf()
+	if a.has("--neu"): wandel_test(); funde_test(); v26_test(); turm_test(); protokoll_test(); turm_kampf(); licht_test()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -153,6 +153,14 @@ func run_cine() -> void:      # Szenen ganz ablaufen lassen und dabei weiterdrü
 	step(2); in_cine = false
 
 func tap(k: String) -> void: step(1, [k]); step(1)
+func licht_test() -> void:
+	arena_("aqualis", Vector2(160, 158)); Game.give("lantern"); Game.s.lamp = true; Game.s.clock = 23.0; step(5); var lz := []
+	for i in 12: M.enter("hainfurt" if i % 2 == 0 else "aqualis", Vector2(408, 440)); step(5); lz.append(W.player.get_children().filter(func(q): return q is PointLight2D).size())
+	print("    Lichter an Kael ", lz); ok(lz.max() <= 2, "Kaels Licht sammelt sich nicht an")
+	M.enter("aqualis", Vector2(392, 428)); Game.s.clock = 23.0; step(5); var hell := 0.0; for l in W.lichter: if is_instance_valid(l) and l.enabled: hell += l.energy / World.RESERVE * pow(maxf(0, 1 - W.player.position.distance_to(l.get_parent().position + l.position) / (l.texture_scale * 115)), 2)
+	print("    Helligkeit bei Kael ", hell, " ", W.id, W.player.position, " Uhr ", Game.s.clock, " fancy ", World.fancy, " ", W.lichter.size(), " Zustand ", M.dialog.open, M.fade_dir); ok(hell > 0.2 and hell < 1.3, "neben der Straßenlaterne nicht überstrahlt")
+	ok(W.weather.material.light_mode == CanvasItemMaterial.LIGHT_MODE_UNSHADED, "Nebel wird nicht angestrahlt"); Game.s.lamp = false; Game.s.inv.erase("lantern"); Game.s.clock = 12.0
+
 func arena_(map := "t_entry", pos := Vector2(160, 100)) -> Player:
 	M.fade_dir = 0; M.fade.color.a = 0; M.dialog.open = false; M.dialog.visible = false
 	Game.new_state()
@@ -1883,6 +1891,7 @@ func bilder() -> void:
 			elif x.begins_with("wetter:"): Game.force_weather = x.substr(7)
 			elif x == "allein" or x == "leer" or x.begins_with("szene:") or x.begins_with("rast") or x.begins_with("nach."): pass
 			elif x.begins_with("item:"): Game.give(x.substr(5)); Game.s.item = x.substr(5); Game.s.mp = 20.0; Game.s.max_mp = 20
+			elif x == "laterne": Game.give("lantern"); Game.s.lamp = true
 			elif x.begins_with("leben:"): Game.s.hp = int(x.substr(6))
 			else: Game.act(x)
 		M.enter(a[1], Vector2(float(a[2]) * 16 + 8, float(a[3]) * 16 + 12)); M.dialog.open = false; M.fade_dir = 0; M.fade.color.a = 0; W.player.inv = 0
@@ -2517,12 +2526,15 @@ func v26_test() -> void:
 				step(1)
 			ok(gut >= na - 3, "%s: Platz für Begegnungen (%d/%d)" % [k, gut, na])
 	var los := func(ka: String, ba: String) -> Begegnung:
-		var ap: Array = Game.maps[ka].start; arena_(ka, Vector2(ap[0] * 16 + 8, ap[1] * 16 + 12)); Game.s.flags["pro_done"] = true; Game.s.quests["main"] = -1; W.load_map(ka, W.player.position); Game.s.max_hp = 40; Game.s.hp = 40; W.weg_ = Begegnung.neu(W, ba); step(100); return W.weg_
+		var ap: Array = Game.maps[ka].start; arena_(ka, Vector2(ap[0] * 16 + 8, ap[1] * 16 + 12)); Game.s.flags["pro_done"] = true; Game.s.quests["main"] = -1; W.load_map(ka, W.player.position); Game.s.max_hp = 40; Game.s.hp = 40; W.weg_ = Begegnung.neu(W, ba)
+		for q in W.foes(): if not q.has_meta("weg"): q.free()      # fremde Gegner würden Kael sonst zufällig beim Reden treffen
+		step(100); return W.weg_
 	var bw: Begegnung = los.call("sahran", "ueberfall"); var c1: int = Game.s.coins; ok(bw.gegner.size() == 3, "Überfall: drei Räuber"); for q in bw.gegner.duplicate(): q.inv = 0; q.take(999, q.position + Vector2(5, 0), 0, "slash")
 	step(5); ok(bw.teil == 1, "Überfall: Räuber besiegt"); W.player.position = bw.wer.position + Vector2(0, 14); W.player.face = Vector2.UP; step(3); tap("interact"); step(3); while M.dialog.open: tap("interact")
 	step(3); ok(Game.s.coins > c1 and bw.teil == 99, "Überfall: Belohnung vom Händler (+%d)" % (Game.s.coins - c1))
 	bw = los.call("forest", "kind"); c1 = Game.s.coins; W.player.position = bw.wer.position + Vector2(0, 14); W.player.face = Vector2.UP; step(3); tap("interact"); step(3); while M.dialog.open: tap("interact")
-	step(3); ok(bw.teil == 1 and is_instance_valid(bw.kind_), "Kind kommt mit"); W.player.position = bw.ort + Vector2(0, 20); step(8); while M.dialog.open: tap("interact")
+	step(3); ok(bw.teil == 1 and is_instance_valid(bw.kind_), "Kind kommt mit"); W.player.position = bw.ort + Vector2(0, 20); step(8)
+	while M.dialog.open: tap("interact")
 	step(3); ok(Game.s.coins > c1 and bw.teil == 99, "Kind bei der Mutter (+%d)" % (Game.s.coins - c1))
 	bw = los.call("himmel", "stern"); c1 = Game.s.coins; step(80); ok(bw.teil == 2, "Sternschnuppe schlägt ein"); W.player.position = bw.ort; step(4); ok(bw.teil == 99 and Game.s.coins > c1, "Stern eingesammelt (+%d)" % (Game.s.coins - c1))
 	bw = los.call("himmel", "stern"); step(80); step(1500); ok(bw.teil == 99, "Stern erlischt")

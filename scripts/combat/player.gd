@@ -139,7 +139,7 @@ func tick(dt: float) -> void:
 func _lamp() -> void:
 	var on: bool = Game.s.lamp and has("lantern")
 	if on and lamp_l == null: lamp_l = world.light(position + Vector2(0, -10), Color(1, 0.8, 0.5), 0.9, self); lamp_l.texture_scale = 1.5 if World.fancy else 0.9; lamp_l.color = Color(1, 0.8, 0.5)
-	if lamp_l: lamp_l.enabled = on; lamp_l.energy = 0.95 * (1.0 if world.indoor else clampf(world.dark, 0.05, 1))
+	if lamp_l: lamp_l.enabled = on; lamp_l.energy = (0.95 if world.indoor else 1.0 * clampf(world.dark, 0.05, 1)) * (World.RESERVE if World.fancy else 1.0) * clampf(1 - world.licht_da(position) * 0.9, 0.2, 1)
 
 ## Gezeitenstiefel tragen, solange Magie da ist: zum Betreten braucht es etwas Vorrat, unterwegs zehrt jeder Schritt
 const NASS_MP := 2.0
