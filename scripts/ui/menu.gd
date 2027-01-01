@@ -32,6 +32,7 @@ var msg := ""
 var msg_t := 0.0
 var in_game := false
 var intro_i := 0
+var up: Update
 
 func open() -> bool: return not stack.is_empty()
 func top() -> Dictionary: return stack.back()
@@ -50,7 +51,7 @@ func rows() -> Array:
 		"title":
 			var r := []
 			if Game.last_slot() > 0: r.append(["continue", "continue"]); r.append(["load", "go:load"])
-			return r + [["new", "go:new"], ["settings", "go:settings"], ["controls", "go:controls"], ["credits", "go:credits"], ["quit", "quit"]]
+			return r + [["new", "go:new"], ["settings", "go:settings"], ["controls", "go:controls"], ["update", "update"], ["credits", "go:credits"], ["quit", "quit"]]
 		"pause": return [["resume", "resume"], ["inventory", "go:inv"], ["quests", "go:quests"], ["map", "go:map"], ["stats", "go:stats"], ["save", "go:save"], ["settings", "go:settings"], ["controls", "go:controls"], ["to_menu", "to_menu"]]
 		"choice": return [["end_a_t", "end:a", Game.t("seen") if Game.flag("seen_a") else ""], ["end_b_t", "end:b", Game.t("seen") if Game.flag("seen_b") else ""], ["not_yet", "resume"]]
 		"turm": return [["turm_start", "turm:start"], ["not_yet", "resume"]]
@@ -61,6 +62,11 @@ func rows() -> Array:
 			var r := []
 			for k in Game.maps: for e in Game.maps[k].ent: if e[0] == "boss" and (Game.flag("boss_" + e[1]) or Game.s.best.has(e[1])): r.append(["b_" + e[1], "replay:" + e[1], "%.1f s" % Game.s.best[e[1]] if Game.s.best.has(e[1]) else "-"])
 			return r
+		"update": match up.stand:
+			"neu": return [["up_laden" if Update.geht() else "up_seite", "up:lade"], ["up_spaeter", "up:weg"]]
+			"fertig": return [["up_start", "up:start"], ["up_spaeter", "up:weg"]]
+			"fehler": return [["up_nochmal", "up:suche"], ["up_spaeter", "up:weg"]]
+			_: return []
 		"over": return [["retry", "retry"], ["to_menu", "to_menu"]]
 		"shrine": return [["save", "go:save"], ["travel", "go:travel"], ["resume", "resume"]]
 		"travel":
@@ -174,6 +180,17 @@ func _do(a: String) -> void:
 		"resume": close()
 		"set": _change(p[1], 1)
 		"protokoll": Sfx.play("ok"); Protokoll.oeffnen()
+		"update":
+			if up == null: up = Update.new(); add_child(up)
+			if not up.stand in ["laedt", "fertig"]: up.suche()
+			push("update")
+		"up":
+			Sfx.play("ok"); top().i = 0
+			match p[1]:
+				"lade": up.lade()
+				"suche": up.suche()
+				"start": up.neustart()
+				"weg": pop()
 		"bind": Controls.capture = p[1]; Sfx.play("ok")
 		"bindreset": Controls.reset(); Sfx.play("ok")
 		"end": command.emit("end:" + p[1], 0)
@@ -244,7 +261,8 @@ func _draw() -> void:
 	var r := rows()
 	if not tp.s in ["title", "intro", "ending"]: draw_rect(full(), Color(0.03, 0.02, 0.08, 0.62))
 	match tp.s:
-		"title": _title(); _list(122, 98, 76, r, 7, 11)
+		"title": _title(); _list(122, 94, 76, r, 8, 10)
+		"update": _update(r)
 		"intro": _intro()
 		"ending": _ending(tp)
 		"choice":
@@ -279,6 +297,26 @@ func _draw() -> void:
 		panel(Rect2(160 - w / 2, 156, w, 18)); center(168, msg, GOLD)
 	if not tp.s in ["title", "intro", "over", "ending"] and msg_t <= 0: hint(8, 165, [["interact", "confirm"], ["dodge", "back"]] + ([["item", "drop"], ["aim", "sort"]] if tp.s == "inv" else []))
 
+func _update(r: Array) -> void:
+	panel(Rect2(40, 24, 240, 132)); center(40, Game.t("update"), GOLD)
+	center(54, "%s %s" % [Game.t("up_deine"), Update.version()], DIM)
+	var y := 72.0
+	match up.stand:
+		"sucht", "aktuell": center(88, Game.t("up_" + up.stand))
+		"neu":
+			center(68, "%s: %s" % [Game.t("up_neu"), up.info.version], GOLD); y = 82
+			var n = up.info.get("neu", {}); var l = n.get(["de", "en"][int(Game.set_.lang)], []) if n is Dictionary else []
+			for a in (l if l is Array else []).slice(0, 4): for z in wrapt("- " + str(a), 212).slice(0, 2): if y < 118: text(Vector2(54, y), z); y += 11
+			_list(72, 128, 176, r, 2, 12)
+		"laedt":
+			center(80, "%s … %d %%" % [Game.t("up_laedt"), int(up.anteil * 100)])
+			draw_rect(Rect2(70, 90, 180, 8), Color("140c2c")); draw_rect(Rect2(71, 91, 178 * up.anteil, 6), GOLD)
+			center(116, Game.t("up_sicher"), DIM)
+		_:
+			for z in wrapt(Game.t("up_fertig" if up.stand == "fertig" else up.grund), 212): center(y, z); y += 11
+			if up.stand == "fertig": center(y + 4, Game.t("up_sicher"), DIM)
+			_list(72, 128, 176, r, 2, 12)
+
 func _title() -> void:
 	draw_rect(full(), Color(0.04, 0.03, 0.14, 0.3))
 	for i in 7:
@@ -289,7 +327,7 @@ func _title() -> void:
 	draw_string(big, Vector2(roundf(160 - w / 2), 61), "ELDORIA", HORIZONTAL_ALIGNMENT_LEFT, -1, 56, Color("a06820"))
 	draw_string(big, Vector2(roundf(160 - w / 2), 60), "ELDORIA", HORIZONTAL_ALIGNMENT_LEFT, -1, 56, Color("ffdc78"))
 	center(74, Game.t("subtitle"), Color("d0e4ff"))
-	panel(Rect2(108, 84, 104, 86), 0.8)
+	panel(Rect2(94, 82, 132, 91), 0.8)
 	text(Vector2(284, 175), "v" + str(ProjectSettings.get_setting("application/config/version")), DIM)
 
 func _intro() -> void:

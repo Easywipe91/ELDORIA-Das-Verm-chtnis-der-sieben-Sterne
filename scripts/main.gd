@@ -17,6 +17,7 @@ var over_t := -1.0
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("070514"))
+	Update.aufraeumen()
 	world = World.new(); add_child(world)
 	var l := CanvasLayer.new(); l.layer = 2; add_child(l)
 	hud = Hud.new(); hud.world = world; l.add_child(hud)

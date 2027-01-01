@@ -101,3 +101,4 @@ for i,rid in enumerate(sorted(DACH)):
 exec(open("tools/inhalt_tempel.py").read());dump("lagen",LAGEN)
 exec(open("tools/inhalt_liebe.py").read(),{**globals(),"S":SC})
 exec(open("tools/inhalt_funde.py").read(),dict(globals()))
+exec(open("tools/inhalt_update.py").read())

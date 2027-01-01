@@ -55,6 +55,13 @@ func run() -> void:
 		arena_("p_sand", Vector2(56, 124)); for e in W.foes(): e.queue_free()
 		step(5); print("weg ", walk(Vector2i(2, 3)), ptile()); print("use ", use(Vector2i(2, 2)), " ", W.id)
 		for i in 20: step(10); print(W.id, W.player.position, W.player.state, " ", W.player.z, " steig ", W.player.steig, " ", M.dialog.open)
+	if a.has("--oup"): await up_test()
+	if a.has("--obild"):      # Titelbild und die Ansichten der Update-Seite
+		for z in ["titel", "neu", "laedt", "fertig", "fehler", "aktuell"]:
+			M.menu.stack = []; M.menu.push("title")
+			if z != "titel": M.menu.up = Update.new(); M.menu.add_child(M.menu.up); M.menu.up.stand = z; M.menu.up.anteil = 0.42; M.menu.up.grund = "up_ordner"; M.menu.up.info = {"version": "2.8.0", "neu": {"de": ["Vier Nebentempel mit eigener Idee", "Die Welt verändert sich nach jedem Tempel", "Ottokar wartet zu Hause auf dich"], "en": []}}; M.menu.push("update")
+			for i in 20: await get_tree().process_frame
+			await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("/tmp/up/%s.png" % z)
 	if a.has("--objekte"): objects_test()
 	if a.has("--hang"): hang_test()
 	if a.has("--ton"): await ton_test()
@@ -2287,6 +2294,17 @@ func hang_test() -> void:
 	ok(grob == 0, "keine Aussetzer (%d Stellen)" % grob)
 
 ## Misst, wie lange ein Kartenwechsel den Hauptfaden anhält (mit echter Grafik starten).
+## Update-Funktion gegen einen Server auf diesem Rechner: suchen, laden, prüfen, beschädigte Daten ablehnen
+func up_test() -> void:
+	for q in [["2.10.0", "2.9.3", true], ["2.7.0", "2.7.0", false], ["2.6.9", "2.7.0", false], ["3", "2.9", true]]: ok(Update.neuer(q[0], q[1]) == q[2], "%s neuer als %s: %s" % q)
+	var v := Update.version(); Update.probe = "/tmp/up/spiel/ELDORIA.exe"
+	for q in [["gut", "neu", "fertig"], ["gleich", "aktuell", ""], ["kaputt", "neu", "fehler"], ["unsinn", "fehler", ""], ["fehlt", "fehler", ""]]:
+		var u := Update.new(); add_child(u); Update.quelle = "http://127.0.0.1:8123/%s/" % q[0]; await u.suche(); ok(u.stand == q[1], "%s: %s %s" % [q[0], u.stand, u.grund])
+		if q[2] != "": await u.lade(); ok(u.stand == q[2], "%s geladen: %s %s, %d KB" % [q[0], u.stand, u.grund, u.geladen / 1000]); ok(FileAccess.file_exists(Update.neu_pfad()) == (q[2] == "fertig"), "Datei danach richtig")
+		if q[0] == "gut": ok(FileAccess.get_sha256(Update.neu_pfad()) == u.info.sha256, "Datei ist Byte für Byte die neue Exe"); print(Update.skript("C:/Spiele 100%/ELDORIA.neu", "C:/Spiele 100%/ELDORIA.exe"))
+		u.queue_free()
+	Update.aufraeumen(); ok(not FileAccess.file_exists(Update.neu_pfad()), "aufgeräumt")
+
 ## Jede Truhe mit Überraschung einmal öffnen: Text erscheint, Wirkung tritt ein, Fund ist da
 func funde_test() -> void:
 	print("Truhen mit Überraschung")
