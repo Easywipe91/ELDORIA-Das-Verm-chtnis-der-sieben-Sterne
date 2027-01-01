@@ -4,7 +4,9 @@ class_name Lage extends RefCounted
 
 static func key(w: World) -> String: return w.m.get("dz", "")
 static func wert(k: String) -> int: return int(Game.s.get("dz", {}).get(k, 0))
-static func jetzt(w: World) -> int: return int(Game.flag(w.m.wandel)) if w.m.has("wandel") else wert(key(w)) if key(w) != "" else 0
+static func jetzt(w: World) -> int:
+	if key(w) == "t" and Game.flag("boss_dorngar"): return 2      # Dorngar ist besiegt: Alle Wurzeln tragen zugleich
+	return int(Game.flag(w.m.wandel)) if w.m.has("wandel") else wert(key(w)) if key(w) != "" else 0
 static func raum(id: String, z: int) -> String: return "%s__%d" % [id, z] if Game.lagen.get(id, {}).has(str(z)) else id
 static func bild(w: World) -> String: return raum(w.id, jetzt(w))
 static func kacheln(w: World) -> Array: return Game.lagen.get(w.id, {}).get(str(jetzt(w)), w.m.tiles)

@@ -39,7 +39,7 @@ wenn("aqualis","flag:"+B,dk("segelboot",15,21),dk("segelboot",32,23),dk("segelbo
 # --- Glutheim: Die Essen brennen wieder ruhig, auf der Asche wächst es
 B="boss_ignar"
 welt("glutheim",B)
-wenn("glutheim","flag:"+B,dk("esse",27,11,1),dk("rauch",28,10,0,4),dk("rauch",14,4,0,4),dk("rauch",7,5,0,4),dk("rauch",22,4,0,4),dk("sprossen",5,15),dk("sprossen",11,15),dk("sprossen",9,9),dk("sprossen",29,16),dk("sprossen",19,18),dk("blumen1",3,17),dk("blumen1",25,14),dk("wimpel",17,10),dk("karren",24,9,1),dk("kohle",29,11,1),dk("marktstand",3,10,1),
+wenn("glutheim","flag:"+B,dk("esse",27,11,1),dk("rauch",28,10,0,4),dk("rauch",14,4,0,4),dk("rauch",7,5,0,4),dk("rauch",22,4,0,4),dk("sprossen",5,15),dk("sprossen",11,15),dk("sprossen",4,16),dk("sprossen",29,16),dk("sprossen",19,18),dk("blumen1",3,17),dk("blumen1",25,14),dk("wimpel",17,10),dk("karren",24,9,1),dk("kohle",29,11,1),dk("marktstand",3,10,1),
  les("wa_glut",13,18,"sprossen","!flag:nie",("Ein Holzschild im Beet: „Tomaten. Bitte nicht drauftreten. Auch nicht aus Versehen, Korb!“","A wooden sign in the bed: 'Tomatoes. Please don't step on them. Not by accident either, Korb!'")))
 # --- Oase: Das Wasser ist zurück
 B="boss_kharum"
@@ -79,6 +79,8 @@ M["otto"]={k:v for k,v in M["huette"].items() if k not in("ent","doors","tiles",
  ["npc","hedda",11,5],["npc","ottokar",7,5],
  les("ot_kiste",15,4,"","!flag:nie",("Eine Kiste voller Zettel. „Leer! Ottokar war hier.“ Hunderte. Er hat auf Vorrat geschrieben.","A crate full of notes. 'Empty! Ottokar was here.' Hundreds of them. He wrote them in advance.")),
  les("ot_wand",4,3,"","flag:ot_fertig",("An der Wand hängen acht Zettel, glatt gestrichen und gerahmt. Hedda hat sie nach Ländern sortiert.","Eight notes hang on the wall, smoothed out and framed. Hedda has sorted them by country."))])
+for e in M["muehlbach"]["ent"]:
+    if e[:4]==["beast","sheep",12,24]: e[2:4]=[19,23]      # dort steht jetzt das Haus
 M["muehlbach"].setdefault("inside",{})["10,24"]=["otto","!flag:nie"]
 def zahl(n): return ["flags:zettel_:%d"%n]
 npc("hedda","hedda",["Hedda","Hedda"],[

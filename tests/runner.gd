@@ -1533,9 +1533,11 @@ func vault_(i: int) -> void:
 func drueck(dr: String, bis: Callable, l := 300) -> void:
 	for i in l: if not bis.call(): step(1, [dr])
 	step(2)
+func halle_() -> void:
+	walk(Vector2i(1, 9)); step(60, ["left", "down"]); ok(absf(W.zwilling.position.x + W.player.position.x - 320) < 3, "in der Ecke wieder gleichauf"); walk(Vector2i(3, 9)); step(4); print("    Zwilling ", W.zwilling.position); drueck("up", func(): return W.solved or ptile().y < 2); ok(W.solved, "Spiegelrätsel in der Halle"); print("    ", W.player.position, W.zwilling.position)
 func opt1() -> void:
 	into("frostpfad", "cave_ice", "k_entry"); leave("n", "k_hall"); clear_room(); ok(W.zwilling != null and W.gates.e.closed, "Spiegelbild da, Osttür zu")
-	walk(Vector2i(1, 9)); step(60, ["left", "down"]); ok(absf(W.zwilling.position.x + W.player.position.x - 320) < 3, "in der Ecke wieder gleichauf"); walk(Vector2i(3, 9)); step(4); print("    Zwilling ", W.zwilling.position); drueck("up", func(): return W.solved or ptile().y < 2); ok(W.solved, "Spiegelrätsel in der Halle"); print("    ", W.player.position, W.zwilling.position)
+	halle_()
 	leave("w", "k_prism"); clear_room()
 	for t in [Vector2i(9, 2), Vector2i(9, 8), Vector2i(16, 8), Vector2i(16, 4)]: turn(t)
 	ok(W.solved, "Prismenrätsel"); use(ent("chest", "o1_ray")); use(ent("chest", "o1_key")); ok(Game.count("ray") == 1 and Game.count("vault_key") == 1, "Lichtstrahl und Schlüssel")
@@ -1672,7 +1674,7 @@ func quests_bot() -> void:
 	go("silberhafen"); talk_to("doran"); if Game.quest("love") != "2": talk_to("doran")
 	ok(Game.quest("love") == "2", "Doran antwortet"); go("winterfels"); talk_to("hilda"); ok(Game.quest("love") == "done", "Verlorene Liebe abgeschlossen")
 	# Kinder
-	go("frostpfad"); use(ent("cave", "cave_ice")); step(60); clear_room(); leave("n", "k_hall"); clear_room(); leave("e", "k_lake"); clear_room(); talk_to("kid1"); leave("w", "k_hall"); clear_room(); leave("w", "k_prism"); clear_room(); talk_to("kid2")
+	go("frostpfad"); use(ent("cave", "cave_ice")); step(60); clear_room(); leave("n", "k_hall"); clear_room(); halle_(); leave("e", "k_lake"); clear_room(); talk_to("kid1"); leave("w", "k_hall"); clear_room(); leave("w", "k_prism"); clear_room(); talk_to("kid2")
 	ok(Game.flag("kid1") and Game.flag("kid2"), "beide Kinder gefunden"); go("winterfels"); talk_to("nils"); ok(Game.quest("kids") == "done", "Verschwundene Kinder abgeschlossen")
 	# Angel, Karten, Fluch
 	go("aqualis"); talk_to("orlan"); talk_to("orlan"); ok(Game.count("gold_rod") == 1, "Goldene Angel"); talk_to("liora"); ok(Game.quest("treasure") == "0", "Liora gibt die erste Karte"); dig("dig1"); go("glutheim"); pick("map2"); go("silberhafen"); pick("map5")

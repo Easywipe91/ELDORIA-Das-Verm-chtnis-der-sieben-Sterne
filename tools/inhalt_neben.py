@@ -3,6 +3,9 @@
 #   Mine: Grubenbahn mit Weichen. Mondbrunnen: Es geht hinab, der Mond gibt den Schacht frei.
 def ohne_chest(rid,*k): return [e for e in M[rid]["ent"] if e[0]!="chest" or e[1] in k]
 
+# Waldtempel nach dem Sieg: jeder Weg offen
+for k_,v_ in LAGEN.items():
+    if k_.startswith("t_"): v_["2"]=["".join("." if "." in(a,b) else a for a,b in zip(x_,y_)) for x_,y_ in zip(M[k_]["tiles"],v_["1"])]
 # ================================================================ Kristallhöhle
 tx("sign_zwilling","Hier geht niemand allein. Geh du, so geht auch er. Steht ihr beide richtig, öffnet sich das Eis.","No one walks alone here. Where you go, he goes too. When both of you stand right, the ice will open.")
 tx("sign_zwilling2","Er stößt an Dinge, an die du nicht stößt. Das ist sein Pech und dein Glück.","He bumps into things you don't. That's his bad luck and your good fortune.")
@@ -75,7 +78,7 @@ R_("n_hall",[2,2],"""
 #gggggggggggggggggg#
 #..................#
 #..................#
-#########..#########""",[["lore","lore",9,8,{"0":[[9,8],[9,5],[4,5]],"1":[[9,8],[9,6],[15,6],[15,5]],"2":[[9,8],[9,3]]},"n",[[13,6],[9,4]]],["hebel","hn",6,8,"hebel","n",[[0,""],[1,""],[2,""]],"hebel_klemmt"],["sign","sign_lore",12,8],["enemy","raider",15,9],["vault","o3_vault",3,9,"artifact",1]],{"s":["n_entry","open"],"w":["n_belt","open"],"e":["n_crack","open"],"n":["n_boss","boss"]},start=[9,9])
+#########..#########""",[["lore","lore",9,8,{"0":[[9,8],[9,5],[4,5]],"1":[[9,8],[9,6],[15,6],[15,5]],"2":[[9,8],[9,3]]},"n",[[13,6],[9,4]]],["hebel","hn",6,8,"hebel","n",[[0,""],[1,""],[2,""]],"hebel_klemmt"],["sign","sign_lore",12,8],["enemy","raider",15,9],["vault","o3_vault",3,9,"artifact",1]],{"s":["n_entry","open"],"w":["n_belt","open"],"e":["n_crack","open"],"n":["n_boss","boss"]},start=[9,9],dark="a8988c")
 
 # ================================================================ Mondbrunnen
 tx("sign_schacht","Der Brunnen hat keinen Boden. Nur einen Mond. Dreh ihn, dann lässt er dich hinab.","The well has no bottom. Only a moon. Turn it, and it will let you down.")

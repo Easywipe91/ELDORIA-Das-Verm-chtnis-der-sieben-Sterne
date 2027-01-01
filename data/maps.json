@@ -5144,14 +5144,14 @@
    [
     "wenn",
     "",
-    9,
-    9,
+    4,
+    16,
     "flag:boss_ignar",
     [
      "deco",
      "sprossen",
-     9,
-     9,
+     4,
+     16,
      0,
      1
     ]
@@ -13052,7 +13052,7 @@
   "pal": "mine",
   "music": "mine",
   "spike": "rockspike",
-  "dark": "80746c",
+  "dark": "a8988c",
   "beam": "ffc890",
   "torch": 1.0,
   "amb": "amb_cave",
@@ -14707,8 +14707,8 @@
    [
     "beast",
     "sheep",
-    12,
-    24
+    19,
+    23
    ],
    [
     "beast",

@@ -31,7 +31,7 @@ var foot := {}                   # Breite der Standflächen je Bild
 var hand: Array = []             # Handpositionen je Blickrichtung und Bild
 var flag_n := 0                 # zählt jede Änderung, damit Karten nur dann nachsehen
 ## Bildzahl mehrteiliger Weltobjekte
-const sheets := {"hebel": 4, "bluete": 2, "fahne": 4, "seelenspiegel": 2, "gussform": 3, "sterntor": 3, "portal": 3, "altar": 2, "bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
+const sheets := {"campfire": 4, "windrad": 4, "hebel": 4, "bluete": 2, "fahne": 4, "seelenspiegel": 2, "gussform": 3, "sterntor": 3, "portal": 3, "altar": 2, "bell": 2, "songstone": 2, "lantern": 2, "seedlight": 3, "lever": 2, "kaefig": 2, "mural": 1}
 
 func _ready() -> void:
 	for n in ["lang", "items", "weapons", "enemies", "quests", "maps", "npcs", "shops", "icons", "secrets", "scenes", "steps", "swap", "foot", "hand", "lagen", "funde"]:
