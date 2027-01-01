@@ -1,6 +1,6 @@
-# Entwicklungsstand 2.8.2
+# Entwicklungsstand 2.8.3
 
-**Nach 2.8.2 (noch nicht veröffentlicht):** Nachtlicht begrenzt: Kaels Schein und Laterne nehmen sich neben anderen Lichtern zurück (`licht_da`), Laternen und Glühen nachts schwächer. Nebel wird nicht mehr angestrahlt und kommt als weiche Schwaden aus `light_fx.gd`. Zauberlichter sitzen am Geschoss.
+**2.8.3:** Nachtlicht begrenzt: Kaels Schein und Laterne nehmen sich neben anderen Lichtern zurück (`licht_da`), Laternen und Glühen nachts schwächer. Nebel wird nicht mehr angestrahlt und kommt als weiche Schwaden aus `light_fx.gd`. Zauberlichter sitzen am Geschoss.
 
 **2.8.2:** Enten schwimmen und gehen an Land (`critter.gd`), steckten im Wasser fest. Übriges Eisfeld im aufgetauten See von Winterfels entfernt. Prüfung „Tiere bewegen sich“ für alle Karten in `--neu`.
 
