@@ -5604,14 +5604,14 @@
     "leiter",
     2,
     2,
-    "p_hall:3:6:s"
+    "p_hall:2:4:s"
    ],
    [
     "leiter",
     "leiter",
     17,
     2,
-    "p_hall:16:6:s"
+    "p_hall:17:4:s"
    ],
    [
     "chest",
@@ -6037,8 +6037,8 @@
    [
     "leiter",
     "leiter",
-    17,
-    7,
+    1,
+    4,
     "p_entry:13:7:s"
    ],
    [

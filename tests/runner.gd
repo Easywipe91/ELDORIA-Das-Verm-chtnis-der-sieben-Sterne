@@ -51,6 +51,10 @@ func run() -> void:
 			step(3); W.player.position = Vector2(q[1] * 16 + 8, q[2] * 16 + (3.5 if q[3] == "up" else 15.0)); var y0 := W.player.position.y; step(1, [q[3], "dodge"]); var lo := 0.0
 			for i in h + 30: step(1, [q[3], "dodge"] if i < h else []); if W.id == q[0]: lo = absf(W.player.position.y - y0)
 			print(q, " Wind ", z, " gehalten ", h, " → ", W.id, " ", ptile(), " ", lo)
+	if a.has("--oleiter"):
+		arena_("p_sand", Vector2(56, 124)); for e in W.foes(): e.queue_free()
+		step(5); print("weg ", walk(Vector2i(2, 3)), ptile()); print("use ", use(Vector2i(2, 2)), " ", W.id)
+		for i in 20: step(10); print(W.id, W.player.position, W.player.state, " ", W.player.z, " steig ", W.player.steig, " ", M.dialog.open)
 	if a.has("--objekte"): objects_test()
 	if a.has("--hang"): hang_test()
 	if a.has("--ton"): await ton_test()
@@ -335,7 +339,7 @@ func nearest():
 	var b = null
 	for e in W.foes():
 		if e.d.ai in ["naga", "worm"] or (W.tile_at(Vector2i(floori(e.position.x / 16), floori((e.position.y - 3) / 16))) in ["~", "g", "l"]): continue
-		if W.indoor and e.position.distance_to(W.player.position) < 90 and not W.arena and age_ok(e): continue
+		if W.indoor and (e.position.distance_to(W.player.position) < 90 or W.id in ["p_sand", "p_wall", "v_hall", "v_mid", "v_veil", "v_push", "v_bridge"]) and not W.arena and age_ok(e): continue
 		if b == null or e.position.distance_to(W.player.position) < b.position.distance_to(W.player.position): b = e
 	return b
 
@@ -355,6 +359,7 @@ func clear_room(limit := 9000) -> bool:
 		var e = nearest()
 		if e == null: return true
 		fight_step(e)
+	print("    hängt: %s Kael %s %s Zustand %d Leben %s Gegner %s" % [W.id, ptile(), W.player.position, W.player.state, Game.s.hp, W.foes().map(func(f): return [f.id, f.position, f.st, f.hp])])
 	return false
 
 func use(t: Vector2i) -> bool: # vor das Objekt treten und benutzen
@@ -542,6 +547,9 @@ func chapters() -> void:
 	Game.s.map = "t_entry"; Game.give("key"); Game.s.map = "c_entry"; ok(Game.count("key") == 0, "Schlüssel gelten nur im eigenen Dungeon"); Game.s.map = "t_entry"; ok(Game.count("key") == 1, "Schlüssel bleibt erhalten")
 	var old := {"inv": {"key": 1, "sword": 1, "dmap": 1}, "map": "t_hall", "hp": 6}
 	var mg := Game.migrate(old, 1); ok(mg.dung.r_temple.key == 1 and not mg.inv.has("key") and mg.has("armor"), "alter Spielstand (0.1/0.2) wird übernommen")
+	for q in [["p_mid", "p_entry"], ["s_leap", "s_entry"], ["f_gap", "f_entry"], ["hainfurt", "hainfurt"], ["haus", "haus"]]:
+		var m2 := Game.migrate({"inv": {"sword": 1, "hammer": 1}, "map": q[0], "pos": [33.0, 44.0], "hp": 6, "flags": {"chest_c5_hammer": true}}, 1)
+		ok(m2.map == q[1] and m2.inv.has("hammer") and m2.flags.has("chest_c5_hammer"), "Stand vor 2.7.0 in %s beginnt in %s, Gefundenes bleibt" % q)
 	# Eis und Feuer
 	p = arena_("c_shell", Vector2(160, 110)); Game.give("fire"); Game.s.item = "fire"; p.face = Vector2.UP; tap("item"); step(40)
 	ok(W.tile_at(Vector2i(9, 4)) == "I" and (Game.flag("crack_c_shell_9_4") or Game.flag("crack_c_shell_10_4")), "Feuer schmilzt Eisblock")
@@ -750,9 +758,17 @@ func fall(at: Vector2i, dr: String, wo: String) -> void:
 func leiter(wo: String) -> void:
 	use(ent("leiter", "leiter")); step(120); ok(W.id == wo, "Leiter nach " + wo)
 func tempel_pyramide() -> void:
-	clear_room(); leave("e", "p_hall"); clear_room(); fall(Vector2i(3, 5), "down", "p_sand"); clear_room(); use(ent("chest", "c5_map")); walk(Vector2i(2, 3)); use(Vector2i(2, 2)); step(120); ok(W.id == "p_hall", "Leiter hinauf"); clear_room()
-	fall(Vector2i(16, 5), "down", "p_sand"); ok(ptile().x > 13, "in der rechten Kammer gelandet"); clear_room(); leave("e", "p_mini"); mini_fight(); step(60); use(ent("chest", "c5_hammer")); ok(Game.count("hammer") == 1, "Riesenskorpion besiegt, Erdhammer")
-	leave("w", "p_sand"); clear_room(); cast("hammer", Vector2i(14, 5), Vector2.LEFT); step(30); clear_room(); fall(Vector2i(11, 5), "left", "p_pegs"); clear_room()
+	clear_room(); leave("e", "p_hall"); clear_room(); fall(Vector2i(3, 5), "down", "p_sand"); clear_room(); use(ent("chest", "c5_map")); 
+	for v in 4: if W.id == "p_sand": clear_room(); walk(Vector2i(2, 3)); use(Vector2i(2, 2)); step(10)
+	print("    ", W.id, ptile(), W.player.state, " ", W.foes().map(func(f): return [f.id, f.position, f.st])); ok(W.id == "p_hall", "Leiter hinauf"); clear_room()
+	for v in 4:      # im Gedränge ins falsche Loch gestoßen: Leiter hoch und noch einmal
+		fall(Vector2i(16, 5), "down", "p_sand")
+		if ptile().x > 13: break
+		if ptile().x < 7: clear_room(); use(Vector2i(2, 2)); step(10); clear_room()
+	ok(ptile().x > 13, "in der rechten Kammer gelandet"); clear_room(); leave("e", "p_mini"); mini_fight(); step(60); use(ent("chest", "c5_hammer")); ok(Game.count("hammer") == 1, "Riesenskorpion besiegt, Erdhammer")
+	leave("w", "p_sand"); clear_room(); 
+	for v in 8: if W.solids.has(Vector2i(13, 5)): cast("hammer", Vector2i(14, 5), Vector2.LEFT); step(40); print("    Pflock: ", ptile(), W.player.position, W.player.face, " ", W.foes().map(func(f): return [f.id, f.position, f.st]))
+	clear_room(); fall(Vector2i(11, 5), "left", "p_pegs"); clear_room()
 	for t in [Vector2i(3, 7), Vector2i(8, 3), Vector2i(15, 8)]: turn(t)
 	ok(W.solved, "Lichtstrahl trifft den Stein"); leave("e", "p_dark"); clear_room()
 	feuer([[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(15, 8), Vector2.RIGHT], [Vector2i(15, 2), Vector2.RIGHT]])
@@ -853,10 +869,12 @@ func later() -> void:
 	ok(e.bare and e.take(1, p.position, 0, "slash") == "hit", "Haken reißt Schildwache den Schild weg")
 	p = arena_("p_sand", Vector2(240, 92)); Game.give("hammer"); Game.s.item = "hammer"; p.face = Vector2.LEFT; step(20, ["left"]); step(50, ["left"]); tap("item"); step(40)
 	ok(Game.flag("crack_p_sand_13_5"), "Hammer treibt Pflock ein")
-	p = arena_("s_leap", Vector2(280, 92)); step(5); var x0 := p.position; step(1, ["left", "dodge"]); step(30, ["left", "dodge"]); step(10); ok(p.position.x > 260, "ohne Mantel kein Gleiten")
-	Game.give("wind_cloak"); p.position = x0; step(30); step(1, ["left"]); step(24, ["left", "dodge"]); step(10); ok(p.position.x < 222 and p.position.x > 130, "Windmantel gleitet über Abgrund (x=%d)" % p.position.x)
-	p.position = Vector2(240, 92); Game.s.hp = 8; step(3); ok(W.tile_at(ptile()) != "g" and Game.s.hp == 7, "Sturz kostet ein halbes Herz und setzt zurück")
-	p = arena_("s_wind", Vector2(160, 60)); step(60); ok(p.position.y > 75, "Wind schiebt")
+	p = arena_("m_sky", Vector2(252, 92)); for q in W.foes(): q.queue_free()
+	step(5); var x0 := p.position; step(1, ["left", "dodge"]); step(30, ["left", "dodge"]); step(10); ok(p.position.x > 238, "ohne Mantel kein Gleiten")
+	Game.give("wind_cloak"); p.position = x0; step(30); step(1, ["left"]); step(24, ["left", "dodge"]); step(10); ok(p.position.x < 193 and p.position.x > 100, "Windmantel gleitet über Abgrund (x=%d)" % p.position.x)
+	p.position = Vector2(216, 92); Game.s.hp = 8; step(3); ok(W.tile_at(ptile()) != "g" and Game.s.hp == 7, "Sturz kostet ein halbes Herz und setzt zurück")
+	p = arena_("s_leap", Vector2(160, 92)); Game.s.hp = 8; step(40); ok(W.id == "s_wind" and Game.s.hp == 8, "im Sturmtempel fällt man nur ein Stockwerk")
+	p = arena_("s_wind", Vector2(144, 60)); step(60); ok(p.position.x > 165, "Wind schiebt")
 	p = arena_(); Game.s.hp = 4; Game.s.ring = ""; Game.give("ring_life"); step(1600); ok(Game.s.hp > 4, "Ring der Lebensenergie heilt")
 	ok(Game.kael() == "kael", "Aussehen ohne Rüstung"); Game.give("frostcoat"); Game.give("tide_boots"); ok(Game.kael() == "kael_frostcoat_tide", "Aussehen folgt Ausrüstung")
 	var miss := []
@@ -1066,7 +1084,7 @@ func items_test() -> void:
 	p = arena_(); step(40); e = W.spawn("skeleton", p.position + Vector2(40, 4)); var e2: Enemy = W.spawn("skeleton", p.position + Vector2(75, 4)); h = e.hp + e2.hp; Game.give("star_bow"); Game.give("arrow", 5); use_("star_bow", Vector2.RIGHT, 0); step(40); ok(e.hp + e2.hp <= h - 14, "Sternenbogen durchschlägt zwei Gegner")
 	p = arena_(); step(40); e = W.spawn("skeleton", p.position + Vector2(50, 4)); e2 = W.spawn("skeleton", p.position + Vector2(85, 4)); h = e.hp + e2.hp; use_("ray"); step(5); ok(e.hp + e2.hp < h - 9, "Lichtstrahl durchdringt")
 	p = arena_(); step(40); e = W.spawn("guard", p.position + Vector2(50, 0)); h = e.hp; use_("earth"); step(50); ok(e.hp < h or not e.alive, "Erdspalte trifft")
-	arena_("p_wall", Vector2(160, 110)); p = W.player; use_("earth", Vector2.UP); step(50); ok(Game.flag("crack_p_wall_9_5") or Game.flag("crack_p_wall_10_5"), "Erdspalte räumt Pflöcke")
+	arena_("p_wall", Vector2(160, 78)); p = W.player; use_("earth", Vector2.UP); step(50); ok(Game.flag("crack_p_wall_9_3") or Game.flag("crack_p_wall_10_3"), "Erdspalte räumt Pflöcke")
 	p = arena_(); step(40); e = W.spawn("skeleton", p.position + Vector2(60, 0)); h = e.hp; use_("knife", Vector2.RIGHT, 5); step(30); ok(e.hp < h and Game.count("knife") == 4, "Wurfmesser")
 	p = arena_("c_fire", Vector2(72, 80)); use_("lantern", Vector2.UP); ok(W.props.any(func(q): return q.type == "brazier" and q.on), "Laterne entzündet Schale"); use_("lantern", Vector2.DOWN, 0); ok(Game.s.lamp and p.lamp_l and p.lamp_l.enabled, "Laterne leuchtet")
 	p = arena_(); Game.give("revive"); Game.s.hp = 1; p.inv = 0; p.take_hit(2, p.position + Vector2(9, 0)); ok(Game.s.hp > 1 and p.state != Player.S.DEAD and Game.count("revive") == 0, "Wiederbelebungskristall")

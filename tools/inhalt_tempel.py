@@ -395,7 +395,7 @@ R_("p_sand",[2,1],"""
 #......#.....#.....#
 #......#.....#.....#
 #......#.....#.....#
-####################""",[["leiter","leiter",2,2,"p_hall:3:6:s"],["leiter","leiter",17,2,"p_hall:16:6:s"],["chest","c5_map",4,4,"dmap",1],["enemy","echse",5,3],["enemy","worm",11,8],["enemy","scorpion",16,4]],{"e":["p_mini","open"]},unten="p_pegs",loch=1,start=[3,7])
+####################""",[["leiter","leiter",2,2,"p_hall:2:4:s"],["leiter","leiter",17,2,"p_hall:17:4:s"],["chest","c5_map",4,4,"dmap",1],["enemy","echse",5,3],["enemy","worm",11,8],["enemy","scorpion",16,4]],{"e":["p_mini","open"]},unten="p_pegs",loch=1,start=[3,7])
 um("p_mini",[3,1],{"w":["p_sand","open"]})
 R_("p_pegs",[2,2],"""
 ####################
