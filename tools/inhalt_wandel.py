@@ -48,7 +48,7 @@ wenn("forest","flag:"+B,dk("blumen0",22,9),dk("blumen1",15,6),dk("blumen0",31,15
  les("wa_wald",37,10,"sprossen","!flag:nie",("Hier stand ein Dornengestrüpp. Jetzt wächst da eine Eiche. Sie ist zwei Blätter groß und sehr stolz.","There was a bramble here. Now an oak is growing. It is two leaves tall and very proud.")))
 # --- Winterfels: Die Zeit läuft wieder, es taut
 B="boss_aion"
-welt("winterfels",B,y16=(23,"~~~~~~"),y17=(21,"~~~~~~~~~"),y18=(22,"~~~~~~~~~"),y19=(21,"~~~~~~~~~"),y20=(22,"~~~~~~~"))
+welt("winterfels",B,y16=(23,"~~~~~~"),y17=(21,"~~~~~~~~~"),y18=(21,"~~~~~~~~~~"),y19=(21,"~~~~~~~~~"),y20=(22,"~~~~~~~"))
 wenn("winterfels","flag:"+B,dk("krokus",7,13),dk("krokus",25,10),dk("krokus",12,11),dk("krokus",29,15),dk("krokus",18,21),dk("krokus",13,18),dk("krokus",3,9),dk("krokus",26,21),dk("wimpel",16,19),dk("seerose",23,19),["beast","duck",27,18],["beast","duck",25,19],
  les("wa_schneemann",11,13,"schneemann","!flag:nie",("Der Schneemann schwitzt. Jemand hat ihm einen Sonnenhut aus Papier aufgesetzt.","The snowman is sweating. Someone has given him a paper sun hat."),("An seinem Bauch hängt ein Schild: „Komme im Winter wieder.“","A sign hangs on his belly: 'Back in winter.'")))
 # --- Aqualis: Boote, Seerosen, Händler

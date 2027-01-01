@@ -613,7 +613,7 @@ func _light_color() -> void:
 		for a in ents.get_children():
 			if a is Actor and a.spr and not a is Shot:
 				if a.cast_ == null: a.cast_ = cast(a.spr, a.position)
-				a.cast_.visible = a.visible and a.spr.visible; a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); if a.cast_.transform.x.x != a.spr.scale.x: a.cast_.transform.x = Vector2(a.spr.scale.x, 0); a.cast_.reset_physics_interpolation()
+				a.cast_.visible = a.visible and a.spr.visible and not (a is Critter and a.nass); a.cast_.frame = a.spr.frame; a.cast_.position = a.position + Vector2(a.z * 0.5, -2); if a.cast_.transform.x.x != a.spr.scale.x: a.cast_.transform.x = Vector2(a.spr.scale.x, 0); a.cast_.reset_physics_interpolation()
 			if a is Prop and a.type == "shrine": for q in a.get_children(): if q is PointLight2D: q.energy = (0.2 + n * 0.22) * RESERVE
 		for q in shad.get_children(): if q.has_meta("o") and not is_instance_valid(q.get_meta("o")): q.queue_free()
 	if slow_t > 0: c = c.lerp(Color(0.6, 0.75, 1.1), 0.5)

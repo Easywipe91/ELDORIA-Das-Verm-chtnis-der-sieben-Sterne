@@ -68,6 +68,16 @@ func run() -> void:
 	if a.has("--neu"): for k in ["aqualis", "hainfurt", "w_hall", "winterfels"]: arena_(k, Vector2(160, 158)); ok(W.glitzern == null or W.water == null or W.glitzern.get_index() > W.water.get_index(), "Glitzern liegt über dem Wasser: " + k)
 	if a.has("--neu"):
 		arena_("klippen", Vector2(160, 158)); ok(W.water != null and W.water.material != null and W.water.visible, "Wasser fließt durchgehend")
+		for k in Game.maps:      # kein Tier steckt fest, auch nicht nach den Tempeln
+			if not Game.maps[k].ent.any(func(q): return "beast" in str(q)): continue
+			arena_(k, Vector2(300, 236) if k == "sternwarte" else Vector2(160, 158)); for b in ["dorngar", "aion", "neryx", "ignar", "kharum", "zephar", "veyra"]: Game.set_flag("boss_" + b)
+			M.enter(k, W.player.position); var von := {}; var am := {}
+			for e in W.ents.get_children(): if e is Critter: von[e] = e.position; am[e] = 0.0
+			for i in 50:
+				step(30)
+				for e in von: if is_instance_valid(e): am[e] = maxf(am[e], e.position.distance_to(von[e]))
+			ok(am.values().all(func(w): return w > 2), "Tiere bewegen sich: " + k)
+			for e in von: if is_instance_valid(e) and (am[e] <= 2 or e.id == "duck"): print("    ", k, " ", e.id, " ", von[e], " ", snappedf(am[e], 0.1), " nass ", e.nass)
 		arena_("k_entry", Vector2(160, 158)); for e in W.foes(): e.queue_free()
 		step(3); W.player.position = Vector2(160, 172); W.player.inv = 0; W.player.state = Player.S.HURT; W.player.position.y = 177; W._check_exit(); ok(W.id == "k_entry" and W.player.position.y < 175, "Treffer wirft Kael nicht zur Tür hinaus")
 	if a.has("--olore"):

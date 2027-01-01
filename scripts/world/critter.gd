@@ -16,6 +16,33 @@ func _init(i: String) -> void:
 	id = i; kind = 1; hw = 5; bh = 6
 	make_sprite(i, SHEETS[i][0]); base_y = spr.offset.y; shadow = SHEETS[i][1]
 
+# --- Enten schwimmen und watscheln: Wasser und freies Land sind für sie gleich gut
+var nass := false
+var welle := 0.0
+func _wasser(tl: Vector2i) -> bool: return world.tile_at(tl) == "~" and not world.ice.has(tl) and not world.solids.has(tl)
+func move(d: Vector2) -> bool:
+	if id != "duck": return super(d)
+	var hit := false
+	for st in [Vector2(d.x, 0), Vector2(0, d.y)]:
+		if st == Vector2.ZERO: continue
+		if _frei(position + st) or not _frei(position): position += st      # steht sie schon fest, darf sie heraus
+		else: hit = true
+	return hit
+func _frei(q: Vector2) -> bool:
+	for x in [q.x - hw, q.x + hw - 0.01]: for y in [q.y - bh, q.y - 0.01]:
+		var tl := Vector2i(floori(x / 16), floori(y / 16))
+		if not _wasser(tl) and world.blocked(tl, 1): return false
+	return true
+func _schwimmen(dt: float, moving: bool) -> void:
+	var n := _wasser(Vector2i(floori(position.x / 16), floori((position.y - 3) / 16)))
+	if n != nass:      # im Wasser: Füße weg, kein Schatten
+		nass = n; var g := spr.texture.get_size(); spr.region_enabled = nass; spr.region_rect = Rect2(0, 0, g.x, g.y - 4); shadow = 0.0 if nass else float(SHEETS[id][1]); queue_redraw()
+		if is_instance_valid(cast_): cast_.visible = not nass
+	if not nass: spr.offset.y = base_y; return
+	spr.offset.y = base_y + 2 + roundf(sin(an * 2.2) * 0.6); spr.frame = 2 if fmod(an, 9) > 8.2 and not moving else 0
+	welle -= dt
+	if welle <= 0: welle = 0.5 if moving else 2.2; world.fx("ripple", position + Vector2(0, -2))
+
 ## Bereit zum Streicheln? Schafe, die noch gehütet werden müssen, haben gerade keine Ruhe dafür.
 func can_pet() -> bool: return happy <= 0 and not (world.m.has("herd") and id in ["sheep", "goat"] and not safe and Game.flag("m_hirt"))
 func pet() -> void:
@@ -55,4 +82,5 @@ func tick(dt: float) -> void:
 	if safe and home.distance_to(position) > 20: home = position
 	var moving := position.distance_to(was) > 0.05
 	spr.frame = 1 + int(an * (9 if sp > 30 else 5)) % (4 if id == "cat" else 2) if moving else (3 if id in ["sheep", "goat"] and fmod(an, 4) > 2 else 0)
+	if id == "duck": _schwimmen(dt, moving)
 	if absf(dir.x) > 0.1: spr.scale.x = signf(dir.x)
