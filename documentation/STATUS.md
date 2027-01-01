@@ -1,6 +1,6 @@
-# Entwicklungsstand 2.8.1
+# Entwicklungsstand 2.8.2
 
-**Nach 2.8.1 (noch nicht veröffentlicht):** Enten schwimmen und gehen an Land (`critter.gd`), steckten im Wasser fest. Übriges Eisfeld im aufgetauten See von Winterfels entfernt. Prüfung „Tiere bewegen sich“ für alle Karten in `--neu`.
+**2.8.2:** Enten schwimmen und gehen an Land (`critter.gd`), steckten im Wasser fest. Übriges Eisfeld im aufgetauten See von Winterfels entfernt. Prüfung „Tiere bewegen sich“ für alle Karten in `--neu`.
 
 **2.8.1:** Wasser und Lava fließen durchgehend (Shader `FLUSS` in `world.gd`: beide gemalten Bilder verbogen und örtlich überblendet; ohne Effekte weiter der alte Zweitakt). Zäune mit passenden Stücken für Seiten und Ecken (`zaun.png`, Bitmaske nach Nachbarn). Kobold mit Wurfbewegung, Ball startet an der Hand. Alle Karten und Räume auf falsch platzierte Bilder geprüft (`tools/pruefe_sprites.py`, Korrekturen in `tools/inhalt_wandel.py`: `korr`, `rueck`, `sicht`). Die Esse in Glutheim zeigte alle vier Einzelbilder nebeneinander. Ein Treffer wirft Kael nicht mehr durch eine Tür aus dem Raum.
 
