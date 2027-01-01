@@ -56,6 +56,9 @@ func run() -> void:
 		step(5); print("weg ", walk(Vector2i(2, 3)), ptile()); print("use ", use(Vector2i(2, 2)), " ", W.id)
 		for i in 20: step(10); print(W.id, W.player.position, W.player.state, " ", W.player.z, " steig ", W.player.steig, " ", M.dialog.open)
 	if a.has("--oup"): await up_test()
+	if a.has("--oecht"):      # echtes Update von GitHub: aus der alten Exe (ALT) muss Byte für Byte die neue werden
+		Update.probe = OS.get_environment("ALT"); Update.proxy = OS.get_environment("PX"); var u := Update.new(); add_child(u); await u.suche(); print("    ", u.stand, " ", u.info.get("version", "")); await u.lade()
+		ok(u.stand == "fertig" and FileAccess.get_sha256(Update.neu_pfad()) == u.info.sha256, "echtes Update: %s %s, %d MB geladen" % [u.stand, u.grund, u.geladen / 1000000])
 	if a.has("--obild"):      # Titelbild und die Ansichten der Update-Seite
 		for z in ["titel", "neu", "laedt", "fertig", "fehler", "aktuell"]:
 			M.menu.stack = []; M.menu.push("title")

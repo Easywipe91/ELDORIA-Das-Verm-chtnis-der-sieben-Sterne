@@ -1,4 +1,4 @@
-# Entwicklungsstand 2.5.1
+# Entwicklungsstand 2.8.0
 
 **2.8.0:** Sieben Orte verändern sich nach ihrem Tempel (`tools/inhalt_wandel.py`, Bilder `<karte>__1` mit `aufleben` in `tools/stil2/karten.py`, Objekte `wenn`), in Hainfurt sammeln sich sieben Andenken. Ottokar und Hedda in Mühlbach, Abschluss nach allen acht Zetteln (`ot_ende`). Vier Nebentempel neu (`tools/inhalt_neben.py`): Kristallhöhle mit Spiegelbild (`zwilling.gd`), Königsgrab mit Wächterstatuen (`waechter.gd`), Mine mit Grubenbahn (`lore.gd`), Mondbrunnen senkrecht. Turm der Prüfung unverändert. Spielstandfassung 3: Wer in einem dieser vier Tempel gespeichert hat, beginnt am Eingang. Berichtigt: Wasserglitzern lag unter dem Wasserbild, Schild in der Schräge war gespiegelt. Update-Funktion mit eigener Zertifikatsliste.
 
