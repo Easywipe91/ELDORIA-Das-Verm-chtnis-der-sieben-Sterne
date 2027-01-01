@@ -1,0 +1,45 @@
+{
+ "version": "2.9.0",
+ "neu": {
+  "de": [
+   "Andenken stehen jetzt im Regal bei dir zu Hause",
+   "Lagerkiste zu Hause und in acht weiteren Orten",
+   "Erledigtes hat im Inventar eine eigene Seite",
+   "Ein Balken zeigt, ob es weiter unten noch mehr gibt"
+  ],
+  "en": [
+   "Souvenirs now stand on a shelf in your home",
+   "Storage chest at home and in eight other places",
+   "Finished items have their own inventory page",
+   "A bar shows when there is more further down"
+  ]
+ },
+ "groesse": 188245848,
+ "stueck": 8388608,
+ "sha256": "021a195f8fe348b0657522d4c4c8b7183de9539b061ee36f5fa77594fb9aab32",
+ "teile": [
+  "6b894dbcb8958b972e6b195cd24327ce96ba4b5ff5f968082e1393766626e5e5",
+  "71bc97e425c269b98464a25e01432f1acf55c1ce4ada7ed19282231cf3b72d7a",
+  "de3c6b825f1f2bbcf6b13b37742260759e929ad3a44cba2026ee4a5f1c22d33e",
+  "13b28faf04a196c37e23c0916092513f99761842adde821c22dfb8ba4d941e8b",
+  "f5c7d94699ccab91abb4ef258435298cf8c0462248c3882c40063411596d12d1",
+  "5402efd7ea2bae6fee24d4be6140c5d1ab0de2e3c5b56d55c640cca64141b0a2",
+  "2b7d385c18b05fd7f8781d2d4c3986f6abf217801e3b221db0697c0e8665bc69",
+  "2a3c167393ffc8c1519446b92060639f9a7257a3ec6499d17359a16134014c31",
+  "d6b11bba9873180078de8933213a32984db02988c4ef3f3f57a18f032773ff5a",
+  "7163b7914eec23844e8f6483bd3ac8ae8cb1ae27227d7c61cabf2510d8573669",
+  "ee2df723a88cd1b897edeb04bd30176d857ddcaedbb797647da08a292e51a468",
+  "d882f52e00026c5be8e5b00ca5d4600e444365f79ccd5e816103ba79823174de",
+  "30458efbe07c38b6d42183976ec652682fb4b6b6889f95f621ba2fbebe9357b4",
+  "0bf12fc5f7007088730a3b940631c87565b4f6a72439e28c8fee7ea78f44d254",
+  "a8d3d2da0d872bb9d6000cf6e6e4d6336620c781a376c4b26cda7904341a721c",
+  "df947cd8a50efcc7cec4ea94a94d1c781dc5ed520e6b1972b74302e6139f5c01",
+  "48db9d4d1d6e88b3ad2214ebcfc1dd5c9d82e90e2b347b41751cd94c5a3d2006",
+  "0902b02ed096982fb767ea04061bb307bc1ac800a138629f359fe13c20230180",
+  "a8ef615eb5a93af8a294bf0a739534305bd26bd4edca10579ce7409a58de006d",
+  "2a7c70d8721717ebfe37d5ea89e84a65e7d4467cb7f6f485d755850c2bd2914f",
+  "cbe07ece226b2c4c756d10bd04169708040b6295ccbcce5bf3e2c20be8a8e740",
+  "b778a74d6bb19280bd42703793d6ce88401de660ddfb856faeef5ce6a9d9025d",
+  "2f1921684b809d68838fd340eb6e180c666eed38b30b2aee1ca13d58ffb75025"
+ ]
+}
