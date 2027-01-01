@@ -59,6 +59,7 @@ func _ready() -> void:
 		"moon": make("moonstone", 2)
 		"moonwall": make("moonwall", 4); solid = false; z_index = -1
 		"glass": make("glass")
+		"uhr": solid = false; z_index = -1; position.y -= 8; spr = Sprite2D.new(); add_child(spr); spr.texture = Game.tex("sprites/plate"); spr.visible = false
 		"hebel": make(args[0], int(Game.sheets.get(args[0], 2))); if args[0] in ["bluete", "seelenspiegel"]: world.light(position + Vector2(0, -14), Color(0.6, 1, 0.7) if args[0] == "bluete" else Color(0.75, 0.7, 1), 0.7, self)
 		"mirror": make("mirror"); world.light(position + Vector2(0, -20), Color(0.6, 0.8, 1), 0.7, self)
 		"altar": make("altar", 2); on = Game.flag(key); spr.frame = int(on)
@@ -111,6 +112,11 @@ func _ready() -> void:
 
 ## Glitzern auf Dingen, die es noch zu untersuchen gibt
 func _draw() -> void:
+	if type == "uhr":      # Zifferblatt im Boden, der Zeiger gleitet zur eingestellten Stunde
+		var s := Vector2(1, 0.72); draw_set_transform(Vector2(-8, -3), 0, s); draw_circle(Vector2.ZERO, 39, Color("2a1c10")); draw_circle(Vector2.ZERO, 37.5, Color("d8a840")); draw_circle(Vector2.ZERO, 32.5, Color("5a3c1c")); draw_circle(Vector2.ZERO, 31.5, Color("c4bca4"))
+		for i in 12: var v := Vector2.from_angle(i * TAU / 12); draw_line(v * (24 if i % 3 == 0 else 27.5), v * 30, Color("3c3450"), 3.0 if i % 3 == 0 else 1.4)
+		draw_line(Vector2.ZERO, Vector2.from_angle(zeiger) * 25, Color("241c38"), 4.4); draw_line(Vector2.ZERO, Vector2.from_angle(zeiger) * 23.5, Color("4858a8"), 2.4); draw_line(Vector2.ZERO, Vector2.from_angle(anim * 0.6) * 15, Color("a83848"), 1.4)
+		draw_circle(Vector2.ZERO, 4, Color("241c38")); draw_circle(Vector2.ZERO, 2.8, Color("f0c040")); return
 	if type == "barrel" and not world.indoor: draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.42)); draw_circle(Vector2.ZERO, 7.4, Color(0.08, 0.08, 0.2, 0.16)); draw_circle(Vector2.ZERO, 6.4, Color(0.08, 0.08, 0.2, 0.3)); return
 	if type != "clue" or Game.flag(key) or args.size() < 4: return
 	var u := fmod(anim, 1.6)
@@ -167,6 +173,7 @@ func tick(dt: float) -> void:
 	anim += dt
 	match type:
 		"shrine": spr.frame = int(anim * 2) % 2
+		"uhr": zeiger = lerp_angle(zeiger, [PI / 2, 0.0, PI, -PI / 2][Lage.jetzt(world) % 4], minf(1, dt * 4)); queue_redraw()
 		"grass": if brand >= 0: _brennen(dt)
 		"plate": spr.modulate = Color.WHITE if on else Color.WHITE * (1.15 + 0.3 * sin(anim * 3)); spr.modulate.a = 1
 		"veil": spr.frame = int(anim * 5) % 3; spr.modulate.a = 0.75 + 0.2 * sin(anim * 2)
@@ -225,6 +232,7 @@ func _brennen(dt: float) -> void:
 		if world.player.position.distance_to(position) < 9: world.player.take_hit(1, position, {"block": false, "el": "fire"})
 	if brand > 1.5: brand = -1; on = true; spr.frame = 1; spr.modulate = Color(0.45, 0.38, 0.36); get_node("f").queue_free(); get_node("l").queue_free()
 
+var zeiger := PI / 2
 var fort := false
 ## Verschwindet durch die Tür oder kommt heraus
 func geht() -> void:

@@ -85,7 +85,7 @@ func load_map(i: String, pos: Vector2) -> void:
 	Fx.skin = m.get("spike", "thorn")
 	size = Vector2i(tiles[0].length(), tiles.size())
 	freeze = 0; shake_ = 0; touched = false; full = true; beam = null
-	age = 0; solved = Game.flag("solved_" + id); arena = false; boss = null; push_t = 0
+	fund = null; age = 0; solved = Game.flag("solved_" + id); arena = false; boss = null; push_t = 0
 	Game.s.map = id; Game.s.pos = [pos.x, pos.y]; Game.s.visited[id] = true
 	mod = CanvasModulate.new(); add_child(mod)
 	var g := Sprite2D.new()
@@ -171,6 +171,7 @@ func _spawn_ent(e: Array) -> void:
 	var tl := Vector2i(int(e[2]), int(e[3]))
 	match e[0]:
 		"enemy":
+			if e.size() > 4 and not Game.check(e[4]): return
 			var nr := "%s:%d:%d" % [id, tl.x, tl.y]
 			var falle: bool = Game.enemies[e[1]].get("hazard", false)      # Zahnräder und Ähnliches zählen nicht
 			if not falle: feind_i += 1
@@ -313,6 +314,7 @@ func _watch() -> void:
 ## Begleiter passend zum Spielstand erscheinen oder verschwinden lassen
 func sync_mate() -> void:
 	var want := Game.mate()
+	if want != "" and props.any(func(p): return p.type == "npc" and p.key == "fr_" + want and not p.hidden_): want = ""      # steht hier schon selbst im Raum
 	if mate and mate.id == want: return
 	if mate: fx("poof", mate.position + Vector2(0, -8)); mate.queue_free(); mate = null
 	if want == "": return
@@ -408,6 +410,7 @@ func blocked(tl: Vector2i, kind: int, bare := false) -> bool:
 	if c in ["I", "P", "o", "c"]: return (not bare and solids.has(tl))
 	if c == "M" or c == "N": return (c == "M") == full or (not bare and solids.has(tl))
 	if c == "v": return kind < 2 and not (kind == 0 and player and player.shade > 0)
+	if c == "g" and kind == 0 and m.has("loch"): return false      # offene Löcher im Boden: hineintreten heißt fallen
 	if c in ["l", "g"] and (kind >= 2 or kind == 0 and player and player.airborne()): return false
 	if c in "bLFB" and kind >= 2: return false
 	if c in SOLID: return true
@@ -544,6 +547,7 @@ func tick(dt: float) -> void:
 	shake_ = maxf(0, shake_ - dt * 18)
 	if freeze > 0: freeze -= dt; _apply_cam(); return
 	age += dt
+	if fund and player.state != Player.S.GET: _fund()
 	if age > 0.25 and not warm.is_empty(): for q in warm: q.queue_free()
 	if age > 0.25: warm = []
 	Game.s.time += dt
@@ -591,7 +595,7 @@ func _light_color() -> void:
 		if theme == "snow": c *= Color(0.93, 0.96, 1.0)
 		c = c.lerp(c * Color(0.75, 0.8, 0.9), weather.rain)
 	if fancy:
-		if indoor: c = Color(m.get("dark", "808aad"))
+		if indoor: c = Color(stein())
 		elif n > 0: c = Color.WHITE.lerp(Color(0.4, 0.46, 0.8), n)
 		dark = n
 		shad.self_modulate = Color(1, 1, 1, 0.42 * (1 - n * 0.75) if not indoor else 0.3)
@@ -788,8 +792,24 @@ func _try_gate(dr: String) -> void:
 		"switch": Sfx.play("no"); talk.emit("", ["locked_gate"], [])
 		_: if gates[dr].closed: Sfx.play("no"); talk.emit("", [m.get("tortext", {}).get(dr, "locked_gate")], [])
 
+## Truhe mit Überraschung: erst hält Kael den Fund hoch, dann passiert der Rest
+var fund: Prop = null
+func _fund() -> void:
+	var p := fund; fund = null
+	var u: Dictionary = Game.funde[p.key]; var da := p.position + Vector2(0, 14)
+	for a in u.tu:
+		var q: PackedStringArray = a.split(":")
+		match q[0]:
+			"foe": for i in int(q[2]): var ort := near_free(da + Vector2.from_angle(PI * (i + 0.5) / int(q[2])) * 34); fx("poof", ort); var e := spawn(q[1], ort); e.face = Actor.four(player.position - ort); e.go("idle", 0.7)
+			"tier": for i in int(q[2]): var c := Critter.new(q[1]); c.world = self; c.position = near_free(da + Vector2(12 * i - 8, 10)); c.home = c.position; ents.add_child(c)
+			"heil": Game.heal(4); Game.s.mp = float(Game.s.max_mp); Sfx.play("heal")
+			"fx": for i in 7: fx(q[1], p.position + Vector2(randf_range(-22, 22), randf_range(-26, 2)))
+			"ton": Sfx.jingle(q[1])
+	talk.emit("", u.say, [])
+
 func _open_chest(p: Prop) -> void:
 	var it: String = p.args[0]
+	if Game.funde.has(p.key) and (it == "coin" or Game.room_for(it, int(p.args[1]))): fund = p
 	if it == "coin":
 		Game.give(it, int(p.args[1])); Game.set_flag("chest_" + p.key); p.on = true; p.spr.frame = 1; Sfx.play("chest"); Sfx.jingle("j_item"); player.hold_up(it); Game.toast.emit("+%d" % p.args[1]); return
 	if int(Game.items[it].stack) == 1 and Game.count(it) > 0:     # schon vorhanden (Neues Spiel +): Münzen statt Gegenstand
@@ -829,9 +849,12 @@ func _hunt(dt: float) -> void:
 	if hunt.t <= 0: hunt = {}; Sfx.play("no"); talk.emit("", ["race_lost"], [])
 
 ## Sperren, deren Bedingung nach einem Gespräch erfüllt ist, verschwinden sofort.
+## Grundfarbe des Raums; im Seelentempel drüben bei den Toten fahl und kalt
+func stein() -> String: return "588488" if id.begins_with("v_") and Lage.wert("v") == 1 else m.get("dark", "808aad")
+
 func refresh() -> void:
 	if cine == null: refresh_npcs()
-	if story and Game.flag_n != story_n:      # Hinweise erscheinen oder verschwinden mit der Geschichte
+	if Game.flag_n != story_n:      # Hinweise erscheinen oder verschwinden mit der Geschichte
 		story_n = Game.flag_n
 		for e in m.ent: if e[0] in ["clue", "portal"] or e[0] == "pick" and e.size() > 6 and not Game.flag("pick_" + e[1]):
 			var had := props.filter(func(q): return q.type == e[0] and q.key == e[1])
@@ -1123,7 +1146,7 @@ func enemy_died(e) -> void:
 ## Raum ist leer gekämpft: manche Räume merken sich das (öffnet Türen anderswo), dazu ein Zuruf
 func geraeumt() -> void:
 	if not m.has("clear_flag") or Game.flag(m.clear_flag): return
-	Game.set_flag(m.clear_flag); Sfx.jingle("j_secret"); update_gates()
+	Game.set_flag(m.clear_flag); Sfx.jingle("j_secret"); refresh(); update_gates()
 	if m.has("clear_ruf"): bark.emit(m.clear_ruf[0], m.clear_ruf[1])
 
 ## Arena: Wellen aus den Kartendaten
@@ -1247,7 +1270,7 @@ func solve() -> void:
 	solved = true
 	Game.set_flag("solved_" + id)
 	Sfx.jingle("j_secret")
-	_apply_solved(false)
+	_apply_solved(false); refresh()
 
 func _apply_solved(quiet: bool) -> void:
 	for dr in gates:

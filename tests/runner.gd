@@ -45,12 +45,18 @@ func run() -> void:
 	if a.has("--bilder"): await bilder()
 	if a.has("--reise"): story_mode = true; reise_test()
 	if a.has("--s"): shard_test()
+	if a.has("--owind"):
+		for q in [["s_leap", 9, 7, "up"], ["s_leap", 9, 2, "down"], ["s_mid", 9, 8, "up"], ["s_bridge", 9, 7, "up"]]: for z in 4: for h in [1, 24]:
+			arena_(q[0], Vector2(q[1] * 16 + 8, q[2] * 16 + 12)); Game.give("wind_cloak"); Game.s["dz"] = {"s": z}; for e in W.foes(): e.queue_free()
+			step(3); W.player.position = Vector2(q[1] * 16 + 8, q[2] * 16 + (3.5 if q[3] == "up" else 15.0)); var y0 := W.player.position.y; step(1, [q[3], "dodge"]); var lo := 0.0
+			for i in h + 30: step(1, [q[3], "dodge"] if i < h else []); if W.id == q[0]: lo = absf(W.player.position.y - y0)
+			print(q, " Wind ", z, " gehalten ", h, " → ", W.id, " ", ptile(), " ", lo)
 	if a.has("--objekte"): objects_test()
 	if a.has("--hang"): hang_test()
 	if a.has("--ton"): await ton_test()
 	if a.has("--lade"): await lade_test()
 	if a.has("--fuss"): fuss_liste()
-	if a.has("--neu"): v26_test(); turm_test(); protokoll_test(); turm_kampf()
+	if a.has("--neu"): funde_test(); v26_test(); turm_test(); protokoll_test(); turm_kampf()
 	if a.has("--atlas"): await atlas()
 	if a.has("--trailer"): await trailer()
 	if a.has("--glatt"): start_at(4); W.player.inv = 0; await glatt()
@@ -288,7 +294,7 @@ func systems() -> void:
 var astar := AStarGrid2D.new()
 func grid() -> void:
 	astar.region = Rect2i(Vector2i.ZERO, W.size); astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER; astar.update()
-	for y in W.size.y: for x in W.size.x: astar.set_point_solid(Vector2i(x, y), W.blocked(Vector2i(x, y), 0) or W.covered(Vector2i(x, y)))
+	for y in W.size.y: for x in W.size.x: astar.set_point_solid(Vector2i(x, y), W.blocked(Vector2i(x, y), 0) or W.tile_at(Vector2i(x, y)) == "g" or W.covered(Vector2i(x, y)))
 func ptile() -> Vector2i: return Vector2i(floori(W.player.position.x / 16), floori((W.player.position.y - 4) / 16))
 func keys_to(d: Vector2, tol := 2.0) -> Array:
 	var k := []
@@ -469,21 +475,7 @@ func playthrough() -> void:
 	ok(Game.buy(Game.shops.torben.rows[2]) and Game.buy(Game.shops.torben.rows[2]), "Bomben aus verdienten Münzen")
 	follow("main"); ok(temple_reached == "forest", "Kapitel 1: Vorgeschichte gespielt"); clear_room()
 	use(ent("sign", "sign_temple")); walk(Vector2i(36, 2)); step(25); ok(W.id == "t_entry", "Tempel betreten")
-	clear_room(); leave("n", "t_hall"); clear_room(); leave("w", "t_west")
-	use(ent("chest", "c_map")); push(ent("block", ""), 3); ok(W.solved, "Blockrätsel West"); leave("n", "t_nw"); clear_room()
-	push(Vector2i(7, 6), 3); push(Vector2i(12, 6), 3); ok(W.solved, "Doppelblock"); use(ent("chest", "c_compass")); ok(Game.count("compass") == 1, "Kompass")
-	leave("s", "t_west"); leave("e", "t_hall"); clear_room(); leave("e", "t_east"); clear_room(); step(30); use(ent("chest", "c_k1")); ok(Game.count("key") == 1, "Schlüssel 1")
-	leave("w", "t_hall"); clear_room(); leave("n", "t_mid"); ok(Game.count("key") == 0, "Schlüssel verbraucht"); clear_room(); leave("e", "t_e2"); clear_room()
-	push(Vector2i(10, 6), 3); ok(W.solved, "Blockrätsel Ost"); use(ent("chest", "c_k2")); ok(Game.count("key") == 1, "Schlüssel 2")
-	walk(Vector2i(17, 4)); Game.s.item = "bomb"; W.player.face = Vector2.UP; tap("item"); step(40, ["down"]); step(100)
-	use(ent("chest", "c_secret")); ok(Game.count("spin_scroll") == 1, "Geheimwand gesprengt, Wirbel gelernt")
-	leave("w", "t_mid"); clear_room(); leave("n", "t_mini"); mini_fight(); ok(Game.flag("mini_t_mini"), "Moosritter besiegt")
-	step(60); use(ent("chest", "c_bow")); use(ent("chest", "c_big")); ok(Game.count("lightbow") == 1 and Game.count("big_key") == 1, "Lichtbogen und Großer Schlüssel")
-	leave("w", "t_order"); clear_room()
-	for k in ["moon", "sun", "star"]:
-		walk(ent("crystal", k) + Vector2i(0, 1)); step(2, ["up"]); tap("attack"); step(25)
-	ok(W.solved, "Kristallrätsel"); use(ent("chest", "c_hp")); ok(Game.count("heart_piece") == 3, "Herzsplitter")
-	leave("e", "t_mini"); leave("n", "t_boss"); boss_fight(); ok(Game.flag("boss_dorngar") and Game.quest("main") == "2", "Dorngar besiegt")
+	tempel_wald()
 	ok(Game.count("seal_light") == 1 and Game.s.max_hp == 10, "Siegel und neues Herz")
 	step(90)
 	travel("hainfurt")
@@ -637,24 +629,7 @@ func chapter2() -> void:
 	print("    Münzen: %d, Eisen: %d, Kristalle: %d" % [Game.s.coins, Game.count("iron"), Game.count("magic_crystal")])
 	if Game.can_buy(Game.shops.borin.rows[0]) == "": Game.buy(Game.shops.borin.rows[0])
 	leave("s", "frostpfad"); clear_room(); walk(Vector2i(36, 2)); step(25); ok(W.id == "c_entry", "Chronostempel betreten")
-	clear_room(); leave("n", "c_hall"); clear_room(); leave("w", "c_ice")
-	for i in 6:
-		walk(Vector2i(5, 7)); face_push("right"); walk(Vector2i(13, 8)); face_push("up")
-		if W.solved: break
-		leave("e", "c_hall"); clear_room(); leave("w", "c_ice")
-	ok(W.solved, "Eisblock-Rätsel"); use(ent("chest", "c2_k1")); use(ent("chest", "c2_map"))
-	leave("e", "c_hall"); clear_room(); leave("e", "c_gear"); clear_room(); step(30); use(ent("chest", "c2_k2")); use(ent("chest", "c2_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
-	leave("w", "c_hall"); clear_room(); leave("n", "c_mid"); clear_room(); leave("e", "c_mini"); mini_fight(); step(60); use(ent("chest", "c2_fire")); ok(Game.count("fire") == 1, "Uhrwächter besiegt, Feuerstoß")
-	leave("w", "c_mid"); clear_room(); cast("fire", Vector2i(3, 5), Vector2.LEFT); leave("w", "c_fire")
-	for i in 6:
-		if W.solved: break
-		Game.s.mp = 20.0
-		for q in [Vector2i(14, 3), Vector2i(14, 7), Vector2i(5, 7), Vector2i(5, 3)]: cast("fire", q, Vector2.RIGHT if q.x > 9 else Vector2.LEFT)
-	ok(W.solved, "Feuerschalen-Rätsel"); use(ent("chest", "c2_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel")
-	leave("n", "c_clock"); clear_room()
-	for k in ["star", "moon", "sun"]: walk(ent("crystal", k) + Vector2i(0, 1)); step(2, ["up"]); tap("attack"); step(25)
-	ok(W.solved, "Uhrenrätsel"); use(ent("chest", "c2_hp")); use(ent("chest", "c2_ring"))
-	leave("s", "c_fire"); leave("e", "c_mid"); clear_room(); leave("n", "c_shell"); clear_room(); cast("fire", Vector2i(9, 6), Vector2.UP); cast("fire", Vector2i(10, 6), Vector2.UP)
+	tempel_chrono()
 	leave("n", "c_boss"); aion_fight(); ok(Game.flag("boss_aion") and Game.count("chrono") == 1 and Game.count("seal_time") == 1, "Aion besiegt, Chronokristall")
 	step(90)
 	travel("frostpfad"); clear_room()
@@ -695,6 +670,150 @@ func tempel_wasser() -> void:
 		eis(Vector2i(9, 6), Vector2.UP); walk(Vector2i(9, 1), 400)
 		if ptile().y < 2: break
 	leave("n", "w_boss"); neryx_fight(); ok(Game.flag("boss_neryx") and Game.count("tide_boots") == 1, "Neryx gerettet, Gezeitenstiefel")
+
+## Schalter benutzen, bis der Zustand stimmt (Hebel/Fahne) oder aus der Ferne treffen (Blüte)
+func dreh(k: String, z: int, at: Vector2i) -> void:
+	for i in 8:
+		if Lage.wert(k) == z: break
+		use(at); step(70)
+	ok(Lage.wert(k) == z, "%s steht auf %d (%s)" % [k, z, W.id])
+func bluete(z: int, at := Vector2i(-1, 0), dr := Vector2.ZERO) -> void:
+	for i in 8:
+		if Lage.wert("t") == z: break
+		if dr != Vector2.ZERO: Game.s.mp = 20.0; cast("lightbow", at, dr); step(90)
+		else: var b: Prop = W.props.filter(func(q): return q.type == "hebel")[0]; walk(b.tile + Vector2i(0, 1)); step(2, ["up"]); tap("attack"); step(90)
+	ok(Lage.wert("t") == z, "Blüte in %s: %d" % [W.id, z])
+func feuer(l: Array) -> void:
+	for i in 6:
+		if W.solved: break
+		for q in l: Game.s.mp = 20.0; cast("fire", q[0], q[1])
+func kristalle(l: Array) -> void:
+	for q in l: Game.s.mp = 20.0; cast("lightbow", q, Vector2.UP); step(30)
+
+func tempel_wald() -> void:
+	clear_room(); leave("n", "t_hall"); clear_room(); ok(W.tile_at(Vector2i(9, 2)) == "g", "Schlucht ohne Wurzeln"); leave("w", "t_west")
+	use(ent("chest", "c_map")); push(ent("block", ""), 3); ok(W.solved, "Blockrätsel West"); leave("n", "t_nw"); clear_room()
+	push(Vector2i(7, 6), 3); push(Vector2i(12, 6), 3); ok(W.solved, "Doppelblock"); use(ent("chest", "c_compass")); ok(Game.count("compass") == 1, "Kompass")
+	leave("s", "t_west"); leave("e", "t_hall"); clear_room(); leave("e", "t_east"); clear_room(); use(ent("chest", "c_secret")); ok(Game.count("spin_scroll") == 1, "Wirbel gelernt")
+	leave("w", "t_hall"); clear_room(); leave("w", "t_west"); leave("n", "t_nw"); clear_room(); bluete(1); leave("s", "t_west"); leave("e", "t_hall"); clear_room()
+	leave("n", "t_mid"); clear_room(); ok(W.tile_at(Vector2i(14, 5)) == "g", "Ostweg verdorrt"); bluete(0); leave("e", "t_e2"); clear_room(); push(Vector2i(10, 6), 3); ok(W.solved, "Blockrätsel Ost"); use(ent("chest", "c_e2"))
+	leave("n", "t_mini"); mini_fight(); ok(Game.flag("mini_t_mini"), "Moosritter besiegt")
+	step(60); use(ent("chest", "c_bow")); use(ent("chest", "c_big")); ok(Game.count("lightbow") == 1 and Game.count("big_key") == 1, "Lichtbogen und Großer Schlüssel")
+	leave("s", "t_e2"); clear_room(); leave("w", "t_mid"); clear_room(); bluete(1); leave("n", "t_order"); clear_room()
+	for k in ["moon", "sun", "star"]:
+		walk(ent("crystal", k) + Vector2i(0, 1)); step(2, ["up"]); tap("attack"); step(25)
+	ok(W.solved, "Kristallrätsel"); use(ent("chest", "c_hp")); ok(Game.count("heart_piece") == 3, "Herzsplitter")
+	bluete(0, Vector2i(14, 5), Vector2.UP); use(ent("chest", "c_iron"))
+	leave("n", "t_boss"); boss_fight(); ok(Game.flag("boss_dorngar") and Game.quest("main") == "2", "Dorngar besiegt")
+func tempel_chrono() -> void:
+	clear_room(); leave("n", "c_hall"); clear_room(); ok(W.gates.values().filter(func(g): return g.closed).size() == 3, "VI Uhr: drei Türen zu")
+	dreh("c", 1, Vector2i(15, 7)); leave("e", "c_gear"); clear_room(); use(ent("chest", "c2_compass")); leave("n", "c_mini"); mini_fight(); step(60); use(ent("chest", "c2_fire")); ok(Game.count("fire") == 1, "Uhrwächter besiegt, Feuerstoß")
+	leave("s", "c_gear"); clear_room(); leave("w", "c_hall"); clear_room(); dreh("c", 2, Vector2i(15, 7)); leave("w", "c_ice")
+	for i in 6:
+		walk(Vector2i(5, 7)); face_push("right"); walk(Vector2i(13, 8)); face_push("up")
+		if W.solved: break
+		leave("e", "c_hall"); clear_room(); leave("w", "c_ice")
+	ok(W.solved, "Eisblock-Rätsel"); use(ent("chest", "c2_map")); leave("n", "c_fire")
+	feuer([[Vector2i(14, 3), Vector2.RIGHT], [Vector2i(14, 7), Vector2.RIGHT], [Vector2i(5, 7), Vector2.LEFT], [Vector2i(5, 3), Vector2.LEFT]])
+	ok(W.solved, "Feuerschalen-Rätsel"); use(ent("chest", "c2_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel")
+	leave("n", "c_clock"); clear_room()
+	for k in ["star", "moon", "sun"]: walk(ent("crystal", k) + Vector2i(0, 1)); step(2, ["up"]); tap("attack"); step(25)
+	ok(W.solved, "Uhrenrätsel"); use(ent("chest", "c2_hp")); use(ent("chest", "c2_ring")); use(ent("clue", "c_pendel")); ok(Game.flag("c_pendel"), "Pendel gefunden"); while M.dialog.open: tap("interact")
+	leave("s", "c_fire"); leave("s", "c_ice"); leave("e", "c_hall"); clear_room(); dreh("c", 3, Vector2i(15, 7)); leave("n", "c_mid"); clear_room(); leave("n", "c_shell"); clear_room(); cast("fire", Vector2i(9, 6), Vector2.UP); cast("fire", Vector2i(10, 6), Vector2.UP)
+func lies(k: String) -> void:
+	use(ent("clue", k)); step(3); while M.dialog.open: tap("interact")
+	ok(Game.flag(k), "gelesen: " + k)
+func tempel_schmiede() -> void:
+	clear_room(); leave("n", "f_hall"); clear_room(); use(ent("clue", "f_form")); while M.dialog.open: tap("interact")
+	leave("e", "f_belt"); clear_room(); use(ent("chest", "c4_map")); leave("e", "f_mini"); mini_fight(); step(60); use(ent("chest", "c4_hook")); ok(Game.count("hook") == 1, "Schmiedegolem besiegt, Greifhaken")
+	leave("n", "f_gap"); clear_room(); hookshot(Vector2i(10, 3), Vector2.RIGHT); ok(ptile().x > 15, "über die Lava gezogen"); lies("f_erz"); hookshot(Vector2i(17, 5), Vector2.LEFT); leave("s", "f_mini"); leave("w", "f_belt"); clear_room(); leave("w", "f_hall"); clear_room()
+	lies("f_guss"); leave("n", "f_cool"); clear_room()
+	for i in 5:
+		push(Vector2i(6, 6), 3); push(Vector2i(13, 6), 3)
+		if W.solved: break
+		leave("s", "f_hall"); clear_room(); leave("n", "f_cool"); clear_room()
+	ok(W.solved, "Ventile am Löschbecken"); use(ent("chest", "c4_compass")); lies("f_kalt"); leave("e", "f_order"); clear_room(); kristalle([Vector2i(10, 6), Vector2i(5, 6), Vector2i(15, 6)])
+	ok(W.solved, "Schmiederätsel"); use(ent("chest", "c4_hp")); use(ent("chest", "c4_shard")); lies("f_schluessel"); ok(Game.count("big_key") == 1, "Großer Schlüssel selbst geschmiedet")
+	leave("w", "f_cool"); clear_room(); leave("n", "f_lock"); hookshot(Vector2i(8, 7), Vector2.UP); ok(ptile().y < 4, "zweite Lavakluft"); clear_room(); leave("n", "f_boss"); boss_loop(ignar_step); ok(Game.flag("boss_ignar") and Game.count("firerobe") == 1, "Ignar besiegt, Feuerrobe")
+func fall(at: Vector2i, dr: String, wo: String) -> void:
+	for v in 5:
+		if W.id == wo: break
+		walk(at)
+		for i in 90: if W.id != wo: step(1, [dr])
+	step(60); ok(W.id == wo, "gefallen nach %s (%s)" % [wo, ptile()])
+func leiter(wo: String) -> void:
+	use(ent("leiter", "leiter")); step(60); ok(W.id == wo, "Leiter nach " + wo)
+func tempel_pyramide() -> void:
+	clear_room(); leave("e", "p_hall"); clear_room(); fall(Vector2i(3, 5), "down", "p_sand"); clear_room(); use(ent("chest", "c5_map")); walk(Vector2i(2, 3)); use(Vector2i(2, 2)); step(60); ok(W.id == "p_hall", "Leiter hinauf"); clear_room()
+	fall(Vector2i(16, 5), "down", "p_sand"); ok(ptile().x > 13, "in der rechten Kammer gelandet"); clear_room(); leave("e", "p_mini"); mini_fight(); step(60); use(ent("chest", "c5_hammer")); ok(Game.count("hammer") == 1, "Riesenskorpion besiegt, Erdhammer")
+	leave("w", "p_sand"); clear_room(); cast("hammer", Vector2i(14, 5), Vector2.LEFT); step(30); clear_room(); fall(Vector2i(11, 5), "left", "p_pegs"); clear_room()
+	for t in [Vector2i(3, 7), Vector2i(8, 3), Vector2i(15, 8)]: turn(t)
+	ok(W.solved, "Lichtstrahl trifft den Stein"); leave("e", "p_dark"); clear_room()
+	feuer([[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(15, 8), Vector2.RIGHT], [Vector2i(15, 2), Vector2.RIGHT]])
+	ok(W.solved, "Schalen im Dunkeln"); use(ent("chest", "c5_hp")); use(ent("chest", "c5_shard")); use(ent("chest", "c5_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel")
+	leave("w", "p_pegs"); clear_room(); leave("w", "p_snake"); clear_room(); use(ent("chest", "c5_compass")); leave("w", "p_wall"); clear_room(); cast("hammer", Vector2i(9, 4), Vector2.UP); step(30); cast("hammer", Vector2i(10, 4), Vector2.UP); step(30)
+func gleit(von: Vector2i, dr: String, da: Callable, hold := 1) -> void:
+	for i in 20: if not da.call(): leap(von, dr, hold)
+func tempel_sturm() -> void:
+	clear_room(); leave("n", "s_hall"); clear_room(); dreh("s", 0, Vector2i(12, 7)); walk(Vector2i(10, 4)); step(90, ["up"]); ok(W.id == "s_hall", "gegen den Wind geht nichts")
+	leave("e", "s_nest"); clear_room(); use(ent("chest", "c6_compass")); leave("n", "s_mini"); mini_fight(); step(60); use(ent("chest", "c6_cloak")); ok(Game.count("wind_cloak") == 1, "Donnervogel besiegt, Windmantel")
+	leave("s", "s_nest"); clear_room(); dreh("s", 2, Vector2i(3, 8)); leave("w", "s_hall"); clear_room(); leave("w", "s_wind"); clear_room()
+	for i in 6:
+		push(Vector2i(7, 7), 4); push(Vector2i(12, 7), 4)
+		if W.solved: break
+		dreh("s", 1, Vector2i(17, 3)); leave("e", "s_hall"); clear_room(); dreh("s", 2, Vector2i(12, 7)); leave("w", "s_wind"); clear_room()
+	ok(W.solved, "Blöcke im Wind"); use(ent("chest", "c6_map")); leave("n", "s_leap"); clear_room(); dreh("s", 3, Vector2i(4, 8))
+	gleit(Vector2i(9, 7), "up", func(): return ptile().y < 3, 24); ok(W.id == "s_leap" and ptile().y < 3, "mit Rückenwind hinauf"); leave("n", "s_crys"); kristalle([Vector2i(5, 6), Vector2i(15, 6), Vector2i(10, 6)])
+	ok(W.solved, "Sturmkristalle"); use(ent("chest", "c6_hp")); use(ent("chest", "c6_shard")); use(ent("chest", "c6_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel"); leave("s", "s_leap"); dreh("s", 1, Vector2i(15, 2))
+	gleit(Vector2i(9, 2), "down", func(): return ptile().y > 6, 24); leave("s", "s_wind"); clear_room(); leave("e", "s_hall"); clear_room(); dreh("s", 3, Vector2i(12, 7)); leave("n", "s_mid"); clear_room()
+	gleit(Vector2i(9, 8), "up", func(): return ptile().y < 6); gleit(Vector2i(9, 4), "up", func(): return ptile().y < 2); ok(W.id == "s_mid" and ptile().y < 2, "zweiter Aufstieg"); leave("n", "s_bridge"); clear_room()
+	gleit(Vector2i(10, 7), "up", func(): return ptile().y < 6); gleit(Vector2i(10, 4), "up", func(): return ptile().y < 3)
+func tempel_seelen() -> void:
+	clear_room(); leave("n", "v_hall"); clear_room(); leave("w", "v_lights"); clear_room(); feuer([[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(15, 8), Vector2.RIGHT], [Vector2i(15, 2), Vector2.RIGHT]])
+	ok(W.solved, "vier Seelenlichter"); use(ent("chest", "c7_map")); leave("e", "v_hall"); clear_room(); dreh("v", 1, Vector2i(10, 3)); clear_room(); leave("e", "v_choir"); clear_room(); step(30); ok(Game.flag("v_chor"), "Chor verstummt"); use(ent("chest", "c7_compass"))
+	leave("n", "v_mini"); mini_fight(); step(60); use(ent("chest", "c7_cloak")); ok(Game.count("shadow_cloak") == 1, "Seelenfresser besiegt, Schattenmantel"); leave("s", "v_choir"); leave("w", "v_hall"); clear_room()
+	leave("n", "v_mid"); clear_room(); dreh("v", 0, Vector2i(13, 6)); clear_room(); leave("w", "v_veil")
+	for i in 4: if ptile().x > 11: veil(Vector2i(14, 5), "left")
+	ok(ptile().x < 12, "durch den Schleier"); clear_room(); use(ent("chest", "c7_hp")); leave("n", "v_push"); clear_room()
+	for i in 6:
+		for k in 4: if ptile().y > 3: veil(Vector2i(3, 5), "up", 30)
+		for bx in [7, 12]:
+			for k in 8:
+				var here = W.props.filter(func(q): return q.type == "block" and q.tile.x == bx)
+				if here.is_empty() or here[0].tile.y >= 7: break
+				walk(Vector2i(bx, here[0].tile.y - 1)); step(4); step(28, ["down"]); step(30)
+		if W.solved: break
+		if ptile().y < 4: veil(Vector2i(3, 3), "down", 30)
+		leave("s", "v_veil"); clear_room(); leave("n", "v_push"); clear_room()
+	ok(W.solved, "Blöcke hinter dem Schleier"); use(ent("chest", "c7_shard")); step(5)
+	if ptile().y < 5: walk(Vector2i(8, 5))
+	for k in 4: if ptile().y < 4: veil(Vector2i(3, 3), "down", 30)
+	dreh("v", 1, Vector2i(16, 8)); clear_room(); use(ent("chest", "c7_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel von drüben"); leave("s", "v_veil")
+	for i in 4: if W.id == "v_veil" and ptile().x < 13: veil(Vector2i(11, 4), "right")
+	leave("e", "v_mid"); clear_room()
+	dreh("v", 0, Vector2i(2, 7)); clear_room(); dreh("v", 1, Vector2i(13, 6)); clear_room()
+	leave("n", "v_bridge")
+	for i in 6: if ptile().y > 3: veil(Vector2i(5, 7), "up", 60)
+func tempel_festung() -> void:
+	clear_room(); leave("n", "m_hall"); clear_room(); leave("w", "m_lava"); hookshot(Vector2i(17, 5), Vector2.LEFT); ok(ptile().x < 12, "Lava mit Haken"); clear_room(); cast("hammer", Vector2i(6, 5), Vector2.LEFT); step(30); talk_to("fr_liora"); use(ent("chest", "c8_map")); hookshot(Vector2i(10, 3), Vector2.RIGHT)
+	leave("e", "m_hall"); clear_room(); ok(W.gates.n.closed, "ein Riegel reicht nicht"); leave("e", "m_sky")
+	for i in 6: if ptile().x < 6: leap(Vector2i(3, 5), "right")
+	clear_room()
+	for i in 6: if ptile().x < 15: leap(Vector2i(11, 5), "right", 24)
+	talk_to("fr_wanda"); use(ent("chest", "c8_compass"))
+	for i in 6: if ptile().x > 14: leap(Vector2i(15, 5), "left", 24)
+	for i in 6: if ptile().x > 5 and ptile().x < 14: leap(Vector2i(6, 5), "left")
+	leave("w", "m_hall"); clear_room(); leave("n", "m_mid"); clear_room(); leave("w", "m_ice"); Game.s.mp = 20.0; cast("fire", Vector2i(15, 5), Vector2.LEFT); step(20); clear_room()
+	feuer([[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(10, 8), Vector2.RIGHT], [Vector2i(10, 2), Vector2.RIGHT]])
+	ok(W.solved, "vier Feuer"); use(ent("chest", "c8_blade")); ok(Game.s.weapon == "star_blade", "Sternenklinge"); talk_to("fr_eldrin")
+	leave("e", "m_mid"); clear_room(); leave("e", "m_elite"); clear_room(); step(30); talk_to("fr_tamo")
+	leave("w", "m_mid"); clear_room(); leave("n", "m_veil"); clear_room()
+	for i in 6: if ptile().y > 3: veil(Vector2i(5, 7), "up", 60)
+	ok(ptile().y < 4, "Schleier über der Lava"); clear_room(); use(ent("chest", "c8_hp"))
+	for i in 8:
+		if W.id != "m_veil": break
+		for j in 6: if ptile().y > 3: veil(Vector2i(5, 7), "up", 60)
+		walk(Vector2i(9, 2), 600); if ptile().y < 4: leave("n", "m_throne")
 
 # ------------------------------------------------------------------ Kapitel 4 bis 6
 func start_at(k: int) -> void:
@@ -805,14 +924,7 @@ func chapter4() -> void:
 	for x in ["varek", "asha", "pyra"]: talk_to(x)
 	ok(Game.quest("main4") == "1", "Varek gibt Auftrag"); collect()
 	leave("w", "aschenlande"); clear_room(); walk(Vector2i(28, 2)); step(25); ok(W.id == "f_entry", "Schmiede betreten")
-	clear_room(); leave("n", "f_hall"); clear_room(); leave("w", "f_belt"); clear_room(); use(ent("chest", "c4_k1")); use(ent("chest", "c4_map"))
-	leave("e", "f_hall"); clear_room(); leave("e", "f_cool"); clear_room(); step(30); use(ent("chest", "c4_k2")); use(ent("chest", "c4_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
-	leave("w", "f_hall"); clear_room(); leave("n", "f_mid"); clear_room(); leave("e", "f_mini"); mini_fight(); step(60); use(ent("chest", "c4_hook")); ok(Game.count("hook") == 1, "Schmiedegolem besiegt, Greifhaken")
-	leave("w", "f_mid"); clear_room(); leave("w", "f_gap"); hookshot(Vector2i(17, 5), Vector2.LEFT); ok(ptile().x < 12, "über die Lava gezogen"); clear_room(); use(ent("chest", "c4_big"))
-	leave("n", "f_order")
-	for q in [["sun", 10], ["moon", 5], ["star", 15]]: Game.s.mp = 20.0; cast("lightbow", Vector2i(q[1], 6), Vector2.UP); step(30)
-	ok(W.solved, "Schmiederätsel"); use(ent("chest", "c4_hp")); use(ent("chest", "c4_shard")); leave("s", "f_gap"); hookshot(Vector2i(10, 3), Vector2.RIGHT); leave("e", "f_mid"); clear_room()
-	leave("n", "f_lock"); hookshot(Vector2i(8, 7), Vector2.UP); ok(ptile().y < 4, "zweite Lavakluft"); clear_room(); leave("n", "f_boss"); boss_loop(ignar_step); ok(Game.flag("boss_ignar") and Game.count("firerobe") == 1, "Ignar besiegt, Feuerrobe")
+	tempel_schmiede()
 	step(90); leave("s", "f_lock"); hookshot(Vector2i(12, 3), Vector2.DOWN); route("aschenlande"); clear_room(); leave("e", "glutheim"); talk_to("varek"); ok(Game.quest("main4") == "done" and Game.quest("main5") == "0", "Kapitel 4 abgeschlossen")
 	talk_to("korb"); step(60); ok(W.id == "arena", "Arena betreten")
 	for i in 20000:
@@ -837,20 +949,9 @@ func chapter5() -> void:
 	step(20); while M.dialog.open: tap("interact")
 	print("    Rennen geschafft: ", Game.flag("race_sahran"), " Rest ", W.race)
 	walk(Vector2i(24, 26)); step(25); ok(W.id == "p_entry", "Pyramide betreten")
-	clear_room(); leave("n", "p_hall"); clear_room(); leave("w", "p_sand"); clear_room(); blocks([[Vector2i(7, 6), 3], [Vector2i(12, 6), 3]], "e", "w", "p_hall"); ok(W.solved, "Blöcke im Treibsand"); use(ent("chest", "c5_k1")); use(ent("chest", "c5_map"))
-	leave("e", "p_hall"); clear_room(); leave("e", "p_snake"); clear_room(); step(30); use(ent("chest", "c5_k2")); use(ent("chest", "c5_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
-	leave("w", "p_hall"); clear_room(); leave("n", "p_mid"); clear_room(); leave("e", "p_mini"); mini_fight(); step(60); use(ent("chest", "c5_hammer")); ok(Game.count("hammer") == 1, "Riesenskorpion besiegt, Erdhammer")
-	leave("w", "p_mid"); clear_room(); cast("hammer", Vector2i(2, 5), Vector2.LEFT); step(30); leave("w", "p_pegs"); clear_room()
-	cast("hammer", Vector2i(12, 2), Vector2.RIGHT); step(30); cast("hammer", Vector2i(9, 5), Vector2.LEFT); step(30); cast("hammer", Vector2i(5, 3), Vector2.LEFT); step(30); cast("hammer", Vector2i(5, 7), Vector2.LEFT); step(40)
-	ok(W.solved, "Knopfrätsel"); use(ent("chest", "c5_big")); leave("n", "p_dark"); clear_room()
-	for i in 6:
-		if W.solved: break
-		Game.s.mp = 20.0
-		for q in [[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(15, 8), Vector2.RIGHT], [Vector2i(15, 2), Vector2.RIGHT]]: cast("fire", q[0], q[1])
-	ok(W.solved, "vier Lichter im Dunkeln"); use(ent("chest", "c5_hp")); use(ent("chest", "c5_shard"))
-	leave("s", "p_pegs"); leave("e", "p_mid"); clear_room(); leave("n", "p_wall"); clear_room(); cast("hammer", Vector2i(9, 6), Vector2.UP); step(30); cast("hammer", Vector2i(10, 6), Vector2.UP); step(30)
+	tempel_pyramide()
 	clear_room(); leave("n", "p_boss"); boss_loop(kharum_step); ok(Game.flag("boss_kharum") and Game.count("seal_earth") == 1, "Kharum besiegt")
-	step(90); route("sahran"); clear_room(); leave("e", "oase"); talk_to("rashid"); talk_to("malik"); ok(Game.quest("main5") == "done" and Game.quest("main6") == "0", "Kapitel 5 abgeschlossen")
+	step(90); leave("s", "p_wall"); clear_room(); leiter("p_entry"); route("sahran"); clear_room(); leave("e", "oase"); talk_to("rashid"); talk_to("malik"); ok(Game.quest("main5") == "done" and Game.quest("main6") == "0", "Kapitel 5 abgeschlossen")
 
 func chapter6() -> void:
 	M._cmd("travel:winterfels", 0); step(40)
@@ -859,30 +960,16 @@ func chapter6() -> void:
 	for x in ["aeris", "cirrus", "talia", "boreas"]: talk_to(x)
 	ok(Game.quest("main6") == "1", "Aeris gibt Auftrag"); use(ent("shrine", ""))
 	leave("n", "himmel"); clear_room(); use(ent("shrine", "")); pick("feather1"); pick("feather2"); walk(Vector2i(28, 1)); step(25); ok(W.id == "s_entry", "Sturmtempel betreten")
-	clear_room(); leave("n", "s_hall"); clear_room(); leave("w", "s_wind"); clear_room(); blocks([[Vector2i(7, 7), 4], [Vector2i(12, 7), 4]], "e", "w", "s_hall"); ok(W.solved, "Blöcke im Wind"); use(ent("chest", "c6_k1")); use(ent("chest", "c6_map"))
-	leave("e", "s_hall"); clear_room(); leave("e", "s_nest"); clear_room(); step(30); use(ent("chest", "c6_k2")); use(ent("chest", "c6_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
-	leave("w", "s_hall"); clear_room(); leave("n", "s_mid"); clear_room(); leave("e", "s_mini"); mini_fight(); step(60); use(ent("chest", "c6_cloak")); ok(Game.count("wind_cloak") == 1, "Donnervogel besiegt, Windmantel")
-	leave("w", "s_mid"); clear_room(); leave("w", "s_leap")
-	for i in 20: if ptile().x > 13: leap(Vector2i(17, 5), "left", 22)
-	for i in 20: if ptile().x > 5: leap(Vector2i(8, 7), "left")
-	if Game.count("big_key") == 0 and ptile().x > 5: print("    Sprungstand ", W.id, ptile(), W.player.state, " mp ", Game.s.mp)
-	use(ent("chest", "c6_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel nach zwei Sprüngen")
-	for i in 20: if ptile().x < 8: leap(Vector2i(5, 7), "right")
-	leave("n", "s_crys")
-	for q in [["moon", 5], ["star", 15], ["sun", 10]]: Game.s.mp = 20.0; cast("lightbow", Vector2i(q[1], 6), Vector2.UP); step(30)
-	ok(W.solved, "Sturmkristalle"); use(ent("chest", "c6_hp")); use(ent("chest", "c6_shard")); leave("s", "s_leap")
-	for i in 20: if W.id == "s_leap" and ptile().x < 16: leap(Vector2i(13, 5), "right", 22)
-	leave("e", "s_mid"); clear_room(); leave("n", "s_bridge")
-	for i in 20: if ptile().y > 5: leap(Vector2i(10, 7), "up", 1)
-	for i in 20:
-		if ptile().y > 5: leap(Vector2i(10, 7), "up", 1)
-		if ptile().y > 2: leap(Vector2i(10, 4), "up", 1)
+	tempel_sturm()
 	ok(ptile().y < 3, "Wolkenbrücke überquert"); leave("n", "s_boss"); boss_loop(zephar_step); ok(Game.flag("boss_zephar") and Game.count("storm_boots") == 1, "Zephar besiegt, Sturmstiefel")
 	step(90); if ptile().x < 6 or ptile().x > 13: leap(ptile(), "right" if ptile().x < 6 else "left")
 	leave("s", "s_bridge")
-	for i in 8:
-		if ptile().y < 3: leap(Vector2i(10, 2), "down", 1)
-		if ptile().y < 6: leap(Vector2i(10, 5), "down", 1)
+	for i in 20:      # hinunter geht es schneller: fallen lassen
+		if W.id == "s_hall" or W.id == "s_mid" and ptile().y > 7: break
+		if W.id == "s_bridge" and ptile().y > 6: leave("s", "s_mid"); continue
+		leap(Vector2i(10, 2 if W.id == "s_bridge" else 1) if ptile().y < 3 else Vector2i(10, 5), "down", 1)
+	ok(W.id in ["s_hall", "s_mid"], "wieder unten")
+	if W.id == "s_mid": dreh("s", 1, Vector2i(3, 8)); leave("s", "s_hall")
 	travel("himmel"); clear_room()
 	for i in 4: if Game.count("feather") < 3: leap(Vector2i(19, 9), "up"); pick("feather3"); leap(Vector2i(18, 6), "down")
 	for i in 4: if not Game.flag("pick_hp_glide"): leap(Vector2i(21, 22), "up"); pick("hp_glide"); leap(Vector2i(21, 19), "down")
@@ -903,35 +990,7 @@ func chapter7() -> void:
 	leave("e", "mondhain"); talk_to("nara")
 	ok(Game.quest("main7") == "1" and Game.quest("flowers") == "done", "Selenes Auftrag, Blumen abgegeben")
 	leave("w", "wisperwald"); clear_room(); walk(Vector2i(36, 2)); step(25); ok(W.id == "v_entry", "Seelentempel betreten")
-	clear_room(); leave("n", "v_hall"); clear_room(); leave("w", "v_lights"); clear_room()
-	for i in 6:
-		if W.solved: break
-		for q in [[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(15, 8), Vector2.RIGHT], [Vector2i(15, 2), Vector2.RIGHT]]: Game.s.mp = 20.0; cast("fire", q[0], q[1])
-	ok(W.solved, "vier Seelenlichter"); use(ent("chest", "c7_k1")); use(ent("chest", "c7_map"))
-	leave("e", "v_hall"); clear_room(); leave("e", "v_choir"); clear_room(); step(30); use(ent("chest", "c7_k2")); use(ent("chest", "c7_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
-	leave("w", "v_hall"); clear_room(); leave("n", "v_mid"); clear_room(); leave("e", "v_mini"); mini_fight(); step(60); use(ent("chest", "c7_cloak")); ok(Game.count("shadow_cloak") == 1, "Seelenfresser besiegt, Schattenmantel")
-	leave("w", "v_mid"); clear_room(); leave("w", "v_veil")
-	for i in 4: if ptile().x > 11: veil(Vector2i(14, 5), "left")
-	ok(ptile().x < 12, "durch den Schleier"); clear_room(); use(ent("chest", "c7_hp")); leave("n", "v_push"); clear_room()
-	for i in 5:
-		if W.solved: break
-		if i > 0:      # Blöcke verschoben: Raum verlassen setzt sie zurück
-			if ptile().y < 4: veil(Vector2i(3, 3), "down", 30)
-			leave("s", "v_veil"); clear_room(); leave("n", "v_push"); clear_room()
-		for k in 4: if ptile().y > 3: veil(Vector2i(3, 5), "up", 30)
-		push(Vector2i(7, 4), 0)
-		for bx in [7, 12]:
-			for k in 6:
-				var here = W.props.filter(func(q): return q.type == "block" and q.tile.x == bx)
-				if here.is_empty() or here[0].tile.y >= 7: break
-				walk(Vector2i(bx, here[0].tile.y - 1)); step(4); step(28, ["down"]); step(30)
-	ok(W.solved, "Blöcke hinter dem Schleier"); use(ent("chest", "c7_shard")); step(5)
-	if ptile().y < 5: walk(Vector2i(8, 5))
-	for k in 4: if ptile().y < 4: veil(Vector2i(3, 3), "down", 30)
-	use(ent("chest", "c7_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel"); leave("s", "v_veil")
-	for i in 4: if W.id == "v_veil" and ptile().x < 13: veil(Vector2i(11, 4), "right")
-	leave("e", "v_mid"); clear_room(); leave("n", "v_bridge")
-	for i in 6: if ptile().y > 3: veil(Vector2i(5, 7), "up", 60)
+	tempel_seelen()
 	ok(ptile().y < 4, "Schleierbrücke"); clear_room(); leave("n", "v_boss"); boss_loop(veyra_step); ok(Game.flag("boss_veyra") and Game.count("seal_shadow") == 1, "Veyra erlöst")
 	step(90); leave("s", "v_bridge"); clear_room()
 	for i in 14:
@@ -947,27 +1006,7 @@ func chapter7() -> void:
 func chapter8() -> void:
 	M._cmd("travel:mondhain", 0); step(40); talk_to("selene"); follow("main8"); ok(W.id == "schatten", "Schattentor")
 	use(ent("shrine", "")); clear_room(); ok(Game.quest("main8") == "1", "Elira öffnet die Schattenwand"); walk(Vector2i(17, 2)); step(25); ok(W.id == "m_entry", "Festung betreten")
-	clear_room(); leave("n", "m_hall"); clear_room(); leave("w", "m_lava"); hookshot(Vector2i(17, 5), Vector2.LEFT); ok(ptile().x < 12, "Lava mit Haken"); clear_room(); cast("hammer", Vector2i(6, 5), Vector2.LEFT); step(30); use(ent("chest", "c8_k1")); use(ent("chest", "c8_map")); hookshot(Vector2i(10, 3), Vector2.RIGHT)
-	leave("e", "m_hall"); clear_room(); leave("e", "m_sky")
-	for i in 6: if ptile().x < 6: leap(Vector2i(3, 5), "right")
-	clear_room()
-	for i in 6: if ptile().x < 15: leap(Vector2i(11, 5), "right", 24)
-	use(ent("chest", "c8_k2")); use(ent("chest", "c8_compass")); ok(Game.count("key") == 2, "zwei Schlüssel")
-	for i in 6: if ptile().x > 14: leap(Vector2i(15, 5), "left", 24)
-	for i in 6: if ptile().x > 5 and ptile().x < 14: leap(Vector2i(6, 5), "left")
-	leave("w", "m_hall"); clear_room(); leave("n", "m_mid"); clear_room(); leave("w", "m_ice"); Game.s.mp = 20.0; cast("fire", Vector2i(15, 5), Vector2.LEFT); step(20); clear_room()
-	for i in 6:
-		if W.solved: break
-		for q in [[Vector2i(4, 2), Vector2.LEFT], [Vector2i(4, 8), Vector2.LEFT], [Vector2i(10, 8), Vector2.RIGHT], [Vector2i(10, 2), Vector2.RIGHT]]: Game.s.mp = 20.0; cast("fire", q[0], q[1])
-	ok(W.solved, "vier Feuer"); use(ent("chest", "c8_blade")); ok(Game.s.weapon == "star_blade", "Sternenklinge")
-	leave("e", "m_mid"); clear_room(); leave("e", "m_elite"); clear_room(); step(30); use(ent("chest", "c8_big")); ok(Game.count("big_key") == 1, "Großer Schlüssel")
-	leave("w", "m_mid"); clear_room(); leave("n", "m_veil"); clear_room()
-	for i in 6: if ptile().y > 3: veil(Vector2i(5, 7), "up", 60)
-	ok(ptile().y < 4, "Schleier über der Lava"); clear_room(); use(ent("chest", "c8_hp")); 
-	for i in 8:
-		if W.id != "m_veil": break
-		for j in 6: if ptile().y > 3: veil(Vector2i(5, 7), "up", 60)
-		walk(Vector2i(9, 2), 600); if ptile().y < 4: leave("n", "m_throne")
+	tempel_festung()
 	boss_loop(morvath_step); ok(Game.quest("main8") == "2", "Morvath besiegt")
 	step(90); leave("n", "m_core"); boss_loop(vaelkor_step); step(90); ok(W.id == "herz" and Game.quest("main8") == "3", "Vaelkor besiegt, Herz der Schöpfung")
 	for x in ["mira_h", "elenya_h", "arvand_h", "elira_h"]: talk_to(x)
@@ -2224,6 +2263,23 @@ func hang_test() -> void:
 	ok(grob == 0, "keine Aussetzer (%d Stellen)" % grob)
 
 ## Misst, wie lange ein Kartenwechsel den Hauptfaden anhält (mit echter Grafik starten).
+## Jede Truhe mit Überraschung einmal öffnen: Text erscheint, Wirkung tritt ein, Fund ist da
+func funde_test() -> void:
+	print("Truhen mit Überraschung")
+	var gut := 0; var wer := []
+	for k in Game.maps: for e in Game.maps[k].ent: if e[0] == "chest" and Game.funde.has(e[1]):
+		arena_(k, Vector2(e[2] * 16 + 8, e[3] * 16 + 30)); W.age = 1; for q in W.foes(): q.queue_free()
+		W.player.position = W.near_free(W.player.position) if W.tile_at(ptile()) != "g" else Vector2(e[2] * 16 - 8, e[3] * 16 + 12); W.player.safe = W.player.position
+		var vor := 0; var p: Prop = null; for q in W.props: if q.type == "chest" and q.key == e[1]: p = q
+		if p == null: wer.append(e[1] + " fehlt"); continue
+		p.hidden_ = false; W._open_chest(p); var da := false
+		for i in 200: step(); if M.dialog.open: da = true; break
+		var soll := 0; for t in Game.funde[e[1]].tu: if t.begins_with("foe:"): soll = int(t.split(":")[2])
+		if da and Game.flag("chest_" + e[1]) and W.foes().filter(func(x): return not x.is_queued_for_deletion()).size() - vor == soll: gut += 1
+		else: wer.append([e[1], da, W.foes().size() - vor, soll])
+		M.dialog.open = false; M.dialog.visible = false
+	ok(wer.is_empty() and gut == Game.funde.size(), "%d Überraschungen (%s)" % [gut, wer])
+
 func lade_test() -> void:
 	start_at(1); Game.s.quests = {"main": 0}
 	for k in ["haus0", "hainfurt", "haus0", "hainfurt", "forest", "muehlbach"]:

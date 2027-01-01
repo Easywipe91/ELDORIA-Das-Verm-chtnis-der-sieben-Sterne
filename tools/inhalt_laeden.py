@@ -100,3 +100,4 @@ for i,rid in enumerate(sorted(DACH)):
     for k in("pal","home"): M[d].setdefault(k,m.get(k))
 exec(open("tools/inhalt_tempel.py").read());dump("lagen",LAGEN)
 exec(open("tools/inhalt_liebe.py").read(),{**globals(),"S":SC})
+exec(open("tools/inhalt_funde.py").read(),dict(globals()))

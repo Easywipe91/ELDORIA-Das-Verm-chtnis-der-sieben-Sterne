@@ -7,6 +7,29 @@ src=open("tools/gen_maps.py").read();exec("\n".join(l for l in src[:src.index("d
 M=json.load(open("data/maps.json"));T=32
 for k_,v_ in json.load(open("data/lagen.json")).items():
     for z_,t_ in v_.items(): M["%s__%s"%(k_,z_)]={**M[k_],"tiles":t_,"saat":k_}
+# Waldtempel: Wo in einem anderen Zustand ein Abgrund ist, tragen Wurzeln statt Steinboden
+WURZEL={}
+for k_,v_ in json.load(open("data/lagen.json")).items():
+    if k_.startswith("t_"):
+        al={k_:M[k_]["tiles"],**{"%s__%s"%(k_,z_):t_ for z_,t_ in v_.items()}}
+        for n_,t_ in al.items(): WURZEL[n_]=[(x,y) for y in range(11) for x in range(20) if t_[y][x]=="." and any(o[y][x]=="g" for o in al.values())]
+def wurzeln(a,k,rng):
+    F=fein(ramp("24180f","3a2818","54391f","745230"),9);G=fein(ramp("1c4828","2c7038","4ca044","90d860"),8);Z=set(WURZEL[k]);senk=(min(Z)[0]-1,min(Z)[1]) not in Z and a[min(Z)[1]*32+16,min(Z)[0]*32-10,:3].sum()<170
+    xs=[q[0] for q in Z];ys=[q[1] for q in Z];x0,x1,y0,y1=min(xs)*32,max(xs)*32+32,min(ys)*32,max(ys)*32+32;b=(x1-x0) if senk else (y1-y0);l=((y1-y0) if senk else (x1-x0));n=b//7+1
+    def setz(u,v,c):
+        X,Y=(x0+v,y0+u) if senk else (x0+u,y0+v)
+        if 0<=X<a.shape[1] and 0<=Y<a.shape[0]: a[int(Y),int(X),:3]=c
+    for v in range(2,b-2):      # dunkle Lage dazwischen, damit die Brücke trägt
+        for u in range(-2,l+2): setz(u,v,F[1+((u*3+v*5)%11==0)])
+    for i in list(range(0,n,2))+list(range(1,n,2)):
+        m=(i+.5)*b/n;ph=rng.random()*6;am=2+rng.random()*3.5;d=3.4+rng.random()*1.8
+        for u in range(-9,l+9):
+            r=d*(1-max(0,-u,u-l+1)/14);c=m+np.sin(u*.075+ph)*am+np.sin(u*.21+ph*2)*.9
+            for v in np.arange(np.ceil(c-r),c+r):
+                q=(v-c)/r;setz(u,int(v),F[0] if abs(q)>.82 else F[int(np.clip(5.4-q*3.2+((u+int(v)*3)%13==0)*-1.5,1,8))])
+    for i in range(l*b//230):      # Blätter
+        u,v=int(rng.integers(-4,l+4)),int(rng.integers(1,b-1));c=int(rng.integers(3,7))
+        for du,dv,e in((0,0,1),(1,0,0),(0,1,-1),(1,1,-2),(-1,0,0),(0,-1,1),(2,1,-2)): setz(u+du,v+dv,G[np.clip(c+e,0,7)])
 MO=dict(re.findall(r'"(\w+)":"(\w{6})"',src[src.index("a[st]=hexc("):src.index("a[st&(dd<R*.2)]")]));MO2=dict(re.findall(r'"(\w+)":"(\w{6})"',src[src.index("a[st&(dd<R*.2)]"):].split("\n")[0]))
 C=lambda c:np.array(c[:3],float)
 def fein(R,n=8,k=(20,10,34),h=(255,250,220)):
@@ -143,6 +166,7 @@ def bake(k):
         qs=up("s")
         if qs.any(): v=np.sin((xx+np.sin(yy*.1)*12)*.17+yy*.26);mal(a,qs,fein(ramp("a87838","c08c48","d4a45c"),8),.45+v*.24+(hol-.5)*.12)
         gm=up("g")
+        for x_,y_ in WURZEL.get(k,[]): gm[y_*T:y_*T+T,x_*T:x_*T+T]=True
         if gm.any():
             n=vnoise(h,w,60,rng)*.6+vnoise(h,w,20,rng)*.4;mal(a,gm,fein(ramp("28345c","344878","486498","6c8cc0") if m.get("pal")=="storm" else ramp("0c0818","140e28","20143c","341c54"),8),np.clip((n-.25)*1.6,0,.95));z=np.full((h,w),99)
             for q in range(26): z=np.where(gm&(z==99)&np.roll(~gm,q+1,0)&(yy>q),q,z)
@@ -209,6 +233,9 @@ def bake(k):
             else:
                 x=0 if d=="w" else w-32
                 for q in range(16): c=x+(q if d=="w" else 31-q);a[10*16:12*16,c,:3]=(a[10*16:12*16,c,:3]*(.25+q*.045)).astype(np.uint8)
+    if k.startswith("v_") and k.endswith("__1"):      # Seelentempel, Welt der Toten: fahl und kalt
+        q=a[...,:3].astype(float);g_=q.mean(2,keepdims=True);a[...,:3]=np.clip((q*.25+g_*.75)*np.array([.78,1.12,1.16])+np.array([0,5,8]),0,255).astype(np.uint8)
+    if WURZEL.get(k): wurzeln(a,k,np.random.default_rng(7))
     sichern(a,k);wat is not None and sichern(wat,k+"_w")
 def eisflaeche(a,im,F,rng,h,w,xx,yy):
     d=edt(im);n=vnoise(h,w,34,rng);v=.42+(n>.5)*.09+(n>.68)*.08;u=(xx+yy*1.6)%120;v=np.where(u<9,v+.13,v);v=np.where((u>14)&(u<17),v+.13,v);v=np.where(d<=5,.72,v);v=np.where(d<=2.2,.97,v);v=np.where(im&~np.roll(im,5,0),.2,v);mal(a,im,F,v);ys,xs=np.where(im&(d>8))

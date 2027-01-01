@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cctna0dus06kr"
-path="res://.godot/imported/t_east_w.png-fe781cd180a644e1794920432646fe80.ctex"
+uid="uid://dcth0ogmhcdrl"
+path="res://.godot/imported/v_hall__1.png-672f81c63005f8d67f1210b719d713dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/t_east_w.png"
-dest_files=["res://.godot/imported/t_east_w.png-fe781cd180a644e1794920432646fe80.ctex"]
+source_file="res://assets/maps/v_hall__1.png"
+dest_files=["res://.godot/imported/v_hall__1.png-672f81c63005f8d67f1210b719d713dc.ctex"]
 
 [params]
 

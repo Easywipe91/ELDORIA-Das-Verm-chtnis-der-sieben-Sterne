@@ -70,7 +70,7 @@ func _draw() -> void:
 			var q := Vector2(fposmod(p.x + t * (10 if world.theme == "ash" else 70 + p.z * 60) + sin(t + i) * 6 - c.x, vw), fposmod(p.y - t * (14 + p.z * 16 if world.theme == "ash" else -6.0) - c.y, vh))
 			draw_rect(Rect2(q.round(), Vector2(1 if world.theme == "ash" else 3, 1)), col if i % 3 else Color(0.35, 0.3, 0.35, 0.6))
 		return
-	for z in world.m.get("wind", []) + ([[0, 0, world.size.x, world.size.y, world.gale.x, world.gale.y]] if world.gale != Vector2.ZERO else []):
+	for z in world.m.get("wind", []) + world.m.get("winde", {}).get(str(Lage.jetzt(world)), []) + ([[0, 0, world.size.x, world.size.y, world.gale.x, world.gale.y]] if world.gale != Vector2.ZERO else []):
 		var d := Vector2(z[4], z[5])
 		for i in int(z[2] * z[3] / 5.0) + 3:
 			var p: Vector3 = pts[i % pts.size()]

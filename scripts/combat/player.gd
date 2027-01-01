@@ -277,10 +277,11 @@ func _start_dodge(v: Vector2) -> void:
 	Sfx.play("dodge")
 
 func _dodge(dt: float) -> void:
+	var w_: Vector2 = world.wind_at(position)
 	var glide: bool = Game.count("wind_cloak") > 0 and Controls.held("dodge") and t > 0.05
-	if glide and t < 0.5: t = minf(t, DODGE_TIME * 0.99) if gl > 0 else t; gl -= dt
+	if glide and t < 0.5: t = minf(t, DODGE_TIME * 0.99) if gl > 0 else t; gl -= dt * (0.55 if w_.dot(dodge_dir) > 20 else 1.0)      # Rückenwind trägt weiter
 	z = sin(clampf(1 - gl / GLIDE, 0, 1) * PI) * 9 if gl < GLIDE else 0.0
-	move(dodge_dir * lerpf(230, 150 if glide else 110, t / DODGE_TIME) * dt)
+	move((dodge_dir * lerpf(230, 150 if glide else 110, t / DODGE_TIME) + (w_ if glide else Vector2.ZERO)) * dt)
 	vel = dodge_dir * SPEED * 0.6
 	if int(t * 60) % 4 == 0: world.ghost(self)
 	if t >= DODGE_TIME: z = 0; dodge_cd = 0.12; set_state(S.MOVE)

@@ -7319,6 +7319,174 @@
   "Drei Kristalle über dem Wasser. Wer die Reihenfolge sucht, muss tiefer schauen.",
   "Three crystals above the water. To find their order, look deeper."
  ],
+ "sign_bluete": [
+  "Schlag die Knospe, und der Wald streckt seine Wurzeln. Sie reichen immer nur für einen Weg.",
+  "Strike the bud, and the forest stretches its roots. They only ever reach for one path."
+ ],
+ "bluete_t": [
+  "Eine Knospe, so groß wie dein Kopf. Sie zuckt, wenn die Klinge sirrt.",
+  "A bud as big as your head. It twitches when your blade hums."
+ ],
+ "sign_bluete2": [
+  "Drüben blüht es auch. Licht fliegt weiter als jede Klinge.",
+  "It blooms over there, too. Light flies further than any blade."
+ ],
+ "sign_uhr": [
+  "Vier Stunden, vier Türen. Die IX ist festgefroren. Der XII fehlt das Pendel.",
+  "Four hours, four doors. The IX is frozen fast. The XII is missing its pendulum."
+ ],
+ "uhr_klemmt": [
+  "Der Zeiger ruckt und fällt zurück.",
+  "The hand jerks and falls back."
+ ],
+ "tor_uhr": [
+  "Verschlossen. Über der Tür ist eine Stunde eingemeißelt.",
+  "Locked. An hour is carved above the door."
+ ],
+ "c_pendel_t": [
+  "Ein Pendel aus Gold. Es schwingt, obwohl niemand es anstößt.",
+  "A pendulum of gold. It swings though no one has touched it."
+ ],
+ "f_leer": [
+  "Eine Gussform für einen großen Schlüssel. Sie ist leer. Dafür bräuchte man Gluterz.",
+  "A mould for a big key. It is empty. You'd need ember ore for that."
+ ],
+ "f_erz_t": [
+  "Gluterz, noch warm aus dem Berg. Damit ließe sich etwas gießen.",
+  "Ember ore, still warm from the mountain. Something could be cast from this."
+ ],
+ "f_guss_t": [
+  "Das Erz schmilzt und füllt die Form. Sie glüht. Das Tor zum Löschbecken springt auf!",
+  "The ore melts and fills the mould. It glows. The gate to the quenching basin springs open!"
+ ],
+ "f_guss2": [
+  "Der Rohling glüht noch. Er muss ins Löschbecken.",
+  "The blank is still glowing. It needs the quenching basin."
+ ],
+ "f_kalt_t": [
+  "Es zischt, bis man nichts mehr sieht. Der Rohling ist hart. Jetzt fehlt nur noch der Amboss.",
+  "It hisses until you can't see a thing. The blank has hardened. Now only the anvil is missing."
+ ],
+ "f_schl_t": [
+  "Drei Schläge. Beim dritten klingt es richtig. Dein Schlüssel!",
+  "Three blows. The third one rings true. Your key!"
+ ],
+ "tor_guss": [
+  "Darüber steht: Erst gießen, dann löschen.",
+  "Above it: first cast, then quench."
+ ],
+ "sign_guss": [
+  "Erz, Glut, Wasser, Amboss. In dieser Reihenfolge, Lehrling!",
+  "Ore, fire, water, anvil. In that order, apprentice!"
+ ],
+ "sign_becken": [
+  "Zwei Ventile. Erst wenn beide gedrückt sind, füllt sich das Becken.",
+  "Two valves. The basin only fills when both are pressed."
+ ],
+ "sign_fall": [
+  "Im Westen fällt, wer den Plan sucht. Im Osten, wer den Hammer sucht. In der Mitte, wer beides hat.",
+  "Fall in the west to seek the map. In the east to seek the hammer. In the middle once you have both."
+ ],
+ "sign_strahl": [
+  "Ra schaut nur einmal am Tag herein. Dreh die Spiegel, bis sein Blick den Stein trifft.",
+  "Ra looks in but once a day. Turn the mirrors until his gaze meets the stone."
+ ],
+ "sign_fahne": [
+  "Dreh die Fahne, und der Himmel dreht sich mit. Gegen den Sturm geht keiner. Mit ihm jeder.",
+  "Turn the vane, and the sky turns with it. No one walks against the storm. Everyone walks with it."
+ ],
+ "sign_absturz": [
+  "Wer fällt, fällt ein Stockwerk. Mehr nicht. Wir sind ja keine Unmenschen.",
+  "Fall, and you fall one floor. No more. We are not monsters."
+ ],
+ "spiegel_t": [
+  "Dein Spiegelbild winkt. Du hast nicht gewinkt.",
+  "Your reflection waves. You did not."
+ ],
+ "sign_welten": [
+  "Ein Licht von hier, eines von drüben. Dann öffnet sich der Weg.",
+  "One light from this side, one from the other. Then the way will open."
+ ],
+ "tor_welten": [
+  "Zwei Flammen sind in die Tür geritzt. Eine steht auf dem Kopf.",
+  "Two flames are carved into the door. One of them is upside down."
+ ],
+ "sign_drueben": [
+  "Was hier Mauer ist, ist drüben vielleicht nur Erinnerung.",
+  "What is a wall here may be no more than a memory over there."
+ ],
+ "tor_freunde": [
+  "Zwei Riegel, beide auf der anderen Seite. Allein ist da nichts zu machen.",
+  "Two bolts, both on the other side. There's nothing to be done alone."
+ ],
+ "tor_freunde2": [
+  "Hinter dem Tor scharrt etwas. Oder jemand.",
+  "Something scrapes behind the gate. Or someone."
+ ],
+ "fr_liora_0": [
+  "Psst. Hier oben war ein Fenster offen. Also, jetzt ist es offen.",
+  "Psst. There was an open window up here. Well, it's open now."
+ ],
+ "fr_liora_1": [
+  "Das Tor in der Halle hat zwei Riegel. Meinen hab ich schon. Den anderen macht Wanda. Mit Schwung.",
+  "The gate in the hall has two bolts. I've done mine. Wanda is doing the other. With gusto."
+ ],
+ "fr_liora_x": [
+  "Geh schon. Ich passe auf, dass keiner auf uns aufpasst.",
+  "Go on. I'll make sure nobody is watching us."
+ ],
+ "n_fr_liora": [
+  "Liora",
+  "Liora"
+ ],
+ "fr_wanda_0": [
+  "Hoppla! Falsche Etage. Oder genau die richtige?",
+  "Whoops! Wrong floor. Or exactly the right one?"
+ ],
+ "fr_wanda_1": [
+  "Den Riegel hab ich mit dem Anker aufgezogen. Den Rest der Wand leider auch. Fällt hier keinem auf.",
+  "I pulled the bolt open with the anchor. And the rest of the wall, sadly. Nobody will notice around here."
+ ],
+ "fr_wanda_x": [
+  "Falls du runtermusst: Ich parke direkt vor dem Fenster. Ungefähr.",
+  "If you need to get down: I'm parked right outside the window. Roughly."
+ ],
+ "n_fr_wanda": [
+  "Käpt’n Wanda",
+  "Käpt’n Wanda"
+ ],
+ "fr_eldrin_0": [
+  "Dieses Schloss hat Aldric gebaut. Man erkennt es daran, dass es klemmt.",
+  "Aldric built this lock. You can tell because it sticks."
+ ],
+ "fr_eldrin_1": [
+  "Ich habe ihm hundertmal gesagt: Öl, Aldric. So. Offen. Er hätte jetzt gelacht.",
+  "I told him a hundred times: oil, Aldric. There. Open. He would be laughing now."
+ ],
+ "fr_eldrin_x": [
+  "Oben wartet Arvand. Ich habe ihm das Schachspielen beigebracht. Bring ihn mir zurück, wenn es geht.",
+  "Arvand is waiting up there. I taught him chess. Bring him back to me, if you can."
+ ],
+ "n_fr_eldrin": [
+  "Eldrin",
+  "Eldrin"
+ ],
+ "fr_tamo_0": [
+  "Ich bin durchs Gitter gekrochen! Ich bin der Einzige, der durchpasst!",
+  "I crawled through the bars! I'm the only one who fits!"
+ ],
+ "fr_tamo_1": [
+  "Der Riegel war ganz unten. Als hätten sie ihn extra für mich gebaut. Sag Liora nichts, ja?",
+  "The bolt was right at the bottom. As if they'd built it just for me. Don't tell Liora, okay?"
+ ],
+ "fr_tamo_x": [
+  "Ich versteck mich jetzt wieder. Such mich nicht! … Doch, später.",
+  "I'm going to hide again now. Don't look for me! … Well, later."
+ ],
+ "n_fr_tamo": [
+  "Tamo",
+  "Tamo"
+ ],
  "l_389e00f2": [
   "Ich träume nicht. Ich denke mit geschlossenen Augen.",
   "I'm not dreaming. I'm thinking with my eyes closed."
@@ -7958,5 +8126,177 @@
  "l_5e629686": [
   "Die Flocken fallen. Ich könnte stundenlang zusehen, wie sie einfach fallen.",
   "The flakes are falling. I could watch them for hours, just falling."
+ ],
+ "fu_c_e2_0": [
+  "Ein Zettel: „Leer! Ottokar der Schnelle war zuerst hier. Zum Trost fünf Münzen. Ich bin kein Unmensch.“",
+  "A note: 'Empty! Ottokar the Swift was here first. Five coins as consolation. I'm no monster.'"
+ ],
+ "fu_ad1_0": [
+  "„Schon wieder Zweiter! Der Ausblick war aber auch ohne Schatz die Mühe wert. – Ottokar der Schnelle“",
+  "'Second again! The view was worth the climb even without the treasure, though. – Ottokar the Swift'"
+ ],
+ "fu_c3_i1_0": [
+  "„Wer bis hierher schwimmt, hat Ausdauer. Ich hatte ein Boot. – Ottokar der Trockene“",
+  "'Anyone who swims this far has stamina. I had a boat. – Ottokar the Dry'"
+ ],
+ "fu_c3_i1_1": [
+  "Darunter, kleiner: „Ich hatte ein Boot, bis ich das hier geschrieben habe.“",
+  "Below, smaller: 'I had a boat until I stopped to write this.'"
+ ],
+ "fu_as2_0": [
+  "„Sehr heiß hier. Habe den Schatz genommen und die Handschuhe dagelassen. Dumm. – Ottokar“",
+  "'Very hot here. Took the treasure and left my gloves. Stupid. – Ottokar'"
+ ],
+ "fu_as2_1": [
+  "Von den Handschuhen ist noch ein Knopf übrig.",
+  "One button is all that's left of the gloves."
+ ],
+ "fu_du2_0": [
+  "„Meine Frau fragt, wann ich genug habe. Ich habe geantwortet: nach der nächsten Truhe. – O.“",
+  "'My wife asks when I'll have enough. I told her: after the next chest. – O.'"
+ ],
+ "fu_c6_a2_0": [
+  "„Oben angekommen. Höher geht es nicht. Komisch, ich dachte, es fühlt sich nach mehr an. – Ottokar“",
+  "'Reached the top. It doesn't get any higher. Funny, I thought it would feel like more. – Ottokar'"
+ ],
+ "fu_c7_a2_0": [
+  "„Habe heute nichts mitgenommen. In der Truhe lag ein Kinderschuh. Den nimmt man nicht. – Ottokar“",
+  "'Took nothing today. There was a child's shoe in this chest. You don't take that. – Ottokar'"
+ ],
+ "fu_c7_a2_1": [
+  "Der Schuh liegt noch da. Kael macht den Deckel leise wieder halb zu.",
+  "The shoe is still there. Kael lowers the lid halfway again, gently."
+ ],
+ "fu_c8_a2_0": [
+  "„Letzter Zettel. Ich drehe um. Nicht aus Angst. Gut, auch aus Angst. Aber vor allem, weil zu Hause jemand wartet.“",
+  "'Last note. I'm turning back. Not out of fear. Fine, also out of fear. But mostly because someone is waiting at home.'"
+ ],
+ "fu_c8_a2_1": [
+  "„Alles, was ich je aus Truhen geholt habe, liegt hier drunter. Es war nie das, was ich gesucht habe.“",
+  "'Everything I ever took from a chest lies under this page. It was never what I was looking for.'"
+ ],
+ "fu_c8_a2_2": [
+  "„Nimm es mit. Und dann geh auch nach Hause, ja? – Ottokar der Langsame“",
+  "'Take it. And then you go home too, all right? – Ottokar the Slow'"
+ ],
+ "fu_aa2_0": [
+  "Die Truhe schmatzt. Truhen schmatzen normalerweise nicht.",
+  "The chest makes a slurping sound. Chests don't usually do that."
+ ],
+ "fu_kl2_0": [
+  "Zwischen den Münzen steckt ein Schild: „Finger weg! Die Klippenbande.“ Jemand räuspert sich.",
+  "Among the coins is a sign: 'Hands off! The Cliff Gang.' Someone clears their throat."
+ ],
+ "fu_du1_0": [
+  "Unter den Münzen war Sand. Unter dem Sand war jemand wach.",
+  "Under the coins was sand. Under the sand, someone was awake."
+ ],
+ "fu_c8_a3_0": [
+  "Der Trank ist echt. Der Schatten der Truhe war es nicht.",
+  "The potion is real. The chest's shadow was not."
+ ],
+ "fu_st2_0": [
+  "Ein Räderwerk springt an: tick, tick, tick. Dann hört es auf. Dann steht da einer.",
+  "Clockwork springs to life: tick, tick, tick. Then it stops. Then someone is standing there."
+ ],
+ "fu_c_f1_0": [
+  "Ein Frosch sitzt auf dem Eisen und schaut dich an, als hättest du nicht angeklopft.",
+  "A frog sits on the iron and looks at you as if you should have knocked."
+ ],
+ "fu_sf2_0": [
+  "Drei Frösche. Keine Erklärung. Ein paar Münzen kleben noch an ihnen.",
+  "Three frogs. No explanation. A few coins are still stuck to them."
+ ],
+ "fu_li2_0": [
+  "Glühwürmchen! Sie haben hier überwintert. Eins setzt sich kurz auf deine Nase.",
+  "Fireflies! They spent the winter in here. One lands on your nose for a moment."
+ ],
+ "fu_ob1_0": [
+  "Ein Huhn. In Obsidian. In einer verschlossenen Truhe. Es wirkt zufrieden.",
+  "A hen. In Obsidian. In a locked chest. It seems content."
+ ],
+ "fu_c_v1_0": [
+  "Im Deckel eingeritzt: M + K, darunter zwei Strichmännchen. Mira hat deinen Kopf viel zu groß gemalt.",
+  "Scratched into the lid: M + K, with two stick figures below. Mira drew your head far too big."
+ ],
+ "fu_c2_f2_0": [
+  "Eine Wollmütze, fertig gestrickt bis auf die Spitze. Daneben liegen noch die Nadeln.",
+  "A woollen cap, finished but for the tip. The needles still lie beside it."
+ ],
+ "fu_sf1_0": [
+  "Ein Spielzeugboot mit dem Namen „Seren“ am Heck. Jemand hat hier sehr lange auf Wasser gewartet.",
+  "A toy boat with the name 'Seren' on its stern. Someone waited here a very long time for water."
+ ],
+ "fu_aa1_0": [
+  "Eine Tischdecke, vier Teller, alles trocken eingepackt. Sie wollten wiederkommen.",
+  "A tablecloth, four plates, all packed away dry. They meant to come back."
+ ],
+ "fu_c5_a1_0": [
+  "In der Truhe liegt eine kleinere Truhe.",
+  "Inside the chest is a smaller chest."
+ ],
+ "fu_c5_a1_1": [
+  "In der kleineren Truhe liegt eine noch kleinere Truhe.",
+  "Inside the smaller chest is an even smaller chest."
+ ],
+ "fu_c5_a1_2": [
+  "Und darin: vier Brocken Eisen, sehr eng gepackt.",
+  "And inside that: four lumps of iron, packed very tightly."
+ ],
+ "fu_ma1_0": [
+  "Eine Maske, innen beschriftet: „Nur zum Lachen aufsetzen.“ Sie lächelt tatsächlich ein bisschen mit.",
+  "A mask, with writing inside: 'Wear only for laughing.' It really does smile along a little."
+ ],
+ "fu_ws1_0": [
+  "Ein Brief an den Wind: „Bring mir meinen Hut zurück.“ Darunter eine andere Schrift: „Nein.“",
+  "A letter to the wind: 'Bring me back my hat.' Below, in another hand: 'No.'"
+ ],
+ "fu_sw2_0": [
+  "Zwei Portionen Suppe, noch warm. Der Zettel sagt: „Für den, der wieder nicht schlafen kann.“",
+  "Two portions of soup, still warm. The note says: 'For whoever can't sleep again.'"
+ ],
+ "fu_c7_s2_0": [
+  "Ein Seil, ein Kompass ohne Nadel und ein Bild vom Meer. Gemalt von jemandem, der es noch nie gesehen hat.",
+  "A rope, a compass with no needle and a picture of the sea. Painted by someone who had never seen it."
+ ],
+ "fu_kl1_0": [
+  "Flaschenpost, nie abgeschickt: „Wenn du das liest, habe ich mich doch nicht getraut.“",
+  "A message in a bottle, never sent: 'If you are reading this, I didn't dare after all.'"
+ ],
+ "fu_mb1_0": [
+  "Eisen und ein Milchzahn in einem Tuch. Offenbar hatte jemand zwei Schätze.",
+  "Iron, and a milk tooth wrapped in cloth. Someone clearly had two treasures."
+ ],
+ "fu_c_iron_0": [
+  "Auf dem Boden der Truhe: „Hier saß ich oft mit Moosbart. Er redet wenig. Ich auch. Es war schön.“",
+  "On the bottom of the chest: 'I often sat here with Mossbeard. He says little. So do I. It was lovely.'"
+ ],
+ "fu_c2_pot_0": [
+  "Auf dem Fläschchen klebt ein Zettel: „Trink langsam. Zeit ist das Einzige, wovon wir hier genug haben.“",
+  "A label on the bottle: 'Drink slowly. Time is the one thing we have plenty of here.'"
+ ],
+ "fu_c3_pot_0": [
+  "Der Korken steckt verkehrt herum. Innen steht: „Lehrling, das übst du bitte noch mal.“",
+  "The cork is in upside down. Written on the inside: 'Apprentice, please practise this again.'"
+ ],
+ "fu_c4_shard_0": [
+  "Neben dem Splitter: ein verbogener Löffel, sorgsam poliert. Das erste Werkstück von irgendwem.",
+  "Beside the shard: a bent spoon, carefully polished. Somebody's very first piece of work."
+ ],
+ "fu_c5_shard_0": [
+  "An der Innenseite haben Arbeiter Striche gezählt. Beim letzten steht: „Morgen heim.“",
+  "Workers kept a tally on the inside. Next to the last stroke: 'Home tomorrow.'"
+ ],
+ "fu_c6_pot_0": [
+  "„Für alle, die es bis hier geschafft haben. Und für alle, die gleich wieder unten sind.“",
+  "'For everyone who made it this far. And for everyone who is about to be back at the bottom.'"
+ ],
+ "fu_c7_shard_0": [
+  "Der Splitter liegt auf einem Schal. Auf der anderen Seite des Spiegels hält ihn jemand fest.",
+  "The shard rests on a scarf. On the other side of the mirror, someone is holding on to it."
+ ],
+ "fu_c8_pot_0": [
+  "Im Deckel, mit dem Messer: „Arvand war hier.“ Die Schrift ist von früher. Die Hand hat noch nicht gezittert.",
+  "Carved in the lid: 'Arvand was here.' The writing is from before. The hand was still steady."
  ]
 }

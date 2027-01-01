@@ -4380,6 +4380,108 @@
    "flag:nie"
   ]
  },
+ "fr_liora": {
+  "look": "liora",
+  "rules": [
+   {
+    "if": [
+     "!flag:fr_liora"
+    ],
+    "say": [
+     "fr_liora_0",
+     "fr_liora_1"
+    ],
+    "do": [
+     "flag:fr_liora"
+    ]
+   },
+   {
+    "say": [
+     "fr_liora_x"
+    ]
+   }
+  ],
+  "show": [
+   "quest:main8=1"
+  ]
+ },
+ "fr_wanda": {
+  "look": "wanda",
+  "rules": [
+   {
+    "if": [
+     "!flag:fr_wanda"
+    ],
+    "say": [
+     "fr_wanda_0",
+     "fr_wanda_1"
+    ],
+    "do": [
+     "flag:fr_wanda"
+    ]
+   },
+   {
+    "say": [
+     "fr_wanda_x"
+    ]
+   }
+  ],
+  "show": [
+   "quest:main8=1"
+  ]
+ },
+ "fr_eldrin": {
+  "look": "eldrin",
+  "rules": [
+   {
+    "if": [
+     "!flag:fr_eldrin"
+    ],
+    "say": [
+     "fr_eldrin_0",
+     "fr_eldrin_1"
+    ],
+    "do": [
+     "flag:fr_eldrin"
+    ]
+   },
+   {
+    "say": [
+     "fr_eldrin_x"
+    ]
+   }
+  ],
+  "show": [
+   "quest:main8=1",
+   "flag:solved_m_ice"
+  ]
+ },
+ "fr_tamo": {
+  "look": "tamo",
+  "rules": [
+   {
+    "if": [
+     "!flag:fr_tamo"
+    ],
+    "say": [
+     "fr_tamo_0",
+     "fr_tamo_1"
+    ],
+    "do": [
+     "flag:fr_tamo"
+    ]
+   },
+   {
+    "say": [
+     "fr_tamo_x"
+    ]
+   }
+  ],
+  "show": [
+   "quest:main8=1",
+   "flag:m_leer"
+  ]
+ },
  "tamo": {
   "look": "tamo",
   "rules": [
@@ -4402,7 +4504,8 @@
    }
   ],
   "show": [
-   "flag:sc_k8_feuer"
+   "flag:sc_k8_feuer",
+   "!quest:main8=1"
   ]
  },
  "tamo_s": {

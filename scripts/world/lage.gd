@@ -13,6 +13,8 @@ static func kacheln(w: World) -> Array: return Game.lagen.get(w.id, {}).get(str(
 static func stelle(w: World, k: String, z: int) -> void:
 	if not Game.s.has("dz"): Game.s["dz"] = {}
 	Game.s.dz[k] = z; Game.flag_n += 1
+	if k == "v":      # andere Welt: ganzer Raum neu, Kael bleibt stehen, wo er steht
+		w.player.vel = Vector2.ZERO; w.leave.emit(w.id, w.player.position, w.player.face); return
 	if key(w) == k:
 		var alt: Sprite2D = w.boden; var neu := Game.tex("maps/" + bild(w))
 		if alt.texture != neu:

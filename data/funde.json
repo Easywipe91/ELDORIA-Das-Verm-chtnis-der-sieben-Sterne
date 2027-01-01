@@ -1,0 +1,251 @@
+{
+ "c_e2": {
+  "say": [
+   "fu_c_e2_0"
+  ],
+  "tu": []
+ },
+ "ad1": {
+  "say": [
+   "fu_ad1_0"
+  ],
+  "tu": [
+   "fx:licht"
+  ]
+ },
+ "c3_i1": {
+  "say": [
+   "fu_c3_i1_0",
+   "fu_c3_i1_1"
+  ],
+  "tu": []
+ },
+ "as2": {
+  "say": [
+   "fu_as2_0",
+   "fu_as2_1"
+  ],
+  "tu": []
+ },
+ "du2": {
+  "say": [
+   "fu_du2_0"
+  ],
+  "tu": []
+ },
+ "c6_a2": {
+  "say": [
+   "fu_c6_a2_0"
+  ],
+  "tu": []
+ },
+ "c7_a2": {
+  "say": [
+   "fu_c7_a2_0",
+   "fu_c7_a2_1"
+  ],
+  "tu": []
+ },
+ "c8_a2": {
+  "say": [
+   "fu_c8_a2_0",
+   "fu_c8_a2_1",
+   "fu_c8_a2_2"
+  ],
+  "tu": [
+   "fx:licht",
+   "ton:j_victory"
+  ]
+ },
+ "aa2": {
+  "say": [
+   "fu_aa2_0"
+  ],
+  "tu": [
+   "foe:goldslime:2"
+  ]
+ },
+ "kl2": {
+  "say": [
+   "fu_kl2_0"
+  ],
+  "tu": [
+   "foe:pirate:2"
+  ]
+ },
+ "du1": {
+  "say": [
+   "fu_du1_0"
+  ],
+  "tu": [
+   "foe:scarab:3"
+  ]
+ },
+ "c8_a3": {
+  "say": [
+   "fu_c8_a3_0"
+  ],
+  "tu": [
+   "foe:shadeling:2"
+  ]
+ },
+ "st2": {
+  "say": [
+   "fu_st2_0"
+  ],
+  "tu": [
+   "foe:clockman:1"
+  ]
+ },
+ "c_f1": {
+  "say": [
+   "fu_c_f1_0"
+  ],
+  "tu": [
+   "tier:frog:1"
+  ]
+ },
+ "sf2": {
+  "say": [
+   "fu_sf2_0"
+  ],
+  "tu": [
+   "tier:frog:3"
+  ]
+ },
+ "li2": {
+  "say": [
+   "fu_li2_0"
+  ],
+  "tu": [
+   "fx:licht",
+   "heil"
+  ]
+ },
+ "ob1": {
+  "say": [
+   "fu_ob1_0"
+  ],
+  "tu": [
+   "tier:hen:1"
+  ]
+ },
+ "c_v1": {
+  "say": [
+   "fu_c_v1_0"
+  ],
+  "tu": []
+ },
+ "c2_f2": {
+  "say": [
+   "fu_c2_f2_0"
+  ],
+  "tu": []
+ },
+ "sf1": {
+  "say": [
+   "fu_sf1_0"
+  ],
+  "tu": []
+ },
+ "aa1": {
+  "say": [
+   "fu_aa1_0"
+  ],
+  "tu": []
+ },
+ "c5_a1": {
+  "say": [
+   "fu_c5_a1_0",
+   "fu_c5_a1_1",
+   "fu_c5_a1_2"
+  ],
+  "tu": []
+ },
+ "ma1": {
+  "say": [
+   "fu_ma1_0"
+  ],
+  "tu": []
+ },
+ "ws1": {
+  "say": [
+   "fu_ws1_0"
+  ],
+  "tu": []
+ },
+ "sw2": {
+  "say": [
+   "fu_sw2_0"
+  ],
+  "tu": [
+   "heil"
+  ]
+ },
+ "c7_s2": {
+  "say": [
+   "fu_c7_s2_0"
+  ],
+  "tu": []
+ },
+ "kl1": {
+  "say": [
+   "fu_kl1_0"
+  ],
+  "tu": []
+ },
+ "mb1": {
+  "say": [
+   "fu_mb1_0"
+  ],
+  "tu": []
+ },
+ "c_iron": {
+  "say": [
+   "fu_c_iron_0"
+  ],
+  "tu": []
+ },
+ "c2_pot": {
+  "say": [
+   "fu_c2_pot_0"
+  ],
+  "tu": []
+ },
+ "c3_pot": {
+  "say": [
+   "fu_c3_pot_0"
+  ],
+  "tu": []
+ },
+ "c4_shard": {
+  "say": [
+   "fu_c4_shard_0"
+  ],
+  "tu": []
+ },
+ "c5_shard": {
+  "say": [
+   "fu_c5_shard_0"
+  ],
+  "tu": []
+ },
+ "c6_pot": {
+  "say": [
+   "fu_c6_pot_0"
+  ],
+  "tu": []
+ },
+ "c7_shard": {
+  "say": [
+   "fu_c7_shard_0"
+  ],
+  "tu": []
+ },
+ "c8_pot": {
+  "say": [
+   "fu_c8_pot_0"
+  ],
+  "tu": []
+ }
+}

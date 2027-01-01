@@ -104,7 +104,7 @@ func _mische(a: Array, b: Array, k: float) -> Array: return range(a.size()).map(
 func _stimmung(dt: float, m: ShaderMaterial) -> void:
 	var z: Array = LOOKS.get("home" if world.m.has("home") else world.theme, LOOKS[""])
 	if world.indoor and world.m.has("dark") and not world.m.has("home"):      # jeder Tempel färbt seine Tiefen nach dem eigenen Stein
-		var f := Color(world.m.dark); var g := (f.r + f.g + f.b) / 3.0
+		var f := Color(world.stein()); var g := (f.r + f.g + f.b) / 3.0
 		z = _mische(z, [Color(f.r / g, f.g / g, f.b / g), z[1], z[2], z[3], f, z[5], z[6], z[7], z[8]], 0.45)
 	var dn: float = world.dark if not world.indoor else 0.0
 	if dn > 0: z = _mische(z, [Color(0.74, 0.86, 1.3), Color(1.06, 1.0, 0.96), 0.9, 0.3, Color(0.2, 0.28, 0.46), 0.15, 0.8, Color(0.0, 0.01, 0.08), 0.5], dn * 0.8)
