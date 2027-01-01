@@ -19,50 +19,71 @@ def welt(k,f,**tausch):      # Zeilen "y": (x, Zeichen)
     LAGEN[k]={"1":["".join(r) for r in t]};M[k]["wandel"]=f
 def les(k,x,y,spr,f,*T): return ["clue",k,x,y,spr,f,[key(t) for t in T]]
 
+# --- Aufgeräumt: Dinge, die auf Wegen, hinter Bäumen oder ineinander standen (gefunden mit tools/pruefe_sprites.py)
+def korr(k,**z):      # z: Zeichen als Name, dahinter die Felder
+    t=[list(r) for r in M[k]["tiles"]]
+    for c,f in z.items():
+        for x,y in f: t[y][x]={"frei":".","weg":":","lampe":"L"}[c]
+    M[k]["tiles"]=["".join(r) for r in t]
+def rueck(k,art,x,y,nx=None,ny=None):
+    q=[e for e in M[k]["ent"] if e[0]==art and e[2:4]==[x,y]];assert q,(k,art,x,y)
+    if nx is None: M[k]["ent"].remove(q[0])
+    else: q[0][2:4]=[nx,ny]
+def sicht(k,x,y):      # Truhe hinter Bäumen: die zwei Felder davor frei machen
+    H=len(M[k]["tiles"]);korr(k,frei=[(x,q) for q in(y+1,y+2) if q<H-1 and M[k]["tiles"][q][x] in "Tb"])
+korr("hainfurt",frei=[(8,9),(23,9),(3,20),(11,15),(12,15),(28,10),(33,4),(21,4),(9,8)]);rueck("hainfurt","deco",9,18,4,18)
+korr("frostpfad",frei=[(20,16),(27,24)]);korr("winterfels",frei=[(21,9)],lampe=[(22,9)]);M["winterfels"]["tiles"][9]=M["winterfels"]["tiles"][9][:21]+":"+M["winterfels"]["tiles"][9][22:]
+korr("aqualis",weg=[(9,20)],frei=[(28,29)]);korr("oase",weg=[(3,13),(30,13)],frei=[(28,15)]);korr("himmel",frei=[(8,9)]);korr("silberhafen",weg=[(26,29),(22,32),(15,34),(28,34)],frei=[(12,30)])
+korr("muehlbach",frei=[(37,11),(30,11),(16,10)]);korr("sahran",frei=[(34,29),(36,29),(3,14),(42,22),(44,22)]);korr("aschenstrasse",frei=[(27,18),(26,19),(12,19)]);korr("nebelpfad",frei=[(5,16),(5,17),(21,6),(11,19)]);korr("klippen",frei=[(28,18)])
+rueck("nebelpfad","deco",26,18);rueck("lichterhain","deco",36,18)
+for k_,x_,y_ in(("frostpfad",32,24),("sahran",35,28),("sahran",4,13),("wisperwald",12,24),("wisperwald",18,27),("moorgrund",21,26),("adlerpass",7,18),("lichterhain",21,24),("aschenlande",11,24),("schilfufer",46,17),("sahran",43,21)): sicht(k_,x_,y_)
+
+korr("maskental",frei=[(7,18),(8,18),(6,19),(7,19),(8,19)]);korr("adlerpass",frei=[(12,34),(13,34),(14,34)]);korr("stillstand",frei=[(5,19),(6,19)]);korr("lichterhain",frei=[(5,19),(6,19)]);korr("aqualis",frei=[(38,10)]);korr("sternwarte",frei=[(16,18)])
+
 # --- Hainwald: Der Wald atmet auf
 B="boss_dorngar"
 welt("forest",B)
-wenn("forest","flag:"+B,dk("blumen0",22,9),dk("blumen1",15,6),dk("blumen0",31,15),dk("blumen1",26,16),dk("blumen0",36,19),dk("blumen1",8,19),dk("blumen0",15,19),dk("blumen1",39,23),dk("blumen0",27,23),dk("blumen1",38,7),dk("blumen0",11,10),
- dk("falter",21,8,0,4),dk("falter",34,14,0,4),dk("falter",38,19,0,4),dk("falter",13,18,0,4),dk("falter",36,8,0,4),dk("falter",8,14,0,4),["beast","frog",20,20],["beast","frog",11,24],
+wenn("forest","flag:"+B,dk("blumen0",22,9),dk("blumen1",15,6),dk("blumen0",31,15),dk("blumen1",29,17),dk("blumen0",36,19),dk("blumen1",8,19),dk("blumen0",15,19),dk("blumen1",39,23),dk("blumen0",27,23),dk("blumen1",38,7),dk("blumen0",11,10),
+ dk("falter",21,8,0,4),dk("falter",31,13,0,4),dk("falter",38,19,0,4),dk("falter",13,18,0,4),dk("falter",36,8,0,4),dk("falter",8,14,0,4),["beast","frog",20,20],["beast","frog",11,24],
  les("wa_wald",37,10,"sprossen","!flag:nie",("Hier stand ein Dornengestrüpp. Jetzt wächst da eine Eiche. Sie ist zwei Blätter groß und sehr stolz.","There was a bramble here. Now an oak is growing. It is two leaves tall and very proud.")))
 # --- Winterfels: Die Zeit läuft wieder, es taut
 B="boss_aion"
 welt("winterfels",B,y16=(23,"~~~~~~"),y17=(21,"~~~~~~~~~"),y18=(22,"~~~~~~~~~"),y19=(21,"~~~~~~~~~"),y20=(22,"~~~~~~~"))
-wenn("winterfels","flag:"+B,dk("krokus",7,13),dk("krokus",25,10),dk("krokus",12,11),dk("krokus",29,15),dk("krokus",18,21),dk("krokus",13,18),dk("krokus",3,9),dk("krokus",26,21),dk("wimpel",17,10),dk("seerose",24,18),["beast","duck",27,18],["beast","duck",25,19],
+wenn("winterfels","flag:"+B,dk("krokus",7,13),dk("krokus",25,10),dk("krokus",12,11),dk("krokus",29,15),dk("krokus",18,21),dk("krokus",13,18),dk("krokus",3,9),dk("krokus",26,21),dk("wimpel",16,19),dk("seerose",23,19),["beast","duck",27,18],["beast","duck",25,19],
  les("wa_schneemann",11,13,"schneemann","!flag:nie",("Der Schneemann schwitzt. Jemand hat ihm einen Sonnenhut aus Papier aufgesetzt.","The snowman is sweating. Someone has given him a paper sun hat."),("An seinem Bauch hängt ein Schild: „Komme im Winter wieder.“","A sign hangs on his belly: 'Back in winter.'")))
 # --- Aqualis: Boote, Seerosen, Händler
 B="boss_neryx"
 welt("aqualis",B)
-wenn("aqualis","flag:"+B,dk("segelboot",15,21),dk("segelboot",32,23),dk("segelboot",33,17),dk("seerose",13,18),dk("seerose",20,23),dk("seerose",35,11),dk("seerose",30,20),dk("seerose",16,10),dk("seerose",36,17),["beast","duck",18,10],["beast","duck",31,16],["beast","duck",14,19],
+wenn("aqualis","flag:"+B,dk("segelboot",15,21),dk("segelboot",28,23),dk("segelboot",33,17),dk("seerose",13,18),dk("seerose",20,23),dk("seerose",35,11),dk("seerose",30,20),dk("seerose",16,10),dk("seerose",36,17),["beast","duck",18,10],["beast","duck",31,16],["beast","duck",14,19],
  dk("marktstand",13,29,1),dk("marktstand",33,29,1),dk("wimpel",24,27),dk("blumen0",5,13),dk("blumen1",45,11),dk("blumen0",46,21),dk("blumen1",18,29),
  les("wa_steg",43,23,"netz","!flag:nie",("Ein Netz zum Trocknen. Zum ersten Mal seit Jahren war etwas darin, das man essen kann.","A net hung out to dry. For the first time in years there was something in it you could eat.")))
 # --- Glutheim: Die Essen brennen wieder ruhig, auf der Asche wächst es
 B="boss_ignar"
 welt("glutheim",B)
-wenn("glutheim","flag:"+B,dk("esse",27,11,1),dk("rauch",28,10,0,4),dk("rauch",14,4,0,4),dk("rauch",7,5,0,4),dk("rauch",22,4,0,4),dk("sprossen",5,15),dk("sprossen",11,15),dk("sprossen",4,16),dk("sprossen",29,16),dk("sprossen",19,18),dk("blumen1",3,17),dk("blumen1",25,14),dk("wimpel",17,10),dk("karren",24,9,1),dk("kohle",29,11,1),dk("marktstand",3,10,1),
- les("wa_glut",13,18,"sprossen","!flag:nie",("Ein Holzschild im Beet: „Tomaten. Bitte nicht drauftreten. Auch nicht aus Versehen, Korb!“","A wooden sign in the bed: 'Tomatoes. Please don't step on them. Not by accident either, Korb!'")))
+wenn("glutheim","flag:"+B,dk("esse",25,22,1,4),dk("rauch",14,4,0,4),dk("rauch",7,5,0,4),dk("rauch",22,4,0,4),dk("sprossen",5,15),dk("sprossen",11,15),dk("sprossen",4,16),dk("sprossen",29,16),dk("sprossen",20,21),dk("blumen1",3,17),dk("blumen1",25,14),dk("wimpel",16,19),dk("karren",19,22,1),dk("kohle",28,22,1),
+ les("wa_glut",14,19,"sprossen","!flag:nie",("Ein Holzschild im Beet: „Tomaten. Bitte nicht drauftreten. Auch nicht aus Versehen, Korb!“","A wooden sign in the bed: 'Tomatoes. Please don't step on them. Not by accident either, Korb!'")))
 # --- Oase: Das Wasser ist zurück
 B="boss_kharum"
 welt("oase",B,y15=(6,"~~~~"),y16=(5,"~~~~~~~"),y17=(4,"~~~~~~~~~"),y18=(4,"~~~~~~~~~"),y19=(4,"~~~~~~~~~"),y20=(5,"~~~~~~"))
-wenn("oase","flag:"+B,dk("seerose",6,19),dk("seerose",11,18),["beast","duck",8,18],["beast","camel",24,22],["beast","camel",19,22],dk("marktstand",13,15,1),dk("marktstand",27,15,1),dk("blumen1",14,18),dk("blumen0",3,15),dk("blumen1",19,18),dk("blumen0",13,22),dk("gewuerzsack",24,15,1),dk("wimpel",17,10),
+wenn("oase","flag:"+B,dk("seerose",6,19),dk("seerose",8,16),["beast","duck",8,18],["beast","camel",24,21],["beast","camel",19,21],dk("marktstand",27,15,1),dk("blumen1",14,18),dk("blumen0",2,18),dk("blumen1",21,18),dk("blumen0",13,22),dk("gewuerzsack",24,15,1),dk("wimpel",16,19),
  les("wa_oase",14,20,"boot","!flag:nie",("Ein Boot. In der Wüste. Samira schwört, ihr Großvater habe es genau für diesen Tag gebaut.","A boat. In the desert. Samira swears her grandfather built it for exactly this day.")))
 # --- Aerion: Der Wind ist wieder freundlich
 B="boss_zephar"
 welt("aerion",B)
-wenn("aerion","flag:"+B,dk("windrad",4,9,1,4),dk("windrad",30,14,1,4),dk("windrad",13,17,1,4),dk("windrad",23,20,1,4),dk("windrad",19,8,1,4),dk("wimpel",17,11),dk("blumen0",8,14),dk("blumen1",26,15),dk("blumen0",20,18),dk("blumen1",4,20) if 0 else dk("blumen1",12,20),dk("falter",9,13,0,4),dk("falter",25,14,0,4),dk("falter",21,18,0,4),["beast","sheep",27,22],["beast","sheep",15,21],
+wenn("aerion","flag:"+B,dk("windrad",3,8,1,4),dk("windrad",30,14,1,4),dk("windrad",21,22,1,4),dk("windrad",25,10,1,4),dk("wimpel",16,19),dk("blumen0",8,14),dk("blumen1",26,14),dk("blumen0",20,18),dk("blumen1",4,20) if 0 else dk("blumen1",12,20),dk("falter",9,13,0,4),dk("falter",25,14,0,4),dk("falter",21,18,0,4),["beast","sheep",27,22],["beast","sheep",15,21],
  les("wa_aerion",30,20,"windrad" if 0 else "garbe","!flag:nie",("Hier liegt ein Hut. Auf dem Zettel daran steht: „Vom Wind zurück. Entschuldigung.“","There is a hat lying here. The note on it says: 'Returned by the wind. Sorry.'")))
 # --- Mondhain: Die Seelen ruhen, und der Hain leuchtet
 B="boss_veyra"
 welt("mondhain",B)
-wenn("mondhain","flag:"+B,dk("nachtblume",9,10),dk("nachtblume",25,15),dk("nachtblume",12,18),dk("nachtblume",21,20),dk("nachtblume",30,15),dk("nachtblume",5,15),dk("leuchtpilz",12,16,1),dk("leuchtpilz",31,18,1),dk("leuchtpilz",5,10,1),dk("leuchtpilz",25,8,1),dk("seerose",24,18),dk("seerose",26,19),dk("wimpel",17,11),dk("falter",11,17,0,4),dk("falter",24,15,0,4),
+wenn("mondhain","flag:"+B,dk("nachtblume",9,10),dk("nachtblume",25,15),dk("nachtblume",12,18),dk("nachtblume",19,19),dk("nachtblume",30,14),dk("nachtblume",5,15),dk("leuchtpilz",12,16,1),dk("leuchtpilz",32,19,1),dk("leuchtpilz",5,10,1),dk("leuchtpilz",25,8,1),dk("seerose",22,18),dk("seerose",26,19),dk("wimpel",16,19),dk("falter",11,17,0,4),dk("falter",24,15,0,4),
  les("wa_mond",20,16,"candle","!flag:nie",("Viele kleine Kerzen, jede mit einem Namen. Auf der letzten steht: „Für alle, deren Namen keiner mehr weiß.“","Many small candles, each with a name. On the last one: 'For everyone whose name no one remembers.'")))
 # --- Hainfurt: Von jeder Reise bleibt etwas da
-for f,e in (("boss_dorngar",les("wa_h1",22,7,"blumen0","!flag:nie",("Blumen aus dem Hainwald. Greta gießt sie, Fynn redet mit ihnen.","Flowers from the forest. Greta waters them, Fynn talks to them."))),
- ("boss_aion",les("wa_h2",24,8,"krokus","!flag:nie",("Krokusse aus Winterfels. Sie blühen pünktlich auf die Minute.","Crocuses from Winterfels. They bloom on the minute."))),
+for f,e in (("boss_dorngar",les("wa_h1",23,6,"blumen0","!flag:nie",("Blumen aus dem Hainwald. Greta gießt sie, Fynn redet mit ihnen.","Flowers from the forest. Greta waters them, Fynn talks to them."))),
+ ("boss_aion",les("wa_h2",25,8,"krokus","!flag:nie",("Krokusse aus Winterfels. Sie blühen pünktlich auf die Minute.","Crocuses from Winterfels. They bloom on the minute."))),
  ("boss_neryx",les("wa_h3",26,10,"koralle","!flag:nie",("Eine Koralle aus Aqualis. Die Katze ist sicher, dass sie ein Fisch ist.","A coral from Aqualis. The cat is convinced it's a fish."))),
- ("boss_ignar",les("wa_h4",20,10,"brazier" if 0 else "campfire","!flag:nie",("Ein Feuer aus Glutheim. Es ist seit Wochen nicht ausgegangen. Es hat auch niemand Holz nachgelegt.","A fire from Glutheim. It hasn't gone out in weeks. Nobody has added any wood either."))),
+ ("boss_ignar",les("wa_h4",13,11,"brazier" if 0 else "campfire","!flag:nie",("Ein Feuer aus Glutheim. Es ist seit Wochen nicht ausgegangen. Es hat auch niemand Holz nachgelegt.","A fire from Glutheim. It hasn't gone out in weeks. Nobody has added any wood either."))),
  ("boss_kharum",les("wa_h5",10,15,"cactus","!flag:nie",("Ein Kaktus aus der Oase. Mira hat ihm eine Mütze gestrickt.","A cactus from the oasis. Mira knitted it a cap."))),
- ("boss_zephar",les("wa_h6",13,15,"windrad","!flag:nie",("Ein Windrad aus Aerion. Hier unten dreht es sich langsamer, sagt Talia. Aus Rücksicht.","A pinwheel from Aerion. It turns more slowly down here, says Talia. Out of politeness."))),
+ ("boss_zephar",les("wa_h6",15,22,"windrad","!flag:nie",("Ein Windrad aus Aerion. Hier unten dreht es sich langsamer, sagt Talia. Aus Rücksicht.","A pinwheel from Aerion. It turns more slowly down here, says Talia. Out of politeness."))),
  ("boss_veyra",les("wa_h7",8,14,"leuchtpilz","!flag:nie",("Ein Leuchtpilz aus Mondhain. Lina schläft seitdem ohne Kerze.","A glowing mushroom from Mondhain. Lina has slept without a candle ever since.")))): wenn("hainfurt","flag:"+f,e)
 
 # ================================================================ Ottokar, endlich zu Hause
@@ -71,7 +92,7 @@ L["r_otto"]=["Ottokars Häuschen","Ottokar's Cottage"]
 big("muehlbach","house1",42,10,5,4) if 0 else None
 t_=M["muehlbach"]["tiles"]
 for y in(22,23,24): t_[y]=t_[y][:8]+"HHHHH"+t_[y][13:]
-M["muehlbach"]["ent"]+=[["house","house2",8,22],dk("blumen1",7,25),dk("blumen0",14,25),["sign","sign_otto",12,25]]
+M["muehlbach"]["ent"]+=[["house","house2",8,22],dk("blumen1",6,23),dk("blumen0",14,25),["sign","sign_otto",12,25]]
 tx("sign_otto","Hedda und Ottokar. Darunter, frisch gemalt: „Keine Truhen zu verschenken.“","Hedda and Ottokar. Below, freshly painted: 'No chests to give away.'")
 DUNALT=dict(globals()).get("DUN")
 M["otto"]={k:v for k,v in M["huette"].items() if k not in("ent","doors","tiles","cell")};M["otto"].update(area="r_otto",tiles=list(M["huette"]["tiles"]),doors={"s":["muehlbach","open",9.5,25]},start=[9,8],ent=[

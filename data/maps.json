@@ -7,23 +7,23 @@
    "T...............::.................T",
    "T...............::.................T",
    "T.T...........T.::....T............T",
-   "T...HHHHH.HHHHH.::...T...........T.T",
+   "T...HHHHH.HHHHH.::.................T",
    "T...HHHHH.HHHHH.::........HHHHH....T",
    "T..BHHHHH.HHHHHB::........HHHHH....T",
    "T..,..:.....:...::..T.....HHHHHB...T",
-   "T.T.,.:..T..:.L.::.b..T.....:.,,...T",
-   "T...FF:.F...:...::..,L.FT...:...T..T",
-   "T..T..:.....:.:::::::....b..FFF....T",
+   "T.T.,.:.....:.L.::.b..T.....:.,,...T",
+   "T...FF:.....:...::..,L..T...:...T..T",
+   "T..T..:.....:.:::::::....b...FF....T",
    "T.....:.L...:.:::::::.......:..L...T",
    "::::::::::::::::::::::::::::::::::::",
    "::::::::::::::::::::::::::::::::::::",
    "T..b....,,....:::::::..............T",
-   "T.T........FF.:::::::...T....,,....T",
+   "T.T...........:::::::...T....,,....T",
    "T....HHHHH...L..::~~~~~~......,..T.T",
    "T....HHHHH..T...::~~~~~~.HHHHH.....T",
    "T....HHHHHB..,,.::~~~~~~.HHHHH.....T",
    "T......:...,,...::..~~~..HHHHHB....T",
-   "T..F...:::::::::::.......b.:...T...T",
+   "T......:::::::::::.......b.:...T...T",
    "T..T.............:::::::::::.......T",
    "T.........T..T.........T.........T.T",
    "T..................................T",
@@ -324,7 +324,7 @@
    [
     "deco",
     "saecke",
-    9,
+    4,
     18,
     1,
     1
@@ -359,14 +359,14 @@
    [
     "wenn",
     "",
-    22,
-    7,
+    23,
+    6,
     "flag:boss_dorngar",
     [
      "clue",
      "wa_h1",
-     22,
-     7,
+     23,
+     6,
      "blumen0",
      "!flag:nie",
      [
@@ -377,13 +377,13 @@
    [
     "wenn",
     "",
-    24,
+    25,
     8,
     "flag:boss_aion",
     [
      "clue",
      "wa_h2",
-     24,
+     25,
      8,
      "krokus",
      "!flag:nie",
@@ -413,14 +413,14 @@
    [
     "wenn",
     "",
-    20,
-    10,
+    13,
+    11,
     "flag:boss_ignar",
     [
      "clue",
      "wa_h4",
-     20,
-     10,
+     13,
+     11,
      "campfire",
      "!flag:nie",
      [
@@ -449,14 +449,14 @@
    [
     "wenn",
     "",
-    13,
     15,
+    22,
     "flag:boss_zephar",
     [
      "clue",
      "wa_h6",
-     13,
      15,
+     22,
      "windrad",
      "!flag:nie",
      [
@@ -911,14 +911,14 @@
    [
     "wenn",
     "",
-    26,
-    16,
+    29,
+    17,
     "flag:boss_dorngar",
     [
      "deco",
      "blumen1",
-     26,
-     16,
+     29,
+     17,
      0,
      1
     ]
@@ -1046,14 +1046,14 @@
    [
     "wenn",
     "",
-    34,
-    14,
+    31,
+    13,
     "flag:boss_dorngar",
     [
      "deco",
      "falter",
-     34,
-     14,
+     31,
+     13,
      0,
      4
     ]
@@ -1906,7 +1906,7 @@
    "TTTTTTTTTT.::TTTTTT...:::::::::TTTTTTTTTTTTTTT",
    "TTTTTTTTTT.::TTTTT....:::::::::TTTTTTTTTTTTTTT",
    "TTTTTTTTT..::...TTT...........TTTTT...TTTTTTTT",
-   "TTTTTTT..b.::.....T.B....................TTTTT",
+   "TTTTTTT..b.::.....T......................TTTTT",
    "TTTTTTT....::...B.TTT.....................TTTT",
    "TTTTTT.....:::.....TTTTT.TTT....b...iii....TTT",
    "TTTTTTT....:::....TTTTTTTTTTTT....iiiiiii..TTT",
@@ -1914,9 +1914,9 @@
    "TTTTTTTTT...::::::::::::..TTTT..iiiiiiiiiiiTTT",
    "TTTTTTTTTTTT.T........::...TTTTTTTiiiiiiii.TTT",
    "TTTTTTTTTTTTTTTTT.....::....TT....iiiiiii.TTTT",
-   "TTTTTTTTTTTTTTTT......::...B.I......iii..TTTTT",
+   "TTTTTTTTTTTTTTTT......::.....I......iii..TTTTT",
    "TTTTTTTTTTTTTTTTT.b...::....TT....T...TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTT....::...TTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT....::...TTTTT.TTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTT...::..TTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTT"
@@ -2154,7 +2154,7 @@
    "T.........HHHHH....HHHHH.........T",
    "T...HHHHH.HHHHH....HHHHH..HHHHH..T",
    "T...HHHHH...:...::...:....HHHHH..T",
-   "T...HHHHH...:.L.::...L..T.HHHHH..T",
+   "T...HHHHH...:.L.::...:L.T.HHHHH..T",
    "T.....:..B..:..B::...:......:....T",
    "T..FF.:.....::::::::::..B...:FF..T",
    "T.T.L.:.....::::::::::......:.LT.T",
@@ -2435,14 +2435,14 @@
    [
     "wenn",
     "",
-    17,
-    10,
+    16,
+    19,
     "flag:boss_aion",
     [
      "deco",
      "wimpel",
-     17,
-     10,
+     16,
+     19,
      0,
      1
     ]
@@ -2450,14 +2450,14 @@
    [
     "wenn",
     "",
-    24,
-    18,
+    23,
+    19,
     "flag:boss_aion",
     [
      "deco",
      "seerose",
-     24,
-     18,
+     23,
+     19,
      0,
      1
     ]
@@ -3281,7 +3281,7 @@
    "::::::::::::::::::::::::::::::::::::::::::.......T",
    "T.......::.......~~~~~~~~~~~~~~~.........::......T",
    "T...T...::.....~~~~~~~~~~~~~~~~~~~.......::...T..T",
-   "T.......::....~~~~~~~~~~~~~~~~~...~...T..::......T",
+   "T.......::....~~~~~~~~~~~~~~~~~...~......::......T",
    "T....,..::...~~~~~~~~~~~~~~~~~~...~~.....::.T....T",
    "T....,..::..~~~~~~~~~########~~...~~~....::......T",
    "T.......::.~~~~~~~~~.###OO###~~~~~~~~~...::......T",
@@ -3291,7 +3291,7 @@
    "T..T..,.::L~~~~~~~~~....::...~~~~~~~~~...::L.....T",
    "T.......::.~~~~~~~~~~...::..~~~~~~~~~~...::.,,...T",
    "T.......::.~~~~~~~~~~~~~::~~~~~...~~~~...::......T",
-   "T..HHHHH:B..~~~~~~~~~~~~::~~~~~...~~~....::..T...T",
+   "T..HHHHH::..~~~~~~~~~~~~::~~~~~...~~~....::..T...T",
    "T..HHHHH::...~~~~~~~~~~~::~~~~~...~~.....::......T",
    "T..HHHHH::....~~~~~~~~~~::~~~~~~~~~......::....T.T",
    "T....:::::.....~~~~~~~~~::~~~~~~~~.......::......T",
@@ -3300,7 +3300,7 @@
    "T.......:::::::::::::::::::::::::::::::::::......T",
    "T.......:::::::::::::::::::::::::::::::::::...T..T",
    "T......................L::.......................T",
-   "T...T......T,,...T......::..T....,..T..T.........T",
+   "T...T......T,,...T......::.......,..T..T.........T",
    "T.......................::.......................T",
    "TTTTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -3632,13 +3632,13 @@
    [
     "wenn",
     "",
-    32,
+    28,
     23,
     "flag:boss_neryx",
     [
      "deco",
      "segelboot",
-     32,
+     28,
      23,
      0,
      1
@@ -4721,7 +4721,7 @@
    "TTTTTTTTT........lllllllTTTTTTTTT.............TT",
    "TTTTTTTTT.........lllll.TTTTTTTTT........lll..TT",
    "TTTTTTTTTT.............TTTTTTTTTTT......lllllTTT",
-   "TTTTTTTTTTTT.........TTTTTTTTTTTTTT......lllTTTT",
+   "TTTTTTTTTTT..........TTTTTTTTTTTTTT......lllTTTT",
    "TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTT.TTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
@@ -5039,30 +5039,15 @@
    [
     "wenn",
     "",
-    27,
-    11,
+    25,
+    22,
     "flag:boss_ignar",
     [
      "deco",
      "esse",
-     27,
-     11,
+     25,
+     22,
      1,
-     1
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    28,
-    10,
-    "flag:boss_ignar",
-    [
-     "deco",
-     "rauch",
-     28,
-     10,
-     0,
      4
     ]
    ],
@@ -5174,14 +5159,14 @@
    [
     "wenn",
     "",
-    19,
-    18,
+    20,
+    21,
     "flag:boss_ignar",
     [
      "deco",
      "sprossen",
-     19,
-     18,
+     20,
+     21,
      0,
      1
     ]
@@ -5219,14 +5204,14 @@
    [
     "wenn",
     "",
-    17,
-    10,
+    16,
+    19,
     "flag:boss_ignar",
     [
      "deco",
      "wimpel",
-     17,
-     10,
+     16,
+     19,
      0,
      1
     ]
@@ -5234,14 +5219,14 @@
    [
     "wenn",
     "",
-    24,
-    9,
+    19,
+    22,
     "flag:boss_ignar",
     [
      "deco",
      "karren",
-     24,
-     9,
+     19,
+     22,
      1,
      1
     ]
@@ -5249,14 +5234,14 @@
    [
     "wenn",
     "",
-    29,
-    11,
+    28,
+    22,
     "flag:boss_ignar",
     [
      "deco",
      "kohle",
-     29,
-     11,
+     28,
+     22,
      1,
      1
     ]
@@ -5264,29 +5249,14 @@
    [
     "wenn",
     "",
-    3,
-    10,
-    "flag:boss_ignar",
-    [
-     "deco",
-     "marktstand",
-     3,
-     10,
-     1,
-     1
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    13,
-    18,
+    14,
+    19,
     "flag:boss_ignar",
     [
      "clue",
      "wa_glut",
-     13,
-     18,
+     14,
+     19,
      "sprossen",
      "!flag:nie",
      [
@@ -5628,8 +5598,8 @@
    [
     "sign",
     "sign_becken",
-    16,
-    7
+    13,
+    8
    ],
    [
     "clue",
@@ -6123,8 +6093,8 @@
    "TTT....................T::TT..sssssss........TTT",
    "TTTT........::::::::::::::T....sssss.......c..TT",
    "TTTT....B...::::::::::::::TT.................TTT",
-   "TTTTT...........c.......::::::::::::::::::::::::",
-   "TTTTTT..................::::::::::::::::::::::::",
+   "TTT.............c.......::::::::::::::::::::::::",
+   "TTTT.T..................::::::::::::::::::::::::",
    "TTTTTTTT................::.......c..............",
    "TTTTTTTT..........c.....::......................",
    "TTTTTTTT................::..c.....TT.TTTTTTTTTTT",
@@ -6138,8 +6108,8 @@
    "TTTTT...........T...####OO####...c..sssssss..TTT",
    "TTTTTT.........TTT..##########.......sssss..TTTT",
    "TTTTTTTTTT.TTTTTTT..##########.TT.........TTTTTT",
-   "TTTTTTTTTTTTTTTTTTTT##########TTTTTTT.TTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTT##########TTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT##########TTTT....TTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT##########TTTTT.TTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "wpos": [
@@ -6476,9 +6446,9 @@
    "T...B..:......:::::::.:.....:..T.T",
    "T......:...L..:::::::.:.....:....T",
    "::::::::::::::::::::::::::::::::::",
-   ":::T::::::::::::::::::::::::::c:::",
+   "::::::::::::::::::::::::::::::::::",
    "T.............:::::::............T",
-   "T.............:::::::.L.....c....T",
+   "T.............:::::::.L..........T",
    "T..T....~~...L:::::::............T",
    "T....~~~~~~.....::.......HHHHH...T",
    "T....~~~~~~.....::.......HHHHH...T",
@@ -6610,14 +6580,14 @@
    [
     "wenn",
     "",
-    11,
-    18,
+    8,
+    16,
     "flag:boss_kharum",
     [
      "deco",
      "seerose",
-     11,
-     18,
+     8,
+     16,
      0,
      1
     ]
@@ -6639,41 +6609,26 @@
     "wenn",
     "",
     24,
-    22,
+    21,
     "flag:boss_kharum",
     [
      "beast",
      "camel",
      24,
-     22
+     21
     ]
    ],
    [
     "wenn",
     "",
     19,
-    22,
+    21,
     "flag:boss_kharum",
     [
      "beast",
      "camel",
      19,
-     22
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    13,
-    15,
-    "flag:boss_kharum",
-    [
-     "deco",
-     "marktstand",
-     13,
-     15,
-     1,
-     1
+     21
     ]
    ],
    [
@@ -6709,14 +6664,14 @@
    [
     "wenn",
     "",
-    3,
-    15,
+    2,
+    18,
     "flag:boss_kharum",
     [
      "deco",
      "blumen0",
-     3,
-     15,
+     2,
+     18,
      0,
      1
     ]
@@ -6724,13 +6679,13 @@
    [
     "wenn",
     "",
-    19,
+    21,
     18,
     "flag:boss_kharum",
     [
      "deco",
      "blumen1",
-     19,
+     21,
      18,
      0,
      1
@@ -6769,14 +6724,14 @@
    [
     "wenn",
     "",
-    17,
-    10,
+    16,
+    19,
     "flag:boss_kharum",
     [
      "deco",
      "wimpel",
-     17,
-     10,
+     16,
+     19,
      0,
      1
     ]
@@ -7531,7 +7486,7 @@
    "ggggggggggggggggg...ggggggg.::..gggggggg.ggggggg",
    "ggg..gggg.gggggggggggggggggg::ggggggg.......gggg",
    "ggg..g.......ggggggggggggggg::gggggg...T.....ggg",
-   "ggggg...T...T.gggg.....gggg.::..gggg.........ggg",
+   "ggggg.......T.gggg.....gggg.::..gggg.........ggg",
    "ggggg.........ggg.....T.gg......::::..........gg",
    "gggg.........::::........g......::::.......T.ggg",
    "ggggg........::::........g.......ggg.........ggg",
@@ -7877,14 +7832,14 @@
    [
     "wenn",
     "",
-    4,
-    9,
+    3,
+    8,
     "flag:boss_zephar",
     [
      "deco",
      "windrad",
-     4,
-     9,
+     3,
+     8,
      1,
      4
     ]
@@ -7907,14 +7862,14 @@
    [
     "wenn",
     "",
-    13,
-    17,
+    21,
+    22,
     "flag:boss_zephar",
     [
      "deco",
      "windrad",
-     13,
-     17,
+     21,
+     22,
      1,
      4
     ]
@@ -7922,14 +7877,14 @@
    [
     "wenn",
     "",
-    23,
-    20,
+    25,
+    10,
     "flag:boss_zephar",
     [
      "deco",
      "windrad",
-     23,
-     20,
+     25,
+     10,
      1,
      4
     ]
@@ -7937,29 +7892,14 @@
    [
     "wenn",
     "",
+    16,
     19,
-    8,
-    "flag:boss_zephar",
-    [
-     "deco",
-     "windrad",
-     19,
-     8,
-     1,
-     4
-    ]
-   ],
-   [
-    "wenn",
-    "",
-    17,
-    11,
     "flag:boss_zephar",
     [
      "deco",
      "wimpel",
-     17,
-     11,
+     16,
+     19,
      0,
      1
     ]
@@ -7983,13 +7923,13 @@
     "wenn",
     "",
     26,
-    15,
+    14,
     "flag:boss_zephar",
     [
      "deco",
      "blumen1",
      26,
-     15,
+     14,
      0,
      1
     ]
@@ -9360,10 +9300,10 @@
    "TTT.~~~~~~~......TT.......TTTT.......:::::::::",
    "TTT..~~~~~..,.TTTT.........TTTT...............",
    "TTTT.........TTTT...,.......TTT...,.....~~~.TT",
-   "TTTTT.......TTTT.............TTT...,...~~~~~TT",
-   "TTTTTTTT.TTTTTTTT..L....,...TTTTT.......~~~TTT",
+   "TTTTT........TTT.............TTT...,...~~~~~TT",
+   "TTTTTTTT.TTT.TTTT..L....,...TTTTT.......~~~TTT",
    "TTTTTTTTTTTTTTTTTT.........TTTTTTTTTT.TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTT.......TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT........TTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "wpos": [
@@ -9767,14 +9707,14 @@
    [
     "wenn",
     "",
-    21,
-    20,
+    19,
+    19,
     "flag:boss_veyra",
     [
      "deco",
      "nachtblume",
-     21,
-     20,
+     19,
+     19,
      0,
      1
     ]
@@ -9783,13 +9723,13 @@
     "wenn",
     "",
     30,
-    15,
+    14,
     "flag:boss_veyra",
     [
      "deco",
      "nachtblume",
      30,
-     15,
+     14,
      0,
      1
     ]
@@ -9827,14 +9767,14 @@
    [
     "wenn",
     "",
-    31,
-    18,
+    32,
+    19,
     "flag:boss_veyra",
     [
      "deco",
      "leuchtpilz",
-     31,
-     18,
+     32,
+     19,
      1,
      1
     ]
@@ -9872,13 +9812,13 @@
    [
     "wenn",
     "",
-    24,
+    22,
     18,
     "flag:boss_veyra",
     [
      "deco",
      "seerose",
-     24,
+     22,
      18,
      0,
      1
@@ -9902,14 +9842,14 @@
    [
     "wenn",
     "",
-    17,
-    11,
+    16,
+    19,
     "flag:boss_veyra",
     [
      "deco",
      "wimpel",
-     17,
-     11,
+     16,
+     19,
      0,
      1
     ]
@@ -10060,12 +10000,12 @@
    "~~~~~~...........::................T",
    "~~~~~~..........L::................T",
    "~~~~~~.......B...::................T",
-   "~~~~~~.......:::::::::::::B::::::..T",
-   "~~~~~~......T:::::::::::,,:::::::T.T",
+   "~~~~~~.......::::::::::::::::::::..T",
+   "~~~~~~.......:::::::::::,,:::::::T.T",
    "~~~~~~.::::::::::::::::::::::::::::T",
-   "~~~~~~.:::::::::::::::T:::::::,::::T",
+   "~~~~~~.:::::::::::::::::::::::,::::T",
    "~~~~~~~~~~~~:::::::::::::::::::::::T",
-   "~~~~~~~~~~~~:::T::::::::::::T::::::T",
+   "~~~~~~~~~~~~:::::::::::::::::::::::T",
    "~~~~~~~~~~~~:::::::::::::::::::::::T",
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -14644,8 +14584,8 @@
    "TTTTT...F.......F....b.~~~~.....HHHHH........TTT",
    "TTTT....FFFF..FFF......~~~~.....HHHHH......TTTTT",
    "TTT.........::..........~~~.....HHHHH......TTTTT",
-   "TTT.........::..T.......~~~......::...........TT",
-   "TT..b.......::...T......~~~...B..::..B.........T",
+   "TTT.........::..........~~~......::...........TT",
+   "TT..b.......::...T......~~~......::............T",
    "TT....,.....::...TT.....~~~......::........b...T",
    "............::....L.....~~~....L.::..b..........",
    "::::::::::::::::::::::::::::::::::::::::::::::::",
@@ -14866,8 +14806,8 @@
    [
     "deco",
     "blumen1",
-    7,
-    25,
+    6,
+    23,
     0,
     1
    ],
@@ -14968,7 +14908,7 @@
    "TTTTTTTTT.TTTT.............TTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTT......,......TTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTT.........TTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "ent": [
@@ -15192,7 +15132,7 @@
    "TTTTTT......::::::::::::::.....TTTTT",
    "TTTTTT..................::..b...TTTT",
    "TTTTTTT.................::......TTTT",
-   "TTTTTTTT................::.......TTT",
+   "TTTTTTT.................::.......TTT",
    "TTTTTTTTTTTT.TTTTTT.....::......TTTT",
    "TTTTTTTTTTTTTTTTTTT.....::......TTTT",
    "TTTTTTTTTTTTTTTTTTTT....::.....TTTTT",
@@ -15206,7 +15146,7 @@
    "TTT...B...::::::::::::::::......TTTT",
    "TTTT............::.............TTTTT",
    "TTTTTT.........T::.............TTTTT",
-   "TTTTTTTTTT.TTTT.::............TTTTTT",
+   "TTTTTTTTTT.T....::............TTTTTT",
    "TTTTTTTTTTTTTTT.::..T.......TTTTTTTT",
    "TTTTTTTTTTTTTT..::...TTTTTTTTTTTTTTT",
    "TTTTTTTTTTTT....::.....TTTTTTTTTTTTT",
@@ -15575,7 +15515,7 @@
    "TT...........TTTT....::..................TTTTT",
    "TTT..........TTTT....::...................TTTT",
    "TTTT...........TT....::....................TTT",
-   "TTTTTTT..............::.............iii....TTT",
+   "TTTTT................::.............iii....TTT",
    "TTTTTTT..............::.......b...iiiiiii...TT",
    "TTTTTTT...........................iiiiiii..TTT",
    "TTTTTT............................iiiiiii..TTT",
@@ -15821,7 +15761,7 @@
    "T............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............",
    "T.............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............T",
    "TT............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............T",
-   "TT.....b...,,..~~~~~~~~~~.....~~~~~~~~~~~~~~~~T......,,...TT",
+   "TT.....b...,,..~~~~~~~~~~.....~~~~~~~~~~~~~~~~.......,,...TT",
    "TTT..,........T~~~~~~~~.........~~~~~~~~~~~~~~TT.........TTT",
    "TTTTT.......TTTT~~~~~~~.........~~~~~~~~~~~~~TTTT.......TTTT",
    "TTTTTTTT.TTTTTTTT~~~~~~.........~~~~~~~~~~~~TTTTTTTT.TTTTTTT",
@@ -16331,8 +16271,8 @@
    "..................::....................................",
    "..................::....................................",
    "T...........B.....::......B...........b................T",
-   "TT...........T....::.......TT...........T.........b...TT",
-   "TTTT.......TTTT...........TTTT.........TTl...........TTT",
+   "TT...........T....::........T...........T.........b...TT",
+   "TTTT.......T.TT............TTT.........TTl...........TTT",
    "TTTTTTlllllTTT.............TTTTTTT.TTTTlllll.......TTTTT",
    "TTTTTTlllllTTTT...........TTTTTTTTTTTTlllllllTTTTTTTTTTT",
    "TTTTTTlllllTTTT...........TTTTTTTTTTTTTlllllTTTTTTTTTTTT",
@@ -17184,8 +17124,8 @@
    "::::::::::::::::::::::::::::::::::::::::.....T",
    "............::.....T.............::..........T",
    "TTT.........::.......TTTTT.......::..........T",
-   "TTTTTT.TTTT.::........TTT..c.....::......c..TT",
-   "TTTTTTTTTT..::...................::........TTT",
+   "TTTTTT...TT.::........TTT..c.....::......c..TT",
+   "TTTTTT...T..::...................::........TTT",
    "TTTTTTTTTT..::...................::..TT.TTTTTT",
    "TTTTTTTTT.............................TTTTTTTT",
    "TTTTTTTTTT...........................TTTTTTTTT",
@@ -17664,7 +17604,7 @@
    "::::::::::::::::::::::::::::....g.gggggg",
    ".....................................ggg",
    "ggg......,....g.........,.............gg",
-   "gggg.........gggFFF.........::::......gg",
+   "gggg.........ggg.FF.........::::......gg",
    "gggggggg.ggggggggg..........::::.......g",
    "gggggggggggggggggggggg.ggg............gg",
    "ggggggggggggggggggggggggggggg......T..gg",
@@ -17925,7 +17865,7 @@
    "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT..::...TTTTTTTTTTTTTT",
    "TTTTTTTTTTTT.....::....TTTTTTTTTTTTT",
    "TTTTTTTTTTT......::.....TTTTTTTTTTTT",
    "TTTTTTTTT.....L..::..L...,TTTTTTTTTT",
@@ -17935,10 +17875,10 @@
    "::::::::::::::::::::::::::::::::::::",
    "::::::::::::::::::::::::::::::::::::",
    ".................::.................",
-   "TTTTTTTT..,......::........TTTTTTTTT",
-   "TTTTTTTTT.....L..::..L..,.TTTTTTTTTT",
+   "TTTTT.TT..,......::........TTTTTTTTT",
+   "TTTTT.TTT.....L..::..L..,.TTTTTTTTTT",
    "TTTTTTTTTTT......::.....TTTTTTTTTTTT",
-   "TTTTTTTTTTTT.....::....TTTTTTTTTTTTT",
+   "TTTTTTTTTTT......::....TTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTT..::..TTTTTTTTTTTTTTT",
@@ -18009,14 +17949,6 @@
     "leuchtpilz",
     9,
     10,
-    1,
-    1
-   ],
-   [
-    "deco",
-    "leuchtpilz",
-    26,
-    18,
     1,
     1
    ],
@@ -18113,14 +18045,14 @@
    ".............::.....TTTTTTTT....::.......TTT",
    "TTT.........T::.......TTTT......::.....TTTTT",
    "TTTT.......T.::........TT.......::..TTTTTTTT",
-   "TTTTTTT.TTT..::.................::...TTTTTTT",
+   "TTTTT...TTT..::.................::...TTTTTTT",
    "TTTTTTTTTTT..::.................::...TTTTTTT",
    "TTTTTT~~~~~...........................TTTTTT",
    "TTTTTT~~~~~.......................,..TTTTTTT",
    "TTTTTT~~~~~..........................TTTTTTT",
    "TTTTTTTTTTTT....,.....~~~~~.........TTTTTTTT",
    "TTTTTTTTTTTTT........~~~~~~~.......TTTTTTTTT",
-   "TTTTTTTTTTTTTTT.....TT~~~~~T.....TTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT.....T.~~~~~T.....TTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
@@ -18214,14 +18146,6 @@
     "leuchtpilz",
     27,
     8,
-    1,
-    1
-   ],
-   [
-    "deco",
-    "leuchtpilz",
-    36,
-    18,
     1,
     1
    ],
@@ -18351,7 +18275,7 @@
    "::::::::::::::::::::::::::::::::::::::::::::::::::::",
    "................................::.......L..........",
    "T...............................::.................T",
-   "TT...........T.............TT...::..TT.............T",
+   "TT...........T.............T....::..TT.............T",
    "TTTT.......TTTT...........T.....::....T...........TT",
    "TTTTTTT.TTTTTTTT.........TT.....::....TT.........TTT",
    "TTTTTTTTT~TTTTTTTTTT.TTTTT......::.....TTTTT.TTTTTTT",

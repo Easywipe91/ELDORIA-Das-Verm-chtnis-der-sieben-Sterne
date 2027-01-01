@@ -259,6 +259,15 @@ def fass(z,i):
 def barriere(z,i): [(z.L([(-8,y),(8,y+.4)],5.4,BK if k%2 else HO,rund=2.4),z.E(8,y+.3,1.8,2.7,HO,rund=1,ton=.16),z.D([(-6,y+1),(3,y+1.2)],.4,HO,-.4)) for k,y in enumerate((2.8,8.4,14))]
 @wesen("fence",16,16,1)
 def zaun(z,i): [z.R(-8.6,y,17.2,2.4,HO,rund=1,ton=-.03) for y in(3.4,8.4)];[(z.A([(x-1.5,0),(x-1.5,12),(x,13.6),(x+1.5,12),(x+1.5,0)],HO,rund=1.2,ton=.06),z.P(x-.25,9.8,1,1,"442c1c"),z.P(x-.25,5,1,1,"442c1c")) for x in(-4.4,3.6)]
+# Zaun je nach Nachbarn: 1 links, 2 rechts, 4 oben, 8 unten. Seitenzäune zeigen die Latten von oben, in den Ecken trifft beides auf einen Pfosten
+@wesen("zaun",18,26,16)
+def zaunstueck(z,i):
+    l,r,o,u=i&1,i&2,i&4,i&8;pf=lambda x:(z.A([(x-1.7,0),(x-1.7,12),(x,13.8),(x+1.7,12),(x+1.7,0)],HO,rund=1.2,ton=.06),z.P(x-.25,9.8,1,1,"442c1c"),z.P(x-.25,5,1,1,"442c1c"))
+    if not o and not u: zaun(z,0);return
+    if o: [z.R(x,11,1.5,14,HO,rund=.7,ton=.16) for x in(-1.9,.5)]
+    if l: [z.R(-8.8,y,9.4,2.4,HO,rund=1,ton=-.03) for y in(3.4,8.4)]
+    if r: [z.R(-.6,y,9.4,2.4,HO,rund=1,ton=-.03) for y in(3.4,8.4)]
+    pf(0)
 @wesen("sign",18,20,1)
 def schild(z,i): z.R(-1.4,0,2.8,9,BK,rund=1);bretter(z,-8,7,16,10,HO,3);z.D([(-5.6,13.6),(4,13.6)],.9,BK);z.D([(-5.6,11),(2,11)],.9,BK);z.L([(3,10.4),(6,11.4),(4,12.6)],.9,BK);[z.P(x,15.8,1,1,"e8eef8") for x in(-7.2,6.8)]
 @wesen("heu",28,23,1)

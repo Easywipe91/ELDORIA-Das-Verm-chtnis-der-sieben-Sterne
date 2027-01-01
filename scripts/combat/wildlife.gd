@@ -125,9 +125,11 @@ func _ai_thrower(dt: float) -> void:
 		"wind":
 			telegraph(true)
 			if tm <= 0:
-				tint.a = 0; bounces += 1; Sfx.play("spit"); world.shoot(d.get("shot", "snow"), position + Vector2(0, -10), (to_p() + world.player.vel * 0.35).normalized() * 118, int(d.damage), false)
-				if bounces >= 3: bounces = 0; go("rest", 0.5)
-				else: go("wind", 0.5)
+				# Der Ball verlässt die Hand vorn am ausgestreckten Arm und fliegt von dort auf Kael zu
+				var hand := position + Vector2((1 if to_p().x >= 0 else -1) * 11, -12)
+				tint.a = 0; bounces += 1; Sfx.play("swing"); world.shoot(d.get("shot", "snow"), hand, (world.player.position + Vector2(0, -7) + world.player.vel * 0.35 - hand).normalized() * 118, int(d.damage), false); go("wurf", 0.2)
+		"wurf": if tm <= 0: go("rest" if bounces >= 3 else "greif", 0.5 if bounces >= 3 else 0.2); if bounces >= 3: bounces = 0
+		"greif": if tm <= 0: go("wind", 0.4)
 		"rest": if tm <= 0: world.fx("poof", position); visible = false; go("under", 1.1)
 		"under":
 			if tm <= 0:
@@ -382,7 +384,7 @@ func _visual() -> void:
 		"spore", "cactus": spr.frame = 2 if st in ["wind", "puff"] else (0 if st == "idle" else 1)
 		"toad": spr.frame = 1 if st == "hop" else (2 if st in ["wind", "lash"] else 0)
 		"boar", "slide", "mare", "thief": spr.frame = 2 if st in ["wind", "rest", "dizzy"] else int(a * (13 if st in ["dash", "flee"] else 7)) % 2; if d.ai == "slide" and st == "dash": spr.frame = 3
-		"thrower": spr.frame = 2 if st == "wind" else int(a * 6) % 2
+		"thrower": spr.frame = {"wind": 2, "wurf": 3, "greif": 4}.get(st, int(a * 6) % 2)
 		"eye": spr.frame = 1 if st in ["wind", "beam"] else (2 if st == "rest" else 0)
 		_: super(); if d.ai == "sentry": queue_redraw()
 	if d.ai != "sentry":

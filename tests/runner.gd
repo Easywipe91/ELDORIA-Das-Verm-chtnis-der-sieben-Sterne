@@ -66,6 +66,10 @@ func run() -> void:
 			for i in 20: await get_tree().process_frame
 			await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("/tmp/up/%s.png" % z)
 	if a.has("--neu"): for k in ["aqualis", "hainfurt", "w_hall", "winterfels"]: arena_(k, Vector2(160, 158)); ok(W.glitzern == null or W.water == null or W.glitzern.get_index() > W.water.get_index(), "Glitzern liegt über dem Wasser: " + k)
+	if a.has("--neu"):
+		arena_("klippen", Vector2(160, 158)); ok(W.water != null and W.water.material != null and W.water.visible, "Wasser fließt durchgehend")
+		arena_("k_entry", Vector2(160, 158)); for e in W.foes(): e.queue_free()
+		step(3); W.player.position = Vector2(160, 172); W.player.inv = 0; W.player.state = Player.S.HURT; W.player.position.y = 177; W._check_exit(); ok(W.id == "k_entry" and W.player.position.y < 175, "Treffer wirft Kael nicht zur Tür hinaus")
 	if a.has("--olore"):
 		arena_("n_hall", Vector2(160, 158)); for e in W.foes(): e.queue_free()
 		step(5); dreh("n", 0, Vector2i(6, 8)); fahr(); fahr(); print(W.target()); dreh("n", 1, Vector2i(6, 8)); fahr(false); fahr(); fahr(); dreh("n", 2, Vector2i(6, 8)); fahr(); fahr()
@@ -2230,7 +2234,7 @@ func atlas() -> void:
 	get_window().mode = Window.MODE_WINDOWED; get_window().size = Vector2i(640, 360); await get_tree().process_frame; await get_tree().process_frame
 	start_at(8); Game.force_weather = ""; Game.s.clock = 12.0; Game.s.max_hp = 24; Game.s.hp = 24; Game.set_flag("seen_c"); Game.s.quests["merchant"] = -1
 	for i in 5: Game.set_flag("pick_map%d" % (i + 1))
-	for b in ["dorngar", "aion", "neryx", "ignar", "kharum", "zephar", "veyra"]: Game.s.flags.erase("boss_" + b)
+	for b in ([] if OS.get_environment("WANDEL") == "1" else ["dorngar", "aion", "neryx", "ignar", "kharum", "zephar", "veyra"]): Game.s.flags.erase("boss_" + b)
 	for k in Game.maps:
 		if OS.get_environment("KARTEN") != "" and not k in OS.get_environment("KARTEN").split(","): continue
 		var m: Dictionary = Game.maps[k]

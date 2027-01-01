@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bjrp0mrs7m1fs"
+path="res://.godot/imported/zaun.png-bee568cb42b49b2a03c62e5b1c4f47fc.image"
+
+[deps]
+
+source_file="res://assets/hd/sprites/zaun.png"
+dest_files=["res://.godot/imported/zaun.png-bee568cb42b49b2a03c62e5b1c4f47fc.image"]
+
+[params]
+

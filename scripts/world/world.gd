@@ -160,6 +160,7 @@ func wasser_setzen(blende := 0.0) -> void:
 	var b := Lage.bild(self)
 	if ResourceLoader.exists("res://assets/maps/%s_w.png" % b):
 		water = Sprite2D.new(); water.texture = Game.tex("maps/%s_w" % b); water.centered = false; water.z_index = -5; add_child(water); move_child(water, boden.get_index() + 1)
+		if fancy: water.material = _fluss(boden.texture)
 		if blende > 0: water.modulate.a = 0; create_tween().tween_property(water, "modulate:a", 1.0, blende)
 	if is_instance_valid(glitzern): glitzern.queue_free()
 	glitzern = null
@@ -579,7 +580,7 @@ func tick(dt: float) -> void:
 	if lore: lore.tick(dt)
 	_plates()
 	wt += dt
-	if water: water.visible = fmod(wt, 1.1) < 0.55
+	if water and not water.material: water.visible = fmod(wt, 1.1) < 0.55      # mit Effekten fließt es durchgehend (FLUSS)
 	_light_color()
 	glide *= exp(-dt * 5.0); if glide.length() < 0.3: glide = Vector2.ZERO
 	faden.tick(dt)
@@ -660,6 +661,8 @@ func _check_exit() -> void:
 	elif p.y < 9: dr = "n"
 	elif p.y > size.y * 16 - 2: dr = "s"
 	if dr == "": return
+	if player.state == Player.S.HURT:      # ein Treffer wirft niemanden aus dem Raum
+		player.position = Vector2(clampf(p.x, 4, size.x * 16 - 4), clampf(p.y, 10, size.y * 16 - 3)); player.knock = Vector2.ZERO; return
 	if m.has("lost") and _lost(dr): return
 	if m.has("exits") and m.exits.has(dr):
 		var x: Array = m.exits[dr]
@@ -923,7 +926,7 @@ func cine_breathe(dt: float) -> void:
 	for e in ents.get_children(): if not e.is_queued_for_deletion() and (e is Puppet or e is Fx or e is Critter or e is Prop): e.tick(dt)
 	for n in [floor_, over]: for e in n.get_children(): if e is Fx or e is Weather: e.tick(dt)
 	if fxl: fxl.tick(dt)
-	if water: water.visible = fmod(wt, 1.1) < 0.55
+	if water and not water.material: water.visible = fmod(wt, 1.1) < 0.55      # mit Effekten fließt es durchgehend (FLUSS)
 	shake_ = maxf(0, shake_ - dt * 18)
 	_light_color(); cam = _cam_target(); _apply_cam()
 
@@ -1307,6 +1310,23 @@ func _apply_solved(quiet: bool) -> void:
 
 
 # --- Wasser und Wind auf der Grafikkarte -------------------------------------------------------
+## Das Wasserbild selbst fließt: Beide gemalten Bilder werden von wanderndem Rauschen verbogen und gehen örtlich ineinander über, statt im Takt umzuspringen.
+const FLUSS := """shader_type canvas_item; uniform sampler2D zufall : filter_nearest, repeat_enable; uniform sampler2D grund : filter_nearest; uniform vec2 mass; varying vec2 w;
+void vertex(){ w=VERTEX; }
+float h(vec2 p){ return texelFetch(zufall, ivec2(p) & ivec2(63), 0).r; }
+float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+void fragment(){ vec2 p=floor(w*2.0)*0.5+0.25; float T=TIME;
+	vec2 o=(vec2(n(p/23.0+vec2(T*0.42,T*0.11)),n(p/21.0+vec2(9.3-T*0.13,T*0.37)))-0.5)*13.0+(vec2(n(p/8.0+vec2(T*0.5,3.7)),n(p/8.0+vec2(5.1,-T*0.55)))-0.5)*3.5;
+	vec2 e=1.0/mass; float u=0.0; if(texture(TEXTURE,UV).a<0.5) discard;      // zum Ufer hin ruhiger, damit der gemalte Schaum am Rand bleibt
+	for(int i=1;i<5;i++){ vec2 q=float(i)*3.0*e; u+=0.25*min(min(texture(TEXTURE,UV+vec2(q.x,0.0)).a,texture(TEXTURE,UV-vec2(q.x,0.0)).a),min(texture(TEXTURE,UV+vec2(0.0,q.y)).a,texture(TEXTURE,UV-vec2(0.0,q.y)).a)); }
+	o=floor(o*(0.08+0.92*u)*2.0)*0.5; vec2 a=UV+o*e;
+	if(texture(TEXTURE,a).a<0.5){ a=UV+floor(o)*0.5*e; if(texture(TEXTURE,a).a<0.5) a=UV; }
+	float k=smoothstep(0.38,0.62,n(p/27.0+vec2(-T*0.27,T*0.33)));
+	vec4 c=texture(TEXTURE,a); COLOR=vec4(mix(texture(grund,a).rgb,c.rgb,k),texture(TEXTURE,UV).a); }"""
+static var _flussbild: Shader
+static func _fluss(grund: Texture2D) -> ShaderMaterial:
+	if _flussbild == null: _flussbild = Shader.new(); _flussbild.code = FLUSS
+	var sm := ShaderMaterial.new(); sm.shader = _flussbild; sm.set_shader_parameter("zufall", LightFx.rauschen()); sm.set_shader_parameter("grund", grund); sm.set_shader_parameter("mass", grund.get_size()); return sm
 const WELLEN := """shader_type canvas_item; render_mode blend_add; uniform sampler2D zufall : filter_nearest, repeat_enable; varying vec2 w;
 void vertex(){ w=VERTEX; }
 float h(vec2 p){ return texelFetch(zufall, ivec2(p) & ivec2(63), 0).r; }
@@ -1317,7 +1337,7 @@ void fragment(){ vec2 p=floor(w*2.0)*0.5; vec2 q=p/vec2(15.0,8.0); q+=vec2(n(p/2
 static var _welle: ShaderMaterial
 ## Alle Effekte einmal winzig im Bild zeigen, solange es beim Kartenwechsel dunkel ist: Die Grafikkarte übersetzt sie dann und nicht mitten im Spiel.
 func _aufwaermen() -> void:
-	for mt in [_welle, wind(1.0)]:
+	for mt in [_welle, wind(1.0), _fluss(Game.tex("sprites/light"))]:
 		for bild in [null, Game.tex("sprites/light")]:
 			var s := Node2D.new(); s.material = mt; s.position = player.position; s.modulate.a = 0.01
 			s.draw.connect(func(): if bild: s.draw_texture_rect(bild, Rect2(0, 0, 1, 1), false) else: s.draw_rect(Rect2(0, 0, 1, 1), Color.WHITE))

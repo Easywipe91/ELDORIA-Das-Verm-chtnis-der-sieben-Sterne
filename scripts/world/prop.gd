@@ -99,7 +99,10 @@ func _ready() -> void:
 			var tr: Array = world.m.get("trees", ["tree0", "tree1"])
 			make(tr[(tile.x * 7 + tile.y * 13) % tr.size()])
 		"house": make(key, 1, 1, Vector2(32, 34)); solid = false; position.y += 0
-		"bush", "fence", "barrel": make(type)
+		"fence":
+			make("zaun", 16); var nb := 0; var dr := [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]; for i in 4: if world.tile_at(tile + dr[i]) == "F": nb += 1 << i
+			spr.frame = nb
+		"bush", "barrel": make(type)
 		"lamp":
 			var sh: bool = world.m.get("lamp", "") == "shroom"
 			make("shroom" if sh else "lamp")

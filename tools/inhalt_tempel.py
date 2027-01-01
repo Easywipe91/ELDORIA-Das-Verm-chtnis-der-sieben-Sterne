@@ -362,7 +362,7 @@ R_("f_cool",[0,2],"""
 #..................#
 #..#............#..#
 #..................#
-#########..#########""",[["block","",6,6],["block","",13,6],["plate","",6,3],["plate","",13,3],["sign","sign_becken",16,7],["clue","f_kalt",10,3,"loeschfass","flag:solved_f_cool&flag:f_guss",["f_kalt_t"],[]],["enemy","glutkroete",3,3],["enemy","aschekraehe",15,2],["chest","c4_compass",17,2,"compass",1]],{"s":["f_hall","open"],"e":["f_order","wenn:flag:f_kalt"],"n":["f_lock","open"]},wind=[[4,1,1,9,0,30],[15,1,1,9,0,30]],tortext={"e":"tor_guss"},start=[9,8])
+#########..#########""",[["block","",6,6],["block","",13,6],["plate","",6,3],["plate","",13,3],["sign","sign_becken",13,8],["clue","f_kalt",10,3,"loeschfass","flag:solved_f_cool&flag:f_guss",["f_kalt_t"],[]],["enemy","glutkroete",3,3],["enemy","aschekraehe",15,2],["chest","c4_compass",17,2,"compass",1]],{"s":["f_hall","open"],"e":["f_order","wenn:flag:f_kalt"],"n":["f_lock","open"]},wind=[[4,1,1,9,0,30],[15,1,1,9,0,30]],tortext={"e":"tor_guss"},start=[9,8])
 um("f_order",[1,2],{"w":["f_cool","open"]},[["clue","f_schluessel",7,8,"amboss","flag:solved_f_order&flag:f_kalt",["f_schl_t"],["give:big_key:1"]]]);M["f_order"]["tiles"]=["####################","#llllllllllllllllll#","#llllllllllllllllll#","#llll.llll.llll.lll#","#llllllllllllllllll#","....lllllllllllllll#","#..................#","#..................#","#..................#","#..................#","####################"]
 um("f_lock",[0,1],{"s":["f_cool","open"],"n":["f_boss","boss"]})
 um("f_boss",[0,0],{"s":["f_lock","open"]})
